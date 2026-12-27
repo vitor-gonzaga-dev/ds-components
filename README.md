@@ -1,4 +1,9 @@
-# ds-components
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="preview/logo/logo-escura.svg" />
+    <img src="preview/logo/logo-clara.svg" alt="ds-components" width="360" />
+  </picture>
+</h1>
 
 Biblioteca CSS pura, sem JavaScript. Serve para Angular, React, Vue e HTML puro.
 
@@ -249,3 +254,5 @@ A documentação de uso de cada componente está em `preview/docs`. O que fica c
 ## Licença
 
 O código está sob a licença MIT. O texto está em `LICENSE`. A licença vale para o código, não para as marcas de Itaú, Nubank, B3 e Mercado Pago.
+
+As letras da logo foram desenhadas com a fonte Inter, licença OFL.

@@ -30,6 +30,26 @@ body {
   padding-inline: var(--ds-space-4);
 }
 
+/* Símbolo da logo. Os três quadrados seguem currentColor; o quarto fica em #7C3AED. Não muda com a marca. */
+.preview-logo-mark {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ds-footer__name {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+
+.ds-footer__name span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 .preview-brand-dot {
   display: inline-block;
   flex: 0 0 auto;
@@ -397,6 +417,23 @@ body {
 @media (max-width: 47.999rem) {
   .preview-docs-toggle {
     order: 0;
+  }
+
+  /* No estreito o cabeçalho mostra só o símbolo. O nome continua para o leitor de tela. */
+  .preview-header .ds-header__brand {
+    position: relative;
+  }
+
+  .preview-header .ds-header__brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .preview-header .ds-menu__trigger .ds-menu__text {
@@ -1347,6 +1384,15 @@ html[data-brand="mercadopago"] ul.contrast-notes.preview-brand-only--mercadopago
     border-color: CanvasText;
     background: Canvas;
     color: CanvasText;
+  }
+
+  /* Os quatro quadrados continuam visíveis. Sem forced-color-adjust no cabeçalho nem no rodapé. */
+  .preview-logo-mark rect {
+    fill: CanvasText;
+  }
+
+  .preview-logo-mark__accent {
+    fill: Highlight;
   }
 }
 
