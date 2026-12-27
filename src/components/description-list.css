@@ -1,0 +1,78 @@
+/* Lista de descrição. Consome tokens da fundação; medidas fixas: divisor de 1px, largura do termo em 8rem no largo e o corte de 40rem. Os textos ficam com o app. Sem hover, foco, desabilitado nem inválido. */
+
+.ds-description-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.ds-description-list__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--ds-space-3) 0;
+  border-bottom: 1px solid var(--ds-color-border);
+}
+
+.ds-description-list__term,
+.ds-description-list__value {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-description-list__term {
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-description-list__value {
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+/* O fundo soft é claro o bastante para o link da marca passar 4,5:1. A classe vence o estilo automático do <a>. */
+.ds-description-list :where(a[href]:not(.ds-button)),
+.ds-description-list .ds-link {
+  color: var(--ds-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ds-description-list--columns .ds-description-list__row {
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  align-items: start;
+}
+
+@media (max-width: 40rem) {
+  .ds-description-list--columns .ds-description-list__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-1);
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-description-list__row {
+    border-bottom-color: CanvasText;
+  }
+
+  .ds-description-list__term,
+  .ds-description-list__value {
+    color: CanvasText;
+  }
+}

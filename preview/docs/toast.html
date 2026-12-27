@@ -1,0 +1,202 @@
+<article class="preview-doc" data-doc="toast">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Toast</h1>
+    <p class="preview-doc__lead">Aviso curto no canto. Some sozinho; o tempo fica com o app.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=tag">Anterior: Tag removível</a>
+  <a class="ds-link preview-keep" href="componente.html?c=tooltip">Próximo: Tooltip</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="toast-stack">
+            <div class="toast-frame">
+              <div class="ds-toast-region" aria-live="polite">
+                <div class="ds-toast ds-toast--success" role="status">
+                  <span class="ds-toast__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <div class="ds-toast__content">
+                    <p class="ds-toast__title">Pedido salvo</p>
+                    <p class="ds-toast__text">As alterações já estão no sistema.</p>
+                  </div>
+                  <button class="ds-toast__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                </div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-toast-region&quot;&gt;
+  &lt;div class=&quot;ds-toast ds-toast--success&quot; role=&quot;status&quot;&gt;
+    &lt;span class=&quot;ds-toast__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- ícone --&gt;&lt;/span&gt;
+    &lt;div class=&quot;ds-toast__content&quot;&gt;
+      &lt;p class=&quot;ds-toast__title&quot;&gt;Pedido salvo&lt;/p&gt;
+      &lt;p class=&quot;ds-toast__text&quot;&gt;As alterações já estão no sistema.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ds-toast__close&quot; type=&quot;button&quot; aria-label=&quot;Fechar&quot;&gt;&lt;!-- x --&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>A região é <code>ds-toast-region</code>, fixa no canto, com <code>--ds-z-toast</code>. Os avisos empilham com vão. No preview, a região fica dentro da moldura.</p>
+    <p>O aviso é <code>ds-toast</code>, com fundo <code>bg</code> e sombra lg. As variantes seguem o alerta: primary, info, success, warning e error. Só o ícone usa a cor viva.</p>
+    <p>Use <code>role="status"</code> no aviso comum e <code>role="alert"</code> no erro. O tempo mínimo fica com o app: pelo menos 5 segundos, e mais quando houver ação. A barra <code>ds-toast__time</code> é opcional.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-toast-region</code>: a pilha no canto.</li>
+      <li><code>ds-toast</code>: o aviso.</li>
+      <li><code>ds-toast--primary</code>, <code>--info</code>, <code>--success</code>, <code>--warning</code> e <code>--error</code>: o estado.</li>
+      <li><code>ds-toast__icon</code>, <code>__content</code>, <code>__title</code>, <code>__text</code>, <code>__action</code>, <code>__close</code> e <code>__time</code>: as partes.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estados</h3>
+  <div class="preview-example__demo">
+<div class="toast-stack">
+            <div class="ds-toast ds-toast--primary" role="status">
+              <span class="ds-toast__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.5"/></svg></span>
+              <div class="ds-toast__content"><p class="ds-toast__title">Marca</p><p class="ds-toast__text">Aviso da marca.</p></div>
+            </div>
+            <div class="ds-toast ds-toast--info" role="status">
+              <span class="ds-toast__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2V11M8 5.2h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <div class="ds-toast__content"><p class="ds-toast__title">Informação</p><p class="ds-toast__text">Há uma atualização disponível.</p></div>
+            </div>
+            <div class="ds-toast ds-toast--warning" role="status">
+              <span class="ds-toast__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.2 13.5 13H2.5L8 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <div class="ds-toast__content"><p class="ds-toast__title">Cuidado</p><p class="ds-toast__text">O prazo termina hoje.</p></div>
+            </div>
+            <div class="ds-toast ds-toast--error" role="alert">
+              <span class="ds-toast__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.5"/><path d="M8 5.2v3.4M8 10.8h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <div class="ds-toast__content"><p class="ds-toast__title">Erro</p><p class="ds-toast__text">Não foi possível salvar.</p></div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Com ação e tempo</h3>
+  <div class="preview-example__demo">
+<div class="toast-stack">
+            <div class="ds-toast" role="status">
+              <span class="ds-toast__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.5"/></svg></span>
+              <div class="ds-toast__content">
+                <p class="ds-toast__title">Item removido</p>
+                <p class="ds-toast__text">Você pode desfazer nos próximos segundos.</p>
+                <button class="ds-button ds-button--outline ds-toast__action" type="button">Desfazer</button>
+              </div>
+              <button class="ds-toast__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              <span class="ds-toast__time" aria-hidden="true"></span>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Canto inicial</h3>
+  <div class="preview-example__demo">
+<div class="toast-stack">
+            <div class="toast-frame">
+              <div class="ds-toast-region ds-toast-region--start">
+                <div class="ds-toast" role="status">
+                  <div class="ds-toast__content">
+                    <p class="ds-toast__title">Canto inicial</p>
+                    <p class="ds-toast__text">A região fica no início e embaixo.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Canto de cima</h3>
+  <div class="preview-example__demo">
+<div class="toast-stack">
+            <div class="toast-frame">
+              <div class="ds-toast-region ds-toast-region--top">
+                <div class="ds-toast ds-toast--info" role="status">
+                  <div class="ds-toast__content">
+                    <p class="ds-toast__title">Canto de cima</p>
+                    <p class="ds-toast__text">A região fica no fim e em cima.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="toast-stack">
+            <div class="ds-toast" role="status">
+              <div class="ds-toast__content">
+                <p class="ds-toast__title">Aviso longo</p>
+                <p class="ds-toast__text">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoToast.</p>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover do fechar e o foco aparecem nos exemplos. Com reduced motion, a barra de tempo não anima.</p>
+    <p>Em 320px a região não cobre a tela toda: a largura máxima é a janela menos 2rem.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p><code>role="status"</code> anuncia sem interromper. <code>role="alert"</code> interrompe, e serve para o erro.</p>
+    <p>O fechar precisa de nome. O tempo mínimo evita que o aviso suma antes da leitura.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O momento de mostrar, o tempo, o fechamento e a pilha ficam com o app.</p>
+    <p>O tempo mínimo é 5 segundos. Com ação, deixe mais tempo. <code>--ds-toast-duration</code> acompanha a barra.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-toast-region</code></td><td>classe</td><td>Pilha fixa no canto.</td></tr>
+          <tr><td><code>ds-toast-region--start</code></td><td>classe</td><td>Canto inicial.</td></tr>
+          <tr><td><code>ds-toast-region--top</code></td><td>classe</td><td>Canto de cima.</td></tr>
+          <tr><td><code>ds-toast</code></td><td>classe</td><td>Aviso.</td></tr>
+          <tr><td><code>ds-toast--primary</code></td><td>classe</td><td>Marca.</td></tr>
+          <tr><td><code>ds-toast--info</code></td><td>classe</td><td>Informação.</td></tr>
+          <tr><td><code>ds-toast--success</code></td><td>classe</td><td>Sucesso.</td></tr>
+          <tr><td><code>ds-toast--warning</code></td><td>classe</td><td>Cuidado.</td></tr>
+          <tr><td><code>ds-toast--error</code></td><td>classe</td><td>Erro.</td></tr>
+          <tr><td><code>ds-toast__icon</code></td><td>classe</td><td>Ícone.</td></tr>
+          <tr><td><code>ds-toast__content</code></td><td>classe</td><td>Texto e ação.</td></tr>
+          <tr><td><code>ds-toast__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-toast__text</code></td><td>classe</td><td>Texto.</td></tr>
+          <tr><td><code>ds-toast__action</code></td><td>classe</td><td>Ação.</td></tr>
+          <tr><td><code>ds-toast__close</code></td><td>classe</td><td>Fechar.</td></tr>
+          <tr><td><code>ds-toast__time</code></td><td>classe</td><td>Barra de tempo.</td></tr>
+          <tr><td><code>--ds-toast-duration</code></td><td>propriedade</td><td>Duração da barra. Padrão 5s no <code>var()</code>.</td></tr>
+          <tr><td><code>role="status"</code></td><td>atributo</td><td>Aviso comum.</td></tr>
+          <tr><td><code>role="alert"</code></td><td>atributo</td><td>Erro.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

@@ -1,0 +1,254 @@
+<article class="preview-doc" data-doc="campos">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Campos</h1>
+    <p class="preview-doc__lead">Entrada de texto, área de texto e lista, com rótulo, ajuda e erro.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=calendario">Anterior: Calendário</a>
+  <a class="ds-link preview-keep" href="componente.html?c=card">Próximo: Card</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+                            <label class="ds-label" for="nome">Nome</label>
+                            <input class="ds-input" id="nome" name="nome" type="text" autocomplete="name" aria-describedby="nome-ajuda" />
+                            <p class="ds-help" id="nome-ajuda">Como aparece no documento.</p>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="email">E-mail</label>
+                            <input class="ds-input" id="email" name="email" type="email" placeholder="nome@exemplo.com" aria-describedby="email-ajuda" />
+                            <p class="ds-help" id="email-ajuda">Usamos só para contato.</p>
+                          </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;nome&quot;&gt;Nome&lt;/label&gt;
+  &lt;input class=&quot;ds-input&quot; id=&quot;nome&quot; name=&quot;nome&quot; type=&quot;text&quot; aria-describedby=&quot;nome-ajuda&quot; /&gt;
+  &lt;p class=&quot;ds-help&quot; id=&quot;nome-ajuda&quot;&gt;Como aparece no documento.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;obs&quot;&gt;Observação&lt;/label&gt;
+  &lt;textarea class=&quot;ds-textarea&quot; id=&quot;obs&quot; name=&quot;obs&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;cidade&quot;&gt;Cidade&lt;/label&gt;
+  &lt;select class=&quot;ds-select&quot; id=&quot;cidade&quot; name=&quot;cidade&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;Selecione&lt;/option&gt;
+    &lt;option value=&quot;sp&quot;&gt;São Paulo&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;cpf&quot;&gt;CPF&lt;/label&gt;
+  &lt;input class=&quot;ds-input&quot; id=&quot;cpf&quot; name=&quot;cpf&quot; type=&quot;text&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;cpf-erro&quot; /&gt;
+  &lt;p class=&quot;ds-error&quot; id=&quot;cpf-erro&quot;&gt;Informe um CPF válido.&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O grupo é <code>div.ds-field</code>. Dentro dele entram <code>label.ds-label</code>, o controle e, se precisar, <code>p.ds-help</code> ou <code>p.ds-error</code>.</p>
+    <p>Os controles são <code>input.ds-input</code>, <code>textarea.ds-textarea</code> e <code>select.ds-select</code>. A altura mínima é 40px.</p>
+    <p>Use <code>placeholder</code> para o exemplo, <code>readonly</code> para somente leitura e <code>disabled</code> para bloquear. O inválido leva <code>aria-invalid="true"</code>.</p>
+    <p>Select simples e <code>size="1"</code> mostram seta. <code>multiple</code> e <code>size</code> maior que 1 viram lista, sem seta.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-field</code>: empilha rótulo, controle, ajuda e erro.</li>
+      <li><code>ds-label</code>: nome do campo.</li>
+      <li><code>ds-input</code>, <code>ds-textarea</code> e <code>ds-select</code>: o controle.</li>
+      <li><code>ds-help</code>: texto de ajuda.</li>
+      <li><code>ds-error</code>: mensagem de erro.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Somente leitura</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+                            <label class="ds-label" for="codigo">Código</label>
+                            <input class="ds-input" id="codigo" name="codigo" type="text" value="CONTA-2048" readonly />
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+                            <label class="ds-label" for="bloqueado">Campo desabilitado</label>
+                            <input class="ds-input" id="bloqueado" name="bloqueado" type="text" value="Indisponível" disabled />
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+                            <label class="ds-label" for="cpf">CPF</label>
+                            <input class="ds-input" id="cpf" name="cpf" type="text" value="000" aria-invalid="true" aria-describedby="cpf-erro" />
+                            <p class="ds-error" id="cpf-erro">Informe um CPF válido.</p>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="erro-longo">Campo com erro longo</label>
+                            <input class="ds-input" id="erro-longo" name="erro-longo" type="text" value="x" aria-invalid="true" aria-describedby="erro-longo-msg" />
+                            <p class="ds-error" id="erro-longo-msg">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCampo</p>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Área de texto</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+                            <label class="ds-label" for="obs">Observação</label>
+                            <textarea class="ds-textarea" id="obs" name="obs" placeholder="Escreva uma observação"></textarea>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="obs-ro">Observação somente leitura</label>
+                            <textarea class="ds-textarea" id="obs-ro" name="obs-ro" readonly>Texto que não pode ser alterado.</textarea>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="obs-off">Observação desabilitada</label>
+                            <textarea class="ds-textarea" id="obs-off" name="obs-off" disabled>Campo desabilitado.</textarea>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="obs-erro">Observação inválida</label>
+                            <textarea class="ds-textarea" id="obs-erro" name="obs-erro" aria-invalid="true" aria-describedby="obs-erro-msg">Texto curto</textarea>
+                            <p class="ds-error" id="obs-erro-msg">A observação precisa de mais detalhes.</p>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Select</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade">Cidade</label>
+                            <select class="ds-select" id="cidade" name="cidade">
+                              <option value="">Selecione</option>
+                              <option value="sp">São Paulo</option>
+                              <option value="rj">Rio de Janeiro</option>
+                            </select>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-off">Cidade desabilitada</label>
+                            <select class="ds-select" id="cidade-off" name="cidade-off" disabled>
+                              <option>São Paulo</option>
+                            </select>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-erro">Cidade inválida</label>
+                            <select class="ds-select" id="cidade-erro" name="cidade-erro" aria-invalid="true" aria-describedby="cidade-erro-msg">
+                              <option value="">Selecione</option>
+                              <option value="sp">São Paulo</option>
+                            </select>
+                            <p class="ds-error" id="cidade-erro-msg">Escolha uma cidade.</p>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="produtos">Produtos</label>
+                            <select class="ds-select" id="produtos" name="produtos" multiple aria-describedby="produtos-ajuda">
+                              <option value="conta">Conta</option>
+                              <option value="cartao">Cartão</option>
+                              <option value="invest">Investimentos</option>
+                            </select>
+                            <p class="ds-help" id="produtos-ajuda">Segure Command ou Control para escolher mais de um.</p>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-size1">Cidade com size 1</label>
+                            <select class="ds-select" id="cidade-size1" name="cidade-size1" size="1">
+                              <option value="">Selecione</option>
+                              <option value="sp">São Paulo</option>
+                              <option value="rj">Rio de Janeiro</option>
+                            </select>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-size4">Cidade com size 4</label>
+                            <select class="ds-select" id="cidade-size4" name="cidade-size4" size="4">
+                              <option value="sp">São Paulo</option>
+                              <option value="rj">Rio de Janeiro</option>
+                              <option value="bh">Belo Horizonte</option>
+                              <option value="ct">Curitiba</option>
+                            </select>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<p class="preview__note">A borda precisa continuar visível sobre o fundo surface.</p>
+            <div class="field-stack field-stack--surface">
+            <div class="ds-field">
+                            <label class="ds-label" for="surface">Campo sobre surface</label>
+                            <input class="ds-input" id="surface" name="surface" type="text" placeholder="Borda visível sobre surface" />
+                          </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco aparecem no campo de texto. O somente leitura usa fundo surface. O desabilitado e o inválido têm exemplo.</p>
+    <p>A borda usa <code>--ds-color-border-strong</code>. A borda inválida usa <code>--ds-color-error-text</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O rótulo se liga ao campo com <code>for</code> e <code>id</code>. Ajuda e erro entram em <code>aria-describedby</code>.</p>
+    <p>O texto de ajuda e o placeholder usam <code>--ds-color-text-muted</code>. A mensagem de erro usa <code>--ds-color-error-text</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O CSS não valida o valor, não associa rótulo, ajuda e erro, e não impede o envio.</p>
+    <p><code>for</code>, <code>id</code>, <code>aria-describedby</code>, <code>aria-invalid</code>, <code>required</code> e a validação ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-field</code></td><td>classe</td><td>Grupo do campo.</td></tr>
+          <tr><td><code>ds-label</code></td><td>classe</td><td>Rótulo.</td></tr>
+          <tr><td><code>ds-input</code></td><td>classe</td><td>Campo de texto.</td></tr>
+          <tr><td><code>ds-textarea</code></td><td>classe</td><td>Área de texto.</td></tr>
+          <tr><td><code>ds-select</code></td><td>classe</td><td>Lista de opções.</td></tr>
+          <tr><td><code>ds-help</code></td><td>classe</td><td>Texto de ajuda.</td></tr>
+          <tr><td><code>ds-error</code></td><td>classe</td><td>Mensagem de erro.</td></tr>
+          <tr><td><code>readonly</code></td><td>atributo</td><td>Somente leitura.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Campo bloqueado.</td></tr>
+          <tr><td><code>aria-invalid="true"</code></td><td>atributo</td><td>Campo inválido.</td></tr>
+          <tr><td><code>multiple</code></td><td>atributo</td><td>Select em lista, sem seta.</td></tr>
+          <tr><td><code>size</code></td><td>atributo</td><td>Com valor maior que 1, o select vira lista.</td></tr>
+          <tr><td><code>--ds-color-border-strong</code></td><td>propriedade</td><td>Borda do controle.</td></tr>
+          <tr><td><code>--ds-color-error-text</code></td><td>propriedade</td><td>Texto e borda do inválido.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

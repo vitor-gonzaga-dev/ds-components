@@ -1,0 +1,530 @@
+<article class="preview-doc" data-doc="popover">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Popover</h1>
+    <p class="preview-doc__lead">Painel com conteúdo livre, aberto a partir de um gatilho.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=placeholder">Anterior: Placeholder</a>
+  <a class="ds-link preview-keep" href="componente.html?c=progress">Próximo: Progress</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Fechado</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot">
+                            <div class="ds-popover" id="popover-fechado">
+                              <button class="ds-button" type="button" id="popover-fechado-gatilho" aria-expanded="false" aria-controls="popover-fechado-painel">Fechado</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-fechado-painel" aria-labelledby="popover-fechado-titulo" hidden>
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-fechado-titulo">Painel fechado</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>Este painel permanece oculto.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-popover&quot;&gt;
+  &lt;button class=&quot;ds-button&quot; type=&quot;button&quot; id=&quot;prazo-gatilho&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;prazo-painel&quot;&gt;Prazo&lt;/button&gt;
+  &lt;div class=&quot;ds-popover__panel&quot; role=&quot;dialog&quot; id=&quot;prazo-painel&quot; aria-labelledby=&quot;prazo-titulo&quot; hidden&gt;
+    &lt;div class=&quot;ds-popover__header&quot;&gt;
+      &lt;p class=&quot;ds-popover__title&quot; id=&quot;prazo-titulo&quot;&gt;Prazo de análise&lt;/p&gt;
+      &lt;button class=&quot;ds-popover__close&quot; type=&quot;button&quot; aria-label=&quot;Fechar&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ds-popover__body&quot;&gt;
+      &lt;p&gt;O prazo aparece depois do envio. Há também &lt;a class=&quot;ds-link&quot; href=&quot;/ajuda&quot;&gt;a página de ajuda&lt;/a&gt;.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ds-popover__footer&quot;&gt;
+      &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Entendi&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-popover&quot;&gt;
+  &lt;button class=&quot;ds-button ds-button--outline&quot; type=&quot;button&quot; popovertarget=&quot;filtro-painel&quot;&gt;Filtro&lt;/button&gt;
+  &lt;div class=&quot;ds-popover__panel&quot; popover id=&quot;filtro-painel&quot; role=&quot;dialog&quot; aria-label=&quot;Filtro da lista&quot;&gt;
+    &lt;div class=&quot;ds-popover__body&quot;&gt;
+      &lt;p&gt;O atributo nativo abre e fecha o painel no clique, sem JavaScript.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O contêiner é <code>div.ds-popover</code>. O painel é <code>div.ds-popover__panel</code>. No padrão, o painel fechado leva <code>hidden</code>, e o gatilho leva <code>aria-expanded</code> e <code>aria-controls</code>.</p>
+    <p>Sem modificador, o painel abre abaixo. <code>ds-popover--top</code>, <code>--start</code> e <code>--end</code> mudam o lado. <code>ds-popover--align-end</code> alinha ao fim.</p>
+    <p>O nativo usa <code>popover</code> no painel e <code>popovertarget</code> no botão. Nesse caso, não escreva <code>aria-expanded</code>: o navegador informa o estado. O painel nativo aparece no centro e não tem seta.</p>
+    <p>A largura segue <code>--ds-popover-width</code> e a altura máxima segue <code>--ds-popover-max-height</code>. Em tela estreita, os lados caem para baixo.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-popover__header</code> e <code>ds-popover__title</code>: cabeçalho.</li>
+      <li><code>ds-popover__close</code>: botão de fechar.</li>
+      <li><code>ds-popover__body</code>: conteúdo.</li>
+      <li><code>ds-popover__footer</code>: ações.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--padrao">
+                            <div class="ds-popover" id="popover-padrao">
+                              <button class="ds-button" type="button" id="popover-padrao-gatilho" aria-expanded="true" aria-controls="popover-padrao-painel">Detalhes</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-padrao-painel" aria-labelledby="popover-padrao-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-padrao-titulo">Prazo de análise</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O prazo aparece depois do envio. O conteúdo pode ter texto, <a class="ds-link" href="#popover">um link</a> e um botão.</p>
+                                  <button class="ds-button" type="button">Continuar</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Seta no padrão</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--seta">
+                            <div class="ds-popover" id="popover-seta">
+                              <button class="ds-button ds-button--outline" type="button" id="popover-seta-gatilho" aria-expanded="true" aria-controls="popover-seta-painel">Com seta</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-seta-painel" aria-labelledby="popover-seta-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-seta-titulo">Ajuda rápida</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>A seta aponta para o gatilho, com a borda contínua.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Alinhar ao fim</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--fim popover-slot--end">
+                            <div class="ds-popover ds-popover--align-end" id="popover-fim">
+                              <button class="ds-button ds-button--secondary" type="button" id="popover-fim-gatilho" aria-expanded="true" aria-controls="popover-fim-painel">Alinhar ao fim</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-fim-painel" aria-labelledby="popover-fim-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-fim-titulo">Alinhado ao fim</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O painel termina na mesma borda do gatilho.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Acima</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--cima">
+                            <div class="ds-popover ds-popover--top" id="popover-cima">
+                              <button class="ds-button" type="button" id="popover-cima-gatilho" aria-expanded="true" aria-controls="popover-cima-painel">Acima</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-cima-painel" aria-labelledby="popover-cima-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-cima-titulo">Acima do gatilho</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>Quando falta espaço embaixo, o app pode abrir acima.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Acima ao fim</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--cima popover-slot--end">
+                            <div class="ds-popover ds-popover--top ds-popover--align-end" id="popover-cima-fim">
+                              <button class="ds-button ds-button--outline" type="button" id="popover-cima-fim-gatilho" aria-expanded="true" aria-controls="popover-cima-fim-painel">Acima ao fim</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-cima-fim-painel" aria-labelledby="popover-cima-fim-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-cima-fim-titulo">Acima e ao fim</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>A combinação acima com o alinhamento ao fim.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Ao início</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--lado-inicio">
+                            <div class="ds-popover ds-popover--start" id="popover-lado-inicio">
+                              <button class="ds-button ds-button--outline" type="button" id="popover-lado-inicio-gatilho" aria-expanded="true" aria-controls="popover-lado-inicio-painel">Ao início</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-lado-inicio-painel" aria-labelledby="popover-lado-inicio-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-lado-inicio-titulo">À esquerda</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O painel abre ao início do gatilho, alinhado ao topo. A seta aponta para o gatilho.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Ao fim</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--lado-fim">
+                            <div class="ds-popover ds-popover--end" id="popover-lado-fim">
+                              <button class="ds-button ds-button--secondary" type="button" id="popover-lado-fim-gatilho" aria-expanded="true" aria-controls="popover-lado-fim-painel">Ao fim</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-lado-fim-painel" aria-labelledby="popover-lado-fim-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-lado-fim-titulo">À direita</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O painel abre ao fim do gatilho, alinhado ao topo. A seta aponta para o gatilho.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Lado e alinhar ao fim</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--lado-fim popover-slot--lado-align-end">
+                            <div class="ds-popover ds-popover--end ds-popover--align-end" id="popover-lado-align-end">
+                              <button class="ds-button" type="button" id="popover-lado-align-end-gatilho" aria-expanded="true" aria-controls="popover-lado-align-end-painel">Lado e fim</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-lado-align-end-painel" aria-labelledby="popover-lado-align-end-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-lado-align-end-titulo">Ao fim do gatilho</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>Com --align-end, o painel do lado alinha ao fim do gatilho. A seta continua apontando para ele.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sem cabeçalho</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--sem-cabeca">
+                            <div class="ds-popover" id="popover-sem-cabeca">
+                              <button class="ds-button" type="button" id="popover-sem-cabeca-gatilho" aria-expanded="true" aria-controls="popover-sem-cabeca-painel">Sem cabeçalho</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-sem-cabeca-painel" aria-label="Aviso sem título visível">
+                                <div class="ds-popover__body">
+                                  <p>Sem cabeçalho, o painel leva <code>aria-label</code>.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Com rodapé</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--rodape">
+                            <div class="ds-popover" id="popover-rodape">
+                              <button class="ds-button" type="button" id="popover-rodape-gatilho" aria-expanded="true" aria-controls="popover-rodape-painel">Com rodapé</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-rodape-painel" aria-labelledby="popover-rodape-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-rodape-titulo">Confirmar envio</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O rodapé reúne as ações.</p>
+                                </div>
+                                <div class="ds-popover__footer">
+                                  <button class="ds-button" type="button">Enviar</button>
+                                  <button class="ds-button ds-button--outline" type="button">Cancelar</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Fechar desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--rodape">
+                            <div class="ds-popover" id="popover-fechar-off">
+                              <button class="ds-button ds-button--outline" type="button" id="popover-fechar-off-gatilho" aria-expanded="true" aria-controls="popover-fechar-off-painel">Fechar desabilitado</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-fechar-off-painel" aria-labelledby="popover-fechar-off-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-fechar-off-titulo">Fechar indisponível</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar" disabled><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O botão de fechar mostra o estado desabilitado, com nome acessível.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Formulário</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--forma">
+                            <div class="ds-popover" id="popover-forma">
+                              <button class="ds-button" type="button" id="popover-forma-gatilho" aria-expanded="true" aria-controls="popover-forma-painel">Formulário</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-forma-painel" aria-labelledby="popover-forma-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-forma-titulo">Filtrar lista</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <div class="ds-field">
+                                    <label class="ds-label" for="popover-forma-busca">Busca</label>
+                                    <input class="ds-input" id="popover-forma-busca" name="popover-forma-busca" type="text" aria-describedby="popover-forma-ajuda" />
+                                    <p class="ds-help" id="popover-forma-ajuda">O campo ocupa a largura do painel.</p>
+                                  </div>
+                                </div>
+                                <div class="ds-popover__footer">
+                                  <button class="ds-button" type="button">Aplicar</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Conteúdo alto</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--alto">
+                            <div class="ds-popover" id="popover-alto">
+                              <button class="ds-button" type="button" id="popover-alto-gatilho" aria-expanded="true" aria-controls="popover-alto-painel">Conteúdo alto</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-alto-painel" aria-labelledby="popover-alto-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-alto-titulo">Termos do pedido</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body" tabindex="0">
+                                  <p>O corpo rola quando o texto passa da altura máxima. Cabeçalho e rodapé continuam visíveis.</p>
+                                  <p>A análise usa os dados enviados e o comprovante anexado.</p>
+                                  <p>O prazo começa a contar no próximo dia útil.</p>
+                                  <p>Se faltar documento, o pedido volta para correção.</p>
+                                  <p>O comprovante precisa estar legível e com a data visível.</p>
+                                  <p>Dúvidas podem ser enviadas pela página de ajuda.</p>
+                                  <p>O envio só termina depois da confirmação no rodapé.</p>
+                                  <p><a class="ds-link" href="#popover">Ler a ajuda completa</a></p>
+                                </div>
+                                <div class="ds-popover__footer">
+                                  <button class="ds-button" type="button">Aceitar</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Palavra longa</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot popover-slot--palavra">
+                            <div class="ds-popover" id="popover-palavra">
+                              <button class="ds-button" type="button" id="popover-palavra-gatilho" aria-expanded="true" aria-controls="popover-palavra-painel">Palavra longa</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-palavra-painel" aria-labelledby="popover-palavra-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-palavra-titulo">SupercalifragilisticexpialidociousNaoPodeVazarDoTitulo</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>SupercalifragilisticexpialidociousNaoPodeVazarDoPopover</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Nativo</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <div class="popover-slot">
+                            <div class="ds-popover" id="popover-nativo">
+                              <button class="ds-button ds-button--outline" type="button" id="popover-nativo-gatilho" popovertarget="popover-nativo-painel">Nativo</button>
+                              <div class="ds-popover__panel" popover id="popover-nativo-painel" role="dialog" aria-labelledby="popover-nativo-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-nativo-titulo">Painel nativo</p>
+                                  <button class="ds-popover__close" type="button" popovertarget="popover-nativo-painel" popovertargetaction="hide" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>Este painel abre no clique, sem JavaScript. Sem anchor positioning, ele aparece no centro da tela.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre o card</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <article class="ds-card ds-card--link popover-layer-card" id="popover-card-camada">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">
+                                <a class="ds-card__link" id="popover-card-camada-titulo" href="#popover">Card antes do popover</a>
+                              </h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O painel aberto cobre o corpo deste card. O título continua visível.</p>
+                              <p>A sobreposição mostra que o painel fica acima do card.</p>
+                              <p>O corpo é alto o bastante para o título não entrar debaixo do painel.</p>
+                            </div>
+                          </article>
+            <div class="popover-slot popover-slot--camada">
+                            <div class="ds-popover ds-popover--top" id="popover-camada">
+                              <button class="ds-button" type="button" id="popover-camada-gatilho" aria-expanded="true" aria-controls="popover-camada-painel">Sobre o card</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-camada-painel" aria-labelledby="popover-camada-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-camada-titulo">Camada</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O painel cobre o corpo, sem tapar o título.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack popover-stack--surface">
+            <div class="popover-slot">
+                            <div class="ds-popover" id="popover-surface-fechado">
+                              <button class="ds-button" type="button" id="popover-surface-fechado-gatilho" aria-expanded="false" aria-controls="popover-surface-fechado-painel">Fechado sobre surface</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-surface-fechado-painel" aria-label="Painel fechado sobre surface" hidden>
+                                <div class="ds-popover__body">
+                                  <p>Continua oculto.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            <div class="popover-slot popover-slot--surface-aberto">
+                            <div class="ds-popover" id="popover-surface">
+                              <button class="ds-button ds-button--outline" type="button" id="popover-surface-gatilho" aria-expanded="true" aria-controls="popover-surface-painel">Aberto sobre surface</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-surface-painel" aria-labelledby="popover-surface-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-surface-titulo">Sobre surface</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>A borda do painel continua identificável sobre o fundo surface.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            <p class="preview__note">Os mesmos popovers sobre o fundo surface. A borda do painel continua identificável.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O fechado e o aberto aparecem nos exemplos. O botão de fechar tem hover, foco e desabilitado.</p>
+    <p>Popover não tem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O painel usa <code>role="dialog"</code> e um nome, por título ou <code>aria-label</code>. Não use <code>aria-modal</code>.</p>
+    <p>O botão de fechar precisa de nome em <code>aria-label</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>No padrão com <code>hidden</code>, abrir, fechar com Esc e com clique fora, mover o foco e devolver ao gatilho ficam com o app.</p>
+    <p>No nativo, Esc e o clique fora são do navegador. Mover o foco continua com o app, se o uso pedir.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-popover</code></td><td>classe</td><td>Contêiner.</td></tr>
+          <tr><td><code>ds-popover--top</code></td><td>classe</td><td>Painel acima.</td></tr>
+          <tr><td><code>ds-popover--start</code></td><td>classe</td><td>Painel à esquerda.</td></tr>
+          <tr><td><code>ds-popover--end</code></td><td>classe</td><td>Painel à direita.</td></tr>
+          <tr><td><code>ds-popover--align-end</code></td><td>classe</td><td>Alinha ao fim.</td></tr>
+          <tr><td><code>ds-popover__panel</code></td><td>classe</td><td>Painel.</td></tr>
+          <tr><td><code>ds-popover__header</code></td><td>classe</td><td>Cabeçalho.</td></tr>
+          <tr><td><code>ds-popover__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-popover__close</code></td><td>classe</td><td>Fechar.</td></tr>
+          <tr><td><code>ds-popover__body</code></td><td>classe</td><td>Corpo.</td></tr>
+          <tr><td><code>ds-popover__footer</code></td><td>classe</td><td>Rodapé.</td></tr>
+          <tr><td><code>hidden</code></td><td>atributo</td><td>Painel fechado no padrão.</td></tr>
+          <tr><td><code>popover</code></td><td>atributo</td><td>Painel nativo.</td></tr>
+          <tr><td><code>--ds-popover-width</code></td><td>propriedade</td><td>Largura. O app pode definir no ancestral.</td></tr>
+          <tr><td><code>--ds-popover-max-height</code></td><td>propriedade</td><td>Altura máxima. O app pode definir no ancestral.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

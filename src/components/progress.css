@@ -1,0 +1,219 @@
+/* Progress. Consome tokens da fundação; medidas fixas: altura padrão, pequena e grande, mistura do trilho, largura da faixa indeterminada e duração do ciclo. Sem hover, foco, desabilitado nem inválido. Atualizar value fica com o app. */
+
+.ds-progress-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-progress-group .ds-label {
+  flex: 1 1 8rem;
+  max-width: 100%;
+  min-width: 0;
+  font-weight: var(--ds-font-weight-medium);
+  overflow-wrap: break-word;
+}
+
+.ds-progress-value {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-progress {
+  --ds-progress-fill: var(--ds-status-primary-solid);
+  --ds-progress-track: var(--ds-status-neutral-bg);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 0.5rem;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-progress-track);
+  background-color: color-mix(in srgb, var(--ds-progress-fill) 16%, var(--ds-color-bg));
+  vertical-align: middle;
+}
+
+.ds-progress--sm {
+  height: 0.25rem;
+}
+
+.ds-progress--lg {
+  height: 0.75rem;
+}
+
+.ds-progress--primary {
+  --ds-progress-fill: var(--ds-status-primary-solid);
+}
+
+.ds-progress--success {
+  --ds-progress-fill: var(--ds-status-success-solid);
+}
+
+.ds-progress--warning {
+  --ds-progress-fill: var(--ds-status-warning-solid);
+}
+
+.ds-progress--error {
+  --ds-progress-fill: var(--ds-status-error-solid);
+}
+
+/* Chrome e Safari: o trilho e o preenchimento usam pseudo-elementos próprios. Regras separadas do Firefox, porque um seletor inválido derruba o bloco inteiro. */
+.ds-progress::-webkit-progress-bar {
+  background-color: var(--ds-progress-track);
+  background-color: color-mix(in srgb, var(--ds-progress-fill) 16%, var(--ds-color-bg));
+  border-radius: var(--ds-radius-pill);
+}
+
+.ds-progress::-webkit-progress-value {
+  background-color: var(--ds-progress-fill);
+  border-radius: var(--ds-radius-pill);
+  transition: width var(--ds-duration-base) var(--ds-ease-standard);
+}
+
+/* Firefox: o preenchimento é ::-moz-progress-bar; o trilho é o fundo do próprio progress. */
+.ds-progress::-moz-progress-bar {
+  background-color: var(--ds-progress-fill);
+  border-radius: var(--ds-radius-pill);
+  transition: width var(--ds-duration-base) var(--ds-ease-standard);
+}
+
+/*
+ * Sem value, o nativo fica indeterminado. A faixa desliza; não há listras.
+ * A animação fica no próprio progress e nos pseudo-elementos, com regras separadas,
+ * para o Safari e o Firefox continuarem pintando o estado.
+ */
+.ds-progress:indeterminate {
+  background-color: var(--ds-progress-track);
+  background-color: color-mix(in srgb, var(--ds-progress-fill) 16%, var(--ds-color-bg));
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--ds-progress-fill),
+    transparent
+  );
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: ds-progress-indeterminate 1.5s linear infinite;
+}
+
+.ds-progress:indeterminate::-webkit-progress-bar {
+  background-color: var(--ds-progress-track);
+  background-color: color-mix(in srgb, var(--ds-progress-fill) 16%, var(--ds-color-bg));
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--ds-progress-fill),
+    transparent
+  );
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: ds-progress-indeterminate 1.5s linear infinite;
+}
+
+.ds-progress:indeterminate::-moz-progress-bar {
+  background-color: var(--ds-progress-track);
+  background-color: color-mix(in srgb, var(--ds-progress-fill) 16%, var(--ds-color-bg));
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--ds-progress-fill),
+    transparent
+  );
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: ds-progress-indeterminate 1.5s linear infinite;
+}
+
+@keyframes ds-progress-indeterminate {
+  from {
+    background-position: -40% 0;
+  }
+
+  to {
+    background-position: 140% 0;
+  }
+}
+
+/* Parado, o degradê ocupa o trilho inteiro e não parece um percentual. */
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress:indeterminate {
+    background-size: 100% 100%;
+    background-position: 0 0;
+    animation: none;
+  }
+
+  .ds-progress:indeterminate::-webkit-progress-bar {
+    background-size: 100% 100%;
+    background-position: 0 0;
+    animation: none;
+  }
+
+  .ds-progress:indeterminate::-moz-progress-bar {
+    background-size: 100% 100%;
+    background-position: 0 0;
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-progress {
+    --ds-progress-fill: Highlight;
+    --ds-progress-track: Canvas;
+    border: 1px solid CanvasText;
+    background-color: var(--ds-progress-track);
+    background-image: none;
+    forced-color-adjust: none;
+  }
+
+  .ds-progress::-webkit-progress-bar {
+    background-color: var(--ds-progress-track);
+    background-image: none;
+  }
+
+  .ds-progress::-webkit-progress-value {
+    background-color: var(--ds-progress-fill);
+  }
+
+  .ds-progress::-moz-progress-bar {
+    background-color: var(--ds-progress-fill);
+    background-image: none;
+  }
+
+  .ds-progress:indeterminate,
+  .ds-progress:indeterminate::-webkit-progress-bar,
+  .ds-progress:indeterminate::-moz-progress-bar {
+    background-color: var(--ds-progress-track);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--ds-progress-fill),
+      transparent
+    );
+  }
+}

@@ -1,0 +1,392 @@
+<article class="preview-doc" data-doc="alerta">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Alerta</h1>
+    <p class="preview-doc__lead">Aviso neutro, da marca, de informação, sucesso, cuidado ou erro. Só o ícone usa a cor viva.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=accordion">Anterior: Accordion</a>
+  <a class="ds-link preview-keep" href="componente.html?c=alternar">Próximo: Alternar</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Variantes</h3>
+  <div class="preview-example__demo">
+<div class="alert-stack">
+              <div class="ds-alert" id="alerta-neutro">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Neutro</p>
+                  <p class="ds-alert__text">O padrão sem variante usa fundo surface e ícone muted.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--primary" id="alerta-marca">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Marca</p>
+                  <p class="ds-alert__text">A variante da marca usa o fundo suave da cor da marca.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--info" id="alerta-info">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Informação</p>
+                  <p class="ds-alert__text">O prazo de análise é de dois dias úteis.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--success" id="alerta-sucesso">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 10.2 8.8 12.8 13.8 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Sucesso</p>
+                  <p class="ds-alert__text">Os dados foram salvos.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--warning" id="alerta-aviso">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2 17.5 16.2H2.5L10 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.2" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Aviso</p>
+                  <p class="ds-alert__text">Confira o endereço antes de continuar.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--error" id="alerta-erro">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Erro</p>
+                  <p class="ds-alert__text">Não foi possível concluir o pedido.</p>
+                </div>
+              </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-alert&quot;&gt;
+  &lt;span class=&quot;ds-alert__icon&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;
+      &lt;path d=&quot;M10 9v5&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;6.5&quot; r=&quot;0.9&quot; fill=&quot;currentColor&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;div class=&quot;ds-alert__content&quot;&gt;
+    &lt;p class=&quot;ds-alert__title&quot;&gt;Neutro&lt;/p&gt;
+    &lt;p class=&quot;ds-alert__text&quot;&gt;O cadastro segue em análise.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-alert ds-alert--info&quot;&gt;
+  &lt;span class=&quot;ds-alert__icon&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;
+      &lt;path d=&quot;M10 9v5&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;6.5&quot; r=&quot;0.9&quot; fill=&quot;currentColor&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;div class=&quot;ds-alert__content&quot;&gt;
+    &lt;p class=&quot;ds-alert__title&quot;&gt;Informação&lt;/p&gt;
+    &lt;p class=&quot;ds-alert__text&quot;&gt;O prazo de análise é de dois dias úteis.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-alert ds-alert--success&quot; role=&quot;status&quot;&gt;
+  &lt;span class=&quot;ds-alert__icon&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;
+      &lt;path d=&quot;M6.2 10.2 8.8 12.8 13.8 7.4&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;div class=&quot;ds-alert__content&quot;&gt;
+    &lt;p class=&quot;ds-alert__title&quot;&gt;Sucesso&lt;/p&gt;
+    &lt;p class=&quot;ds-alert__text&quot;&gt;Os dados foram salvos.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-alert ds-alert--warning ds-alert--outline&quot;&gt;
+  &lt;span class=&quot;ds-alert__icon&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M10 3.2 17.5 16.2H2.5L10 3.2Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linejoin=&quot;round&quot; /&gt;
+      &lt;path d=&quot;M10 8v4&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;14.2&quot; r=&quot;0.8&quot; fill=&quot;currentColor&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;div class=&quot;ds-alert__content&quot;&gt;
+    &lt;p class=&quot;ds-alert__title&quot;&gt;Aviso&lt;/p&gt;
+    &lt;p class=&quot;ds-alert__text&quot;&gt;Corrija estes pontos:&lt;/p&gt;
+    &lt;ul class=&quot;ds-alert__list&quot;&gt;
+      &lt;li&gt;Informe um telefone com DDD.&lt;/li&gt;
+      &lt;li&gt;Anexe o comprovante de residência.&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-alert ds-alert--error&quot; role=&quot;alert&quot;&gt;
+  &lt;span class=&quot;ds-alert__icon&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;
+      &lt;path d=&quot;M10 6.2v5&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+      &lt;circle cx=&quot;10&quot; cy=&quot;13.8&quot; r=&quot;0.8&quot; fill=&quot;currentColor&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/span&gt;
+  &lt;div class=&quot;ds-alert__content&quot;&gt;
+    &lt;p class=&quot;ds-alert__title&quot;&gt;Erro&lt;/p&gt;
+    &lt;p class=&quot;ds-alert__text&quot;&gt;Não foi possível concluir o pedido. Veja a &lt;a class=&quot;ds-link&quot; href=&quot;/ajuda&quot;&gt;ajuda&lt;/a&gt;.&lt;/p&gt;
+    &lt;div class=&quot;ds-alert__actions&quot;&gt;
+      &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Tentar de novo&lt;/button&gt;
+      &lt;button class=&quot;ds-button ds-button--outline&quot; type=&quot;button&quot;&gt;Ver detalhes&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;ds-alert__close&quot; type=&quot;button&quot; aria-label=&quot;Fechar alerta&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+<p>O alerta comunica um estado. Sem modificador, vale o neutro: fundo <code>--ds-color-surface</code>, borda <code>--ds-color-border</code> e ícone <code>--ds-color-text-muted</code>. As variantes são <code>ds-alert--primary</code> (marca), <code>ds-alert--info</code>, <code>ds-alert--success</code>, <code>ds-alert--warning</code> e <code>ds-alert--error</code>. O fundo usa <code>--ds-status-*-soft</code> e a borda usa <code>--ds-status-*-line</code>. Título, texto e lista usam <code>--ds-color-text</code>. Só o ícone usa a cor viva <code>--ds-status-*-solid</code>. <code>ds-alert--outline</code> combina com qualquer variante: fundo <code>--ds-color-bg</code>, borda <code>--ds-color-border</code>, e só o ícone continua colorido. A cor não é a única informação: o título ou o texto diz o estado, com palavras como Informação, Sucesso, Aviso e Erro. Ícone, título, texto, lista, ações e botão de fechar são opcionais. Sem ícone, o alerta continua funcionando. O ícone, se houver, mede 1,25rem, alinha à primeira linha do título, é SVG inline com <code>currentColor</code> e <code>aria-hidden=&quot;true&quot;</code>. <code>ds-alert__content</code> agrupa título, texto, lista e ações. O título usa peso medium. O texto e a lista usam tamanho sm e line-height base. O padding é <code>--ds-space-3</code>, o raio é 0,75rem e não há sombra. Palavra longa quebra com <code>overflow-wrap: break-word</code>. Em alto contraste (<code>forced-colors</code>), o alerta ganha contorno <code>CanvasText</code> sobre <code>Canvas</code>.</p>
+<p>O link no texto usa <code>--ds-color-link</code>, fica sublinhado e passa 4,5:1 sobre o fundo soft nas 4 marcas e no fallback. O hover usa <code>--ds-color-link-hover</code>. O botão secundário ganha borda na cor do próprio texto, para o preenchimento amarelo da B3 e do Mercado Pago continuar visível. O anel de foco usa <code>--ds-color-focus</code>. Nas ações, o exemplo usa no máximo um botão principal e um de contorno ou um link.</p>
+<p>Use <code>role=&quot;alert&quot;</code> só em erro ou aviso urgente inserido depois que a página já está aberta. Use <code>role=&quot;status&quot;</code> em sucesso ou informação educada, também inserida depois. Não use papel de região viva em alerta que já está no HTML inicial: o leitor de tela lê esse conteúdo na ordem da página. O <code>role</code> só anuncia conteúdo inserido ou alterado depois; um alerta estático com <code>role=&quot;alert&quot;</code> pode não ser anunciado, ou ser anunciado de forma inadequada.</p>
+<p>O botão de fechar mede 24px, usa ícone em <code>--ds-color-text-muted</code>, não tem borda, no hover ganha fundo translúcido suave, tem nome acessível em <code>aria-label</code> e mostra foco. O CSS não remove o alerta. Esconder ou tirar o nó, devolver o foco e atualizar o estado ficam com o app. <code>href</code>, o texto do estado, o SVG e a ação dos botões também ficam com o app.</p>
+<p>Alerta não tem disabled nem invalid.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <p>O alerta é <code>div.ds-alert</code>. As partes são opcionais e podem aparecer juntas ou sozinhas.</p>
+    <ul>
+      <li><code>ds-alert__icon</code>: SVG inline com <code>currentColor</code> e <code>aria-hidden="true"</code>, alinhado à primeira linha do título.</li>
+      <li><code>ds-alert__content</code>: agrupa título, texto, lista e ações.</li>
+      <li><code>ds-alert__title</code>: diz o estado com palavras, como Informação, Sucesso, Aviso e Erro.</li>
+      <li><code>ds-alert__text</code> e <code>ds-alert__list</code>: o recado e os itens a corrigir.</li>
+      <li><code>ds-alert__actions</code>: no máximo um botão principal e um de contorno, ou um link.</li>
+      <li><code>ds-alert__close</code>: botão de 24px com nome em <code>aria-label</code>.</li>
+    </ul>
+    <p>Sem ícone, o alerta continua funcionando. Palavra longa quebra com <code>overflow-wrap: break-word</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Contorno</h3>
+  <div class="preview-example__demo">
+<div class="alert-stack">
+              <div class="ds-alert ds-alert--info ds-alert--outline" id="alerta-contorno-info">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Informação</p>
+                  <p class="ds-alert__text">O fundo é o da página. Só o ícone fica colorido.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--success ds-alert--outline" id="alerta-contorno-sucesso">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 10.2 8.8 12.8 13.8 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Sucesso</p>
+                  <p class="ds-alert__text">O comprovante já está disponível.</p>
+                </div>
+              </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Com lista</h3>
+  <div class="preview-example__demo">
+<div class="alert-stack">
+              <div class="ds-alert ds-alert--warning" id="alerta-lista">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2 17.5 16.2H2.5L10 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.2" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Aviso</p>
+                  <p class="ds-alert__text">Corrija estes pontos:</p>
+                  <ul class="ds-alert__list">
+                    <li>Informe um telefone com DDD.</li>
+                    <li>Anexe o comprovante de residência.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Com ações</h3>
+  <div class="preview-example__demo">
+<div class="alert-stack">
+              <div class="ds-alert ds-alert--error" id="alerta-acoes">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Erro</p>
+                  <p class="ds-alert__text">O envio falhou. Veja o <a class="ds-link" id="alerta-link" href="#alerta">detalhe do erro</a> ou tente de novo.</p>
+                  <div class="ds-alert__actions">
+                    <button class="ds-button" id="alerta-acao-primaria" type="button">Tentar de novo</button>
+                    <button class="ds-button ds-button--outline" id="alerta-acao-contorno" type="button">Ver detalhes</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Região viva</h3>
+  <div class="preview-example__demo">
+<p class="preview__note">Os papéis de região viva entram só no conteúdo inserido pelo app.</p>
+            <div class="alert-stack">
+              <div class="ds-alert ds-alert--success" id="alerta-status">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 10.2 8.8 12.8 13.8 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Sucesso</p>
+                  <p class="ds-alert__text">A alteração foi registrada. Os papéis de região viva entram só no conteúdo inserido pelo app.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--info" id="alerta-sem-papel">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Informação</p>
+                  <p class="ds-alert__text">Este aviso já está na página e não usa papel de região viva.</p>
+                </div>
+              </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Fechar</h3>
+  <div class="preview-example__demo">
+<p class="preview__note">O fechamento fica com o app.</p>
+            <div class="alert-stack">
+              <div class="ds-alert ds-alert--warning" id="alerta-fechar">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2 17.5 16.2H2.5L10 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.2" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Aviso</p>
+                  <p class="ds-alert__text">Você pode dispensar este aviso. O fechamento fica com o app.</p>
+                </div>
+                <button class="ds-alert__close" id="alerta-fechar-aviso" type="button" aria-label="Fechar alerta"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-alert ds-alert--error" id="alerta-completo">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Erro</p>
+                  <p class="ds-alert__text">Não foi possível salvar. Há um <a id="alerta-link-auto" href="#alerta">link sem a classe ds-link</a> no texto.</p>
+                  <ul class="ds-alert__list">
+                    <li>O CEP está incompleto.</li>
+                    <li>Falta o número do endereço.</li>
+                  </ul>
+                  <div class="ds-alert__actions">
+                    <button class="ds-button ds-button--outline" id="alerta-completo-acao" type="button">Corrigir</button>
+                  </div>
+                </div>
+                <button class="ds-alert__close" id="alerta-fechar-completo" type="button" aria-label="Fechar alerta"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Palavra longa</h3>
+  <div class="preview-example__demo">
+<div class="alert-stack">
+              <div class="ds-alert ds-alert--info" id="alerta-longo">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Informação</p>
+                  <p class="ds-alert__text">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoAlerta</p>
+                </div>
+                <button class="ds-alert__close" id="alerta-fechar-longo" type="button" aria-label="Fechar alerta"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="alert-stack alert-stack--surface">
+              <div class="ds-alert" id="alerta-surface-neutro">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Neutro</p>
+                  <p class="ds-alert__text">O alerta neutro sobre surface continua com a borda visível.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--info" id="alerta-surface-info">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="6.5" r="0.9" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Informação</p>
+                  <p class="ds-alert__text">O mesmo alerta sobre o fundo surface.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--success" id="alerta-surface-sucesso">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 10.2 8.8 12.8 13.8 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Sucesso</p>
+                  <p class="ds-alert__text">O fundo surface não altera o contraste do texto.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--warning" id="alerta-surface-aviso">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2 17.5 16.2H2.5L10 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.2" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Aviso</p>
+                  <p class="ds-alert__text">A borda continua visível sobre surface.</p>
+                </div>
+              </div>
+              <div class="ds-alert ds-alert--error" id="alerta-surface-erro">
+                <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r="0.8" fill="currentColor"/></svg></span>
+                <div class="ds-alert__content">
+                  <p class="ds-alert__title">Erro</p>
+                  <p class="ds-alert__text">O texto de erro permanece legível.</p>
+                </div>
+              </div>
+              <p class="preview__note">Os mesmos alertas sobre o fundo surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O alerta em si não tem hover, desabilitado nem inválido. O estado padrão é o aviso visível na página.</p>
+    <p>O hover vale para o link no texto, que passa a <code>--ds-color-link-hover</code>, e para o botão de fechar, que ganha um fundo translúcido suave. O foco aparece no link, nos botões de ação e no botão de fechar, com o anel de fora.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A cor não é a única informação: o título ou o texto diz o estado. O ícone é decorativo e leva <code>aria-hidden="true"</code>.</p>
+    <p>Use <code>role="alert"</code> só em erro ou aviso urgente inserido depois que a página já está aberta. Use <code>role="status"</code> em sucesso ou informação educada, também inserida depois. Não use papel de região viva em alerta que já está no HTML inicial: o leitor de tela lê esse conteúdo na ordem da página.</p>
+    <p>O botão de fechar precisa de nome acessível. O título, o texto e a lista usam <code>--ds-color-text</code> sobre o fundo soft, acima de 4,5:1. O ícone usa a cor solid sobre o soft, acima de 3:1. O link usa <code>--ds-color-link</code> e passa 4,5:1 sobre o fundo soft.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O CSS não remove o alerta. Esconder ou tirar o nó, devolver o foco e atualizar o estado ficam com o app.</p>
+    <p>O <code>href</code>, o texto do estado, o SVG, a ação dos botões e o momento de inserir <code>role="alert"</code> ou <code>role="status"</code> também ficam com o app. Os papéis de região viva entram só no conteúdo inserido depois que a página já está aberta. O fechamento do exemplo não tira o alerta da vitrine.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-alert</code></td><td>classe</td><td>Contêiner. Sem modificador, vale o neutro.</td></tr>
+          <tr><td><code>ds-alert--primary</code></td><td>classe</td><td>Variante da marca.</td></tr>
+          <tr><td><code>ds-alert--info</code></td><td>classe</td><td>Informação.</td></tr>
+          <tr><td><code>ds-alert--success</code></td><td>classe</td><td>Sucesso.</td></tr>
+          <tr><td><code>ds-alert--warning</code></td><td>classe</td><td>Aviso.</td></tr>
+          <tr><td><code>ds-alert--error</code></td><td>classe</td><td>Erro.</td></tr>
+          <tr><td><code>ds-alert--outline</code></td><td>classe</td><td>Fundo da página; só o ícone continua colorido.</td></tr>
+          <tr><td><code>ds-alert__icon</code></td><td>classe</td><td>Ícone opcional.</td></tr>
+          <tr><td><code>ds-alert__content</code></td><td>classe</td><td>Agrupa o texto.</td></tr>
+          <tr><td><code>ds-alert__title</code></td><td>classe</td><td>Título do estado.</td></tr>
+          <tr><td><code>ds-alert__text</code></td><td>classe</td><td>Texto do aviso.</td></tr>
+          <tr><td><code>ds-alert__list</code></td><td>classe</td><td>Lista de itens.</td></tr>
+          <tr><td><code>ds-alert__actions</code></td><td>classe</td><td>Ações abaixo do texto.</td></tr>
+          <tr><td><code>ds-alert__close</code></td><td>classe</td><td>Botão de fechar.</td></tr>
+          <tr><td><code>role="alert"</code></td><td>atributo</td><td>Erro ou aviso urgente inserido depois.</td></tr>
+          <tr><td><code>role="status"</code></td><td>atributo</td><td>Sucesso ou informação inserida depois.</td></tr>
+          <tr><td><code>aria-label</code></td><td>atributo</td><td>Nome do botão de fechar.</td></tr>
+          <tr><td><code>--ds-status-*-soft</code></td><td>propriedade</td><td>Fundo da variante.</td></tr>
+          <tr><td><code>--ds-status-*-line</code></td><td>propriedade</td><td>Borda da variante.</td></tr>
+          <tr><td><code>--ds-status-*-solid</code></td><td>propriedade</td><td>Cor do ícone.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

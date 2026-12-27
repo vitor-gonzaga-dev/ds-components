@@ -1,0 +1,201 @@
+<article class="preview-doc" data-doc="switch">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Switch</h1>
+    <p class="preview-doc__lead">Liga e desliga uma opção. O trilho mostra o estado; o rótulo diz o que muda.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=stepper">Anterior: Stepper</a>
+  <a class="ds-link preview-keep" href="componente.html?c=tab">Próximo: Tab</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="switch-stack">
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-avisos" name="switch-avisos" type="checkbox" role="switch" aria-describedby="switch-avisos-ajuda" />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-avisos">Receber avisos</label>
+              </div>
+              <p class="ds-help" id="switch-avisos-ajuda">Enviamos no máximo um aviso por dia.</p>
+            </div>
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-ligado" name="switch-ligado" type="checkbox" role="switch" checked aria-describedby="switch-ligado-ajuda" />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-ligado">Manter a sessão</label>
+              </div>
+              <p class="ds-help" id="switch-ligado-ajuda">A bolinha fica à direita quando está ligado.</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;div class=&quot;ds-switch-row&quot;&gt;
+    &lt;input class=&quot;ds-switch&quot; id=&quot;avisos&quot; name=&quot;avisos&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; aria-describedby=&quot;avisos-ajuda&quot; /&gt;
+    &lt;span class=&quot;ds-switch__track&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;ds-switch__thumb&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;label class=&quot;ds-label&quot; for=&quot;avisos&quot;&gt;Receber avisos&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;ds-help&quot; id=&quot;avisos-ajuda&quot;&gt;Enviamos no máximo um aviso por dia.&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O controle é <code>input.ds-switch</code> com <code>type="checkbox"</code> e <code>role="switch"</code>. O trilho é <code>span.ds-switch__track</code>, com a bolinha <code>span.ds-switch__thumb</code>. A linha é <code>div.ds-switch-row</code>.</p>
+    <p>O trilho mede 2,5rem por 1,5rem. Ligado, usa <code>--ds-button-primary-bg</code>. Desligado, usa <code>--ds-color-border-strong</code>, acima de 3:1 sobre bg e surface.</p>
+    <p><code>ds-switch--sm</code> reduz o trilho. Ajuda e erro reutilizam <code>ds-help</code> e <code>ds-error</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-switch</code>: o controle nativo.</li>
+      <li><code>ds-switch__track</code> e <code>ds-switch__thumb</code>: o desenho.</li>
+      <li><code>ds-switch-row</code>: controle e rótulo.</li>
+      <li><code>ds-label</code>, <code>ds-help</code> e <code>ds-error</code>: nome, ajuda e erro.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Pequeno</h3>
+  <div class="preview-example__demo">
+<div class="switch-stack">
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch ds-switch--sm" id="switch-sm" name="switch-sm" type="checkbox" role="switch" />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-sm">Tamanho pequeno</label>
+              </div>
+            </div>
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch ds-switch--sm" id="switch-sm-on" name="switch-sm-on" type="checkbox" role="switch" checked />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-sm-on">Pequeno e ligado</label>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Rótulo longo</h3>
+  <div class="preview-example__demo">
+<div class="switch-stack">
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-longo" name="switch-longo" type="checkbox" role="switch" aria-describedby="switch-longo-ajuda" />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-longo">Autorizo o envio de comunicados sobre este produto e sobre serviços complementares, inclusive PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoSwitch.</label>
+              </div>
+              <p class="ds-help" id="switch-longo-ajuda">O rótulo longo quebra alinhado ao texto.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="switch-stack">
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-off" name="switch-off" type="checkbox" role="switch" disabled />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-off">Desligado e desabilitado</label>
+              </div>
+            </div>
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-off-on" name="switch-off-on" type="checkbox" role="switch" checked disabled />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-off-on">Ligado e desabilitado</label>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="switch-stack">
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-erro" name="switch-erro" type="checkbox" role="switch" aria-invalid="true" aria-describedby="switch-erro-msg" />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-erro">Aceito as regras do programa</label>
+              </div>
+              <p class="ds-error" id="switch-erro-msg">Ligue esta opção para continuar.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="switch-stack switch-stack--surface">
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-surface" name="switch-surface" type="checkbox" role="switch" />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-surface">Switch sobre surface</label>
+              </div>
+            </div>
+            <div class="ds-field">
+              <div class="ds-switch-row">
+                <input class="ds-switch" id="switch-surface-on" name="switch-surface-on" type="checkbox" role="switch" checked />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                <label class="ds-label" for="switch-surface-on">Ligado sobre surface</label>
+              </div>
+            </div>
+            <p class="preview__note">O trilho desligado precisa continuar visível sobre o fundo surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o ligado, o hover e o foco aparecem nos exemplos. O desabilitado e o inválido têm exemplo.</p>
+    <p>O anel de foco aparece no trilho, para fora. Com reduced motion, a bolinha troca de lado sem deslizar.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O rótulo se liga com <code>for</code> e <code>id</code>. O <code>role="switch"</code> anuncia ligado ou desligado.</p>
+    <p>Em alto contraste, o trilho e a bolinha continuam distintos: desligado com contorno, ligado com <code>Highlight</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O estado marcado, o nome, o valor e a ligação com ajuda e erro ficam com o app.</p>
+    <p><code>checked</code>, <code>disabled</code>, <code>aria-invalid</code> e o envio do formulário também ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-switch</code></td><td>classe</td><td>Controle.</td></tr>
+          <tr><td><code>ds-switch--sm</code></td><td>classe</td><td>Trilho menor.</td></tr>
+          <tr><td><code>ds-switch-row</code></td><td>classe</td><td>Controle e rótulo.</td></tr>
+          <tr><td><code>ds-switch__track</code></td><td>classe</td><td>Trilho.</td></tr>
+          <tr><td><code>ds-switch__thumb</code></td><td>classe</td><td>Bolinha.</td></tr>
+          <tr><td><code>role="switch"</code></td><td>atributo</td><td>Papel do controle.</td></tr>
+          <tr><td><code>checked</code></td><td>atributo</td><td>Ligado.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Bloqueado.</td></tr>
+          <tr><td><code>aria-invalid="true"</code></td><td>atributo</td><td>Inválido.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

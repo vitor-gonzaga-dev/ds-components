@@ -1,0 +1,374 @@
+/* Stepper. Consome tokens da fundação; medidas fixas: marcador de 2rem, borda de 2px, linha de 2px e 3px no trecho concluído, afastamento da linha, área de clique de 40px, lado do ícone e os cortes de 30rem e 48rem do contêiner. O número vem do HTML. Trocar o passo, mover o foco, liberar ou bloquear passos e avisar o leitor de tela ficam com o app. */
+
+/*
+ * O elemento de fora consulta a largura. Uma regra de @container não vale para
+ * o próprio contêiner, só para os descendentes: por isso o ol não é o contêiner.
+ * A vertical é a base. Sem container query, vale a vertical e nada vaza.
+ */
+.ds-stepper-frame {
+  container-type: inline-size;
+  container-name: ds-stepper;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  /* Espaço para o anel de foco de fora (2px de traço e 2px de afastamento). */
+  padding: var(--ds-space-2);
+  overflow: visible;
+}
+
+.ds-stepper {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-stepper__step {
+  --ds-stepper-marker-size: 2rem;
+  --ds-stepper-marker-bg: var(--ds-color-bg);
+  --ds-stepper-marker-fg: var(--ds-color-text);
+  --ds-stepper-marker-border: var(--ds-color-border-strong);
+  --ds-stepper-marker-border-style: solid;
+  --ds-stepper-line: var(--ds-color-border-strong);
+  --ds-stepper-line-size: 2px;
+  --ds-stepper-title: var(--ds-color-text);
+  --ds-stepper-title-weight: var(--ds-font-weight-regular);
+  --ds-stepper-desc: var(--ds-color-text-muted);
+  --ds-stepper-gap: var(--ds-space-2);
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-stepper__step:not(:last-child) {
+  padding-bottom: var(--ds-space-4);
+}
+
+.ds-stepper__control {
+  display: grid;
+  grid-template-columns: var(--ds-stepper-marker-size) minmax(0, 1fr);
+  column-gap: var(--ds-space-3);
+  align-items: start;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: var(--ds-space-1);
+  color: inherit;
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-tight);
+  text-align: start;
+  text-decoration: none;
+  cursor: default;
+}
+
+a.ds-stepper__control,
+button.ds-stepper__control {
+  cursor: pointer;
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-stepper__marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ds-stepper-marker-size);
+  height: var(--ds-stepper-marker-size);
+  margin-inline: 0;
+  border: 2px var(--ds-stepper-marker-border-style) var(--ds-stepper-marker-border);
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-stepper-marker-bg);
+  color: var(--ds-stepper-marker-fg);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1;
+}
+
+.ds-stepper__marker svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-stepper__text {
+  display: block;
+  min-width: 0;
+  margin-top: 0;
+  padding-top: 0.25rem;
+}
+
+.ds-stepper__title,
+.ds-stepper__desc {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-stepper__title {
+  color: var(--ds-stepper-title);
+  font-weight: var(--ds-stepper-title-weight);
+}
+
+.ds-stepper__desc {
+  margin-top: var(--ds-space-1);
+  color: var(--ds-stepper-desc);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+/*
+ * Linha vertical: desce até o próximo marcador, mesmo com descrição longa.
+ * Não sobra antes do primeiro nem depois do último.
+ */
+.ds-stepper__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--ds-space-1) + var(--ds-stepper-marker-size) + var(--ds-stepper-gap));
+  left: calc(var(--ds-space-1) + (var(--ds-stepper-marker-size) / 2));
+  bottom: var(--ds-space-1);
+  width: var(--ds-stepper-line-size);
+  height: auto;
+  background-color: var(--ds-stepper-line);
+  translate: -50% 0;
+}
+
+/* Concluído: check no lugar do número, marcador e trecho na cor da marca. O atual continua com o número e o título em negrito. */
+.ds-stepper__step--complete {
+  --ds-stepper-marker-bg: var(--ds-button-primary-bg);
+  --ds-stepper-marker-fg: var(--ds-button-primary-fg);
+  --ds-stepper-marker-border: var(--ds-button-primary-bg);
+  --ds-stepper-line: var(--ds-button-primary-bg);
+  --ds-stepper-line-size: 3px;
+}
+
+/*
+ * Atual: preenchimento da marca e título em negrito, além de aria-current.
+ * :where() zera a força do :has(), para o erro e o desabilitado vencerem.
+ */
+.ds-stepper__step:where(:has(.ds-stepper__control[aria-current="step"]), [aria-current="step"]) {
+  --ds-stepper-marker-bg: var(--ds-button-primary-bg);
+  --ds-stepper-marker-fg: var(--ds-button-primary-fg);
+  --ds-stepper-marker-border: var(--ds-button-primary-bg);
+  --ds-stepper-title-weight: var(--ds-font-weight-bold);
+}
+
+.ds-stepper__step--error {
+  --ds-stepper-marker-bg: var(--ds-color-error-text);
+  --ds-stepper-marker-fg: var(--ds-color-bg);
+  --ds-stepper-marker-border: var(--ds-color-error-text);
+  --ds-stepper-title: var(--ds-color-error-text);
+}
+
+.ds-stepper__step--disabled {
+  --ds-stepper-marker-bg: var(--ds-color-bg);
+  --ds-stepper-marker-fg: var(--ds-color-text-muted);
+  --ds-stepper-marker-border: var(--ds-color-text-muted);
+  --ds-stepper-marker-border-style: dashed;
+  --ds-stepper-line: var(--ds-color-border-strong);
+  --ds-stepper-line-size: 2px;
+  --ds-stepper-title: var(--ds-color-text-muted);
+  --ds-stepper-title-weight: var(--ds-font-weight-regular);
+  --ds-stepper-desc: var(--ds-color-text-muted);
+}
+
+.ds-stepper__step--disabled .ds-stepper__control,
+.ds-stepper__control:disabled,
+.ds-stepper__control[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+a.ds-stepper__control:hover:not([aria-disabled="true"]) .ds-stepper__title,
+button.ds-stepper__control:hover:not(:disabled) .ds-stepper__title {
+  color: var(--ds-color-link-hover);
+}
+
+a.ds-stepper__control:hover:not([aria-disabled="true"]),
+button.ds-stepper__control:hover:not(:disabled) {
+  --ds-stepper-marker-border: var(--ds-color-border-strong-hover);
+}
+
+.ds-stepper__step--complete a.ds-stepper__control:hover:not([aria-disabled="true"]),
+.ds-stepper__step--complete button.ds-stepper__control:hover:not(:disabled),
+.ds-stepper__step:where(:has(.ds-stepper__control[aria-current="step"]), [aria-current="step"]) a.ds-stepper__control:hover:not([aria-disabled="true"]),
+.ds-stepper__step:where(:has(.ds-stepper__control[aria-current="step"]), [aria-current="step"]) button.ds-stepper__control:hover:not(:disabled),
+.ds-stepper__control[aria-current="step"]:hover:not([aria-disabled="true"]):not(:disabled),
+.ds-stepper__step--error a.ds-stepper__control:hover:not([aria-disabled="true"]),
+.ds-stepper__step--error button.ds-stepper__control:hover:not(:disabled) {
+  --ds-stepper-marker-border: var(--ds-stepper-marker-bg);
+}
+
+/*
+ * Horizontal: título embaixo do marcador. Sem :has(), 48rem vale para todos.
+ * Com :has(), até 4 passos entram na horizontal a partir de 30rem.
+ */
+@container ds-stepper (min-width: 48rem) {
+  .ds-stepper:not(.ds-stepper--vertical) {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .ds-stepper:not(.ds-stepper--vertical) .ds-stepper__step {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .ds-stepper:not(.ds-stepper--vertical) .ds-stepper__step:not(:last-child) {
+    padding-bottom: 0;
+  }
+
+  .ds-stepper:not(.ds-stepper--vertical) .ds-stepper__control {
+    display: block;
+    text-align: center;
+  }
+
+  .ds-stepper:not(.ds-stepper--vertical) .ds-stepper__marker {
+    margin-inline: auto;
+  }
+
+  .ds-stepper:not(.ds-stepper--vertical) .ds-stepper__text {
+    margin-top: var(--ds-space-2);
+    padding-top: 0;
+  }
+
+  .ds-stepper:not(.ds-stepper--vertical) .ds-stepper__step:not(:last-child)::after {
+    top: calc(var(--ds-space-1) + (var(--ds-stepper-marker-size) / 2));
+    left: calc(50% + (var(--ds-stepper-marker-size) / 2) + var(--ds-stepper-gap));
+    bottom: auto;
+    width: calc(100% - var(--ds-stepper-marker-size) - (2 * var(--ds-stepper-gap)));
+    height: var(--ds-stepper-line-size);
+    translate: 0 -50%;
+  }
+}
+
+@supports selector(:has(*)) {
+  @container ds-stepper (min-width: 30rem) {
+    .ds-stepper:not(.ds-stepper--vertical):not(:has(> :nth-child(5))) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .ds-stepper:not(.ds-stepper--vertical):not(:has(> :nth-child(5))) .ds-stepper__step {
+      flex: 1 1 0;
+      width: auto;
+    }
+
+    .ds-stepper:not(.ds-stepper--vertical):not(:has(> :nth-child(5))) .ds-stepper__step:not(:last-child) {
+      padding-bottom: 0;
+    }
+
+    .ds-stepper:not(.ds-stepper--vertical):not(:has(> :nth-child(5))) .ds-stepper__control {
+      display: block;
+      text-align: center;
+    }
+
+    .ds-stepper:not(.ds-stepper--vertical):not(:has(> :nth-child(5))) .ds-stepper__marker {
+      margin-inline: auto;
+    }
+
+    .ds-stepper:not(.ds-stepper--vertical):not(:has(> :nth-child(5))) .ds-stepper__text {
+      margin-top: var(--ds-space-2);
+      padding-top: 0;
+    }
+
+    .ds-stepper:not(.ds-stepper--vertical):not(:has(> :nth-child(5))) .ds-stepper__step:not(:last-child)::after {
+      top: calc(var(--ds-space-1) + (var(--ds-stepper-marker-size) / 2));
+      left: calc(50% + (var(--ds-stepper-marker-size) / 2) + var(--ds-stepper-gap));
+      bottom: auto;
+      width: calc(100% - var(--ds-stepper-marker-size) - (2 * var(--ds-stepper-gap)));
+      height: var(--ds-stepper-line-size);
+      translate: 0 -50%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.ds-stepper__control,
+  button.ds-stepper__control {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-stepper__step {
+    --ds-stepper-marker-bg: Canvas;
+    --ds-stepper-marker-fg: CanvasText;
+    --ds-stepper-marker-border: CanvasText;
+    --ds-stepper-line: GrayText;
+    --ds-stepper-title: CanvasText;
+    --ds-stepper-desc: CanvasText;
+  }
+
+  .ds-stepper__marker,
+  .ds-stepper__step:not(:last-child)::after {
+    forced-color-adjust: none;
+  }
+
+  .ds-stepper__step--complete {
+    --ds-stepper-marker-bg: Canvas;
+    --ds-stepper-marker-fg: CanvasText;
+    --ds-stepper-marker-border: CanvasText;
+    --ds-stepper-line: Highlight;
+    --ds-stepper-line-size: 3px;
+  }
+
+  .ds-stepper__step:where(:has(.ds-stepper__control[aria-current="step"]), [aria-current="step"]) {
+    --ds-stepper-marker-bg: Highlight;
+    --ds-stepper-marker-fg: HighlightText;
+    --ds-stepper-marker-border: Highlight;
+    --ds-stepper-title-weight: var(--ds-font-weight-bold);
+  }
+
+  .ds-stepper__step:where(:has(.ds-stepper__control[aria-current="step"]), [aria-current="step"]) .ds-stepper__title {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-stepper__step--error {
+    --ds-stepper-marker-bg: Canvas;
+    --ds-stepper-marker-fg: CanvasText;
+    --ds-stepper-marker-border: CanvasText;
+    --ds-stepper-marker-border-style: solid;
+    --ds-stepper-title: CanvasText;
+  }
+
+  .ds-stepper__step--error .ds-stepper__title {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-stepper__step--disabled {
+    --ds-stepper-marker-bg: Canvas;
+    --ds-stepper-marker-fg: GrayText;
+    --ds-stepper-marker-border: GrayText;
+    --ds-stepper-marker-border-style: dashed;
+    --ds-stepper-line: GrayText;
+    --ds-stepper-title: GrayText;
+    --ds-stepper-desc: GrayText;
+  }
+
+  a.ds-stepper__control:hover:not([aria-disabled="true"]) .ds-stepper__title,
+  button.ds-stepper__control:hover:not(:disabled) .ds-stepper__title {
+    color: CanvasText;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}

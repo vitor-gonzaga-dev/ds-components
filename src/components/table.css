@@ -1,0 +1,235 @@
+/* Tabela. Consome tokens da fundação; medidas fixas: divisor de 1px, espaço da célula, altura densa e o recuo do número. Os dados, a ordenação e a página ficam com o app. O invólucro rola de lado e precisa de tabindex e de nome. */
+
+.ds-table-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+}
+
+.ds-table-wrap:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+/* Menu aberto na linha: o invólucro deixa de recortar, senão a lista some. A tabela fica na largura do invólucro, para não alargar a página. */
+.ds-table-wrap:has(.ds-menu__list:not([hidden])) {
+  overflow: visible;
+}
+
+.ds-table-wrap:has(.ds-menu__list:not([hidden])) .ds-table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-table {
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  border-collapse: collapse;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-table th,
+.ds-table td {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-bottom: 1px solid var(--ds-color-border);
+  text-align: start;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.ds-table th {
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-text-muted);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-table tbody tr:hover {
+  background-color: var(--ds-color-surface);
+}
+
+.ds-table tbody tr:has(.ds-checkbox:checked),
+.ds-table tbody tr[aria-selected="true"],
+.ds-table tbody tr:has(.ds-checkbox:checked):hover,
+.ds-table tbody tr[aria-selected="true"]:hover {
+  background-color: var(--ds-status-primary-soft);
+}
+
+.ds-table__num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-table__sort-text {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.ds-table__sort-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--ds-color-text-muted);
+}
+
+.ds-table__sort-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-table th[aria-sort="ascending"] .ds-table__sort-icon,
+.ds-table th[aria-sort="descending"] .ds-table__sort-icon {
+  color: var(--ds-color-text);
+}
+
+.ds-table th[aria-sort="descending"] .ds-table__sort-icon {
+  scale: 1 -1;
+}
+
+.ds-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.ds-table-wrap:has(.ds-table--sticky) {
+  max-height: var(--ds-table-max-height, 16rem);
+  overflow-y: auto;
+}
+
+.ds-table--zebra tbody tr:nth-child(even) {
+  background-color: var(--ds-color-surface);
+}
+
+.ds-table--dense th,
+.ds-table--dense td {
+  padding: var(--ds-space-1) var(--ds-space-2);
+}
+
+.ds-table__empty,
+.ds-table__loading {
+  padding: var(--ds-space-4) var(--ds-space-3);
+  color: var(--ds-color-text-muted);
+  text-align: center;
+}
+
+.ds-table__actions {
+  display: inline-flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 40rem) {
+  .ds-table--stack {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .ds-table--stack,
+  .ds-table--stack thead,
+  .ds-table--stack tbody,
+  .ds-table--stack th,
+  .ds-table--stack td,
+  .ds-table--stack tr {
+    display: block;
+    width: 100%;
+  }
+
+  .ds-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .ds-table--stack tr {
+    padding: var(--ds-space-2) 0;
+    border-bottom: 1px solid var(--ds-color-border);
+  }
+
+  .ds-table--stack td {
+    display: grid;
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+    gap: var(--ds-space-2);
+    min-width: 0;
+    max-width: 100%;
+    border-bottom: 0;
+    overflow-wrap: break-word;
+  }
+
+  .ds-table--stack td::before {
+    content: attr(data-label);
+    color: var(--ds-color-text-muted);
+    font-weight: var(--ds-font-weight-medium);
+    overflow-wrap: break-word;
+  }
+
+  .ds-table--stack .ds-table__num {
+    text-align: start;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-table-wrap {
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .ds-table th,
+  .ds-table td {
+    border-bottom-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .ds-table th {
+    background-color: Canvas;
+  }
+
+  .ds-table tbody tr:hover,
+  .ds-table tbody tr:has(.ds-checkbox:checked),
+  .ds-table tbody tr[aria-selected="true"],
+  .ds-table--zebra tbody tr:nth-child(even) {
+    background-color: Canvas;
+    outline: 1px solid CanvasText;
+  }
+
+  .ds-table__sort-icon {
+    color: CanvasText;
+  }
+}

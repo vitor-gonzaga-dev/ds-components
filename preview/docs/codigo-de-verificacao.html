@@ -1,0 +1,214 @@
+<article class="preview-doc" data-doc="codigo-de-verificacao">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Código de verificação</h1>
+    <p class="preview-doc__lead">Campos curtos para um código de um dígito em cada casa. Seis casas cabem em 320px.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=checkbox">Anterior: Checkbox e radio</a>
+  <a class="ds-link preview-keep" href="componente.html?c=combobox">Próximo: Combobox</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="otp-stack">
+            <div class="ds-field">
+              <p class="ds-label" id="otp-padrao-rotulo">Código de 6 dígitos</p>
+              <div class="ds-otp ds-otp--6" role="group" aria-labelledby="otp-padrao-rotulo" aria-describedby="otp-padrao-ajuda">
+                <input class="ds-otp__input" id="otp-padrao-1" name="otp-padrao-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" placeholder=" " aria-label="Dígito 1" />
+                <input class="ds-otp__input" id="otp-padrao-2" name="otp-padrao-2" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 2" />
+                <input class="ds-otp__input" id="otp-padrao-3" name="otp-padrao-3" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 3" />
+                <input class="ds-otp__input" id="otp-padrao-4" name="otp-padrao-4" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 4" />
+                <input class="ds-otp__input" id="otp-padrao-5" name="otp-padrao-5" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 5" />
+                <input class="ds-otp__input" id="otp-padrao-6" name="otp-padrao-6" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 6" />
+              </div>
+              <p class="ds-help" id="otp-padrao-ajuda">Enviamos o código por SMS.</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;p class=&quot;ds-label&quot; id=&quot;codigo-rotulo&quot;&gt;Código de 6 dígitos&lt;/p&gt;
+  &lt;div class=&quot;ds-otp ds-otp--6&quot; role=&quot;group&quot; aria-labelledby=&quot;codigo-rotulo&quot;&gt;
+    &lt;input class=&quot;ds-otp__input&quot; id=&quot;codigo-1&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;one-time-code&quot; maxlength=&quot;1&quot; placeholder=&quot; &quot; aria-label=&quot;Dígito 1&quot; /&gt;
+    &lt;input class=&quot;ds-otp__input&quot; id=&quot;codigo-2&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; maxlength=&quot;1&quot; placeholder=&quot; &quot; aria-label=&quot;Dígito 2&quot; /&gt;
+    &lt;!-- dígitos 3 a 6 --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O conjunto é <code>div.ds-otp</code>. Cada casa é <code>input.ds-otp__input</code> com um dígito. <code>ds-otp--6</code> usa seis colunas. Sem essa classe, o conjunto usa quatro.</p>
+    <p>O primeiro campo leva <code>inputmode="numeric"</code> e <code>autocomplete="one-time-code"</code>. O espaço no <code>placeholder</code> marca a casa vazia, para o preenchido mudar o fundo.</p>
+    <p><code>ds-otp--sep</code> coloca o separador no meio. A fonte é maior e usa <code>tabular-nums</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-otp</code>: o conjunto de quatro casas.</li>
+      <li><code>ds-otp--6</code>: seis casas.</li>
+      <li><code>ds-otp--sep</code>: separador no meio.</li>
+      <li><code>ds-otp__input</code>: cada dígito.</li>
+      <li><code>ds-otp__sep</code>: o traço do meio.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Quatro dígitos</h3>
+  <div class="preview-example__demo">
+<div class="otp-stack">
+            <div class="ds-field">
+              <p class="ds-label" id="otp-quatro-rotulo">PIN</p>
+              <div class="ds-otp" role="group" aria-labelledby="otp-quatro-rotulo">
+                <input class="ds-otp__input" id="otp-quatro-1" name="otp-quatro-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" placeholder=" " aria-label="Dígito 1" />
+                <input class="ds-otp__input" id="otp-quatro-2" name="otp-quatro-2" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 2" />
+                <input class="ds-otp__input" id="otp-quatro-3" name="otp-quatro-3" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 3" />
+                <input class="ds-otp__input" id="otp-quatro-4" name="otp-quatro-4" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 4" />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Com separador</h3>
+  <div class="preview-example__demo">
+<div class="otp-stack">
+            <div class="ds-field">
+              <p class="ds-label" id="otp-sep-rotulo">Código com separador</p>
+              <div class="ds-otp ds-otp--6 ds-otp--sep" role="group" aria-labelledby="otp-sep-rotulo">
+                <input class="ds-otp__input" id="otp-sep-1" name="otp-sep-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" placeholder=" " aria-label="Dígito 1" />
+                <input class="ds-otp__input" id="otp-sep-2" name="otp-sep-2" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 2" />
+                <input class="ds-otp__input" id="otp-sep-3" name="otp-sep-3" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 3" />
+                <span class="ds-otp__sep" aria-hidden="true"></span>
+                <input class="ds-otp__input" id="otp-sep-4" name="otp-sep-4" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 4" />
+                <input class="ds-otp__input" id="otp-sep-5" name="otp-sep-5" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 5" />
+                <input class="ds-otp__input" id="otp-sep-6" name="otp-sep-6" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 6" />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Preenchido</h3>
+  <div class="preview-example__demo">
+<div class="otp-stack">
+            <div class="ds-field">
+              <p class="ds-label" id="otp-cheio-rotulo">Código preenchido</p>
+              <div class="ds-otp ds-otp--6" role="group" aria-labelledby="otp-cheio-rotulo">
+                <input class="ds-otp__input" id="otp-cheio-1" name="otp-cheio-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" placeholder=" " value="4" aria-label="Dígito 1" />
+                <input class="ds-otp__input" id="otp-cheio-2" name="otp-cheio-2" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="8" aria-label="Dígito 2" />
+                <input class="ds-otp__input" id="otp-cheio-3" name="otp-cheio-3" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="1" aria-label="Dígito 3" />
+                <input class="ds-otp__input" id="otp-cheio-4" name="otp-cheio-4" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="2" aria-label="Dígito 4" />
+                <input class="ds-otp__input" id="otp-cheio-5" name="otp-cheio-5" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="0" aria-label="Dígito 5" />
+                <input class="ds-otp__input" id="otp-cheio-6" name="otp-cheio-6" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="6" aria-label="Dígito 6" />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="otp-stack">
+            <div class="ds-field">
+              <p class="ds-label" id="otp-off-rotulo">Código bloqueado</p>
+              <div class="ds-otp ds-otp--6" role="group" aria-labelledby="otp-off-rotulo">
+                <input class="ds-otp__input" id="otp-off-1" name="otp-off-1" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="1" disabled aria-label="Dígito 1" />
+                <input class="ds-otp__input" id="otp-off-2" name="otp-off-2" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="2" disabled aria-label="Dígito 2" />
+                <input class="ds-otp__input" id="otp-off-3" name="otp-off-3" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="3" disabled aria-label="Dígito 3" />
+                <input class="ds-otp__input" id="otp-off-4" name="otp-off-4" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="4" disabled aria-label="Dígito 4" />
+                <input class="ds-otp__input" id="otp-off-5" name="otp-off-5" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="5" disabled aria-label="Dígito 5" />
+                <input class="ds-otp__input" id="otp-off-6" name="otp-off-6" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="6" disabled aria-label="Dígito 6" />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="otp-stack">
+            <div class="ds-field">
+              <p class="ds-label" id="otp-erro-rotulo">Código inválido</p>
+              <div class="ds-otp ds-otp--6" role="group" aria-labelledby="otp-erro-rotulo" aria-describedby="otp-erro-msg">
+                <input class="ds-otp__input" id="otp-erro-1" name="otp-erro-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" placeholder=" " value="0" aria-invalid="true" aria-label="Dígito 1" />
+                <input class="ds-otp__input" id="otp-erro-2" name="otp-erro-2" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="0" aria-invalid="true" aria-label="Dígito 2" />
+                <input class="ds-otp__input" id="otp-erro-3" name="otp-erro-3" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="0" aria-invalid="true" aria-label="Dígito 3" />
+                <input class="ds-otp__input" id="otp-erro-4" name="otp-erro-4" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="0" aria-invalid="true" aria-label="Dígito 4" />
+                <input class="ds-otp__input" id="otp-erro-5" name="otp-erro-5" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="0" aria-invalid="true" aria-label="Dígito 5" />
+                <input class="ds-otp__input" id="otp-erro-6" name="otp-erro-6" type="text" inputmode="numeric" maxlength="1" placeholder=" " value="0" aria-invalid="true" aria-label="Dígito 6" />
+              </div>
+              <p class="ds-error" id="otp-erro-msg">O código não confere. Peça outro.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="otp-stack otp-stack--surface">
+            <div class="ds-field">
+              <p class="ds-label" id="otp-surface-rotulo">Código sobre surface</p>
+              <div class="ds-otp ds-otp--6" role="group" aria-labelledby="otp-surface-rotulo">
+                <input class="ds-otp__input" id="otp-surface-1" name="otp-surface-1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" placeholder=" " aria-label="Dígito 1" />
+                <input class="ds-otp__input" id="otp-surface-2" name="otp-surface-2" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 2" />
+                <input class="ds-otp__input" id="otp-surface-3" name="otp-surface-3" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 3" />
+                <input class="ds-otp__input" id="otp-surface-4" name="otp-surface-4" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 4" />
+                <input class="ds-otp__input" id="otp-surface-5" name="otp-surface-5" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 5" />
+                <input class="ds-otp__input" id="otp-surface-6" name="otp-surface-6" type="text" inputmode="numeric" maxlength="1" placeholder=" " aria-label="Dígito 6" />
+              </div>
+            </div>
+            <p class="preview__note">A borda de cada casa precisa continuar visível sobre surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco aparecem nas casas. O preenchido, o desabilitado e o inválido têm exemplo.</p>
+    <p>O anel de foco fica para fora de cada casa. As colunas usam <code>minmax(0, 1fr)</code>, então seis casas cabem em 320px.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O grupo leva o nome do rótulo. Cada casa tem <code>aria-label</code> com o número do dígito.</p>
+    <p>Em alto contraste, a borda continua visível. O inválido ganha borda mais grossa.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>A troca de campo ao digitar, a colagem do código inteiro, o avanço do foco e a conferência ficam com o app.</p>
+    <p><code>value</code>, <code>disabled</code>, <code>aria-invalid</code> e o envio do formulário também ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-otp</code></td><td>classe</td><td>Conjunto de quatro casas.</td></tr>
+          <tr><td><code>ds-otp--6</code></td><td>classe</td><td>Seis casas.</td></tr>
+          <tr><td><code>ds-otp--sep</code></td><td>classe</td><td>Separador no meio.</td></tr>
+          <tr><td><code>ds-otp__input</code></td><td>classe</td><td>Casa de um dígito.</td></tr>
+          <tr><td><code>ds-otp__sep</code></td><td>classe</td><td>Traço do meio.</td></tr>
+          <tr><td><code>inputmode="numeric"</code></td><td>atributo</td><td>Teclado numérico.</td></tr>
+          <tr><td><code>autocomplete="one-time-code"</code></td><td>atributo</td><td>Só no primeiro campo.</td></tr>
+          <tr><td><code>maxlength="1"</code></td><td>atributo</td><td>Um dígito por casa.</td></tr>
+          <tr><td><code>aria-invalid="true"</code></td><td>atributo</td><td>Casa inválida.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Casa bloqueada.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

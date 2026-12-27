@@ -1,0 +1,141 @@
+/* Indicador. Consome tokens da fundação; medidas fixas: número em 2rem, seta de 0.75rem e o vão da grade. O número, o sinal e o período ficam com o app. Sem hover, desabilitado nem inválido no bloco. O minigráfico é um espaço; o desenho fica com o app. */
+
+.ds-stat {
+  --ds-stat-change: var(--ds-color-text-muted);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-stat__label,
+.ds-stat__value,
+.ds-stat__help,
+.ds-stat__change {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-stat__label {
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-stat__value {
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-2xl);
+  font-weight: var(--ds-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-stat__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: var(--ds-stat-change);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+/* Direção: a seta. O sentido (bom, ruim, neutro) vai nas classes de baixo. */
+.ds-stat__change--good {
+  --ds-stat-change: var(--ds-status-success-text);
+}
+
+.ds-stat__change--bad {
+  --ds-stat-change: var(--ds-status-error-text);
+}
+
+.ds-stat__change--neutral {
+  --ds-stat-change: var(--ds-color-text-muted);
+}
+
+.ds-stat__arrow {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  color: inherit;
+}
+
+.ds-stat__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-stat__change > span:not(.ds-stat__arrow) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.ds-stat__help {
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-stat__spark {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.5rem;
+  margin-block-start: var(--ds-space-2);
+  color: var(--ds-button-primary-bg);
+}
+
+.ds-stat__spark svg {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+}
+
+.ds-stat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 40rem) {
+  .ds-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .ds-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ds-card .ds-stat {
+  width: 100%;
+}
+
+@media (forced-colors: active) {
+  .ds-stat__label,
+  .ds-stat__help,
+  .ds-stat__change,
+  .ds-stat__value {
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,183 @@
+<article class="preview-doc" data-doc="linha-do-tempo">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Linha do tempo</h1>
+    <p class="preview-doc__lead">Eventos em ordem, com marcador, linha, título, hora e texto.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=indicador">Anterior: Indicador</a>
+  <a class="ds-link preview-keep" href="componente.html?c=link">Próximo: Link</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="timeline-stack">
+            <ol class="ds-timeline">
+              <li class="ds-timeline__item ds-timeline__item--success">
+                <span class="ds-timeline__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">Pedido criado</p>
+                  <time class="ds-timeline__time" datetime="2026-12-26T18:05">Ontem, 18:05</time>
+                  <p class="ds-timeline__text">O pedido 1042 entrou na fila.</p>
+                </div>
+              </li>
+              <li class="ds-timeline__item ds-timeline__item--current" aria-current="step">
+                <span class="ds-timeline__marker" aria-hidden="true"></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">Em análise</p>
+                  <time class="ds-timeline__time" datetime="2026-12-27T09:10">Hoje, 9:10</time>
+                  <p class="ds-timeline__text">A equipe confere o pagamento.</p>
+                </div>
+              </li>
+              <li class="ds-timeline__item ds-timeline__item--future">
+                <span class="ds-timeline__marker" aria-hidden="true"></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">Envio</p>
+                  <time class="ds-timeline__time" datetime="2026-12-28">Amanhã</time>
+                  <p class="ds-timeline__text">Sai para entrega.</p>
+                </div>
+              </li>
+            </ol>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;ol class="ds-timeline"&gt;
+  &lt;li class="ds-timeline__item"&gt;
+    &lt;span class="ds-timeline__marker" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;div class="ds-timeline__content"&gt;
+      &lt;p class="ds-timeline__title"&gt;Pedido criado&lt;/p&gt;
+      &lt;time class="ds-timeline__time" datetime="2026-12-26T18:05"&gt;Ontem, 18:05&lt;/time&gt;
+      &lt;p class="ds-timeline__text"&gt;O pedido entrou na fila.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre></div>
+    <p>A lista é <code>ol.ds-timeline</code>. O item é <code>ds-timeline__item</code>. O marcador é um ponto ou um ícone em <code>ds-timeline__marker</code>.</p>
+    <p>Os estados do alerta usam <code>--primary</code>, <code>--info</code>, <code>--success</code>, <code>--warning</code> e <code>--error</code>. O atual usa <code>--current</code>. O futuro usa <code>--future</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-timeline</code>: a lista.</li>
+      <li><code>ds-timeline__item</code>: o evento.</li>
+      <li><code>ds-timeline__marker</code>: ponto ou ícone.</li>
+      <li><code>ds-timeline__content</code>, <code>__title</code>, <code>__time</code> e <code>__text</code>: o texto.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estados</h3>
+  <div class="preview-example__demo">
+<div class="timeline-stack">
+            <ol class="ds-timeline">
+              <li class="ds-timeline__item ds-timeline__item--info">
+                <span class="ds-timeline__marker" aria-hidden="true"></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">Informação</p>
+                  <p class="ds-timeline__text">O prazo é de dois dias úteis.</p>
+                </div>
+              </li>
+              <li class="ds-timeline__item ds-timeline__item--warning">
+                <span class="ds-timeline__marker" aria-hidden="true"></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">Aviso</p>
+                  <p class="ds-timeline__text">Confira o endereço.</p>
+                </div>
+              </li>
+              <li class="ds-timeline__item ds-timeline__item--error">
+                <span class="ds-timeline__marker" aria-hidden="true"></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">Erro</p>
+                  <p class="ds-timeline__text">O pagamento foi recusado.</p>
+                </div>
+              </li>
+            </ol>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="timeline-stack">
+            <ol class="ds-timeline">
+              <li class="ds-timeline__item">
+                <span class="ds-timeline__marker" aria-hidden="true"></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaLinha</p>
+                  <p class="ds-timeline__text">O título e o texto quebram dentro do conteúdo.</p>
+                </div>
+              </li>
+            </ol>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="timeline-stack timeline-stack--surface">
+            <ol class="ds-timeline">
+              <li class="ds-timeline__item ds-timeline__item--primary">
+                <span class="ds-timeline__marker" aria-hidden="true"></span>
+                <div class="ds-timeline__content">
+                  <p class="ds-timeline__title">Marca</p>
+                  <p class="ds-timeline__text">O fundo surface não altera o texto.</p>
+                </div>
+              </li>
+            </ol>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o atual e o futuro aparecem nos exemplos. A linha do tempo não tem hover, desabilitado nem inválido próprios.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>Use <code>ol</code> e <code>li</code>. O marcador é decorativo. O atual pode levar <code>aria-current="step"</code>. A hora usa <code>time</code> com <code>datetime</code>.</p>
+    <p>O título usa <code>--ds-color-text</code>. A hora e o futuro usam <code>--ds-color-text-muted</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os eventos, as datas e o estado de cada item ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-timeline</code></td><td>classe</td><td>Lista.</td></tr>
+          <tr><td><code>ds-timeline__item</code></td><td>classe</td><td>Evento.</td></tr>
+          <tr><td><code>ds-timeline__marker</code></td><td>classe</td><td>Ponto ou ícone.</td></tr>
+          <tr><td><code>ds-timeline__content</code></td><td>classe</td><td>Texto do evento.</td></tr>
+          <tr><td><code>ds-timeline__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-timeline__time</code></td><td>classe</td><td>Hora.</td></tr>
+          <tr><td><code>ds-timeline__text</code></td><td>classe</td><td>Texto.</td></tr>
+          <tr><td><code>ds-timeline__item--primary</code></td><td>classe</td><td>Marca.</td></tr>
+          <tr><td><code>ds-timeline__item--info</code></td><td>classe</td><td>Informação.</td></tr>
+          <tr><td><code>ds-timeline__item--success</code></td><td>classe</td><td>Sucesso.</td></tr>
+          <tr><td><code>ds-timeline__item--warning</code></td><td>classe</td><td>Aviso.</td></tr>
+          <tr><td><code>ds-timeline__item--error</code></td><td>classe</td><td>Erro.</td></tr>
+          <tr><td><code>ds-timeline__item--current</code></td><td>classe</td><td>Atual.</td></tr>
+          <tr><td><code>ds-timeline__item--future</code></td><td>classe</td><td>Futuro.</td></tr>
+          <tr><td><code>aria-current="step"</code></td><td>atributo</td><td>Evento atual.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

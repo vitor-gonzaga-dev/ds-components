@@ -1,0 +1,186 @@
+/* Botão de alternar. Consome tokens da fundação; medidas fixas: altura de 2.5rem, lado do só ícone, borda e opacidade do desabilitado. O estado e o texto ficam com o app. */
+
+.ds-toggle {
+  --ds-toggle-bg: var(--ds-color-bg);
+  --ds-toggle-fg: var(--ds-color-text);
+  --ds-toggle-border: var(--ds-color-border-strong);
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: calc((2.5rem - 1.25em - 2px) / 2) var(--ds-space-3);
+  border: 1px solid var(--ds-toggle-border);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-toggle-bg);
+  color: var(--ds-toggle-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-align: center;
+  overflow-wrap: break-word;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-toggle:hover:not(:disabled):not([aria-pressed="true"]) {
+  background-color: var(--ds-color-surface);
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-toggle[aria-pressed="true"] {
+  --ds-toggle-bg: var(--ds-button-primary-bg);
+  --ds-toggle-fg: var(--ds-button-primary-fg);
+  --ds-toggle-border: var(--ds-button-primary-bg);
+}
+
+.ds-toggle[aria-pressed="true"]:hover:not(:disabled) {
+  --ds-toggle-bg: var(--ds-button-primary-bg-hover);
+  --ds-toggle-border: var(--ds-button-primary-bg-hover);
+}
+
+.ds-toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-toggle--icon {
+  width: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0;
+}
+
+.ds-toggle--icon svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-inline: auto;
+}
+
+.ds-toggle--sm {
+  min-height: 2.5rem;
+  padding-inline: var(--ds-space-2);
+  font-size: var(--ds-font-size-sm);
+}
+
+.ds-toggle--outline {
+  --ds-toggle-bg: transparent;
+  --ds-toggle-fg: var(--ds-color-link);
+  --ds-toggle-border: var(--ds-color-link);
+}
+
+.ds-toggle--outline:hover:not(:disabled):not([aria-pressed="true"]) {
+  background-color: var(--ds-color-surface);
+  --ds-toggle-fg: var(--ds-color-link-hover);
+  --ds-toggle-border: var(--ds-color-link-hover);
+}
+
+.ds-toggle--outline[aria-pressed="true"] {
+  --ds-toggle-bg: var(--ds-button-primary-bg);
+  --ds-toggle-fg: var(--ds-button-primary-fg);
+  --ds-toggle-border: var(--ds-button-primary-bg);
+}
+
+.ds-toggle-group {
+  isolation: isolate;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+.ds-toggle-group .ds-toggle {
+  position: relative;
+  flex: 0 1 auto;
+  border-radius: 0;
+}
+
+.ds-toggle-group .ds-toggle + .ds-toggle {
+  margin-inline-start: -1px;
+}
+
+.ds-toggle-group .ds-toggle:first-of-type {
+  border-start-start-radius: var(--ds-radius-md);
+  border-end-start-radius: var(--ds-radius-md);
+}
+
+.ds-toggle-group .ds-toggle:last-of-type {
+  border-start-end-radius: var(--ds-radius-md);
+  border-end-end-radius: var(--ds-radius-md);
+}
+
+.ds-toggle-group .ds-toggle:has(:focus-visible) {
+  z-index: 1;
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-toggle-group .ds-toggle__input:focus-visible {
+  outline: none;
+}
+
+.ds-toggle-group .ds-toggle__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ds-toggle-group .ds-toggle:has(.ds-toggle__input:checked) {
+  --ds-toggle-bg: var(--ds-button-primary-bg);
+  --ds-toggle-fg: var(--ds-button-primary-fg);
+  --ds-toggle-border: var(--ds-button-primary-bg);
+}
+
+.ds-toggle-group .ds-toggle:has(.ds-toggle__input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-toggle-group .ds-toggle:has(.ds-toggle__input:disabled) .ds-toggle__input {
+  cursor: not-allowed;
+}
+
+.ds-toggle__text {
+  display: block;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (forced-colors: active) {
+  .ds-toggle {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-toggle[aria-pressed="true"],
+  .ds-toggle-group .ds-toggle:has(.ds-toggle__input:checked) {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  .ds-toggle:disabled,
+  .ds-toggle-group .ds-toggle:has(.ds-toggle__input:disabled) {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .ds-toggle:focus-visible,
+  .ds-toggle-group .ds-toggle:has(:focus-visible) {
+    outline: var(--ds-focus-width) solid Highlight;
+    outline-offset: var(--ds-focus-offset);
+  }
+}

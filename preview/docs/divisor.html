@@ -1,0 +1,126 @@
+<article class="preview-doc" data-doc="divisor">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Divisor</h1>
+    <p class="preview-doc__lead">Linha que separa blocos. Pode ter texto no meio, ficar na vertical, tracejada ou com espaço menor.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=combobox">Anterior: Combobox</a>
+  <a class="ds-link preview-keep" href="componente.html?c=arquivo">Próximo: Envio de arquivo</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="divider-stack">
+            <p>Dados do pedido</p>
+            <hr class="ds-divider" />
+            <p>Dados da entrega</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;hr class="ds-divider" /&gt;
+&lt;div class="ds-divider ds-divider--label" role="separator"&gt;&lt;span class="ds-divider__text"&gt;ou&lt;/span&gt;&lt;/div&gt;</code></pre></div>
+    <p>O divisor simples é <code>hr.ds-divider</code>. Com texto no meio, use um <code>div</code> com <code>ds-divider--label</code> e <code>role="separator"</code>, porque o <code>hr</code> não recebe texto.</p>
+    <p><code>ds-divider--vertical</code> separa na horizontal. <code>ds-divider--dashed</code> traceja. <code>ds-divider--tight</code> reduz o espaço.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-divider</code>: a linha.</li>
+      <li><code>ds-divider--label</code> e <code>ds-divider__text</code>: o texto no meio.</li>
+      <li><code>ds-divider--vertical</code>, <code>--dashed</code> e <code>--tight</code>: as variantes.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Com texto</h3>
+  <div class="preview-example__demo">
+<div class="divider-stack">
+            <div class="ds-divider ds-divider--label" role="separator"><span class="ds-divider__text">ou</span></div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Vertical</h3>
+  <div class="preview-example__demo">
+<div class="divider-row">
+            <span>Editar</span>
+            <hr class="ds-divider ds-divider--vertical" />
+            <span>Arquivar</span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Tracejado e espaço menor</h3>
+  <div class="preview-example__demo">
+<div class="divider-stack">
+            <p>Bloco de cima</p>
+            <hr class="ds-divider ds-divider--dashed ds-divider--tight" />
+            <p>Bloco de baixo</p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="divider-stack">
+            <div class="ds-divider ds-divider--label" role="separator"><span class="ds-divider__text">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoDivisor</span></div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="divider-stack divider-stack--surface">
+            <p>Conteúdo</p>
+            <hr class="ds-divider" />
+            <p>Mais conteúdo</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. O divisor não tem hover, foco, desabilitado nem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O <code>hr</code> já é um separador. O divisor com texto leva <code>role="separator"</code>. A linha usa <code>--ds-color-border</code> e só agrupa.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O uso no layout fica com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-divider</code></td><td>classe</td><td>Linha horizontal.</td></tr>
+          <tr><td><code>ds-divider--label</code></td><td>classe</td><td>Linha com texto no meio.</td></tr>
+          <tr><td><code>ds-divider__text</code></td><td>classe</td><td>Texto do meio.</td></tr>
+          <tr><td><code>ds-divider--vertical</code></td><td>classe</td><td>Linha vertical.</td></tr>
+          <tr><td><code>ds-divider--dashed</code></td><td>classe</td><td>Tracejado.</td></tr>
+          <tr><td><code>ds-divider--tight</code></td><td>classe</td><td>Espaço menor.</td></tr>
+          <tr><td><code>role="separator"</code></td><td>atributo</td><td>Separador com texto.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

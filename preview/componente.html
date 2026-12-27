@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-brand="itau">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentação — ds-components</title>
+    <link rel="stylesheet" href="../ds.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <script src="./preview.js"></script>
+  </head>
+  <body>
+    <a class="ds-sr-only ds-sr-only-focusable preview-skip preview-keep" href="#conteudo">Ir para o conteúdo</a>
+    <header class="ds-header ds-header--sticky preview-header">
+      <div class="ds-header__inner">
+        <a class="ds-header__brand preview-keep" href="index.html">
+          <span class="ds-header__brand-name">ds-components</span>
+        </a>
+        <nav class="ds-header__nav" aria-label="Seções do preview">
+          <a class="ds-header__link preview-keep" href="index.html" data-preview-header="inicio"><span class="ds-header__link-text">Início</span></a>
+          <a class="ds-header__link preview-keep" href="componente.html?c=instalacao" data-preview-header="documentacao" aria-current="page"><span class="ds-header__link-text">Documentação</span></a>
+          <a class="ds-header__link preview-keep" href="index.html#componentes" data-preview-header="componentes"><span class="ds-header__link-text">Componentes</span></a>
+        </nav>
+        <div class="ds-header__actions">
+          <button class="ds-header__toggle preview-docs-toggle" type="button" popovertarget="preview-docs-gaveta" aria-label="Documentação">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          
+          <div class="ds-menu ds-menu--align-end" id="preview-marca">
+            <button class="ds-menu__trigger" type="button" id="preview-marca-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="preview-marca-lista">
+              <span class="preview-brand-dot" data-preview-brand-dot="itau" aria-hidden="true"></span>
+              <span class="ds-menu__text" data-preview-brand-name>Itaú</span>
+            </button>
+            <div class="ds-menu__list" role="menu" id="preview-marca-lista" aria-labelledby="preview-marca-gatilho" hidden>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="itau" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="itau" aria-hidden="true"></span><span class="ds-menu__text">Itaú</span></button>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="nubank" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="nubank" aria-hidden="true"></span><span class="ds-menu__text">Nubank</span></button>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="b3" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="b3" aria-hidden="true"></span><span class="ds-menu__text">B3</span></button>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="mercadopago" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="mercadopago" aria-hidden="true"></span><span class="ds-menu__text">Mercado Pago</span></button>
+            </div>
+          </div>
+        </div>
+        <button class="ds-header__toggle" type="button" popovertarget="preview-header-gaveta" aria-label="Menu">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="ds-sidebar ds-sidebar--drawer" popover id="preview-header-gaveta" aria-label="Menu do preview">
+      <div class="ds-sidebar__body">
+        <ul class="ds-sidebar__list">
+          <li><a class="ds-sidebar__link preview-keep" href="index.html" data-preview-header="inicio"><span class="ds-sidebar__label">Início</span></a></li>
+          <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=instalacao" data-preview-header="documentacao" aria-current="page"><span class="ds-sidebar__label">Documentação</span></a></li>
+          <li><a class="ds-sidebar__link preview-keep" href="index.html#componentes" data-preview-header="componentes"><span class="ds-sidebar__label">Componentes</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="preview-docs">
+      <nav class="ds-sidebar preview-side" aria-label="Documentação">
+        <div class="ds-sidebar__body">
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="side-inicio">Primeiros passos</p>
+            <ul class="ds-sidebar__list" aria-labelledby="side-inicio">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=instalacao" data-preview-page="instalacao"><span class="ds-sidebar__label">Instalação</span></a></li>
+            </ul>
+          </div>
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="side-fundacoes">Fundações</p>
+            <ul class="ds-sidebar__list" aria-labelledby="side-fundacoes">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=contraste" data-preview-page="contraste"><span class="ds-sidebar__label">Contraste</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=cores" data-preview-page="cores"><span class="ds-sidebar__label">Cores</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=espaco" data-preview-page="espaco"><span class="ds-sidebar__label">Espaço e raio</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=foco" data-preview-page="foco"><span class="ds-sidebar__label">Foco</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=motion" data-preview-page="motion"><span class="ds-sidebar__label">Motion</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tipografia" data-preview-page="tipografia"><span class="ds-sidebar__label">Tipografia</span></a></li>
+            </ul>
+          </div>
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="side-componentes">Componentes</p>
+            <ul class="ds-sidebar__list" aria-labelledby="side-componentes">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=accordion" data-preview-page="accordion"><span class="ds-sidebar__label">Accordion</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=alerta" data-preview-page="alerta"><span class="ds-sidebar__label">Alerta</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=alternar" data-preview-page="alternar"><span class="ds-sidebar__label">Alternar</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=avatar" data-preview-page="avatar"><span class="ds-sidebar__label">Avatar</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=badge" data-preview-page="badge"><span class="ds-sidebar__label">Badge</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=botao" data-preview-page="botao"><span class="ds-sidebar__label">Botão</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=breadcrumb" data-preview-page="breadcrumb"><span class="ds-sidebar__label">Breadcrumb</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=busca" data-preview-page="busca"><span class="ds-sidebar__label">Busca</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=calendario" data-preview-page="calendario"><span class="ds-sidebar__label">Calendário</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=campos" data-preview-page="campos"><span class="ds-sidebar__label">Campos</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=card" data-preview-page="card"><span class="ds-sidebar__label">Card</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=carrossel" data-preview-page="carrossel"><span class="ds-sidebar__label">Carrossel</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=checkbox" data-preview-page="checkbox"><span class="ds-sidebar__label">Checkbox e radio</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=codigo-de-verificacao" data-preview-page="codigo-de-verificacao"><span class="ds-sidebar__label">Código de verificação</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=combobox" data-preview-page="combobox"><span class="ds-sidebar__label">Combobox</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=divisor" data-preview-page="divisor"><span class="ds-sidebar__label">Divisor</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=arquivo" data-preview-page="arquivo"><span class="ds-sidebar__label">Envio de arquivo</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=estado-vazio" data-preview-page="estado-vazio"><span class="ds-sidebar__label">Estado vazio</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=footer" data-preview-page="footer"><span class="ds-sidebar__label">Footer</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=gaveta" data-preview-page="gaveta"><span class="ds-sidebar__label">Gaveta</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grupo-de-botoes" data-preview-page="grupo-de-botoes"><span class="ds-sidebar__label">Grupo de botões</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grupo-de-campo" data-preview-page="grupo-de-campo"><span class="ds-sidebar__label">Grupo de campo</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=header" data-preview-page="header"><span class="ds-sidebar__label">Header</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=indicador" data-preview-page="indicador"><span class="ds-sidebar__label">Indicador</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=linha-do-tempo" data-preview-page="linha-do-tempo"><span class="ds-sidebar__label">Linha do tempo</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=link" data-preview-page="link"><span class="ds-sidebar__label">Link</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=lista" data-preview-page="lista"><span class="ds-sidebar__label">Lista</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=lista-de-descricao" data-preview-page="lista-de-descricao"><span class="ds-sidebar__label">Lista de descrição</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=menu" data-preview-page="menu"><span class="ds-sidebar__label">Menu</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=menu-lateral" data-preview-page="menu-lateral"><span class="ds-sidebar__label">Menu lateral</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=modal" data-preview-page="modal"><span class="ds-sidebar__label">Modal</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=navbar" data-preview-page="navbar"><span class="ds-sidebar__label">Navbar</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=pagination" data-preview-page="pagination"><span class="ds-sidebar__label">Pagination</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=placeholder" data-preview-page="placeholder"><span class="ds-sidebar__label">Placeholder</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=popover" data-preview-page="popover"><span class="ds-sidebar__label">Popover</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=progress" data-preview-page="progress"><span class="ds-sidebar__label">Progress</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=slider" data-preview-page="slider"><span class="ds-sidebar__label">Slider</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=spinner" data-preview-page="spinner"><span class="ds-sidebar__label">Spinner</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=stepper" data-preview-page="stepper"><span class="ds-sidebar__label">Stepper</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=switch" data-preview-page="switch"><span class="ds-sidebar__label">Switch</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tab" data-preview-page="tab"><span class="ds-sidebar__label">Tab</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tabela" data-preview-page="tabela"><span class="ds-sidebar__label">Tabela</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tag" data-preview-page="tag"><span class="ds-sidebar__label">Tag removível</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=toast" data-preview-page="toast"><span class="ds-sidebar__label">Toast</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tooltip" data-preview-page="tooltip"><span class="ds-sidebar__label">Tooltip</span></a></li>
+            </ul>
+          </div>
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="side-graficos">Gráficos</p>
+            <ul class="ds-sidebar__list" aria-labelledby="side-graficos">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-area" data-preview-page="grafico-de-area"><span class="ds-sidebar__label">Gráfico de área</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-barras" data-preview-page="grafico-de-barras"><span class="ds-sidebar__label">Gráfico de barras</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-linha" data-preview-page="grafico-de-linha"><span class="ds-sidebar__label">Gráfico de linha</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-pizza" data-preview-page="grafico-de-pizza"><span class="ds-sidebar__label">Gráfico de pizza</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=graficos" data-preview-page="graficos"><span class="ds-sidebar__label">Gráficos</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=medidor" data-preview-page="medidor"><span class="ds-sidebar__label">Medidor</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=minigrafico" data-preview-page="minigrafico"><span class="ds-sidebar__label">Minigráfico</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <nav class="ds-sidebar ds-sidebar--drawer preview-side-drawer" popover id="preview-docs-gaveta" aria-label="Documentação em gaveta">
+        <div class="ds-sidebar__body">
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="drawer-inicio">Primeiros passos</p>
+            <ul class="ds-sidebar__list" aria-labelledby="drawer-inicio">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=instalacao" data-preview-page="instalacao"><span class="ds-sidebar__label">Instalação</span></a></li>
+            </ul>
+          </div>
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="drawer-fundacoes">Fundações</p>
+            <ul class="ds-sidebar__list" aria-labelledby="drawer-fundacoes">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=contraste" data-preview-page="contraste"><span class="ds-sidebar__label">Contraste</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=cores" data-preview-page="cores"><span class="ds-sidebar__label">Cores</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=espaco" data-preview-page="espaco"><span class="ds-sidebar__label">Espaço e raio</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=foco" data-preview-page="foco"><span class="ds-sidebar__label">Foco</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=motion" data-preview-page="motion"><span class="ds-sidebar__label">Motion</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tipografia" data-preview-page="tipografia"><span class="ds-sidebar__label">Tipografia</span></a></li>
+            </ul>
+          </div>
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="drawer-componentes">Componentes</p>
+            <ul class="ds-sidebar__list" aria-labelledby="drawer-componentes">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=accordion" data-preview-page="accordion"><span class="ds-sidebar__label">Accordion</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=alerta" data-preview-page="alerta"><span class="ds-sidebar__label">Alerta</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=alternar" data-preview-page="alternar"><span class="ds-sidebar__label">Alternar</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=avatar" data-preview-page="avatar"><span class="ds-sidebar__label">Avatar</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=badge" data-preview-page="badge"><span class="ds-sidebar__label">Badge</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=botao" data-preview-page="botao"><span class="ds-sidebar__label">Botão</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=breadcrumb" data-preview-page="breadcrumb"><span class="ds-sidebar__label">Breadcrumb</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=busca" data-preview-page="busca"><span class="ds-sidebar__label">Busca</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=calendario" data-preview-page="calendario"><span class="ds-sidebar__label">Calendário</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=campos" data-preview-page="campos"><span class="ds-sidebar__label">Campos</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=card" data-preview-page="card"><span class="ds-sidebar__label">Card</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=carrossel" data-preview-page="carrossel"><span class="ds-sidebar__label">Carrossel</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=checkbox" data-preview-page="checkbox"><span class="ds-sidebar__label">Checkbox e radio</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=codigo-de-verificacao" data-preview-page="codigo-de-verificacao"><span class="ds-sidebar__label">Código de verificação</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=combobox" data-preview-page="combobox"><span class="ds-sidebar__label">Combobox</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=divisor" data-preview-page="divisor"><span class="ds-sidebar__label">Divisor</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=arquivo" data-preview-page="arquivo"><span class="ds-sidebar__label">Envio de arquivo</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=estado-vazio" data-preview-page="estado-vazio"><span class="ds-sidebar__label">Estado vazio</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=footer" data-preview-page="footer"><span class="ds-sidebar__label">Footer</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=gaveta" data-preview-page="gaveta"><span class="ds-sidebar__label">Gaveta</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grupo-de-botoes" data-preview-page="grupo-de-botoes"><span class="ds-sidebar__label">Grupo de botões</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grupo-de-campo" data-preview-page="grupo-de-campo"><span class="ds-sidebar__label">Grupo de campo</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=header" data-preview-page="header"><span class="ds-sidebar__label">Header</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=indicador" data-preview-page="indicador"><span class="ds-sidebar__label">Indicador</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=linha-do-tempo" data-preview-page="linha-do-tempo"><span class="ds-sidebar__label">Linha do tempo</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=link" data-preview-page="link"><span class="ds-sidebar__label">Link</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=lista" data-preview-page="lista"><span class="ds-sidebar__label">Lista</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=lista-de-descricao" data-preview-page="lista-de-descricao"><span class="ds-sidebar__label">Lista de descrição</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=menu" data-preview-page="menu"><span class="ds-sidebar__label">Menu</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=menu-lateral" data-preview-page="menu-lateral"><span class="ds-sidebar__label">Menu lateral</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=modal" data-preview-page="modal"><span class="ds-sidebar__label">Modal</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=navbar" data-preview-page="navbar"><span class="ds-sidebar__label">Navbar</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=pagination" data-preview-page="pagination"><span class="ds-sidebar__label">Pagination</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=placeholder" data-preview-page="placeholder"><span class="ds-sidebar__label">Placeholder</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=popover" data-preview-page="popover"><span class="ds-sidebar__label">Popover</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=progress" data-preview-page="progress"><span class="ds-sidebar__label">Progress</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=slider" data-preview-page="slider"><span class="ds-sidebar__label">Slider</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=spinner" data-preview-page="spinner"><span class="ds-sidebar__label">Spinner</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=stepper" data-preview-page="stepper"><span class="ds-sidebar__label">Stepper</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=switch" data-preview-page="switch"><span class="ds-sidebar__label">Switch</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tab" data-preview-page="tab"><span class="ds-sidebar__label">Tab</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tabela" data-preview-page="tabela"><span class="ds-sidebar__label">Tabela</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tag" data-preview-page="tag"><span class="ds-sidebar__label">Tag removível</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=toast" data-preview-page="toast"><span class="ds-sidebar__label">Toast</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=tooltip" data-preview-page="tooltip"><span class="ds-sidebar__label">Tooltip</span></a></li>
+            </ul>
+          </div>
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="drawer-graficos">Gráficos</p>
+            <ul class="ds-sidebar__list" aria-labelledby="drawer-graficos">
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-area" data-preview-page="grafico-de-area"><span class="ds-sidebar__label">Gráfico de área</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-barras" data-preview-page="grafico-de-barras"><span class="ds-sidebar__label">Gráfico de barras</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-linha" data-preview-page="grafico-de-linha"><span class="ds-sidebar__label">Gráfico de linha</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=grafico-de-pizza" data-preview-page="grafico-de-pizza"><span class="ds-sidebar__label">Gráfico de pizza</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=graficos" data-preview-page="graficos"><span class="ds-sidebar__label">Gráficos</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=medidor" data-preview-page="medidor"><span class="ds-sidebar__label">Medidor</span></a></li>
+            <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=minigrafico" data-preview-page="minigrafico"><span class="ds-sidebar__label">Minigráfico</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <main id="conteudo" class="preview-doc-main" data-preview-doc="true" tabindex="-1">
+        <p class="preview__note">Carregando a documentação…</p>
+        <noscript>
+          <p>Ative o JavaScript para ler a documentação, ou abra <a class="ds-link" href="docs/instalacao.html">o fragmento de instalação</a>.</p>
+        </noscript>
+      </main>
+      <nav class="ds-sidebar preview-toc" id="preview-toc" aria-label="Nesta página">
+        <div class="ds-sidebar__body">
+          <div class="ds-sidebar__group">
+            <p class="ds-sidebar__title" id="preview-toc-titulo">Nesta página</p>
+            <ul class="ds-sidebar__list" aria-labelledby="preview-toc-titulo"></ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <footer class="ds-footer">
+      <div class="ds-footer__inner">
+        <div class="ds-footer__brand">
+          <p class="ds-footer__name">ds-components</p>
+          <p class="ds-footer__text">Biblioteca CSS pura, sem JavaScript, para qualquer framework.</p>
+        </div>
+        <div class="ds-footer__columns">
+          <div class="ds-footer__group">
+            <p class="ds-footer__title">Começar</p>
+            <ul class="ds-footer__list">
+              <li><a class="ds-footer__link preview-keep" href="index.html">Início</a></li>
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=instalacao">Instalação</a></li>
+            </ul>
+          </div>
+          <div class="ds-footer__group">
+            <p class="ds-footer__title">Fundações</p>
+            <ul class="ds-footer__list">
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=cores">Cores</a></li>
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=tipografia">Tipografia</a></li>
+            </ul>
+          </div>
+          <div class="ds-footer__group">
+            <p class="ds-footer__title">Componentes</p>
+            <ul class="ds-footer__list">
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=botao">Botão</a></li>
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=alerta">Alerta</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-footer__bottom">
+          <p class="ds-footer__copy">© 2026 ds-components</p>
+          <p class="ds-footer__text">Projeto de estudo, sem vínculo com Itaú, Nubank, B3 e Mercado Pago; os temas usam cores próximas às dessas marcas.</p>
+        </div>
+      </div>
+    </footer>
+    <button class="ds-button ds-button--icon preview-topo" type="button" id="preview-topo" hidden aria-label="Voltar ao topo">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V3.5M4 7.2 8 3.5l4 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="ds-sr-only" id="preview-status" role="status"></p>
+    <div class="ds-popover preview-link-pop" id="preview-link-pop" hidden aria-hidden="true">
+      <div class="ds-popover__panel" id="preview-link-pop-painel">
+        <div class="ds-popover__body">
+          <p id="preview-link-pop-texto"></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+/* Badge. Consome tokens da fundação; medidas fixas: fonte de 0.75rem, espaço interno, borda transparente, ponto, contagem, anel de 2px e o vão do botão. Sem hover, foco, desabilitado nem inválido. */
+
+.ds-badge {
+  --ds-badge-bg: var(--ds-status-neutral-bg);
+  --ds-badge-fg: var(--ds-status-neutral-text);
+  --ds-badge-dot: var(--ds-color-text-muted);
+  --ds-badge-solid: var(--ds-color-text);
+  --ds-badge-on-solid: var(--ds-color-bg);
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-badge-bg);
+  color: var(--ds-badge-fg);
+  font-family: var(--ds-font-family);
+  font-size: 0.75rem;
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  vertical-align: middle;
+}
+
+.ds-badge--primary {
+  --ds-badge-bg: var(--ds-status-primary-bg);
+  --ds-badge-fg: var(--ds-status-primary-text);
+  --ds-badge-dot: var(--ds-status-primary-solid);
+  --ds-badge-solid: var(--ds-status-primary-solid);
+  --ds-badge-on-solid: var(--ds-button-primary-fg);
+}
+
+.ds-badge--info {
+  --ds-badge-bg: var(--ds-status-info-bg);
+  --ds-badge-fg: var(--ds-status-info-text);
+  --ds-badge-dot: var(--ds-status-info-solid);
+  --ds-badge-solid: var(--ds-status-info-solid);
+  --ds-badge-on-solid: #ffffff;
+}
+
+.ds-badge--success {
+  --ds-badge-bg: var(--ds-status-success-bg);
+  --ds-badge-fg: var(--ds-status-success-text);
+  --ds-badge-dot: var(--ds-status-success-solid);
+  --ds-badge-solid: var(--ds-status-success-solid);
+  --ds-badge-on-solid: #ffffff;
+}
+
+.ds-badge--warning {
+  --ds-badge-bg: var(--ds-status-warning-bg);
+  --ds-badge-fg: var(--ds-status-warning-text);
+  --ds-badge-dot: var(--ds-status-warning-solid);
+  --ds-badge-solid: var(--ds-status-warning-solid);
+  --ds-badge-on-solid: #ffffff;
+}
+
+.ds-badge--error {
+  --ds-badge-bg: var(--ds-status-error-bg);
+  --ds-badge-fg: var(--ds-status-error-text);
+  --ds-badge-dot: var(--ds-status-error-solid);
+  --ds-badge-solid: var(--ds-status-error-solid);
+  --ds-badge-on-solid: #ffffff;
+}
+
+.ds-badge--solid {
+  background-color: var(--ds-badge-solid);
+  color: var(--ds-badge-on-solid);
+}
+
+.ds-badge--outline {
+  background-color: transparent;
+  border-color: var(--ds-color-border);
+  color: var(--ds-color-text);
+}
+
+.ds-badge__dot {
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-inline-end: var(--ds-space-1);
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-badge-dot);
+  vertical-align: 0.05em;
+}
+
+.ds-badge--solid .ds-badge__dot,
+.ds-badge--outline .ds-badge__dot {
+  background-color: currentColor;
+}
+
+.ds-badge__icon {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-inline-end: var(--ds-space-1);
+  color: inherit;
+  vertical-align: -0.1em;
+}
+
+.ds-badge__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-badge--count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  padding: 0 0.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ponto de presença no canto do botão só com ícone. Menor que a contagem, para não parecer um número vazio. */
+.ds-badge--pip {
+  width: 0.625rem;
+  height: 0.625rem;
+  min-width: 0.625rem;
+  min-height: 0.625rem;
+  padding: 0;
+}
+
+@supports selector(:has(*)) {
+  .ds-badge:has(> .ds-badge__dot),
+  .ds-badge:has(> .ds-badge__icon) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+  }
+
+  .ds-badge:has(> .ds-badge__dot) .ds-badge__dot,
+  .ds-badge:has(> .ds-badge__icon) .ds-badge__icon {
+    margin-inline-end: 0;
+  }
+}
+
+/* No botão, a contagem inverte as cores do próprio botão. O botão já tem o vão de 0.5rem e continua com 40px. */
+.ds-button .ds-badge--count {
+  background-color: var(--ds-button-primary-fg);
+  color: var(--ds-button-primary-bg);
+  border-color: transparent;
+}
+
+.ds-button--secondary .ds-badge--count {
+  background-color: var(--ds-button-secondary-fg);
+  color: var(--ds-button-secondary-bg);
+}
+
+.ds-button--outline .ds-badge--count {
+  background-color: var(--ds-button-primary-bg);
+  color: var(--ds-button-primary-fg);
+}
+
+.ds-badge-anchor {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+.ds-badge-anchor > .ds-badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  translate: 35% -35%;
+  /* Anel na cor do fundo. O app pode trocar --ds-badge-ring no ancestral; a classe não declara a propriedade. */
+  box-shadow: 0 0 0 2px var(--ds-badge-ring, var(--ds-color-bg));
+}
+
+@media (forced-colors: active) {
+  .ds-badge {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-badge--solid {
+    background-color: CanvasText;
+    color: Canvas;
+  }
+
+  .ds-badge__dot {
+    background-color: CanvasText;
+  }
+
+  .ds-badge--solid .ds-badge__dot {
+    background-color: Canvas;
+  }
+
+  .ds-button .ds-badge--count,
+  .ds-button--secondary .ds-badge--count,
+  .ds-button--outline .ds-badge--count {
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .ds-badge-anchor > .ds-badge {
+    box-shadow: 0 0 0 2px Canvas;
+  }
+}

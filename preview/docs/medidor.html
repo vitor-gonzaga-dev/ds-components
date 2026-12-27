@@ -1,0 +1,132 @@
+<article class="preview-doc" data-doc="medidor">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Medidor</h1>
+    <p class="preview-doc__lead">Arco radial com o valor no meio. O percentual vai em <code>--ds-chart-value</code>.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=graficos">Anterior: Gráficos</a>
+  <a class="ds-link preview-keep" href="componente.html?c=minigrafico">Próximo: Minigráfico</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Meta atingida: 72%" style="--ds-chart-value: 72">
+              <span class="ds-gauge__value">72%</span>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Meta atingida: 72%" style="--ds-chart-value: 72"&gt;
+  &lt;span class="ds-gauge__value"&gt;72%&lt;/span&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O medidor é <code>ds-gauge</code>, com <code>role="meter"</code>. O trilho é o tom claro da mesma cor. O valor no meio usa a cor de texto.</p>
+    <p><code>ds-gauge--success</code>, <code>--warning</code> e <code>--error</code> mudam a cor. Sem classe de estado, usa <code>--ds-chart-1</code>. Em alto contraste, o anel usa <code>CanvasText</code> no arco e <code>GrayText</code> no trilho; o número distingue as variantes.</p>
+    <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-gauge</code>: o arco.</li>
+      <li><code>ds-gauge__value</code>: o valor no meio.</li>
+      <li><code>--ds-chart-value</code>: o percentual.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sucesso</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-gauge ds-gauge--success" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Meta concluída: 100%" style="--ds-chart-value: 100">
+              <span class="ds-gauge__value">100%</span>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Aviso</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-gauge ds-gauge--warning" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-label="Atenção: 45%" style="--ds-chart-value: 45">
+              <span class="ds-gauge__value">45%</span>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Erro</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-gauge ds-gauge--error" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="Abaixo da meta: 18%" style="--ds-chart-value: 18">
+              <span class="ds-gauge__value">18%</span>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Zero</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Ainda sem avanço: 0%" style="--ds-chart-value: 0">
+              <span class="ds-gauge__value">0%</span>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack chart-stack--surface">
+            <div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Meta atingida: 72%" style="--ds-chart-value: 72">
+              <span class="ds-gauge__value">72%</span>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. O medidor não tem hover, desabilitado nem inválido próprios. Zero aparece na variante Zero.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p><code>role="meter"</code> com <code>aria-valuemin</code>, <code>aria-valuemax</code>, <code>aria-valuenow</code> e um nome. O valor visível no meio não depende só da cor.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O percentual, o texto do meio e o estado (sucesso, aviso, erro) ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-gauge</code></td><td>classe</td><td>Medidor radial.</td></tr>
+          <tr><td><code>ds-gauge--success</code></td><td>classe</td><td>Estado de sucesso.</td></tr>
+          <tr><td><code>ds-gauge--warning</code></td><td>classe</td><td>Estado de aviso.</td></tr>
+          <tr><td><code>ds-gauge--error</code></td><td>classe</td><td>Estado de erro.</td></tr>
+          <tr><td><code>ds-gauge__value</code></td><td>classe</td><td>Valor no meio.</td></tr>
+          <tr><td><code>role="meter"</code></td><td>atributo</td><td>O papel acessível.</td></tr>
+          <tr><td><code>--ds-chart-value</code></td><td>propriedade</td><td>Percentual de 0 a 100.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

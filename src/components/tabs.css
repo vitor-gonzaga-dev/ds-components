@@ -1,0 +1,145 @@
+/* Tab. Consome tokens da fundação; medidas fixas: área de clique de 40px, espessura do indicador, linha de baixo e o afastamento negativo do foco. Sem inválido. Troca de aba, setas, Home, End, tabindex, aria-selected e hidden ficam com o app. */
+
+.ds-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-tabs__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* A barra some; a lista continua rolando por toque, trackpad e teclado. */
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--ds-color-border-strong);
+}
+
+.ds-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-tabs__list > li {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.ds-tabs__tab {
+  --ds-tabs-fg: var(--ds-color-text);
+  --ds-tabs-bg: transparent;
+  --ds-tabs-indicator: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 0;
+  border-bottom: 3px solid var(--ds-tabs-indicator);
+  border-radius: var(--ds-radius-sm) var(--ds-radius-sm) 0 0;
+  background-color: var(--ds-tabs-bg);
+  color: var(--ds-tabs-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-tabs__list > li > .ds-tabs__tab {
+  width: 100%;
+}
+
+/* Foco para dentro da aba: a rolagem da lista recortaria o anel externo. */
+.ds-tabs__tab:focus-visible {
+  outline-offset: calc(-1 * var(--ds-focus-offset));
+}
+
+.ds-tabs__tab:hover:not(:disabled):not([aria-disabled="true"]):not([aria-selected="true"]):not([aria-current="page"]) {
+  --ds-tabs-fg: var(--ds-color-link-hover);
+  --ds-tabs-bg: var(--ds-color-surface);
+}
+
+/* Selecionada: indicador de 3px. A cor do texto não é a única informação. O peso não muda, para a aba não alargar. */
+.ds-tabs__tab[aria-selected="true"],
+.ds-tabs__tab[aria-current="page"] {
+  --ds-tabs-fg: var(--ds-color-text);
+  --ds-tabs-bg: transparent;
+  --ds-tabs-indicator: var(--ds-button-primary-bg);
+}
+
+.ds-tabs__tab:disabled,
+.ds-tabs__tab[aria-disabled="true"] {
+  --ds-tabs-fg: var(--ds-color-text-muted);
+  --ds-tabs-bg: transparent;
+  --ds-tabs-indicator: transparent;
+  cursor: not-allowed;
+}
+
+.ds-tabs__panel {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+@media (forced-colors: active) {
+  .ds-tabs__list {
+    border-bottom-color: CanvasText;
+  }
+
+  .ds-tabs__tab {
+    --ds-tabs-fg: CanvasText;
+    --ds-tabs-bg: Canvas;
+    --ds-tabs-indicator: transparent;
+    forced-color-adjust: none;
+  }
+
+  .ds-tabs__tab:hover:not(:disabled):not([aria-disabled="true"]):not([aria-selected="true"]):not([aria-current="page"]) {
+    --ds-tabs-fg: CanvasText;
+    --ds-tabs-bg: Canvas;
+  }
+
+  .ds-tabs__tab[aria-selected="true"],
+  .ds-tabs__tab[aria-current="page"] {
+    --ds-tabs-fg: CanvasText;
+    --ds-tabs-bg: Canvas;
+    --ds-tabs-indicator: Highlight;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-tabs__tab:disabled,
+  .ds-tabs__tab[aria-disabled="true"] {
+    --ds-tabs-fg: GrayText;
+    --ds-tabs-bg: Canvas;
+    --ds-tabs-indicator: transparent;
+  }
+
+  .ds-tabs__panel {
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,344 @@
+<article class="preview-doc" data-doc="navbar">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Navbar</h1>
+    <p class="preview-doc__lead">Barra de navegação com marca, links e ações.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=modal">Anterior: Modal</a>
+  <a class="ds-link preview-keep" href="componente.html?c=pagination">Próximo: Pagination</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Larga</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack">
+            <div class="navbar-frame">
+                            <header class="ds-navbar" id="navbar-largo">
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-largo-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar" aria-label="Itaú" data-preview-brand-attr="aria-label"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor"/></svg></a>
+                              <nav class="ds-navbar__nav" id="navbar-largo-nav" aria-label="Navegação larga">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                </ul>
+                              </nav>
+                              <div class="ds-navbar__actions">
+                                <button class="ds-button" type="button">Entrar</button>
+                                <div class="ds-menu" id="navbar-largo-menu">
+                                <button class="ds-button ds-button--outline" type="button" id="navbar-largo-menu-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="navbar-largo-menu-lista">Conta</button>
+                                <div class="ds-menu__list" role="menu" id="navbar-largo-menu-lista" aria-labelledby="navbar-largo-menu-gatilho" hidden>
+                                  <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Perfil</span></button>
+                                  <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Sair</span></button>
+                                </div>
+                              </div>
+                              </div>
+                            </header>
+                          </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;header class=&quot;ds-navbar&quot;&gt;
+  &lt;button class=&quot;ds-navbar__toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nav-principal&quot; aria-label=&quot;Menu&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M2.5 4h11M2.5 8h11M2.5 12h11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;a class=&quot;ds-navbar__brand&quot; href=&quot;/&quot;&gt;Marca&lt;/a&gt;
+  &lt;nav class=&quot;ds-navbar__nav&quot; id=&quot;nav-principal&quot; aria-label=&quot;Principal&quot;&gt;
+    &lt;ul class=&quot;ds-navbar__list&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;ds-navbar__link&quot; href=&quot;/&quot; aria-current=&quot;page&quot;&gt;Início&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;ds-navbar__link&quot; href=&quot;/conta&quot;&gt;Conta&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;ds-navbar__link&quot; role=&quot;link&quot; aria-disabled=&quot;true&quot;&gt;Ajuda&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  &lt;div class=&quot;ds-navbar__actions&quot;&gt;
+    &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Entrar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;header class=&quot;ds-navbar ds-navbar--sticky ds-navbar--overlay&quot;&gt;
+  &lt;button class=&quot;ds-navbar__toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nav-fixa&quot; aria-label=&quot;Menu&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M2.5 4h11M2.5 8h11M2.5 12h11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;a class=&quot;ds-navbar__brand&quot; href=&quot;/&quot; aria-label=&quot;Marca&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;rect width=&quot;32&quot; height=&quot;32&quot; rx=&quot;6&quot; fill=&quot;currentColor&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/a&gt;
+  &lt;nav class=&quot;ds-navbar__nav&quot; id=&quot;nav-fixa&quot; aria-label=&quot;Principal fixa&quot;&gt;
+    &lt;ul class=&quot;ds-navbar__list&quot;&gt;
+      &lt;li&gt;&lt;a class=&quot;ds-navbar__link&quot; href=&quot;/&quot; aria-current=&quot;page&quot;&gt;Início&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class=&quot;ds-navbar__link&quot; href=&quot;/conta&quot;&gt;Conta&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre></div>
+    <p>A barra é <code>header.ds-navbar</code>. O botão de menu vem primeiro, depois a marca, a navegação e as ações.</p>
+    <p>A marca é <code>a.ds-navbar__brand</code>. Os links são <code>a.ds-navbar__link</code>. A página atual leva <code>aria-current="page"</code>.</p>
+    <p><code>ds-navbar--surface</code> usa o fundo surface. <code>ds-navbar--sticky</code> gruda no topo. <code>ds-navbar--overlay</code> faz o menu estreito flutuar.</p>
+    <p>No estreito, sem <code>data-collapse</code>, os links continuam visíveis. Com <code>data-collapse</code>, eles fecham até o app colocar <code>data-open</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-navbar__toggle</code>: botão de menu, visível no estreito.</li>
+      <li><code>ds-navbar__brand</code>: marca.</li>
+      <li><code>ds-navbar__nav</code> e <code>ds-navbar__list</code>: navegação.</li>
+      <li><code>ds-navbar__link</code>: link.</li>
+      <li><code>ds-navbar__actions</code>: ações da direita.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estreita fechada</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack">
+            <div class="navbar-frame navbar-frame--narrow">
+                            <header class="ds-navbar" id="navbar-estreito-fechado" data-collapse>
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-estreito-fechado-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar"><span data-preview-brand>Itaú</span></a>
+                              <nav class="ds-navbar__nav" id="navbar-estreito-fechado-nav" aria-label="Navegação estreita fechada">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                <li><a class="ds-navbar__link" role="link" aria-disabled="true">Indisponível</a></li>
+                                </ul>
+                              </nav>
+                              <div class="ds-navbar__actions">
+                                <button class="ds-button ds-button--outline" type="button">Entrar</button>
+                              </div>
+                            </header>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estreita aberta, empurra</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack">
+            <div class="navbar-frame navbar-frame--narrow">
+                            <header class="ds-navbar" id="navbar-estreito-aberto" data-collapse data-open>
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="true" aria-controls="navbar-estreito-aberto-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar"><span data-preview-brand>Itaú</span></a>
+                              <nav class="ds-navbar__nav" id="navbar-estreito-aberto-nav" aria-label="Navegação estreita aberta">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                <li><a class="ds-navbar__link" role="link" aria-disabled="true">Indisponível</a></li>
+                                </ul>
+                              </nav>
+                              <div class="ds-navbar__actions">
+                                <button class="ds-button ds-button--outline" type="button">Entrar</button>
+                                <div class="ds-menu" id="navbar-aberto-menu">
+                                <button class="ds-button ds-button--outline" type="button" id="navbar-aberto-menu-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="navbar-aberto-menu-lista">Conta</button>
+                                <div class="ds-menu__list" role="menu" id="navbar-aberto-menu-lista" aria-labelledby="navbar-aberto-menu-gatilho" hidden>
+                                  <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Perfil</span></button>
+                                  <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Sair</span></button>
+                                </div>
+                              </div>
+                              </div>
+                            </header>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estreita aberta, flutua</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack">
+            <div class="navbar-overlay-demo">
+                            <div class="navbar-frame navbar-frame--narrow">
+                            <header class="ds-navbar ds-navbar--overlay" id="navbar-estreito-flutua" data-collapse data-open>
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="true" aria-controls="navbar-estreito-flutua-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar"><span data-preview-brand>Itaú</span></a>
+                              <nav class="ds-navbar__nav" id="navbar-estreito-flutua-nav" aria-label="Navegação estreita flutuante">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                <li><a class="ds-navbar__link" role="link" aria-disabled="true">Indisponível</a></li>
+                                </ul>
+                              </nav>
+                              <div class="ds-navbar__actions">
+                                <button class="ds-button ds-button--outline" type="button">Entrar</button>
+                              </div>
+                            </header>
+                            </div>
+                            <p>Este texto é mais largo que o menu e continua abaixo dele. Uma parte fica visível ao lado e embaixo do painel aberto, para o menu flutuante não parecer um espaço vazio. A barra continua no lugar e o conteúdo de baixo não desce.</p>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sem ações</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack">
+            <div class="navbar-frame">
+                            <header class="ds-navbar" id="navbar-sem-acoes">
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-sem-acoes-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar"><span data-preview-brand>Itaú</span></a>
+                              <nav class="ds-navbar__nav" id="navbar-sem-acoes-nav" aria-label="Navegação sem ações">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                <li><a class="ds-navbar__link" role="link" aria-disabled="true">Indisponível</a></li>
+                                </ul>
+                              </nav>
+                            </header>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Nomes longos</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack">
+            <div class="navbar-frame">
+                            <header class="ds-navbar" id="navbar-longo">
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-longo-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar"><span data-preview-brand>Itaú</span> atendimento digital</a>
+                              <nav class="ds-navbar__nav" id="navbar-longo-nav" aria-label="Navegação com muitos links e nomes longos">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Investimentos</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Seguros</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Atendimento</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Documentação complementar do atendimento</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">SupercalifragilisticexpialidociousNaoPodeVazarDaNavbar</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Ajuda</a></li>
+                                <li><a class="ds-navbar__link" role="link" aria-disabled="true">Indisponível</a></li>
+                                </ul>
+                              </nav>
+                              <div class="ds-navbar__actions">
+                                <a class="ds-button" href="#navbar">Falar com a gente</a>
+                              </div>
+                            </header>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Fixa no topo</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack">
+            <div class="navbar-sticky-demo" id="navbar-fixa-caixa">
+                            <header class="ds-navbar ds-navbar--sticky" id="navbar-fixa">
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-fixa-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar"><span data-preview-brand>Itaú</span></a>
+                              <nav class="ds-navbar__nav" id="navbar-fixa-nav" aria-label="Navegação fixa">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                <li><a class="ds-navbar__link" role="link" aria-disabled="true">Indisponível</a></li>
+                                </ul>
+                              </nav>
+                              <div class="ds-navbar__actions">
+                                <button class="ds-button" type="button">Entrar</button>
+                              </div>
+                            </header>
+                            <div class="navbar-sticky-demo__body">
+                              <p>A barra fixa gruda no topo desta caixa, sem cobrir as outras seções da vitrine.</p>
+                              <p>Role este trecho para ver o conteúdo passar por baixo da barra.</p>
+                              <p>O exemplo seguinte continua visível fora da caixa.</p>
+                              <p>Fim do trecho de rolagem da navbar fixa.</p>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="navbar-stack navbar-stack--surface">
+            <div class="navbar-frame">
+                            <header class="ds-navbar ds-navbar--surface" id="navbar-surface">
+                              <button class="ds-navbar__toggle" type="button" aria-expanded="false" aria-controls="navbar-surface-nav" aria-label="Menu"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                              <a class="ds-navbar__brand" href="#navbar"><span data-preview-brand>Itaú</span></a>
+                              <nav class="ds-navbar__nav" id="navbar-surface-nav" aria-label="Navegação sobre surface">
+                                <ul class="ds-navbar__list">
+                                <li><a class="ds-navbar__link" href="#navbar" aria-current="page">Início</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Conta</a></li>
+                                <li><a class="ds-navbar__link" href="#navbar">Cartões</a></li>
+                                <li><a class="ds-navbar__link" role="link" aria-disabled="true">Indisponível</a></li>
+                                </ul>
+                              </nav>
+                              <div class="ds-navbar__actions">
+                                <button class="ds-button ds-button--outline" type="button">Entrar</button>
+                                <div class="ds-menu" id="navbar-surface-menu">
+                                <button class="ds-button ds-button--outline" type="button" id="navbar-surface-menu-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="navbar-surface-menu-lista">Conta</button>
+                                <div class="ds-menu__list" role="menu" id="navbar-surface-menu-lista" aria-labelledby="navbar-surface-menu-gatilho" hidden>
+                                  <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Perfil</span></button>
+                                  <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Sair</span></button>
+                                </div>
+                              </div>
+                              </div>
+                            </header>
+                          </div>
+            <p class="preview__note">A mesma barra sobre o fundo surface. O botão de menu continua com contorno identificável.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O atual, o hover, o foco e o desabilitado aparecem nos exemplos.</p>
+    <p>Navbar não tem inválido. O ponto de corte é 32rem na largura da própria barra.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>Cada <code>nav</code> precisa de um <code>aria-label</code> diferente. O botão de menu tem nome fixo em <code>aria-label</code> e o estado em <code>aria-expanded</code>.</p>
+    <p>O atual não depende só da cor: há um indicador de 3px.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Abrir e fechar, Esc, clique fora, <code>aria-expanded</code>, <code>data-collapse</code>, <code>data-open</code> e o link atual ficam com o app.</p>
+    <p>Sem JavaScript, não coloque <code>data-collapse</code>: os links permanecem na página.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-navbar</code></td><td>classe</td><td>Barra.</td></tr>
+          <tr><td><code>ds-navbar--surface</code></td><td>classe</td><td>Fundo surface.</td></tr>
+          <tr><td><code>ds-navbar--sticky</code></td><td>classe</td><td>Fixa no topo.</td></tr>
+          <tr><td><code>ds-navbar--overlay</code></td><td>classe</td><td>Menu estreito flutuante.</td></tr>
+          <tr><td><code>ds-navbar__toggle</code></td><td>classe</td><td>Botão de menu.</td></tr>
+          <tr><td><code>ds-navbar__brand</code></td><td>classe</td><td>Marca.</td></tr>
+          <tr><td><code>ds-navbar__nav</code></td><td>classe</td><td>Área da navegação.</td></tr>
+          <tr><td><code>ds-navbar__list</code></td><td>classe</td><td>Lista de links.</td></tr>
+          <tr><td><code>ds-navbar__link</code></td><td>classe</td><td>Link.</td></tr>
+          <tr><td><code>ds-navbar__actions</code></td><td>classe</td><td>Ações.</td></tr>
+          <tr><td><code>data-collapse</code></td><td>atributo</td><td>Permite fechar a navegação no estreito.</td></tr>
+          <tr><td><code>data-open</code></td><td>atributo</td><td>Navegação estreita aberta.</td></tr>
+          <tr><td><code>aria-current="page"</code></td><td>atributo</td><td>Link atual.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

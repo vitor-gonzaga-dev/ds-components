@@ -1,0 +1,606 @@
+/* Gráfico. Consome tokens da fundação; medidas fixas: barra de 1.5rem, raio de 4px na ponta, vão de 2px, linha de 2px, ponto de 8px, anel de 2px e o lado do medidor. Os dados, o SVG e o balão ficam com o app. Sem hover, desabilitado nem inválido no bloco. Texto sempre nas cores de texto. Nunca dois eixos y. --ds-chart-value vai de 0 a 100 e fica com o app; a classe não o declara. --ds-chart-gap é o vão e o anel; o app pode trocar no ancestral, por exemplo sobre surface. */
+
+.ds-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+}
+
+.ds-chart__header,
+.ds-chart__title,
+.ds-chart__subtitle,
+.ds-chart__label,
+.ds-chart__bar-value {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-chart__title {
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-chart__subtitle {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-chart__plot {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-chart__plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* viewBox 460: o desenho não cresce além disso, e o texto fica perto de 12px. */
+.ds-chart__plot svg[viewBox="0 0 460 200"],
+.ds-chart__plot svg[viewBox="0 0 460 120"] {
+  max-width: 28.75rem;
+}
+
+.ds-chart__plot svg[viewBox="-24 -24 248 248"] {
+  max-width: 15.5rem;
+}
+
+.ds-chart__series--1 { --ds-chart-color: var(--ds-chart-1); }
+.ds-chart__series--2 { --ds-chart-color: var(--ds-chart-2); }
+.ds-chart__series--3 { --ds-chart-color: var(--ds-chart-3); }
+.ds-chart__series--4 { --ds-chart-color: var(--ds-chart-4); }
+.ds-chart__series--5 { --ds-chart-color: var(--ds-chart-5); }
+.ds-chart__series--6 { --ds-chart-color: var(--ds-chart-6); }
+
+.ds-chart__grid {
+  fill: none;
+  stroke: var(--ds-chart-grid);
+  stroke-width: 1;
+}
+
+.ds-chart__axis {
+  fill: none;
+  stroke: var(--ds-chart-axis);
+  stroke-width: 1;
+}
+
+.ds-chart__label,
+.ds-chart svg text {
+  fill: var(--ds-color-text);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: 0.75rem;
+}
+
+.ds-chart svg .ds-chart__total {
+  fill: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: 1rem;
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.ds-chart svg .ds-chart__total-label {
+  fill: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: 0.625rem;
+}
+
+.ds-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-space-3);
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-chart__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-chart__swatch {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--ds-radius-sm);
+  background-color: var(--ds-chart-color, var(--ds-chart-1));
+}
+
+.ds-chart__swatch--goal {
+  height: 0;
+  border-radius: 0;
+  background-color: transparent;
+  border-block-start: 2px dashed var(--ds-chart-axis);
+}
+
+.ds-chart__legend-text {
+  display: block;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-chart__tooltip {
+  position: absolute;
+  z-index: var(--ds-z-dropdown);
+  inset-block-start: var(--ds-space-2);
+  inset-inline-end: var(--ds-space-2);
+  box-sizing: border-box;
+  max-width: min(12rem, 100%);
+  min-width: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  box-shadow: var(--ds-shadow-md);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-tight);
+  overflow-wrap: break-word;
+}
+
+.ds-chart__table {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-chart__table > summary {
+  display: block;
+  min-height: 2.5rem;
+  padding: var(--ds-space-2) 0;
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+
+.ds-chart__table .ds-table-wrap {
+  margin-block-start: var(--ds-space-2);
+}
+
+/* Barras só com CSS. A coluna reserva a faixa do desenho; o percentual vale nessa faixa. */
+.ds-chart__bars {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 12rem;
+}
+
+.ds-chart__bar-col {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  flex: 1 1 0;
+  justify-items: center;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  height: 100%;
+}
+
+.ds-chart__bar-col > .ds-chart__bar-value {
+  grid-row: 1;
+}
+
+.ds-chart__bar-col > .ds-chart__bar-css,
+.ds-chart__bar-col > .ds-chart__group,
+.ds-chart__bar-col > .ds-chart__stack {
+  grid-row: 2;
+}
+
+.ds-chart__bar-col > .ds-chart__label {
+  grid-row: 3;
+}
+
+.ds-chart__bar-col > .ds-chart__label,
+.ds-chart__bar-col > .ds-chart__bar-value {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.ds-chart__bar-css {
+  display: block;
+  box-sizing: border-box;
+  align-self: end;
+  width: min(1.5rem, 100%);
+  max-width: 1.5rem;
+  height: calc(var(--ds-chart-value, 0) * 1%);
+  max-height: 100%;
+  border-radius: 4px 4px 0 0;
+  background-color: var(--ds-chart-color, var(--ds-chart-1));
+  transform-origin: bottom;
+  animation: ds-chart-grow var(--ds-duration-slow) var(--ds-ease-standard);
+}
+
+.ds-chart__bar-value {
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-chart__bars--horizontal {
+  flex-direction: column;
+  height: auto;
+}
+
+.ds-chart__bars--horizontal .ds-chart__bar-col {
+  display: grid;
+  grid-template-columns: minmax(0, 5rem) minmax(0, 1fr) auto;
+  grid-template-rows: none;
+  align-items: center;
+  justify-items: stretch;
+  height: auto;
+  gap: var(--ds-space-2);
+}
+
+.ds-chart__bars--horizontal .ds-chart__bar-col > .ds-chart__label,
+.ds-chart__bars--horizontal .ds-chart__bar-col > .ds-chart__bar-css,
+.ds-chart__bars--horizontal .ds-chart__bar-col > .ds-chart__bar-value {
+  grid-row: auto;
+}
+
+.ds-chart__bars--horizontal .ds-chart__bar-col > .ds-chart__label,
+.ds-chart__bars--horizontal .ds-chart__bar-col > .ds-chart__bar-value {
+  text-align: start;
+  width: auto;
+}
+
+.ds-chart__bars--horizontal .ds-chart__bar-css {
+  align-self: center;
+  width: calc(var(--ds-chart-value, 0) * 1%);
+  max-width: 100%;
+  height: 1.5rem;
+  border-radius: 0 4px 4px 0;
+  transform-origin: left;
+  animation-name: ds-chart-grow-x;
+}
+
+.ds-chart__group {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.ds-chart__stack {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 2px;
+  width: min(1.5rem, 100%);
+  height: 100%;
+}
+
+.ds-chart__stack .ds-chart__bar-css {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+
+.ds-chart__stack .ds-chart__bar-css:last-child {
+  border-radius: 4px 4px 0 0;
+}
+
+.ds-chart__line {
+  fill: none;
+  stroke: var(--ds-chart-color, var(--ds-chart-1));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-chart__area {
+  fill: color-mix(in srgb, var(--ds-chart-color, var(--ds-chart-1)) 10%, transparent);
+  stroke: none;
+}
+
+.ds-chart__dot {
+  fill: var(--ds-chart-color, var(--ds-chart-1));
+  stroke: var(--ds-chart-gap, var(--ds-color-bg));
+  stroke-width: 2;
+}
+
+.ds-chart__goal {
+  fill: none;
+  stroke: var(--ds-chart-axis);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.ds-chart__slice {
+  fill: var(--ds-chart-color, var(--ds-chart-1));
+  stroke: var(--ds-chart-gap, var(--ds-color-bg));
+  stroke-width: 2;
+}
+
+.ds-chart__donut {
+  fill: none;
+  stroke: var(--ds-chart-color, var(--ds-chart-1));
+  stroke-width: 16;
+  stroke-linecap: butt;
+}
+
+.ds-chart__spark {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 2.5rem;
+}
+
+.ds-chart__spark-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  max-width: 100%;
+  height: 2.5rem;
+  min-width: 0;
+}
+
+.ds-chart__spark-bar {
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(var(--ds-chart-value, 0) * 1%);
+  max-height: 100%;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--ds-chart-color, var(--ds-chart-1));
+}
+
+.ds-gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 8rem;
+  max-width: 100%;
+  height: 8rem;
+  border-radius: var(--ds-radius-pill);
+  background:
+    radial-gradient(circle at 50% 50%, var(--ds-chart-gap, var(--ds-color-bg)) 58%, transparent 59%),
+    conic-gradient(
+      var(--ds-chart-color, var(--ds-chart-1)) calc(var(--ds-chart-value, 0) * 1%),
+      color-mix(in srgb, var(--ds-chart-color, var(--ds-chart-1)) 18%, var(--ds-chart-gap, var(--ds-color-bg))) 0
+    );
+}
+
+.ds-gauge--success { --ds-chart-color: var(--ds-status-success-solid); }
+.ds-gauge--warning { --ds-chart-color: var(--ds-status-warning-solid); }
+.ds-gauge--error { --ds-chart-color: var(--ds-status-error-solid); }
+
+.ds-gauge__value {
+  position: relative;
+  max-width: 70%;
+  color: var(--ds-color-text);
+  text-align: center;
+  overflow-wrap: break-word;
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--ds-line-height-tight);
+}
+
+@keyframes ds-chart-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes ds-chart-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-chart__bar-css {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-chart__title,
+  .ds-chart__subtitle,
+  .ds-chart__label,
+  .ds-chart svg text,
+  .ds-chart__legend li,
+  .ds-chart__bar-value,
+  .ds-chart svg .ds-chart__total,
+  .ds-chart svg .ds-chart__total-label,
+  .ds-gauge__value {
+    color: CanvasText;
+    fill: CanvasText;
+  }
+
+  .ds-chart__swatch--goal {
+    border-block-start-color: CanvasText;
+  }
+
+  .ds-chart__grid,
+  .ds-chart__axis,
+  .ds-chart__goal {
+    stroke: CanvasText;
+  }
+
+  .ds-chart__swatch,
+  .ds-chart__bar-css,
+  .ds-chart__spark-bar {
+    background-color: CanvasText;
+    outline: 1px solid Canvas;
+  }
+
+  .ds-chart__series--2.ds-chart__swatch,
+  .ds-chart__series--2.ds-chart__bar-css,
+  .ds-chart__series--2.ds-chart__spark-bar {
+    background-color: Canvas;
+    outline: 2px solid CanvasText;
+  }
+
+  .ds-chart__series--3.ds-chart__swatch,
+  .ds-chart__series--3.ds-chart__bar-css,
+  .ds-chart__series--3.ds-chart__spark-bar {
+    background-color: GrayText;
+    outline: 1px solid CanvasText;
+  }
+
+  .ds-chart__series--4.ds-chart__swatch,
+  .ds-chart__series--4.ds-chart__bar-css,
+  .ds-chart__series--4.ds-chart__spark-bar {
+    background-color: Canvas;
+    outline: 2px dashed CanvasText;
+  }
+
+  .ds-chart__series--5.ds-chart__swatch,
+  .ds-chart__series--5.ds-chart__bar-css,
+  .ds-chart__series--5.ds-chart__spark-bar {
+    background-color: GrayText;
+    outline: 1px dashed CanvasText;
+  }
+
+  .ds-chart__series--6.ds-chart__swatch,
+  .ds-chart__series--6.ds-chart__bar-css,
+  .ds-chart__series--6.ds-chart__spark-bar {
+    background-color: CanvasText;
+    outline: 2px dotted Canvas;
+  }
+
+  .ds-chart__line {
+    fill: none;
+    stroke: CanvasText;
+  }
+
+  .ds-chart__dot {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .ds-chart__series--2.ds-chart__line,
+  .ds-chart__series--4.ds-chart__line,
+  .ds-chart__series--6.ds-chart__line {
+    stroke-dasharray: 6 4;
+  }
+
+  .ds-chart__series--3.ds-chart__line,
+  .ds-chart__series--5.ds-chart__line {
+    stroke-dasharray: 2 3;
+  }
+
+  .ds-chart__area {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-width: 1;
+  }
+
+  .ds-chart__slice {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .ds-chart__series--2.ds-chart__slice {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .ds-chart__series--3.ds-chart__slice {
+    fill: GrayText;
+    stroke: Canvas;
+  }
+
+  .ds-chart__series--4.ds-chart__slice {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-dasharray: 4 3;
+  }
+
+  .ds-chart__series--5.ds-chart__slice {
+    fill: GrayText;
+    stroke: CanvasText;
+    stroke-dasharray: 3 2;
+  }
+
+  .ds-chart__series--6.ds-chart__slice {
+    fill: CanvasText;
+    stroke: Canvas;
+    stroke-dasharray: 1 2;
+  }
+
+  .ds-chart__donut {
+    fill: none;
+    stroke: CanvasText;
+  }
+
+  .ds-chart__series--2.ds-chart__donut {
+    stroke: GrayText;
+  }
+
+  .ds-chart__series--3.ds-chart__donut {
+    stroke: CanvasText;
+    stroke-width: 12;
+  }
+
+  .ds-chart__series--4.ds-chart__donut {
+    stroke: GrayText;
+    stroke-width: 12;
+  }
+
+  .ds-chart__series--5.ds-chart__donut {
+    stroke: CanvasText;
+    stroke-width: 8;
+  }
+
+  .ds-chart__series--6.ds-chart__donut {
+    stroke: GrayText;
+    stroke-width: 8;
+  }
+
+  /* O anel some se o sistema apagar o conic-gradient. Só o medidor desliga o ajuste. */
+  .ds-gauge {
+    forced-color-adjust: none;
+    background:
+      radial-gradient(circle at 50% 50%, Canvas 58%, transparent 59%),
+      conic-gradient(CanvasText calc(var(--ds-chart-value, 0) * 1%), GrayText 0);
+  }
+
+  .ds-chart__tooltip {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}
+
+@media (max-width: 40rem) {
+  .ds-chart__bars--horizontal .ds-chart__bar-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,176 @@
+/* Tag removível. Consome tokens da fundação; medidas fixas: altura perto de 2rem, alvo de remover de 1.5rem, borda e o vão do grupo. Remover a tag e atualizar a lista ficam com o app. Sem inválido. A tag não é o badge: o badge informa estado; a tag entra num grupo e pode sair. */
+
+.ds-tag {
+  --ds-tag-bg: var(--ds-status-neutral-bg);
+  --ds-tag-fg: var(--ds-status-neutral-text);
+  --ds-tag-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ds-tag-border);
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-tag-bg);
+  color: var(--ds-tag-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  vertical-align: middle;
+}
+
+.ds-tag__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: inherit;
+}
+
+.ds-tag__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-tag__text {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.ds-tag:has(.ds-tag__remove) {
+  padding-inline-end: 0.25rem;
+}
+
+.ds-tag__remove {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-tag__remove svg {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.ds-tag__remove:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+  color: var(--ds-color-text);
+}
+
+button.ds-tag,
+a.ds-tag {
+  cursor: pointer;
+}
+
+button.ds-tag:hover:not(:disabled),
+a.ds-tag:hover {
+  --ds-tag-bg: var(--ds-color-surface);
+  color: var(--ds-tag-fg);
+  text-decoration: none;
+}
+
+.ds-tag[aria-pressed="true"],
+.ds-tag[aria-selected="true"] {
+  --ds-tag-bg: var(--ds-status-primary-soft);
+  --ds-tag-fg: var(--ds-color-text);
+  --ds-tag-border: var(--ds-status-primary-solid);
+}
+
+/* O check não depende só da cor para marcar a selecionada. */
+.ds-tag[aria-pressed="true"]::before,
+.ds-tag[aria-selected="true"]::before {
+  content: "✓";
+  flex: 0 0 auto;
+  font-weight: var(--ds-font-weight-bold);
+}
+
+button.ds-tag[aria-pressed="true"]:hover:not(:disabled),
+button.ds-tag[aria-selected="true"]:hover:not(:disabled) {
+  --ds-tag-bg: var(--ds-status-primary-soft);
+  --ds-tag-fg: var(--ds-color-text);
+  --ds-tag-border: var(--ds-status-primary-solid);
+}
+
+.ds-tag:disabled,
+.ds-tag[aria-disabled="true"] {
+  --ds-tag-bg: var(--ds-color-bg);
+  --ds-tag-fg: var(--ds-color-text-muted);
+  --ds-tag-border: var(--ds-color-border-strong);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.ds-tag:disabled .ds-tag__remove,
+.ds-tag[aria-disabled="true"] .ds-tag__remove {
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.ds-tag[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.ds-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-tag__remove {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-tag {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-tag[aria-pressed="true"],
+  .ds-tag[aria-selected="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .ds-tag__remove {
+    color: CanvasText;
+  }
+
+  .ds-tag:disabled,
+  .ds-tag[aria-disabled="true"] {
+    background-color: Canvas;
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

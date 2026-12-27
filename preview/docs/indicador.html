@@ -1,0 +1,170 @@
+<article class="preview-doc" data-doc="indicador">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Indicador</h1>
+    <p class="preview-doc__lead">Número grande com a variação. A seta acompanha o texto: subiu, caiu ou sem mudança.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=header">Anterior: Header</a>
+  <a class="ds-link preview-keep" href="componente.html?c=linha-do-tempo">Próximo: Linha do tempo</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="stat-stack">
+            <div class="ds-stat">
+              <p class="ds-stat__label">Receita do mês</p>
+              <p class="ds-stat__value">R$ 12.480</p>
+              <p class="ds-stat__change ds-stat__change--good"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 12.5V3.5M4 7.2 8 3.5l4 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Subiu 8%</span></p>
+              <p class="ds-stat__help">Em relação ao mês anterior.</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-stat"&gt;
+  &lt;p class="ds-stat__label"&gt;Receita do mês&lt;/p&gt;
+  &lt;p class="ds-stat__value"&gt;R$ 12.480&lt;/p&gt;
+  &lt;p class="ds-stat__change ds-stat__change--good"&gt;Subiu 8%&lt;/p&gt;
+  &lt;p class="ds-stat__help"&gt;Em relação ao mês anterior.&lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O bloco é <code>ds-stat</code>. O número usa <code>tabular-nums</code>. A direção vem da seta e do texto. O sentido usa <code>--good</code>, <code>--bad</code> ou <code>--neutral</code>: cair pode ser boa notícia.</p>
+    <p><code>ds-stat__spark</code> reserva o espaço do minigráfico. O desenho fica com o app. <code>ds-stat-grid</code> organiza vários indicadores. O card pode envolver o bloco.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-stat</code>: o bloco.</li>
+      <li><code>ds-stat__label</code>: o rótulo.</li>
+      <li><code>ds-stat__value</code>: o número.</li>
+      <li><code>ds-stat__change</code>, <code>__arrow</code>: a variação.</li>
+      <li><code>ds-stat__help</code>: a ajuda.</li>
+      <li><code>ds-stat__spark</code>: o espaço do minigráfico.</li>
+      <li><code>ds-stat-grid</code>: a grade.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Caiu e sem mudança</h3>
+  <div class="preview-example__demo">
+<div class="stat-stack">
+            <div class="ds-stat">
+              <p class="ds-stat__label">Pedidos cancelados</p>
+              <p class="ds-stat__value">18</p>
+              <p class="ds-stat__change ds-stat__change--good"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4 8.8 8 12.5l4-3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Caiu 3%</span></p>
+            </div>
+            <div class="ds-stat">
+              <p class="ds-stat__label">Ticket médio</p>
+              <p class="ds-stat__value">R$ 86,40</p>
+              <p class="ds-stat__change ds-stat__change--neutral"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>Sem mudança</span></p>
+            </div>
+            <div class="ds-stat">
+              <p class="ds-stat__label">Receita</p>
+              <p class="ds-stat__value">R$ 9.120</p>
+              <p class="ds-stat__change ds-stat__change--bad"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4 8.8 8 12.5l4-3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Caiu 5%</span></p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Minigráfico</h3>
+  <div class="preview-example__demo">
+<div class="stat-stack">
+            <div class="ds-stat">
+              <p class="ds-stat__label">Visitas</p>
+              <p class="ds-stat__value">2.480</p>
+              <p class="ds-stat__change ds-stat__change--good"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 12.5V3.5M4 7.2 8 3.5l4 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Subiu 12%</span></p>
+              <div class="ds-stat__spark" aria-hidden="true"><svg viewBox="0 0 120 40" fill="none"><path d="M2 30 C20 28 28 18 40 20 C52 22 60 10 80 12 C96 14 108 8 118 6" stroke="currentColor" stroke-width="2"/></svg></div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Em card</h3>
+  <div class="preview-example__demo">
+<div class="stat-stack">
+            <article class="ds-card">
+              <div class="ds-card__body">
+                <div class="ds-stat">
+                  <p class="ds-stat__label">Saldo</p>
+                  <p class="ds-stat__value">R$ 2.480,00</p>
+                  <p class="ds-stat__help">Disponível para uso.</p>
+                </div>
+              </div>
+            </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Grade</h3>
+  <div class="preview-example__demo">
+<div class="stat-stack">
+            <div class="ds-stat-grid">
+              <div class="ds-stat"><p class="ds-stat__label">Pedidos</p><p class="ds-stat__value">128</p><p class="ds-stat__change ds-stat__change--good"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 12.5V3.5M4 7.2 8 3.5l4 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Subiu 4%</span></p></div>
+              <div class="ds-stat"><p class="ds-stat__label">Clientes</p><p class="ds-stat__value">64</p><p class="ds-stat__change ds-stat__change--neutral"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span>Sem mudança</span></p></div>
+              <div class="ds-stat"><p class="ds-stat__label">Devoluções</p><p class="ds-stat__value">7</p><p class="ds-stat__change ds-stat__change--good"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4 8.8 8 12.5l4-3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Caiu 2%</span></p></div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="stat-stack stat-stack--surface">
+            <div class="ds-stat">
+              <p class="ds-stat__label">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoIndicador</p>
+              <p class="ds-stat__value">1.024</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. O indicador não tem hover, desabilitado nem inválido próprios.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A variação não depende só da cor: o texto diz subiu, caiu ou sem mudança. A seta é decorativa. A cor segue o sentido, não a direção.</p>
+    <p>O número usa <code>--ds-color-text</code>. A ajuda usa <code>--ds-color-text-muted</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O número, o sinal, o período e o desenho do minigráfico ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-stat</code></td><td>classe</td><td>Bloco do indicador.</td></tr>
+          <tr><td><code>ds-stat__label</code></td><td>classe</td><td>Rótulo.</td></tr>
+          <tr><td><code>ds-stat__value</code></td><td>classe</td><td>Número com tabular-nums.</td></tr>
+          <tr><td><code>ds-stat__change</code></td><td>classe</td><td>Variação. A direção vem da seta e do texto.</td></tr>
+          <tr><td><code>ds-stat__change--good</code></td><td>classe</td><td>Sentido bom.</td></tr>
+          <tr><td><code>ds-stat__change--bad</code></td><td>classe</td><td>Sentido ruim.</td></tr>
+          <tr><td><code>ds-stat__change--neutral</code></td><td>classe</td><td>Sentido neutro.</td></tr>
+          <tr><td><code>ds-stat__arrow</code></td><td>classe</td><td>Seta decorativa.</td></tr>
+          <tr><td><code>ds-stat__help</code></td><td>classe</td><td>Ajuda.</td></tr>
+          <tr><td><code>ds-stat__spark</code></td><td>classe</td><td>Espaço do minigráfico.</td></tr>
+          <tr><td><code>ds-stat-grid</code></td><td>classe</td><td>Grade de indicadores.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

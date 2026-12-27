@@ -1,0 +1,232 @@
+<article class="preview-doc" data-doc="grupo-de-campo">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Grupo de campo</h1>
+    <p class="preview-doc__lead">Junta prefixo, sufixo, ícone ou botão ao campo, com uma borda só em volta.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=grupo-de-botoes">Anterior: Grupo de botões</a>
+  <a class="ds-link preview-keep" href="componente.html?c=header">Próximo: Header</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Prefixo</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-valor">Valor</label>
+              <div class="ds-input-group">
+                <span class="ds-input-group__addon">R$</span>
+                <input class="ds-input" id="grupo-valor" name="grupo-valor" type="text" inputmode="decimal" placeholder="0,00" aria-describedby="grupo-valor-ajuda" />
+              </div>
+              <p class="ds-help" id="grupo-valor-ajuda">Informe o valor em reais.</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;valor&quot;&gt;Valor&lt;/label&gt;
+  &lt;div class=&quot;ds-input-group&quot;&gt;
+    &lt;span class=&quot;ds-input-group__addon&quot;&gt;R$&lt;/span&gt;
+    &lt;input class=&quot;ds-input&quot; id=&quot;valor&quot; name=&quot;valor&quot; type=&quot;text&quot; /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;site&quot;&gt;Site&lt;/label&gt;
+  &lt;div class=&quot;ds-input-group&quot;&gt;
+    &lt;input class=&quot;ds-input&quot; id=&quot;site&quot; name=&quot;site&quot; type=&quot;text&quot; /&gt;
+    &lt;span class=&quot;ds-input-group__addon&quot;&gt;.com.br&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O conjunto é <code>div.ds-input-group</code>. Dentro dele entram <code>ds-input</code> ou <code>ds-select</code>, e as partes <code>ds-input-group__addon</code>, <code>ds-input-group__icon</code> ou um <code>ds-button</code>.</p>
+    <p>A borda fica só no conjunto. O foco e o inválido aparecem no conjunto, com <code>:focus-within</code> e <code>:has()</code>.</p>
+    <p>A altura acompanha o campo e o botão, 40px.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-input-group</code>: a borda única.</li>
+      <li><code>ds-input</code> ou <code>ds-select</code>: o controle.</li>
+      <li><code>ds-input-group__addon</code>: prefixo ou sufixo de texto.</li>
+      <li><code>ds-input-group__icon</code>: ícone decorativo.</li>
+      <li><code>ds-button</code>: ação ao lado do campo, como mostrar senha ou copiar.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sufixo</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-site">Site</label>
+              <div class="ds-input-group">
+                <input class="ds-input" id="grupo-site" name="grupo-site" type="text" placeholder="empresa" />
+                <span class="ds-input-group__addon">.com.br</span>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Ícone</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-email">E-mail</label>
+              <div class="ds-input-group">
+                <span class="ds-input-group__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="9" rx="1.2" stroke="currentColor" stroke-width="1.5"/><path d="M2.6 4.2 8 8.4l5.4-4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <input class="ds-input" id="grupo-email" name="grupo-email" type="email" placeholder="nome@exemplo.com" autocomplete="email" />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Mostrar senha</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-senha">Senha</label>
+              <div class="ds-input-group">
+                <input class="ds-input" id="grupo-senha" name="grupo-senha" type="password" autocomplete="current-password" />
+                <button class="ds-button ds-button--outline" id="grupo-senha-mostrar" type="button">Mostrar</button>
+              </div>
+              <p class="ds-help" id="grupo-senha-ajuda">Trocar o tipo do campo fica com o app.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Copiar</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-chave">Chave</label>
+              <div class="ds-input-group">
+                <input class="ds-input" id="grupo-chave" name="grupo-chave" type="text" value="CONTA-2048" readonly />
+                <button class="ds-button ds-button--outline" id="grupo-chave-copiar" type="button">Copiar</button>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Select</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-pais">País</label>
+              <div class="ds-input-group">
+                <span class="ds-input-group__addon">País</span>
+                <select class="ds-select" id="grupo-pais" name="grupo-pais">
+                  <option value="">Selecione</option>
+                  <option value="br">Brasil</option>
+                  <option value="pt">Portugal</option>
+                </select>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-off">Valor bloqueado</label>
+              <div class="ds-input-group">
+                <span class="ds-input-group__addon">R$</span>
+                <input class="ds-input" id="grupo-off" name="grupo-off" type="text" value="120,00" disabled />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-erro">Valor</label>
+              <div class="ds-input-group">
+                <span class="ds-input-group__addon">R$</span>
+                <input class="ds-input" id="grupo-erro" name="grupo-erro" type="text" value="abc" aria-invalid="true" aria-describedby="grupo-erro-msg" />
+              </div>
+              <p class="ds-error" id="grupo-erro-msg">Informe um valor em reais.</p>
+            </div>
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-erro-longo">Site</label>
+              <div class="ds-input-group">
+                <input class="ds-input" id="grupo-erro-longo" name="grupo-erro-longo" type="text" value="x" aria-invalid="true" aria-describedby="grupo-erro-longo-msg" />
+                <span class="ds-input-group__addon">.com.br</span>
+              </div>
+              <p class="ds-error" id="grupo-erro-longo-msg">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoGrupo</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="field-stack field-stack--surface">
+            <div class="ds-field">
+              <label class="ds-label" for="grupo-surface">Valor sobre surface</label>
+              <div class="ds-input-group">
+                <span class="ds-input-group__addon">R$</span>
+                <input class="ds-input" id="grupo-surface" name="grupo-surface" type="text" placeholder="0,00" />
+              </div>
+            </div>
+            <p class="preview__note">A borda do conjunto precisa continuar visível sobre surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco aparecem no conjunto. O desabilitado e o inválido têm exemplo.</p>
+    <p>O anel de foco fica para fora do conjunto. O botão interno usa anel para dentro, para não vazar da borda.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O rótulo se liga ao campo, não ao conjunto. O ícone é decorativo e leva <code>aria-hidden="true"</code>.</p>
+    <p>O botão ao lado precisa de nome visível ou de <code>aria-label</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O texto do prefixo, o ícone, o valor, mostrar a senha e copiar ficam com o app.</p>
+    <p><code>for</code>, <code>id</code>, <code>aria-invalid</code> e a validação também ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-input-group</code></td><td>classe</td><td>Conjunto com uma borda.</td></tr>
+          <tr><td><code>ds-input-group__addon</code></td><td>classe</td><td>Prefixo ou sufixo de texto.</td></tr>
+          <tr><td><code>ds-input-group__icon</code></td><td>classe</td><td>Ícone decorativo.</td></tr>
+          <tr><td><code>ds-input</code></td><td>classe</td><td>Campo de texto.</td></tr>
+          <tr><td><code>ds-select</code></td><td>classe</td><td>Lista dentro do conjunto.</td></tr>
+          <tr><td><code>ds-button</code></td><td>classe</td><td>Ação ao lado do campo.</td></tr>
+          <tr><td><code>aria-invalid="true"</code></td><td>atributo</td><td>Campo inválido; a borda do conjunto acompanha.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

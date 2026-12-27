@@ -1,0 +1,312 @@
+/* Combobox. Consome tokens da fundação; medidas fixas: altura de 2.5rem, teto de 16rem e 80vh da lista, lado do check e do botão, e o vão da lista. Abrir, filtrar, setas e o valor escolhido ficam com o app. */
+
+.ds-combobox {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-combobox__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-combobox__control:hover:not(:focus-within) {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-combobox__control:focus-within {
+  border-color: var(--ds-color-border-strong-hover);
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-combobox__control:has([aria-invalid="true"]) {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-combobox__control:has(:disabled) {
+  opacity: 0.55;
+}
+
+.ds-combobox .ds-input {
+  flex: 1 1 6rem;
+  width: auto;
+  min-width: 0;
+  min-height: calc(2.5rem - 2px - 2 * var(--ds-space-1));
+  padding: calc(var(--ds-space-1) - 1px) var(--ds-space-2);
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.ds-combobox .ds-input:hover:not(:disabled):not([readonly]),
+.ds-combobox .ds-input[aria-invalid="true"] {
+  border-color: transparent;
+}
+
+.ds-combobox .ds-input:focus-visible {
+  outline: none;
+}
+
+.ds-combobox__toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+}
+
+.ds-combobox__toggle svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-combobox__toggle:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+  color: var(--ds-color-text);
+}
+
+.ds-combobox__toggle:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-combobox__badges {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-combobox__badges .ds-badge {
+  max-width: 100%;
+}
+
+/* A lista fechada usa hidden. O display só vale sem esse atributo, para o CSS não anulá-lo. Sem isolation: o conteúdo seguinte não pode cobri-la. */
+.ds-combobox__list:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ds-combobox__list {
+  position: absolute;
+  z-index: var(--ds-z-dropdown);
+  inset-block-start: calc(100% + var(--ds-space-2) + var(--ds-focus-offset));
+  inset-inline: 0;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  max-height: min(16rem, 80vh);
+  margin: 0;
+  padding: var(--ds-space-1);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  box-shadow: var(--ds-shadow-md);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-combobox__list > *,
+.ds-combobox__group > * {
+  flex-shrink: 0;
+}
+
+.ds-combobox__group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-combobox__label {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-1);
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  overflow-wrap: break-word;
+}
+
+.ds-combobox__option {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background-color: transparent;
+  color: var(--ds-color-text);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-combobox__option:hover:not([aria-disabled="true"]) {
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-link-hover);
+}
+
+.ds-combobox__option[data-active],
+.ds-combobox__list:focus-within .ds-combobox__option[aria-selected="true"] {
+  background-color: var(--ds-color-surface);
+}
+
+.ds-combobox__option[aria-selected="true"] {
+  color: var(--ds-color-text);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.ds-combobox__option[aria-disabled="true"] {
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.ds-combobox__check {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  color: var(--ds-button-primary-bg);
+  visibility: hidden;
+}
+
+.ds-combobox__option[aria-selected="true"] .ds-combobox__check {
+  visibility: visible;
+}
+
+.ds-combobox__check svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-combobox__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-combobox__empty,
+.ds-combobox__status {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--ds-space-3);
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+.ds-combobox__status {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+@media (forced-colors: active) {
+  .ds-combobox__control {
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .ds-combobox__control:focus-within {
+    outline-color: Highlight;
+  }
+
+  .ds-combobox__control:has([aria-invalid="true"]) {
+    border-width: 2px;
+  }
+
+  .ds-combobox__control:has(:disabled) {
+    opacity: 1;
+    border-color: GrayText;
+  }
+
+  .ds-combobox__toggle {
+    color: CanvasText;
+  }
+
+  .ds-combobox__list {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .ds-combobox__option[data-active],
+  .ds-combobox__option:hover:not([aria-disabled="true"]) {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .ds-combobox__option[aria-selected="true"] .ds-combobox__check {
+    color: Highlight;
+  }
+
+  .ds-combobox__option[aria-disabled="true"] {
+    color: GrayText;
+  }
+
+  .ds-combobox__empty,
+  .ds-combobox__status,
+  .ds-combobox__label {
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,195 @@
+/* Switch. Consome tokens da fundação; medidas fixas: trilho 2.5rem por 1.5rem, trilho pequeno 2rem por 1.25rem, bolinha, deslocamento da bolinha e opacidade do desabilitado. O estado marcado, o nome e o valor ficam com o app. */
+
+.ds-switch-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ds-space-2);
+  align-items: start;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-switch-row .ds-switch {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ds-switch-row .ds-switch__track {
+  grid-column: 1;
+  grid-row: 1;
+  pointer-events: none;
+}
+
+.ds-switch-row .ds-label {
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+
+/*
+ * O input não aceita ::after em todos os navegadores. O trilho e a bolinha
+ * ficam no span seguinte, pintados pelo estado do input.
+ */
+.ds-switch {
+  --ds-switch-track-w: 2.5rem;
+  --ds-switch-track-h: 1.5rem;
+  --ds-switch-thumb: 1.125rem;
+  --ds-switch-inset: 0.1875rem;
+  --ds-switch-travel: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--ds-switch-track-w);
+  height: var(--ds-switch-track-h);
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .ds-switch {
+    forced-color-adjust: none;
+    background: transparent;
+  }
+}
+
+.ds-switch--sm {
+  --ds-switch-track-w: 2rem;
+  --ds-switch-track-h: 1.25rem;
+  --ds-switch-thumb: 0.875rem;
+  --ds-switch-inset: 0.1875rem;
+  --ds-switch-travel: 0.75rem;
+}
+
+.ds-switch__track {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 1.5rem;
+  margin-top: 0;
+  border-radius: var(--ds-radius-pill);
+  /* Trilho desligado: --ds-color-border-strong passa 3:1 sobre bg e surface. */
+  background-color: var(--ds-color-border-strong);
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-switch--sm + .ds-switch__track {
+  width: 2rem;
+  height: 1.25rem;
+  margin-top: 0;
+}
+
+.ds-switch__thumb {
+  display: block;
+  position: absolute;
+  top: 0.1875rem;
+  inset-inline-start: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-color-bg);
+  box-shadow: var(--ds-shadow-sm);
+  transition: transform var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-switch--sm + .ds-switch__track .ds-switch__thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.ds-switch:hover:not(:disabled):not(:checked) + .ds-switch__track {
+  background-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-switch:checked + .ds-switch__track {
+  background-color: var(--ds-button-primary-bg);
+}
+
+.ds-switch:checked + .ds-switch__track .ds-switch__thumb {
+  transform: translateX(1rem);
+}
+
+.ds-switch--sm:checked + .ds-switch__track .ds-switch__thumb {
+  transform: translateX(0.75rem);
+}
+
+.ds-switch:checked:hover:not(:disabled) + .ds-switch__track {
+  background-color: var(--ds-button-primary-bg-hover);
+}
+
+.ds-switch:focus-visible + .ds-switch__track {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-switch:disabled {
+  cursor: not-allowed;
+}
+
+.ds-switch:disabled + .ds-switch__track {
+  opacity: 0.55;
+}
+
+.ds-switch-row:has(.ds-switch:disabled) .ds-label {
+  cursor: not-allowed;
+}
+
+.ds-switch[aria-invalid="true"] + .ds-switch__track {
+  box-shadow: 0 0 0 1px var(--ds-color-error-text);
+}
+
+.ds-switch[aria-invalid="true"]:hover:not(:disabled) + .ds-switch__track {
+  box-shadow: 0 0 0 1px var(--ds-color-error-text);
+}
+
+@media (forced-colors: active) {
+  .ds-switch__track {
+    background-color: Canvas;
+    border: 1px solid CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ds-switch__thumb {
+    background-color: CanvasText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .ds-switch:checked + .ds-switch__track {
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+
+  .ds-switch:checked + .ds-switch__track .ds-switch__thumb {
+    background-color: HighlightText;
+  }
+
+  .ds-switch:disabled + .ds-switch__track {
+    opacity: 1;
+    border-color: GrayText;
+    background-color: Canvas;
+  }
+
+  .ds-switch:disabled + .ds-switch__track .ds-switch__thumb {
+    background-color: GrayText;
+  }
+
+  .ds-switch[aria-invalid="true"] + .ds-switch__track {
+    box-shadow: none;
+    border-width: 2px;
+    border-color: CanvasText;
+  }
+
+  .ds-switch:focus-visible + .ds-switch__track {
+    outline-color: Highlight;
+  }
+}

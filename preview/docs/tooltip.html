@@ -1,0 +1,284 @@
+<article class="preview-doc" data-doc="tooltip">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Tooltip</h1>
+    <p class="preview-doc__lead">Dica curta no hover e no foco, sem conteúdo clicável. A seta faz parte do balão.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=toast">Anterior: Toast</a>
+  <a class="ds-link preview-keep" href="componente.html?c=grafico-de-area">Próximo: Gráfico de área</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-stack">
+            <div class="tooltip-slot tooltip-slot--top tooltip-slot--center">
+                            <span class="ds-tooltip" id="tooltip-aberto" data-open>
+                              <button class="ds-button" type="button" aria-describedby="tooltip-aberto-balao">Padrão</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-aberto-balao">O atributo data-open deixa o balão visível para revisão.</span>
+                            </span>
+                          </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;span class=&quot;ds-tooltip&quot;&gt;
+  &lt;button class=&quot;ds-button&quot; type=&quot;button&quot; aria-describedby=&quot;prazo-dica&quot;&gt;Prazo&lt;/button&gt;
+  &lt;span class=&quot;ds-tooltip__content&quot; role=&quot;tooltip&quot; id=&quot;prazo-dica&quot;&gt;O prazo aparece depois do envio.&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;span class=&quot;ds-tooltip ds-tooltip--bottom ds-tooltip--align-start&quot;&gt;
+  &lt;a class=&quot;ds-link&quot; href=&quot;/ajuda&quot; aria-describedby=&quot;ajuda-dica&quot;&gt;Ajuda&lt;/a&gt;
+  &lt;span class=&quot;ds-tooltip__content&quot; role=&quot;tooltip&quot; id=&quot;ajuda-dica&quot;&gt;Abre a seção de ajuda.&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;span class=&quot;ds-tooltip ds-tooltip--end&quot;&gt;
+  &lt;button class=&quot;ds-button ds-button--outline&quot; type=&quot;button&quot; aria-describedby=&quot;lado-dica&quot;&gt;Detalhe&lt;/button&gt;
+  &lt;span class=&quot;ds-tooltip__content&quot; role=&quot;tooltip&quot; id=&quot;lado-dica&quot;&gt;A dica fica ao lado.&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;span class=&quot;ds-tooltip&quot; data-open&gt;
+  &lt;button class=&quot;ds-button&quot; type=&quot;button&quot; aria-describedby=&quot;revisao-dica&quot;&gt;Sempre aberto&lt;/button&gt;
+  &lt;span class=&quot;ds-tooltip__content&quot; role=&quot;tooltip&quot; id=&quot;revisao-dica&quot;&gt;O atributo data-open deixa o balão visível.&lt;/span&gt;
+&lt;/span&gt;</code></pre></div>
+    <p>O contêiner é <code>span.ds-tooltip</code>. Dentro dele vêm o gatilho e <code>span.ds-tooltip__content</code>, com <code>role="tooltip"</code>. O gatilho aponta para o balão com <code>aria-describedby</code>.</p>
+    <p>Sem modificador, o balão fica em cima. As posições são <code>ds-tooltip--bottom</code>, <code>ds-tooltip--start</code> e <code>ds-tooltip--end</code>. <code>ds-tooltip--align-start</code> e <code>ds-tooltip--align-end</code> alinham o balão.</p>
+    <p>O balão abre no hover e no foco. <code>data-open</code> deixa o balão sempre visível. A largura máxima é <code>min(16rem, calc(100vw - 8rem))</code>.</p>
+    <p>Com <code>disabled</code>, o gatilho sai do foco. Com <code>aria-disabled="true"</code>, o foco continua e a dica ainda abre.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-tooltip</code>: envolve o gatilho e o balão.</li>
+      <li><code>ds-tooltip__content</code>: o texto da dica.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Posições e alinhamentos</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-open-grid">
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Em cima</p>
+            <div class="tooltip-slot tooltip-slot--top tooltip-slot--center">
+                            <span class="ds-tooltip" id="tooltip-cima" data-open>
+                              <button class="ds-button" type="button" aria-describedby="tooltip-cima-balao">Em cima</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-cima-balao">O prazo aparece depois do envio.</span>
+                            </span>
+                          </div>
+            </div>
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Embaixo</p>
+            <div class="tooltip-slot tooltip-slot--bottom tooltip-slot--center">
+                            <span class="ds-tooltip ds-tooltip--bottom" id="tooltip-aberto-baixo" data-open>
+                              <button class="ds-button ds-button--outline" type="button" aria-describedby="tooltip-aberto-baixo-balao">Embaixo</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-aberto-baixo-balao">A dica fica abaixo do gatilho.</span>
+                            </span>
+                          </div>
+            </div>
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Início</p>
+            <div class="tooltip-slot tooltip-slot--start tooltip-slot--align-end">
+                            <span class="ds-tooltip ds-tooltip--start" id="tooltip-aberto-inicio" data-open>
+                              <button class="ds-button ds-button--secondary" type="button" aria-describedby="tooltip-aberto-inicio-balao">Início</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-aberto-inicio-balao">À esquerda.</span>
+                            </span>
+                          </div>
+            </div>
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Fim</p>
+            <div class="tooltip-slot tooltip-slot--end">
+                            <span class="ds-tooltip ds-tooltip--end" id="tooltip-aberto-fim" data-open>
+                              <button class="ds-button ds-button--secondary" type="button" aria-describedby="tooltip-aberto-fim-balao">Fim</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-aberto-fim-balao">À direita.</span>
+                            </span>
+                          </div>
+            </div>
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Alinhar ao início</p>
+            <div class="tooltip-slot tooltip-slot--top">
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-alinhar-inicio" data-open>
+                              <button class="ds-button" type="button" aria-describedby="tooltip-alinhar-inicio-balao">Alinhar ao início</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-alinhar-inicio-balao">A seta aponta para dentro do gatilho.</span>
+                            </span>
+                          </div>
+            </div>
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Alinhar ao fim</p>
+            <div class="tooltip-slot tooltip-slot--top tooltip-slot--align-end">
+                            <span class="ds-tooltip ds-tooltip--align-end" id="tooltip-alinhar-fim" data-open>
+                              <button class="ds-button" type="button" aria-describedby="tooltip-alinhar-fim-balao">Perto da borda</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-alinhar-fim-balao">Alinha o balão ao fim do gatilho.</span>
+                            </span>
+                          </div>
+            </div>
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Gatilho de 40px</p>
+            <div class="tooltip-slot tooltip-slot--top">
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-curto" data-open>
+                              <button class="ds-button ds-button--outline ds-button--icon tooltip-trigger--curto" type="button" aria-label="Ajuda" aria-describedby="tooltip-curto-balao">?</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-curto-balao">Gatilho curto.</span>
+                            </span>
+                          </div>
+            </div>
+            <div class="tooltip-open-grid__item">
+            <p class="preview__note">Lado e fim</p>
+            <div class="tooltip-slot tooltip-slot--end">
+                            <span class="ds-tooltip ds-tooltip--end ds-tooltip--align-end" id="tooltip-lado-fim" data-open>
+                              <button class="ds-button ds-button--secondary" type="button" aria-describedby="tooltip-lado-fim-balao">Lado e fim</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-lado-fim-balao">Ao fim.</span>
+                            </span>
+                          </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-stack">
+            <div class="tooltip-slot tooltip-slot--top tooltip-slot--longo">
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-longo" data-open>
+                              <button class="ds-button" type="button" aria-describedby="tooltip-longo-balao">Texto longo</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-longo-balao">Esta dica tem um texto longo para conferir a quebra de linha dentro da largura máxima, sem alargar a página.</span>
+                            </span>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Palavra longa</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-stack">
+            <div class="tooltip-slot tooltip-slot--top">
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-aberto-palavra" data-open>
+                              <button class="ds-button" type="button" aria-describedby="tooltip-aberto-palavra-balao">Palavra longa</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-aberto-palavra-balao">SupercalifragilisticexpialidociousNaoPodeVazarDoBalao</span>
+                            </span>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre o card</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-stack">
+            <article class="ds-card ds-card--link tooltip-layer-card" id="tooltip-card-camada">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">
+                                <a class="ds-card__link" id="tooltip-card-camada-titulo" href="#tooltip">Card antes do tooltip</a>
+                              </h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O balão aberto cobre o corpo deste card. O título continua visível.</p>
+                              <p>A sobreposição mostra que o balão fica acima do card.</p>
+                            </div>
+                          </article>
+            <div class="tooltip-slot tooltip-slot--camada">
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-camada" data-open>
+                              <button class="ds-button ds-button--outline" type="button" aria-describedby="tooltip-camada-balao">Sobre o card</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-camada-balao">O balão cobre o corpo, sem tapar o título.</span>
+                            </span>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-stack tooltip-stack--surface">
+            <div class="tooltip-slot tooltip-slot--top">
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-surface" data-open>
+                              <button class="ds-button" type="button" aria-describedby="tooltip-surface-balao">Sobre surface</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-surface-balao">O fundo invertido continua distinto do surface.</span>
+                            </span>
+                          </div>
+            <p class="preview__note">O mesmo tooltip sobre o fundo surface. O balão invertido continua identificável.</p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">No hover e no foco</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-stack">
+            <div class="tooltip-slot tooltip-slot--top tooltip-slot--center">
+                            <span class="ds-tooltip" id="tooltip-padrao">
+                              <button class="ds-button" type="button" aria-describedby="tooltip-padrao-balao">Padrão</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-padrao-balao">O prazo aparece depois do envio.</span>
+                            </span>
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-link">
+                              <a class="ds-link" href="#tooltip" aria-describedby="tooltip-link-balao">Link com dica</a>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-link-balao">Abre a seção de ajuda.</span>
+                            </span>
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-desabilitado">
+                              <button class="ds-button" type="button" disabled aria-describedby="tooltip-desabilitado-balao">Desabilitado</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-desabilitado-balao">O botão com disabled não recebe foco.</span>
+                            </span>
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-aria">
+                              <button class="ds-button" type="button" aria-disabled="true" aria-describedby="tooltip-aria-balao">Indisponível</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-aria-balao">Com aria-disabled, o gatilho ainda recebe foco e a dica abre.</span>
+                            </span>
+                          </div>
+            <div class="tooltip-stack tooltip-stack--surface">
+            <div class="tooltip-slot tooltip-slot--bottom">
+                            <span class="ds-tooltip ds-tooltip--bottom ds-tooltip--align-start" id="tooltip-surface-hover">
+                              <button class="ds-button ds-button--outline" type="button" aria-describedby="tooltip-surface-hover-balao">Hover sobre surface</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-surface-hover-balao">A dica abre no hover e no foco.</span>
+                            </span>
+                          </div>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O balão fechado não aparece. O hover e o foco abrem a dica. O exemplo “No hover e no foco” mostra isso.</p>
+    <p>Tooltip não tem inválido. Informação essencial não deve ficar só no tooltip.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O balão leva <code>role="tooltip"</code> e um <code>id</code>. O gatilho é um controle focável.</p>
+    <p>O texto do balão usa <code>--ds-color-bg</code> sobre <code>--ds-color-text</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O CSS não fecha com Esc, não aumenta o atraso, não vira o lado e não trata o toque no celular.</p>
+    <p><code>id</code>, <code>aria-describedby</code>, o texto e <code>data-open</code> ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-tooltip</code></td><td>classe</td><td>Contêiner.</td></tr>
+          <tr><td><code>ds-tooltip--bottom</code></td><td>classe</td><td>Balão embaixo.</td></tr>
+          <tr><td><code>ds-tooltip--start</code></td><td>classe</td><td>Balão à esquerda.</td></tr>
+          <tr><td><code>ds-tooltip--end</code></td><td>classe</td><td>Balão à direita.</td></tr>
+          <tr><td><code>ds-tooltip--align-start</code></td><td>classe</td><td>Alinha o balão ao início.</td></tr>
+          <tr><td><code>ds-tooltip--align-end</code></td><td>classe</td><td>Alinha o balão ao fim.</td></tr>
+          <tr><td><code>ds-tooltip__content</code></td><td>classe</td><td>Balão.</td></tr>
+          <tr><td><code>data-open</code></td><td>atributo</td><td>Deixa o balão visível.</td></tr>
+          <tr><td><code>role="tooltip"</code></td><td>atributo</td><td>Papel do balão.</td></tr>
+          <tr><td><code>aria-describedby</code></td><td>atributo</td><td>Liga o gatilho ao balão.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

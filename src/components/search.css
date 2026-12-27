@@ -1,0 +1,189 @@
+/* Busca. Consome tokens da fundação; medidas fixas: altura de 2.5rem, altura pequena de 2.5rem, lado do ícone e da ação, e o vão da lista. O termo, o envio e a lista de resultados ficam com o app. */
+
+.ds-search {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-search__control {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding-inline: var(--ds-space-2);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-search--sm .ds-search__control {
+  min-height: 2.5rem;
+}
+
+.ds-search__control:hover:not(:focus-within) {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-search__control:focus-within {
+  border-color: var(--ds-color-border-strong-hover);
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-search__control:has([aria-invalid="true"]) {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-search__control:has(:disabled) {
+  opacity: 0.55;
+}
+
+.ds-search__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ds-color-text-muted);
+}
+
+.ds-search__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-search__input {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: calc(2.5rem - 2px);
+  margin: 0;
+  padding: calc(var(--ds-space-2) - 1px) var(--ds-space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-search__input::placeholder {
+  color: var(--ds-color-text-muted);
+  opacity: 1;
+}
+
+.ds-search__input:focus-visible {
+  outline: none;
+}
+
+/* O X nativo do type="search" duplicaria o botão de limpar. */
+.ds-search__input::-webkit-search-decoration,
+.ds-search__input::-webkit-search-cancel-button,
+.ds-search__input::-webkit-search-results-button,
+.ds-search__input::-webkit-search-results-decoration {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ds-search__action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+}
+
+.ds-search__action svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-search__action:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+  color: var(--ds-color-text);
+}
+
+.ds-search__action:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-search__status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A lista reutiliza o visual do menu. Sem isolation: o conteúdo seguinte não pode cobri-la. */
+.ds-search .ds-menu {
+  display: block;
+  width: 100%;
+}
+
+.ds-search .ds-menu__list {
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  /* Vão para o anel de foco do campo. */
+  inset-block-start: calc(100% + var(--ds-space-2) + var(--ds-focus-offset));
+}
+
+@media (forced-colors: active) {
+  .ds-search__control {
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .ds-search__control:focus-within {
+    outline-color: Highlight;
+  }
+
+  .ds-search__control:has([aria-invalid="true"]) {
+    border-width: 2px;
+  }
+
+  .ds-search__control:has(:disabled) {
+    opacity: 1;
+    border-color: GrayText;
+  }
+
+  .ds-search__icon,
+  .ds-search__action {
+    color: CanvasText;
+  }
+
+  .ds-search__action:hover:not(:disabled) {
+    background-color: Canvas;
+  }
+}

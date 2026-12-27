@@ -1,0 +1,162 @@
+<article class="preview-doc" data-doc="estado-vazio">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Estado vazio</h1>
+    <p class="preview-doc__lead">Recado quando não há dados. Ícone num círculo soft, título, texto e até duas ações.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=arquivo">Anterior: Envio de arquivo</a>
+  <a class="ds-link preview-keep" href="componente.html?c=footer">Próximo: Footer</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="empty-stack">
+            <div class="ds-empty">
+              <span class="ds-empty__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 5.2 8 2.5l5.5 2.7v5.6L8 13.5 2.5 10.8V5.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.5 5.2 8 8l5.5-2.8M8 8v5.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <p class="ds-empty__title">Nenhum pedido</p>
+              <p class="ds-empty__text">Quando houver pedidos, eles aparecem aqui.</p>
+              <div class="ds-empty__actions">
+                <button class="ds-button" type="button">Criar pedido</button>
+                <button class="ds-button ds-button--outline" type="button">Ver ajuda</button>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-empty"&gt;
+  &lt;span class="ds-empty__icon" aria-hidden="true"&gt;&lt;!-- ícone --&gt;&lt;/span&gt;
+  &lt;p class="ds-empty__title"&gt;Nenhum pedido&lt;/p&gt;
+  &lt;p class="ds-empty__text"&gt;Quando houver pedidos, eles aparecem aqui.&lt;/p&gt;
+  &lt;div class="ds-empty__actions"&gt;
+    &lt;button class="ds-button" type="button"&gt;Criar pedido&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O bloco é <code>ds-empty</code>. O ícone fica em <code>ds-empty__icon</code>. As ações ficam em <code>ds-empty__actions</code>, com até dois botões.</p>
+    <p>O mesmo bloco entra no card e na célula vazia da tabela.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-empty</code>: o bloco.</li>
+      <li><code>ds-empty__icon</code>: o ícone no círculo.</li>
+      <li><code>ds-empty__title</code> e <code>__text</code>: o recado.</li>
+      <li><code>ds-empty__actions</code>: até duas ações.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Em card</h3>
+  <div class="preview-example__demo">
+<div class="empty-stack">
+            <article class="ds-card">
+              <div class="ds-card__body">
+                <div class="ds-empty">
+                  <span class="ds-empty__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 5.2 8 2.5l5.5 2.7v5.6L8 13.5 2.5 10.8V5.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.5 5.2 8 8l5.5-2.8M8 8v5.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                  <p class="ds-empty__title">Nada por aqui</p>
+                  <p class="ds-empty__text">O card ainda não tem conteúdo.</p>
+                </div>
+              </div>
+            </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Em tabela</h3>
+  <div class="preview-example__demo">
+<div class="empty-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos vazios">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="2">
+                      <div class="ds-empty">
+                        <span class="ds-empty__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                        <p class="ds-empty__title">Nenhum pedido neste filtro</p>
+                        <p class="ds-empty__text">Troque o filtro ou crie um pedido.</p>
+                        <div class="ds-empty__actions">
+                          <button class="ds-button" type="button">Criar pedido</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="empty-stack">
+            <div class="ds-empty">
+              <span class="ds-empty__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 5.2 8 2.5l5.5 2.7v5.6L8 13.5 2.5 10.8V5.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2.5 5.2 8 8l5.5-2.8M8 8v5.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              <p class="ds-empty__title">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoVazio</p>
+              <p class="ds-empty__text">O título e o texto quebram dentro do bloco.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="empty-stack empty-stack--surface">
+            <div class="ds-empty">
+              <span class="ds-empty__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.25" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <p class="ds-empty__title">Sem resultados</p>
+              <p class="ds-empty__text">O fundo surface não altera o contraste.</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. O bloco não tem hover, desabilitado nem inválido próprios. Os botões seguem os estados deles.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O ícone é decorativo. O título diz o recado. O texto de apoio usa <code>--ds-color-text-muted</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O texto e a ação ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-empty</code></td><td>classe</td><td>Bloco vazio.</td></tr>
+          <tr><td><code>ds-empty__icon</code></td><td>classe</td><td>Ícone no círculo soft.</td></tr>
+          <tr><td><code>ds-empty__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-empty__text</code></td><td>classe</td><td>Texto.</td></tr>
+          <tr><td><code>ds-empty__actions</code></td><td>classe</td><td>Até duas ações.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

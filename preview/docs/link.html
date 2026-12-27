@@ -1,0 +1,98 @@
+<article class="preview-doc" data-doc="link">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Link</h1>
+    <p class="preview-doc__lead">Texto clicável no meio da frase ou sozinho.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=linha-do-tempo">Anterior: Linha do tempo</a>
+  <a class="ds-link preview-keep" href="componente.html?c=lista">Próximo: Lista</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">No texto</h3>
+  <div class="preview-example__demo">
+<p>Texto com <a class="ds-link" href="#link">link no meio</a> da frase.</p>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;a class=&quot;ds-link&quot; href=&quot;/destino&quot;&gt;Link&lt;/a&gt;
+&lt;p&gt;Texto com &lt;a class=&quot;ds-link&quot; href=&quot;/destino&quot;&gt;link no meio&lt;/a&gt; da frase.&lt;/p&gt;
+&lt;a class=&quot;ds-link&quot; role=&quot;link&quot; aria-disabled=&quot;true&quot;&gt;Link desabilitado&lt;/a&gt;</code></pre></div>
+    <p>Use <code>a.ds-link</code>. O link fica sublinhado e usa <code>--ds-color-link</code>. No hover, usa <code>--ds-color-link-hover</code>.</p>
+    <p>Links com <code>href</code> e sem a classe também recebem o estilo, desde que não sejam <code>ds-button</code>. Esse estilo automático usa <code>:where()</code>, então uma classe simples vence.</p>
+    <p>No desabilitado, tire o <code>href</code>, use <code>role="link"</code> e <code>aria-disabled="true"</code>. Com <code>href</code>, o CSS não impede a navegação.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <p>O link é o próprio <code>a</code>. Pode ficar sozinho ou no meio de uma frase.</p>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="button-row">
+            <a class="ds-link" href="#link">Link</a>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="button-row">
+            <a class="ds-link" role="link" aria-disabled="true">Link desabilitado</a>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Palavra longa</h3>
+  <div class="preview-example__demo">
+<p><a class="ds-link" href="#link">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoLink</a></p>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão é o link sublinhado. O hover troca a cor. O foco mostra o anel de fora.</p>
+    <p>O desabilitado aparece no exemplo. Link não tem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O texto do link precisa dizer o destino. A cor sozinha não basta: o sublinhado também marca o link.</p>
+    <p>O texto usa <code>--ds-color-link</code>, acima de 4,5:1 sobre bg e surface.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O <code>href</code> e o texto ficam com o app. No desabilitado, tirar o <code>href</code> também fica com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-link</code></td><td>classe</td><td>Estilo do link.</td></tr>
+          <tr><td><code>href</code></td><td>atributo</td><td>Destino. No desabilitado, o atributo sai.</td></tr>
+          <tr><td><code>aria-disabled="true"</code></td><td>atributo</td><td>Link indisponível.</td></tr>
+          <tr><td><code>role="link"</code></td><td>atributo</td><td>Mantém o papel quando não há href.</td></tr>
+          <tr><td><code>--ds-color-link</code></td><td>propriedade</td><td>Cor do link.</td></tr>
+          <tr><td><code>--ds-color-link-hover</code></td><td>propriedade</td><td>Cor no hover.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

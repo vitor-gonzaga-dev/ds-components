@@ -1,0 +1,242 @@
+<article class="preview-doc" data-doc="badge">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Badge</h1>
+    <p class="preview-doc__lead">Etiqueta curta para estado ou contagem. O texto diz o estado.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=avatar">Anterior: Avatar</a>
+  <a class="ds-link preview-keep" href="componente.html?c=botao">Próximo: Botão</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Suave</h3>
+  <div class="preview-example__demo">
+<div class="badge-row">
+              <span class="ds-badge" id="badge-neutro">Neutro</span>
+              <span class="ds-badge ds-badge--primary" id="badge-marca">Marca</span>
+              <span class="ds-badge ds-badge--info" id="badge-info">Info</span>
+              <span class="ds-badge ds-badge--success" id="badge-sucesso">Sucesso</span>
+              <span class="ds-badge ds-badge--warning" id="badge-aviso">Aviso</span>
+              <span class="ds-badge ds-badge--error" id="badge-erro">Erro</span>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;span class=&quot;ds-badge&quot;&gt;Neutro&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--primary&quot;&gt;Marca&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--info&quot;&gt;Info&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--success&quot;&gt;Sucesso&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--warning&quot;&gt;Aviso&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--error&quot;&gt;Erro&lt;/span&gt;
+
+&lt;span class=&quot;ds-badge ds-badge--success ds-badge--solid&quot;&gt;Sucesso&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--outline&quot;&gt;Contorno&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--success&quot;&gt;&lt;span class=&quot;ds-badge__dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Enviado&lt;/span&gt;
+
+&lt;span class=&quot;ds-badge ds-badge--count ds-badge--primary&quot;&gt;3&lt;span class=&quot;ds-sr-only&quot;&gt; notificações não lidas&lt;/span&gt;&lt;/span&gt;
+
+&lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;
+  Mensagens
+  &lt;span class=&quot;ds-badge ds-badge--count&quot;&gt;99+&lt;span class=&quot;ds-sr-only&quot;&gt; mensagens não lidas&lt;/span&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;span class=&quot;ds-badge-anchor&quot;&gt;
+  &lt;button class=&quot;ds-button ds-button--outline ds-button--icon&quot; type=&quot;button&quot; aria-label=&quot;Notificações&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path d=&quot;M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linejoin=&quot;round&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;span class=&quot;ds-badge ds-badge--count ds-badge--solid ds-badge--error&quot;&gt;3&lt;span class=&quot;ds-sr-only&quot;&gt; notificações não lidas&lt;/span&gt;&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;article class=&quot;ds-card&quot;&gt;
+  &lt;div class=&quot;ds-card__header&quot;&gt;
+    &lt;h3 class=&quot;ds-card__title&quot;&gt;Pedido em análise &lt;span class=&quot;ds-badge ds-badge--warning&quot;&gt;Aviso&lt;/span&gt;&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-card__body&quot;&gt;
+    &lt;p&gt;O badge fica no título.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre></div>
+    <p>O badge é uma etiqueta curta, em geral <code>span.ds-badge</code>. Sem modificador, vale o neutro suave.</p>
+    <p>As cores são <code>ds-badge--primary</code>, <code>ds-badge--info</code>, <code>ds-badge--success</code>, <code>ds-badge--warning</code> e <code>ds-badge--error</code>.</p>
+    <p><code>ds-badge--solid</code> preenche com a cor viva. <code>ds-badge--outline</code> fica só com contorno. <code>ds-badge--count</code> é a contagem. <code>ds-badge--pip</code> é o ponto pequeno.</p>
+    <p>No botão só com ícone, <code>ds-badge-anchor</code> coloca a contagem no canto. O app pode trocar <code>--ds-badge-ring</code> no ancestral.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-badge</code>: a etiqueta.</li>
+      <li><code>ds-badge__dot</code>: ponto antes do texto.</li>
+      <li><code>ds-badge__icon</code>: ícone SVG.</li>
+      <li><code>ds-badge-anchor</code>: âncora da contagem no botão.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sólido e contorno</h3>
+  <div class="preview-example__demo">
+<div class="badge-row">
+              <span class="ds-badge ds-badge--solid" id="badge-solido-neutro">Neutro</span>
+              <span class="ds-badge ds-badge--primary ds-badge--solid" id="badge-solido-marca">Marca</span>
+              <span class="ds-badge ds-badge--info ds-badge--solid" id="badge-solido-info">Info</span>
+              <span class="ds-badge ds-badge--success ds-badge--solid" id="badge-solido-sucesso">Sucesso</span>
+              <span class="ds-badge ds-badge--warning ds-badge--solid" id="badge-solido-aviso">Aviso</span>
+              <span class="ds-badge ds-badge--error ds-badge--solid" id="badge-solido-erro">Erro</span>
+            </div>
+            <div class="badge-row">
+              <span class="ds-badge ds-badge--outline" id="badge-contorno">Contorno</span>
+              <span class="ds-badge ds-badge--primary ds-badge--outline" id="badge-contorno-marca">Marca</span>
+              <span class="ds-badge ds-badge--success ds-badge--outline" id="badge-contorno-sucesso">Sucesso</span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Ponto e ícone</h3>
+  <div class="preview-example__demo">
+<div class="badge-row">
+              <span class="ds-badge ds-badge--success" id="badge-ponto"><span class="ds-badge__dot" aria-hidden="true"></span>Enviado</span>
+              <span class="ds-badge ds-badge--warning" id="badge-ponto-aviso"><span class="ds-badge__dot" aria-hidden="true"></span>Pendente</span>
+              <span class="ds-badge ds-badge--error" id="badge-icone"><span class="ds-badge__icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.25"/><path d="M6 3.6v3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><circle cx="6" cy="8.4" r="0.6" fill="currentColor"/></svg></span>Falhou</span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Pedidos</h3>
+  <div class="preview-example__demo">
+<ul class="badge-orders">
+              <li><span>Pedido 1042</span> <span class="ds-badge ds-badge--success" id="badge-pedido-enviado"><span class="ds-badge__dot" aria-hidden="true"></span>Enviado</span></li>
+              <li><span>Pedido 1043</span> <span class="ds-badge ds-badge--warning" id="badge-pedido-analise"><span class="ds-badge__dot" aria-hidden="true"></span>Em análise</span></li>
+              <li><span>Pedido 1044</span> <span class="ds-badge ds-badge--error" id="badge-pedido-erro"><span class="ds-badge__dot" aria-hidden="true"></span>Pagamento recusado</span></li>
+              <li><span>Pedido 1045</span> <span class="ds-badge ds-badge--info" id="badge-pedido-info">Aguardando retirada</span></li>
+            </ul>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Contagem</h3>
+  <div class="preview-example__demo">
+<div class="badge-row">
+              <span class="ds-badge ds-badge--count ds-badge--primary" id="badge-contagem">3<span class="ds-sr-only"> notificações não lidas</span></span>
+              <span class="ds-badge ds-badge--count ds-badge--error" id="badge-contagem-erro">12<span class="ds-sr-only"> alertas</span></span>
+              <span class="ds-badge ds-badge--count" id="badge-contagem-mais">99+<span class="ds-sr-only"> mensagens não lidas</span></span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">No botão</h3>
+  <div class="preview-example__demo">
+<div class="button-row">
+              <button class="ds-button" id="badge-botao" type="button">Mensagens <span class="ds-badge ds-badge--count">99+<span class="ds-sr-only"> mensagens não lidas</span></span></button>
+              <button class="ds-button ds-button--secondary" id="badge-botao-secundario" type="button">Caixa <span class="ds-badge ds-badge--count">4<span class="ds-sr-only"> mensagens novas</span></span></button>
+              <button class="ds-button ds-button--outline" id="badge-botao-contorno" type="button">Filtros <span class="ds-badge ds-badge--count">2<span class="ds-sr-only"> filtros ativos</span></span></button>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sino</h3>
+  <div class="preview-example__demo">
+<div class="badge-row">
+              <span class="ds-badge-anchor" id="badge-sino">
+                <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-label="Notificações">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 12.2a1.6 1.6 0 0 0 3.2 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+                <span class="ds-badge ds-badge--count ds-badge--solid ds-badge--error">3<span class="ds-sr-only"> notificações não lidas</span></span>
+              </span>
+              <span class="ds-badge-anchor" id="badge-sino-ponto">
+                <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-label="Avisos">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 12.2a1.6 1.6 0 0 0 3.2 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+                <span class="ds-badge ds-badge--pip ds-badge--solid ds-badge--error"><span class="ds-sr-only">Há avisos novos</span></span>
+              </span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">No card</h3>
+  <div class="preview-example__demo">
+<div class="badge-stack">
+              <article class="ds-card" id="badge-card">
+                <div class="ds-card__header">
+                  <h3 class="ds-card__title">Pedido em análise <span class="ds-badge ds-badge--warning" id="badge-card-titulo">Aviso</span></h3>
+                </div>
+                <div class="ds-card__body">
+                  <p>O badge fica no título e o texto diz o estado.</p>
+                </div>
+              </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Palavra longa</h3>
+  <div class="preview-example__demo">
+<p><span class="ds-badge" id="badge-longo">EtiquetaComPalavraMuitoLongaSemEspacoParaConferirQuebraEm320px</span></p>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="badge-stack badge-stack--surface">
+              <div class="badge-row">
+                <span class="ds-badge" id="badge-surface-neutro">Neutro</span>
+                <span class="ds-badge ds-badge--info" id="badge-surface-info">Info</span>
+                <span class="ds-badge ds-badge--success" id="badge-surface-sucesso">Sucesso</span>
+                <span class="ds-badge ds-badge--warning" id="badge-surface-aviso">Aviso</span>
+                <span class="ds-badge ds-badge--error" id="badge-surface-erro">Erro</span>
+              </div>
+              <p class="preview__note">Os mesmos badges sobre o fundo surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>Badge não tem hover, foco, desabilitado nem inválido. O estado é o texto e a cor da etiqueta.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A cor não é a única informação: o texto diz o estado.</p>
+    <p>Na contagem, o número visível vem com texto em <code>ds-sr-only</code>. O botão só com ícone precisa de nome acessível.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O texto, a contagem e o significado do estado ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-badge</code></td><td>classe</td><td>Etiqueta. Sem modificador, neutro suave.</td></tr>
+          <tr><td><code>ds-badge--primary</code></td><td>classe</td><td>Marca.</td></tr>
+          <tr><td><code>ds-badge--info</code></td><td>classe</td><td>Informação.</td></tr>
+          <tr><td><code>ds-badge--success</code></td><td>classe</td><td>Sucesso.</td></tr>
+          <tr><td><code>ds-badge--warning</code></td><td>classe</td><td>Aviso.</td></tr>
+          <tr><td><code>ds-badge--error</code></td><td>classe</td><td>Erro.</td></tr>
+          <tr><td><code>ds-badge--solid</code></td><td>classe</td><td>Fundo sólido.</td></tr>
+          <tr><td><code>ds-badge--outline</code></td><td>classe</td><td>Só contorno.</td></tr>
+          <tr><td><code>ds-badge--count</code></td><td>classe</td><td>Contagem.</td></tr>
+          <tr><td><code>ds-badge--pip</code></td><td>classe</td><td>Ponto de presença.</td></tr>
+          <tr><td><code>ds-badge__dot</code></td><td>classe</td><td>Ponto antes do texto.</td></tr>
+          <tr><td><code>ds-badge__icon</code></td><td>classe</td><td>Ícone.</td></tr>
+          <tr><td><code>ds-badge-anchor</code></td><td>classe</td><td>Âncora no botão.</td></tr>
+          <tr><td><code>--ds-badge-ring</code></td><td>propriedade</td><td>Anel da contagem. O app pode trocar no ancestral.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

@@ -1,0 +1,243 @@
+<article class="preview-doc" data-doc="placeholder">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Placeholder</h1>
+    <p class="preview-doc__lead">Esqueleto que ocupa o lugar do conteúdo enquanto os dados não chegam. Não é o atributo <code>placeholder</code> dos campos. Os blocos são vazios, com <code>aria-hidden="true"</code>.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=pagination">Anterior: Pagination</a>
+  <a class="ds-link preview-keep" href="componente.html?c=popover">Próximo: Popover</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="placeholder-stack">
+            <p><span class="ds-placeholder" id="placeholder-padrao" aria-hidden="true"></span></p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div aria-busy=&quot;true&quot;&gt;
+  &lt;p class=&quot;ds-sr-only&quot;&gt;Carregando pedidos&lt;/p&gt;
+  &lt;article class=&quot;ds-card&quot;&gt;
+    &lt;div class=&quot;ds-card__media&quot;&gt;
+      &lt;div class=&quot;ds-placeholder ds-placeholder--block&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ds-card__header&quot;&gt;
+      &lt;div class=&quot;ds-card__title&quot;&gt;
+        &lt;span class=&quot;ds-placeholder ds-placeholder--title ds-placeholder--w-75&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ds-card__body&quot;&gt;
+      &lt;div class=&quot;ds-placeholder-lines&quot;&gt;
+        &lt;span class=&quot;ds-placeholder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;ds-placeholder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;ds-placeholder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ds-card__footer&quot;&gt;
+      &lt;span class=&quot;ds-placeholder ds-placeholder--button&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;
+
+&lt;p&gt;&lt;span class=&quot;ds-placeholder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/p&gt;
+
+&lt;div class=&quot;ds-placeholder-person&quot;&gt;
+  &lt;span class=&quot;ds-placeholder ds-placeholder--circle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;div class=&quot;ds-placeholder-lines&quot;&gt;
+    &lt;span class=&quot;ds-placeholder ds-placeholder--title&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;ds-placeholder&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;span class=&quot;ds-placeholder ds-placeholder--static&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;</code></pre></div>
+    <p>O placeholder é o esqueleto de carregamento. Não é o atributo <code>placeholder</code> dos campos.</p>
+    <p>O bloco é um <code>span</code> ou <code>div</code> vazio, com <code>ds-placeholder</code> e <code>aria-hidden="true"</code>. Sem modificador, vale a linha de texto.</p>
+    <p><code>ds-placeholder--title</code>, <code>--circle</code>, <code>--block</code> e <code>--button</code> mudam a forma. As larguras são <code>--w-25</code>, <code>--w-50</code> e <code>--w-75</code>.</p>
+    <p>A largura segue <code>--ds-placeholder-width</code> e a proporção do bloco segue <code>--ds-placeholder-ratio</code>. A classe base não declara essas propriedades. O círculo e o botão definem a própria largura. As classes <code>--w-25</code>, <code>--w-50</code> e <code>--w-75</code> também definem a largura.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-placeholder</code>: o bloco.</li>
+      <li><code>ds-placeholder-lines</code>: grupo de linhas. A última fica com metade da largura.</li>
+      <li><code>ds-placeholder-person</code>: círculo ao lado das linhas.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Formas</h3>
+  <div class="preview-example__demo">
+<div class="placeholder-stack">
+            <p><span class="ds-placeholder ds-placeholder--title ds-placeholder--w-75" id="placeholder-titulo" aria-hidden="true"></span></p>
+            <div class="placeholder-row">
+                            <span class="ds-placeholder ds-placeholder--circle" id="placeholder-circulo" aria-hidden="true"></span>
+                            <span class="ds-placeholder ds-placeholder--button" id="placeholder-botao" aria-hidden="true"></span>
+                            <button class="ds-button" type="button">Ação</button>
+                          </div>
+            <div class="ds-placeholder ds-placeholder--block" id="placeholder-bloco" aria-hidden="true"></div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Larguras</h3>
+  <div class="preview-example__demo">
+<div class="placeholder-stack">
+            <span class="ds-placeholder ds-placeholder--w-25" id="placeholder-w25" aria-hidden="true"></span>
+            <span class="ds-placeholder ds-placeholder--w-50" id="placeholder-w50" aria-hidden="true"></span>
+            <span class="ds-placeholder ds-placeholder--w-75" id="placeholder-w75" aria-hidden="true"></span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Grupo de linhas</h3>
+  <div class="preview-example__demo">
+<div class="placeholder-stack">
+            <div class="ds-placeholder-lines" id="placeholder-linhas">
+                            <span class="ds-placeholder" aria-hidden="true"></span>
+                            <span class="ds-placeholder" aria-hidden="true"></span>
+                            <span class="ds-placeholder" aria-hidden="true"></span>
+                          </div>
+            <div class="ds-placeholder-person" id="placeholder-pessoa">
+                            <span class="ds-placeholder ds-placeholder--circle" aria-hidden="true"></span>
+                            <div class="ds-placeholder-lines">
+                              <span class="ds-placeholder ds-placeholder--title ds-placeholder--w-50" aria-hidden="true"></span>
+                              <span class="ds-placeholder" aria-hidden="true"></span>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sem animação</h3>
+  <div class="preview-example__demo">
+<div class="placeholder-stack">
+            <p><span class="ds-placeholder ds-placeholder--static" id="placeholder-estatico" aria-hidden="true"></span></p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Tamanho pequeno</h3>
+  <div class="preview-example__demo">
+<div class="placeholder-stack">
+            <p style="font-size: var(--ds-font-size-sm); line-height: var(--ds-line-height-base)"><span class="ds-placeholder" id="placeholder-sm" aria-hidden="true"></span></p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Card</h3>
+  <div class="preview-example__demo">
+<p class="preview__note">A altura do card carregando deve coincidir com a do card carregado.</p>
+            <div class="placeholder-stack">
+            <div class="placeholder-compare" id="placeholder-comparacao">
+                            <article class="ds-card" id="placeholder-card-carga" aria-busy="true">
+                              <p class="ds-sr-only">Carregando pedido</p>
+                              <div class="ds-card__media placeholder-card-media">
+                                <div class="ds-placeholder ds-placeholder--block" aria-hidden="true"></div>
+                              </div>
+                              <div class="ds-card__header">
+                                <div class="ds-card__title"><span class="ds-placeholder ds-placeholder--title" aria-hidden="true"></span></div>
+                              </div>
+                              <div class="ds-card__body">
+                                <p><span class="ds-placeholder" aria-hidden="true"></span></p>
+                              </div>
+                              <div class="ds-card__footer">
+                                <span class="ds-placeholder ds-placeholder--button" aria-hidden="true"></span>
+                              </div>
+                            </article>
+                            <article class="ds-card" id="placeholder-card-pronto">
+                              <div class="ds-card__media">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E" alt="Ilustração do pedido" width="800" height="280" />
+                              </div>
+                              <div class="ds-card__header">
+                                <h3 class="ds-card__title">Pedido 1842</h3>
+                              </div>
+                              <div class="ds-card__body">
+                                <p>Em análise.</p>
+                              </div>
+                              <div class="ds-card__footer">
+                                <button class="ds-button" type="button">Ação</button>
+                              </div>
+                            </article>
+                          </div>
+            <div id="placeholder-regiao" aria-busy="true">
+                            <p class="ds-sr-only">Carregando pedidos</p>
+                            <div class="ds-placeholder-lines">
+                              <span class="ds-placeholder" aria-hidden="true"></span>
+                              <span class="ds-placeholder" aria-hidden="true"></span>
+                              <span class="ds-placeholder" aria-hidden="true"></span>
+                            </div>
+                          </div>
+            <p class="preview__note">A vitrine mostra o estado no HTML. Trocar o esqueleto pelo conteúdo, <code>aria-busy</code>, o aviso para leitor de tela e só mostrar o esqueleto quando a espera é longa o bastante ficam com o app. Com <code>prefers-reduced-motion</code>, a pulsação para.</p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="placeholder-stack placeholder-stack--surface">
+            <p><span class="ds-placeholder" id="placeholder-surface-linha" aria-hidden="true"></span></p>
+            <div class="placeholder-row">
+                            <span class="ds-placeholder ds-placeholder--circle" id="placeholder-surface-circulo" aria-hidden="true"></span>
+                            <span class="ds-placeholder ds-placeholder--button" id="placeholder-surface-botao" aria-hidden="true"></span>
+                          </div>
+            <div class="ds-placeholder ds-placeholder--block" id="placeholder-surface-bloco" aria-hidden="true"></div>
+            <p class="preview__note">Sobre surface o cinza do esqueleto continua visível. Palavra longa nesta nota: SupercalifragilisticexpialidociousNaoPodeVazarDoPlaceholder.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão pulsa. <code>ds-placeholder--static</code> deixa o bloco parado. Com reduced motion, a pulsação também para.</p>
+    <p>Placeholder não tem hover, foco, desabilitado nem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>Os blocos vazios levam <code>aria-hidden="true"</code>. A região que carrega leva <code>aria-busy="true"</code> e um texto em <code>ds-sr-only</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Trocar o esqueleto pelo conteúdo, <code>aria-busy</code> e o aviso para o leitor de tela ficam com o app.</p>
+    <p>Mostre o esqueleto só quando a espera for longa o bastante.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-placeholder</code></td><td>classe</td><td>Linha de texto.</td></tr>
+          <tr><td><code>ds-placeholder--title</code></td><td>classe</td><td>Linha de título.</td></tr>
+          <tr><td><code>ds-placeholder--circle</code></td><td>classe</td><td>Círculo.</td></tr>
+          <tr><td><code>ds-placeholder--block</code></td><td>classe</td><td>Bloco de imagem.</td></tr>
+          <tr><td><code>ds-placeholder--button</code></td><td>classe</td><td>Lugar do botão.</td></tr>
+          <tr><td><code>ds-placeholder--w-25</code></td><td>classe</td><td>Largura de 25%.</td></tr>
+          <tr><td><code>ds-placeholder--w-50</code></td><td>classe</td><td>Largura de 50%.</td></tr>
+          <tr><td><code>ds-placeholder--w-75</code></td><td>classe</td><td>Largura de 75%.</td></tr>
+          <tr><td><code>ds-placeholder--static</code></td><td>classe</td><td>Sem pulsação.</td></tr>
+          <tr><td><code>ds-placeholder-lines</code></td><td>classe</td><td>Grupo de linhas.</td></tr>
+          <tr><td><code>ds-placeholder-person</code></td><td>classe</td><td>Círculo e linhas.</td></tr>
+          <tr><td><code>--ds-placeholder-width</code></td><td>propriedade</td><td>Largura. O app pode definir no ancestral.</td></tr>
+          <tr><td><code>--ds-placeholder-ratio</code></td><td>propriedade</td><td>Proporção do bloco. Padrão 16 / 9.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

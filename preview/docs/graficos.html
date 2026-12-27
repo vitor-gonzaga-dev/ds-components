@@ -1,0 +1,213 @@
+<article class="preview-doc" data-doc="graficos">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Gráficos</h1>
+    <p class="preview-doc__lead">Cores, classes e o visual. O app gera o SVG ou usa só CSS. A biblioteca não desenha com JavaScript.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=grafico-de-pizza">Anterior: Gráfico de pizza</a>
+  <a class="ds-link preview-keep" href="componente.html?c=medidor">Próximo: Medidor</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Receita do semestre</p>
+                <p class="ds-chart__subtitle">Valores em mil reais. A meta é 12 mil.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Receita de janeiro a junho, de 8 a 18 mil, com meta de 12 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <line class="ds-chart__goal" x1="48" y1="72" x2="336" y2="72"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72 163.2,86 220.8,44 278.4,58 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Receita 18 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Receita</span></li>
+                <li><span class="ds-chart__swatch ds-chart__swatch--goal" aria-hidden="true"></span><span class="ds-chart__legend-text">Meta: 12 mil</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita do semestre">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Receita</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16 mil</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;figure class="ds-chart"&gt;
+  &lt;figcaption class="ds-chart__header"&gt;
+    &lt;p class="ds-chart__title"&gt;Receita&lt;/p&gt;
+  &lt;/figcaption&gt;
+  &lt;div class="ds-chart__plot"&gt;
+    &lt;svg viewBox="0 0 460 200" role="img" aria-label="Receita do semestre"&gt;&lt;/svg&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;</code></pre></div>
+    <p>O bloco é <code>figure.ds-chart</code>. O SVG tem <code>role="img"</code> e um nome que resume o gráfico. O texto usa as cores de texto, nunca a cor da série. O plot não cresce além do viewBox, para o texto ficar perto de 12px. A grade termina no fim do desenho; o rótulo do fim fica depois do ponto.</p>
+    <p>As séries usam <code>--ds-chart-1</code> a <code>--ds-chart-6</code>, nesta ordem. Mais de seis: junte em Outros. Nunca repita cor. Algumas cores ficam abaixo de 3:1; por isso todo gráfico tem legenda ou rótulo direto e uma tabela com os mesmos dados.</p>
+    <p>Numa biblioteca de gráficos, leia os tokens com <code>getComputedStyle(document.documentElement).getPropertyValue("--ds-chart-1")</code> e passe a cor para a série. A marca muda no <code>html</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-chart</code>: o bloco.</li>
+      <li><code>ds-chart__header</code>, <code>__title</code> e <code>__subtitle</code>: o cabeçalho.</li>
+      <li><code>ds-chart__plot</code>: o desenho.</li>
+      <li><code>ds-chart__legend</code>, <code>__swatch</code> e <code>__swatch--goal</code>: a legenda.</li>
+      <li><code>ds-chart__tooltip</code>: o visual do balão.</li>
+      <li><code>ds-chart__table</code>: a tabela num <code>details</code>.</li>
+      <li><code>ds-chart__grid</code>, <code>__axis</code> e <code>__label</code>: grade, eixo e rótulo.</li>
+      <li><code>ds-chart__series--1</code> a <code>--6</code>: a cor da série.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Cores das séries</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <ul class="ds-chart__legend">
+              <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Série 1</span></li>
+              <li><span class="ds-chart__swatch ds-chart__series--2" aria-hidden="true"></span><span class="ds-chart__legend-text">Série 2</span></li>
+              <li><span class="ds-chart__swatch ds-chart__series--3" aria-hidden="true"></span><span class="ds-chart__legend-text">Série 3</span></li>
+              <li><span class="ds-chart__swatch ds-chart__series--4" aria-hidden="true"></span><span class="ds-chart__legend-text">Série 4</span></li>
+              <li><span class="ds-chart__swatch ds-chart__series--5" aria-hidden="true"></span><span class="ds-chart__legend-text">Série 5</span></li>
+              <li><span class="ds-chart__swatch ds-chart__series--6" aria-hidden="true"></span><span class="ds-chart__legend-text">Série 6</span></li>
+            </ul>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Balão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Balão com valores</p>
+                <p class="ds-chart__subtitle">O visual fica pronto. Mostrar e esconder ficam com o app.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <div class="ds-chart__tooltip">Jun · 18 mil</div>
+                <svg viewBox="0 0 460 120" role="img" aria-label="Receita de junho, 18 mil">
+                  <line class="ds-chart__axis" x1="48" y1="96" x2="336" y2="96"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,70 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Receita 18 mil</text>
+                </svg>
+              </div>
+            </figure>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoGrafico</p>
+                <p class="ds-chart__subtitle">O título quebra dentro do bloco.</p>
+              </figcaption>
+            </figure>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack chart-stack--surface">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Sobre surface</p>
+                <p class="ds-chart__subtitle">O texto continua nas cores de texto.</p>
+              </figcaption>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Série 1</span></li>
+              </ul>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. O gráfico não tem hover, desabilitado nem inválido próprios. O balão, quando o app o mostra, usa o visual de <code>ds-chart__tooltip</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O SVG leva <code>role="img"</code> e um nome. A tabela repete os números. Nunca use dois eixos y. O rótulo do eixo é redondo: 0, 10 mil, 20 mil.</p>
+    <p>O título usa <code>--ds-color-text</code>. O subtítulo usa muted. O eixo usa <code>--ds-chart-axis</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os dados, o desenho do SVG, o balão e a tabela ficam com o app. A biblioteca dá as cores e as classes.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-chart</code></td><td>classe</td><td>Bloco do gráfico.</td></tr>
+          <tr><td><code>ds-chart__header</code></td><td>classe</td><td>Cabeçalho.</td></tr>
+          <tr><td><code>ds-chart__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-chart__subtitle</code></td><td>classe</td><td>Subtítulo.</td></tr>
+          <tr><td><code>ds-chart__plot</code></td><td>classe</td><td>Área do desenho.</td></tr>
+          <tr><td><code>ds-chart__legend</code></td><td>classe</td><td>Legenda.</td></tr>
+          <tr><td><code>ds-chart__swatch</code></td><td>classe</td><td>Marcador da série.</td></tr>
+          <tr><td><code>ds-chart__swatch--goal</code></td><td>classe</td><td>Marcador da meta na legenda.</td></tr>
+          <tr><td><code>ds-chart__tooltip</code></td><td>classe</td><td>Visual do balão.</td></tr>
+          <tr><td><code>ds-chart__table</code></td><td>classe</td><td>Tabela dos dados.</td></tr>
+          <tr><td><code>ds-chart__grid</code></td><td>classe</td><td>Grade.</td></tr>
+          <tr><td><code>ds-chart__axis</code></td><td>classe</td><td>Eixo.</td></tr>
+          <tr><td><code>ds-chart__label</code></td><td>classe</td><td>Rótulo.</td></tr>
+          <tr><td><code>ds-chart__series--1</code> a <code>--6</code></td><td>classe</td><td>Cor da série.</td></tr>
+          <tr><td><code>--ds-chart-1</code> a <code>--ds-chart-6</code></td><td>token</td><td>Cores das séries.</td></tr>
+          <tr><td><code>--ds-chart-grid</code></td><td>token</td><td>Grade.</td></tr>
+          <tr><td><code>--ds-chart-axis</code></td><td>token</td><td>Eixo.</td></tr>
+          <tr><td><code>role="img"</code></td><td>atributo</td><td>Nome do SVG.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

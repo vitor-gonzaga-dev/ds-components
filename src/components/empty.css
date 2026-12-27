@@ -1,0 +1,88 @@
+/* Estado vazio. Consome tokens da fundação; medidas fixas: círculo de 3.5rem, ícone de 1.5rem e o vão das ações. O texto e a ação ficam com o app. Sem hover, desabilitado nem inválido no bloco. */
+
+.ds-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-5) var(--ds-space-3);
+  text-align: center;
+}
+
+.ds-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-status-primary-soft);
+  color: var(--ds-status-primary-solid);
+}
+
+.ds-empty__icon svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ds-empty__title,
+.ds-empty__text {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-empty__title {
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-empty__text {
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-card .ds-empty,
+.ds-table .ds-empty {
+  padding-block: var(--ds-space-4);
+}
+
+.ds-table .ds-empty {
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .ds-empty__icon {
+    background-color: Canvas;
+    color: CanvasText;
+    outline: 1px solid CanvasText;
+  }
+
+  .ds-empty__title,
+  .ds-empty__text {
+    color: CanvasText;
+  }
+}

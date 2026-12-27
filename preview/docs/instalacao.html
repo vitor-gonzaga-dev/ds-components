@@ -1,0 +1,118 @@
+<article class="preview-doc" data-doc="instalacao">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Instalação</h1>
+    <p class="preview-doc__lead">Como ligar a biblioteca na página e escolher a marca. Funciona em qualquer framework, porque é só HTML e CSS.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <span class="preview-pager__empty">Anterior</span>
+  <a class="ds-link preview-keep" href="componente.html?c=contraste">Próximo: Contraste</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Página com a marca</h3>
+  <div class="preview-example__demo">
+    <pre class="preview-install"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR" data-brand="nubank"&gt;
+  &lt;head&gt;
+    &lt;link rel="stylesheet" href="ds.css" /&gt;
+  &lt;/head&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <p>O pacote se chama <code>ds-components</code>, versão <code>0.1.0</code>. Não há dependências nem script de build. <code>private</code> está <code>true</code>: um <code>npm publish</code> por engano é recusado, e instalar pelo GitHub continua funcionando. <code>files</code> leva <code>ds.css</code> e <code>src</code>. Os exports são <code>.</code>, <code>./ds.css</code>, <code>./src/*</code> e <code>./package.json</code>.</p>
+    <p>Instalação pelo GitHub, na tag <code>v0.1.0</code>:</p>
+    <div class="preview-code" tabindex="0"><pre><code>npm install github:vitor-gonzaga-dev/ds-components#v0.1.0</code></pre></div>
+    <div class="preview-code" tabindex="0"><pre><code>pnpm add github:vitor-gonzaga-dev/ds-components#v0.1.0</code></pre></div>
+    <div class="preview-code" tabindex="0"><pre><code>yarn add github:vitor-gonzaga-dev/ds-components#v0.1.0</code></pre></div>
+    <p>No React com Vite e no Vue, importe <code>ds-components</code> no arquivo de entrada. O export <code>.</code> aponta para <code>ds.css</code>. No Angular, em <code>angular.json</code>, acrescente <code>node_modules/ds-components/ds.css</code> em <code>styles</code>. No HTML puro, ligue o mesmo arquivo.</p>
+    <div class="preview-code" tabindex="0"><pre><code>import "ds-components";</code></pre></div>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;link rel="stylesheet" href="node_modules/ds-components/ds.css" /&gt;</code></pre></div>
+    <p>Também dá para copiar a pasta da biblioteca e ligar um único arquivo, <code>ds.css</code>, na página.</p>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;link rel="stylesheet" href="ds.css" /&gt;</code></pre></div>
+    <p>O caminho do <code>href</code> é o da pasta em que o arquivo está. <code>ds.css</code> importa os tokens, os temas, a base e os componentes. Abra a página por HTTP se o navegador bloquear esses imports no arquivo local.</p>
+    <p>Para usar só um componente, importe os tokens, os temas, a base e o arquivo dele. A ordem importa. Os quatro temas entram juntos, para <code>data-brand</code> poder trocar a marca.</p>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;link rel="stylesheet" href="src/tokens/primitives.css" /&gt;
+&lt;link rel="stylesheet" href="src/tokens/fonts.css" /&gt;
+&lt;link rel="stylesheet" href="src/tokens/motion.css" /&gt;
+&lt;link rel="stylesheet" href="src/tokens/semantic.css" /&gt;
+&lt;link rel="stylesheet" href="src/themes/itau.css" /&gt;
+&lt;link rel="stylesheet" href="src/themes/nubank.css" /&gt;
+&lt;link rel="stylesheet" href="src/themes/b3.css" /&gt;
+&lt;link rel="stylesheet" href="src/themes/mercadopago.css" /&gt;
+&lt;link rel="stylesheet" href="src/base/reset.css" /&gt;
+&lt;link rel="stylesheet" href="src/base/document.css" /&gt;
+&lt;link rel="stylesheet" href="src/patterns/focus.css" /&gt;
+&lt;link rel="stylesheet" href="src/patterns/a11y.css" /&gt;
+&lt;link rel="stylesheet" href="src/components/button.css" /&gt;</code></pre></div>
+    <p>Troque <code>button.css</code> pelo componente desejado. Alguns componentes usam o botão ou o link; nesse caso, importe também esses arquivos. Se a página ficar numa marca só, basta o tema dessa marca.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <p>A biblioteca tem quatro camadas.</p>
+    <ul>
+      <li>Tokens: espaço, tipo, raio, sombra, movimento e cores de reserva.</li>
+      <li>Tema: as cores da marca.</li>
+      <li>Base e padrões: reset, documento, foco e texto só para leitor de tela.</li>
+      <li>Componentes: um arquivo CSS para cada um.</li>
+    </ul>
+    <p>O ponto público continua sendo <code>ds.css</code>. Importar arquivo por arquivo é só para quem quer um componente sozinho.</p>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <p>A marca entra no <code>html</code>, com <code>data-brand</code>. Sem o atributo, vale o fallback neutro.</p>
+    <ul>
+      <li><code>itau</code></li>
+      <li><code>nubank</code></li>
+      <li><code>b3</code></li>
+      <li><code>mercadopago</code></li>
+    </ul>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;html lang="pt-BR" data-brand="b3"&gt;</code></pre></div>
+    <p>Para trocar a marca, mude o valor de <code>data-brand</code>. O mesmo atributo pode ficar num container, se só um trecho da página deve mudar. Tokens que apontam para outro token já estão declarados de novo em cada marca.</p>
+    <p>Sem <code>data-color-scheme</code>, o modo é claro. A preferência do sistema não altera o tema.</p>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>Os componentes cobrem o estado padrão, o hover, o foco e o desabilitado. Quando faz sentido, também cobrem o inválido. Cada página mostra esses casos.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O foco visível usa <code>:focus-visible</code>. O texto só para leitor de tela usa <code>ds-sr-only</code>. Com movimento reduzido, as animações param.</p>
+    <p>O nome, o texto e os atributos de cada controle ficam no HTML da página.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O caminho dos arquivos, a marca, o conteúdo e o comportamento que o HTML e o CSS não cobrem ficam com o app.</p>
+    <p>Para personalizar, redefina tokens <code>--ds-*</code> depois do CSS da biblioteca. Espaço, tipo e movimento são iguais em todas as marcas. Só as cores mudam com <code>data-brand</code>.</p>
+    <div class="preview-code" tabindex="0"><pre><code>:root {
+  --ds-color-link: #0b5ed7;
+}</code></pre></div>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds.css</code></td><td>arquivo</td><td>Importa a biblioteca inteira.</td></tr>
+          <tr><td><code>data-brand</code></td><td>atributo</td><td>Escolhe a marca: itau, nubank, b3 ou mercadopago.</td></tr>
+          <tr><td><code>--ds-*</code></td><td>propriedade</td><td>Tokens. Podem ser redefinidos depois da biblioteca.</td></tr>
+          <tr><td><code>ds-sr-only</code></td><td>classe</td><td>Texto só para leitor de tela.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,392 @@
+<article class="preview-doc" data-doc="calendario">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Calendário</h1>
+    <p class="preview-doc__lead">Escolhe um dia no mês, ou um intervalo. O campo de data abre o calendário ou usa o controle nativo.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=busca">Anterior: Busca</a>
+  <a class="ds-link preview-keep" href="componente.html?c=campos">Próximo: Campos</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack">
+            <div class="ds-calendar">
+              <div class="ds-calendar__header">
+                <button class="ds-calendar__nav" type="button" aria-label="Mês anterior"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <p class="ds-calendar__month" id="cal-padrao-mes">Dezembro 2026</p>
+                <button class="ds-calendar__nav" type="button" aria-label="Próximo mês"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <table class="ds-calendar__table" aria-labelledby="cal-padrao-mes">
+                <thead><tr><th scope="col">D</th><th scope="col">S</th><th scope="col">T</th><th scope="col">Q</th><th scope="col">Q</th><th scope="col">S</th><th scope="col">S</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">29</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">30</button></td>
+                    <td><button class="ds-calendar__day" type="button">1</button></td>
+                    <td><button class="ds-calendar__day" type="button">2</button></td>
+                    <td><button class="ds-calendar__day" type="button">3</button></td>
+                    <td><button class="ds-calendar__day" type="button">4</button></td>
+                    <td><button class="ds-calendar__day" type="button">5</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day" type="button">6</button></td>
+                    <td><button class="ds-calendar__day" type="button">7</button></td>
+                    <td><button class="ds-calendar__day" type="button">8</button></td>
+                    <td><button class="ds-calendar__day" type="button">9</button></td>
+                    <td><button class="ds-calendar__day" type="button">10</button></td>
+                    <td><button class="ds-calendar__day" type="button">11</button></td>
+                    <td><button class="ds-calendar__day" type="button">12</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day" type="button">13</button></td>
+                    <td><button class="ds-calendar__day" type="button">14</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--selected" type="button" aria-pressed="true">15</button></td>
+                    <td><button class="ds-calendar__day" type="button">16</button></td>
+                    <td><button class="ds-calendar__day" type="button">17</button></td>
+                    <td><button class="ds-calendar__day" type="button">18</button></td>
+                    <td><button class="ds-calendar__day" type="button">19</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day" type="button">20</button></td>
+                    <td><button class="ds-calendar__day" type="button">21</button></td>
+                    <td><button class="ds-calendar__day" type="button">22</button></td>
+                    <td><button class="ds-calendar__day" type="button">23</button></td>
+                    <td><button class="ds-calendar__day" type="button">24</button></td>
+                    <td><button class="ds-calendar__day" type="button" disabled>25</button></td>
+                    <td><button class="ds-calendar__day" type="button">26</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day ds-calendar__day--today" type="button" aria-current="date">27</button></td>
+                    <td><button class="ds-calendar__day" type="button">28</button></td>
+                    <td><button class="ds-calendar__day" type="button">29</button></td>
+                    <td><button class="ds-calendar__day" type="button">30</button></td>
+                    <td><button class="ds-calendar__day" type="button">31</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">1</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">2</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-calendar&quot;&gt;
+  &lt;div class=&quot;ds-calendar__header&quot;&gt;
+    &lt;button class=&quot;ds-calendar__nav&quot; type=&quot;button&quot; aria-label=&quot;Mês anterior&quot;&gt;&lt;!-- seta --&gt;&lt;/button&gt;
+    &lt;p class=&quot;ds-calendar__month&quot; id=&quot;mes&quot;&gt;Dezembro 2026&lt;/p&gt;
+    &lt;button class=&quot;ds-calendar__nav&quot; type=&quot;button&quot; aria-label=&quot;Próximo mês&quot;&gt;&lt;!-- seta --&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;table class=&quot;ds-calendar__table&quot; aria-labelledby=&quot;mes&quot;&gt;
+    &lt;!-- dias em button.ds-calendar__day --&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O bloco é <code>div.ds-calendar</code>. O cabeçalho tem o mês e os dois botões de navegação. A grade é uma <code>table</code>. Cada dia é <code>button.ds-calendar__day</code> de 2,25rem.</p>
+    <p>Hoje usa <code>ds-calendar__day--today</code>. O escolhido usa a cor da marca. Fora do mês usa <code>ds-calendar__day--outside</code>. O intervalo usa início, meio e fim.</p>
+    <p>O campo de data junta <code>ds-input-group</code>, o ícone e o calendário num <code>ds-popover</code>. O <code>input type="date"</code> nativo também recebe o visual do campo.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-calendar</code>: o bloco do mês.</li>
+      <li><code>ds-calendar__header</code>, <code>ds-calendar__month</code> e <code>ds-calendar__nav</code>: cabeçalho.</li>
+      <li><code>ds-calendar__table</code> e <code>ds-calendar__day</code>: grade e dia.</li>
+      <li><code>ds-date</code>: campo de data com popover.</li>
+      <li><code>ds-input--date</code>: o campo nativo de data.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Intervalo</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack">
+            <div class="ds-calendar">
+              <div class="ds-calendar__header">
+                <button class="ds-calendar__nav" type="button" aria-label="Mês anterior"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <p class="ds-calendar__month" id="cal-intervalo-mes">Dezembro 2026</p>
+                <button class="ds-calendar__nav" type="button" aria-label="Próximo mês"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <table class="ds-calendar__table" aria-labelledby="cal-intervalo-mes">
+                <thead><tr><th scope="col">D</th><th scope="col">S</th><th scope="col">T</th><th scope="col">Q</th><th scope="col">Q</th><th scope="col">S</th><th scope="col">S</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">29</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">30</button></td>
+                    <td><button class="ds-calendar__day" type="button">1</button></td>
+                    <td><button class="ds-calendar__day" type="button">2</button></td>
+                    <td><button class="ds-calendar__day" type="button">3</button></td>
+                    <td><button class="ds-calendar__day" type="button">4</button></td>
+                    <td><button class="ds-calendar__day" type="button">5</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day" type="button">6</button></td>
+                    <td><button class="ds-calendar__day" type="button">7</button></td>
+                    <td><button class="ds-calendar__day" type="button">8</button></td>
+                    <td><button class="ds-calendar__day" type="button">9</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--range-start" type="button">10</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--range-middle" type="button">11</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--range-middle" type="button">12</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day ds-calendar__day--range-middle" type="button">13</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--range-end" type="button">14</button></td>
+                    <td><button class="ds-calendar__day" type="button">15</button></td>
+                    <td><button class="ds-calendar__day" type="button">16</button></td>
+                    <td><button class="ds-calendar__day" type="button">17</button></td>
+                    <td><button class="ds-calendar__day" type="button">18</button></td>
+                    <td><button class="ds-calendar__day" type="button">19</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day" type="button">20</button></td>
+                    <td><button class="ds-calendar__day" type="button">21</button></td>
+                    <td><button class="ds-calendar__day" type="button">22</button></td>
+                    <td><button class="ds-calendar__day" type="button">23</button></td>
+                    <td><button class="ds-calendar__day" type="button">24</button></td>
+                    <td><button class="ds-calendar__day" type="button">25</button></td>
+                    <td><button class="ds-calendar__day" type="button">26</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="ds-calendar__day ds-calendar__day--today" type="button" aria-current="date">27</button></td>
+                    <td><button class="ds-calendar__day" type="button">28</button></td>
+                    <td><button class="ds-calendar__day" type="button">29</button></td>
+                    <td><button class="ds-calendar__day" type="button">30</button></td>
+                    <td><button class="ds-calendar__day" type="button">31</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">1</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">2</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Campo de data</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="cal-campo">Data</label>
+              <div class="ds-date">
+                <div class="ds-input-group">
+                  <span class="ds-input-group__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 6.5h11M5.5 2.5v2M10.5 2.5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input class="ds-input" id="cal-campo" name="cal-campo" type="text" inputmode="numeric" placeholder="dd/mm/aaaa" autocomplete="off" />
+                  <div class="ds-popover">
+                    <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-expanded="false" aria-controls="cal-campo-painel" aria-label="Abrir calendário"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ds-popover__panel" id="cal-campo-painel" hidden>
+                      <div class="ds-calendar">
+                        <p class="ds-calendar__month">Dezembro 2026</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Campo com calendário aberto</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack">
+            <div class="calendar-slot calendar-slot--aberto">
+            <div class="ds-field">
+              <label class="ds-label" for="cal-aberto">Data de entrega</label>
+              <div class="ds-date">
+                <div class="ds-input-group">
+                  <span class="ds-input-group__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 6.5h11M5.5 2.5v2M10.5 2.5v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input class="ds-input" id="cal-aberto" name="cal-aberto" type="text" inputmode="numeric" value="15/12/2026" autocomplete="off" />
+                  <div class="ds-popover">
+                    <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-expanded="true" aria-controls="cal-aberto-painel" aria-label="Fechar calendário"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="ds-popover__panel" id="cal-aberto-painel">
+                      <div class="ds-popover__body">
+                      <div class="ds-calendar">
+                        <div class="ds-calendar__header">
+                          <button class="ds-calendar__nav" type="button" aria-label="Mês anterior"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                          <p class="ds-calendar__month" id="cal-aberto-mes">Dezembro 2026</p>
+                          <button class="ds-calendar__nav" type="button" aria-label="Próximo mês"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        </div>
+                        <table class="ds-calendar__table" aria-labelledby="cal-aberto-mes">
+                          <thead><tr><th scope="col">D</th><th scope="col">S</th><th scope="col">T</th><th scope="col">Q</th><th scope="col">Q</th><th scope="col">S</th><th scope="col">S</th></tr></thead>
+                          <tbody>
+                            <tr>
+                              <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">29</button></td>
+                              <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">30</button></td>
+                              <td><button class="ds-calendar__day" type="button">1</button></td>
+                              <td><button class="ds-calendar__day" type="button">2</button></td>
+                              <td><button class="ds-calendar__day" type="button">3</button></td>
+                              <td><button class="ds-calendar__day" type="button">4</button></td>
+                              <td><button class="ds-calendar__day" type="button">5</button></td>
+                            </tr>
+                            <tr>
+                              <td><button class="ds-calendar__day" type="button">6</button></td>
+                              <td><button class="ds-calendar__day" type="button">7</button></td>
+                              <td><button class="ds-calendar__day" type="button">8</button></td>
+                              <td><button class="ds-calendar__day" type="button">9</button></td>
+                              <td><button class="ds-calendar__day" type="button">10</button></td>
+                              <td><button class="ds-calendar__day" type="button">11</button></td>
+                              <td><button class="ds-calendar__day" type="button">12</button></td>
+                            </tr>
+                            <tr>
+                              <td><button class="ds-calendar__day" type="button">13</button></td>
+                              <td><button class="ds-calendar__day" type="button">14</button></td>
+                              <td><button class="ds-calendar__day ds-calendar__day--selected" type="button" aria-pressed="true">15</button></td>
+                              <td><button class="ds-calendar__day" type="button">16</button></td>
+                              <td><button class="ds-calendar__day" type="button">17</button></td>
+                              <td><button class="ds-calendar__day" type="button">18</button></td>
+                              <td><button class="ds-calendar__day" type="button">19</button></td>
+                            </tr>
+                            <tr>
+                              <td><button class="ds-calendar__day" type="button">20</button></td>
+                              <td><button class="ds-calendar__day" type="button">21</button></td>
+                              <td><button class="ds-calendar__day" type="button">22</button></td>
+                              <td><button class="ds-calendar__day" type="button">23</button></td>
+                              <td><button class="ds-calendar__day" type="button">24</button></td>
+                              <td><button class="ds-calendar__day" type="button">25</button></td>
+                              <td><button class="ds-calendar__day" type="button">26</button></td>
+                            </tr>
+                            <tr>
+                              <td><button class="ds-calendar__day ds-calendar__day--today" type="button" aria-current="date">27</button></td>
+                              <td><button class="ds-calendar__day" type="button">28</button></td>
+                              <td><button class="ds-calendar__day" type="button">29</button></td>
+                              <td><button class="ds-calendar__day" type="button">30</button></td>
+                              <td><button class="ds-calendar__day" type="button">31</button></td>
+                              <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">1</button></td>
+                              <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">2</button></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Data nativa</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="cal-nativo">Data nativa</label>
+              <input class="ds-input ds-input--date" id="cal-nativo" name="cal-nativo" type="date" value="2026-12-15" />
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="cal-off">Data bloqueada</label>
+              <input class="ds-input ds-input--date" id="cal-off" name="cal-off" type="date" value="2026-12-15" disabled />
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="cal-erro">Data</label>
+              <input class="ds-input ds-input--date" id="cal-erro" name="cal-erro" type="date" aria-invalid="true" aria-describedby="cal-erro-msg" />
+              <p class="ds-error" id="cal-erro-msg">Informe uma data.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="calendar-stack calendar-stack--surface">
+            <div class="ds-calendar">
+              <div class="ds-calendar__header">
+                <button class="ds-calendar__nav" type="button" aria-label="Mês anterior"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <p class="ds-calendar__month" id="cal-surface-mes">Dezembro 2026</p>
+                <button class="ds-calendar__nav" type="button" aria-label="Próximo mês"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <table class="ds-calendar__table" aria-labelledby="cal-surface-mes">
+                <thead><tr><th scope="col">D</th><th scope="col">S</th><th scope="col">T</th><th scope="col">Q</th><th scope="col">Q</th><th scope="col">S</th><th scope="col">S</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><button class="ds-calendar__day ds-calendar__day--today" type="button" aria-current="date">27</button></td>
+                    <td><button class="ds-calendar__day" type="button">28</button></td>
+                    <td><button class="ds-calendar__day" type="button">29</button></td>
+                    <td><button class="ds-calendar__day" type="button">30</button></td>
+                    <td><button class="ds-calendar__day" type="button">31</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">1</button></td>
+                    <td><button class="ds-calendar__day ds-calendar__day--outside" type="button">2</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="preview__note">O dia de hoje e o escolhido precisam continuar visíveis sobre surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco aparecem nos dias e na navegação. O desabilitado e o inválido têm exemplo.</p>
+    <p>O anel de foco fica para fora. A tabela usa colunas que encolhem, então o mês cabe em 320px.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A tabela se liga ao mês. Hoje usa <code>aria-current="date"</code>. Os botões de mês precisam de nome.</p>
+    <p>O campo de data se liga ao rótulo. O botão que abre o calendário precisa de nome.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O mês visível, a data escolhida, o intervalo, os dias desabilitados e o formato ficam com o app.</p>
+    <p>Abrir o popover, montar a grade e ler o <code>input type="date"</code> também ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-calendar</code></td><td>classe</td><td>Bloco do mês.</td></tr>
+          <tr><td><code>ds-calendar__header</code></td><td>classe</td><td>Mês e navegação.</td></tr>
+          <tr><td><code>ds-calendar__month</code></td><td>classe</td><td>Nome do mês.</td></tr>
+          <tr><td><code>ds-calendar__nav</code></td><td>classe</td><td>Mês anterior ou próximo.</td></tr>
+          <tr><td><code>ds-calendar__table</code></td><td>classe</td><td>Grade dos dias.</td></tr>
+          <tr><td><code>ds-calendar__day</code></td><td>classe</td><td>Botão do dia.</td></tr>
+          <tr><td><code>ds-calendar__day--today</code></td><td>classe</td><td>Dia de hoje.</td></tr>
+          <tr><td><code>ds-calendar__day--selected</code></td><td>classe</td><td>Dia escolhido.</td></tr>
+          <tr><td><code>ds-calendar__day--outside</code></td><td>classe</td><td>Fora do mês.</td></tr>
+          <tr><td><code>ds-calendar__day--range-start</code></td><td>classe</td><td>Início do intervalo.</td></tr>
+          <tr><td><code>ds-calendar__day--range-middle</code></td><td>classe</td><td>Meio do intervalo.</td></tr>
+          <tr><td><code>ds-calendar__day--range-end</code></td><td>classe</td><td>Fim do intervalo.</td></tr>
+          <tr><td><code>ds-date</code></td><td>classe</td><td>Campo de data com popover.</td></tr>
+          <tr><td><code>ds-input--date</code></td><td>classe</td><td>Campo nativo de data.</td></tr>
+          <tr><td><code>aria-pressed="true"</code></td><td>atributo</td><td>Dia escolhido.</td></tr>
+          <tr><td><code>aria-current="date"</code></td><td>atributo</td><td>Dia de hoje.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Dia ou campo bloqueado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

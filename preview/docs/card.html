@@ -1,0 +1,302 @@
+<article class="preview-doc" data-doc="card">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Card</h1>
+    <p class="preview-doc__lead">Bloco de conteúdo com mídia, título, texto e ações opcionais.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=campos">Anterior: Campos</a>
+  <a class="ds-link preview-keep" href="componente.html?c=carrossel">Próximo: Carrossel</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card" id="card-padrao">
+                            <div class="ds-card__media">
+                              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E" alt="Ilustração do produto" width="800" height="280" />
+                            </div>
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">Card padrão com borda</h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>Mídia, cabeçalho, corpo e rodapé são opcionais. Este exemplo mostra as quatro partes.</p>
+                            </div>
+                            <div class="ds-card__footer">
+                              <button class="ds-button" type="button">Ação</button>
+                              <button class="ds-button ds-button--outline" type="button">Detalhes</button>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;article class=&quot;ds-card&quot;&gt;
+  &lt;div class=&quot;ds-card__media&quot;&gt;
+    &lt;img src=&quot;capa.jpg&quot; alt=&quot;Capa do produto&quot; /&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-card__header&quot;&gt;
+    &lt;h3 class=&quot;ds-card__title&quot;&gt;Título do card&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-card__body&quot;&gt;
+    &lt;p&gt;Texto do card.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-card__footer&quot;&gt;
+    &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Ação&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;article class=&quot;ds-card ds-card--elevated&quot;&gt;
+  &lt;div class=&quot;ds-card__body&quot;&gt;
+    &lt;p&gt;Card elevado, com sombra.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;article class=&quot;ds-card ds-card--surface&quot;&gt;
+  &lt;div class=&quot;ds-card__body&quot;&gt;
+    &lt;p&gt;Card com fundo surface.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;article class=&quot;ds-card ds-card--link&quot;&gt;
+  &lt;div class=&quot;ds-card__header&quot;&gt;
+    &lt;h3 class=&quot;ds-card__title&quot;&gt;
+      &lt;a class=&quot;ds-card__link&quot; href=&quot;/destino&quot;&gt;Card clicável&lt;/a&gt;
+    &lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-card__body&quot;&gt;
+    &lt;p&gt;O clique em qualquer ponto do card segue o link do título.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-card__footer&quot;&gt;
+    &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Ação própria&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre></div>
+    <p>O card é <code>article.ds-card</code>. Mídia, cabeçalho, corpo e rodapé são opcionais.</p>
+    <p><code>ds-card--elevated</code> usa sombra. <code>ds-card--surface</code> usa o fundo surface. As duas podem se combinar.</p>
+    <p>No card clicável, o card leva <code>ds-card--link</code> e o título leva um único <code>a.ds-card__link</code>. A área desse link cobre o card. Botões e outros links de dentro continuam clicáveis.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-card__media</code>: imagem ou vídeo.</li>
+      <li><code>ds-card__header</code> e <code>ds-card__title</code>: título.</li>
+      <li><code>ds-card__body</code>: texto.</li>
+      <li><code>ds-card__footer</code>: ações.</li>
+      <li><code>ds-card__link</code>: o link do card clicável.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Elevado</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card ds-card--elevated" id="card-elevado">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">Card elevado</h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>A variante elevada usa sombra no lugar da borda visível.</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Variante surface</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card ds-card--surface" id="card-surface">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">Card sobre surface</h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O fundo do card passa a ser o token surface.</p>
+                            </div>
+                            <div class="ds-card__footer">
+                              <a class="ds-link" href="#card">Saiba mais</a>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Só corpo</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card" id="card-simples">
+                            <div class="ds-card__body">
+                              <p>Card só com corpo, sem mídia, cabeçalho nem rodapé.</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Só mídia</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card" id="card-so-midia">
+                            <div class="ds-card__media">
+                              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E" alt="Card só com mídia" width="800" height="280" />
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Clicável</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card ds-card--link" id="card-clicavel">
+                            <div class="ds-card__media">
+                              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E" alt="Ilustração da oferta" width="800" height="280" />
+                            </div>
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">
+                                <a class="ds-card__link" id="card-clicavel-titulo" href="#card">Card clicável</a>
+                              </h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O único link real está no título. A área do link cobre o card, e o botão do rodapé continua clicável.</p>
+                            </div>
+                            <div class="ds-card__footer">
+                              <button class="ds-button" id="card-clicavel-acao" type="button">Ação própria</button>
+                              <div class="ds-choice">
+                                <input class="ds-checkbox" id="card-clicavel-check" name="card-clicavel-check" type="checkbox" />
+                                <label class="ds-label" for="card-clicavel-check">Marcar neste card</label>
+                              </div>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Clicável e elevado</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card ds-card--link ds-card--elevated" id="card-clicavel-elevado">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">
+                                <a class="ds-card__link" id="card-clicavel-elevado-titulo" href="#card">Clicável e elevado</a>
+                              </h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>Hover e foco aparecem no card. O nível do título fica com quem usa.</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Clicável sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card ds-card--link ds-card--surface" id="card-clicavel-surface">
+                            <div class="ds-card__header">
+                              <h4 class="ds-card__title">
+                                <a class="ds-card__link" id="card-clicavel-surface-titulo" href="#card">Clicável sobre surface</a>
+                              </h4>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>A borda do card clicável usa o tom forte, para passar 3:1.</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Título longo</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card" id="card-titulo-longo">
+                            <div class="ds-card__header">
+                              <h2 class="ds-card__title">Título longo que precisa quebrar em várias linhas sem vazar do card quando o espaço aperta, mesmo em uma tela estreita.</h2>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O nível deste título é h2. Quem usa escolhe o nível.</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Palavra longa</h3>
+  <div class="preview-example__demo">
+<div class="card-stack">
+            <article class="ds-card" id="card-palavra">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">PalavraLongaSemEspacoPneumonoultramicroscopicsilicovolcanoconiosisExtragrande</h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarEm320px</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="card-stack card-stack--surface">
+            <article class="ds-card" id="card-em-surface">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">Card padrão em fundo surface</h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O texto precisa continuar legível sobre o card e sobre o fundo.</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O card estático não tem hover próprio. O clicável muda a borda e o fundo no hover, e mostra o anel de foco no card.</p>
+    <p>Card não tem desabilitado nem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O título usa o nível que o app escolher. A imagem precisa de <code>alt</code>.</p>
+    <p>Não coloque um segundo link com o mesmo destino no card clicável.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O nível do título, o <code>href</code>, o <code>alt</code> e a ação dos botões ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-card</code></td><td>classe</td><td>Card com borda.</td></tr>
+          <tr><td><code>ds-card--elevated</code></td><td>classe</td><td>Card com sombra.</td></tr>
+          <tr><td><code>ds-card--surface</code></td><td>classe</td><td>Fundo surface.</td></tr>
+          <tr><td><code>ds-card--link</code></td><td>classe</td><td>Card clicável.</td></tr>
+          <tr><td><code>ds-card__media</code></td><td>classe</td><td>Mídia.</td></tr>
+          <tr><td><code>ds-card__header</code></td><td>classe</td><td>Cabeçalho.</td></tr>
+          <tr><td><code>ds-card__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-card__body</code></td><td>classe</td><td>Corpo.</td></tr>
+          <tr><td><code>ds-card__footer</code></td><td>classe</td><td>Rodapé.</td></tr>
+          <tr><td><code>ds-card__link</code></td><td>classe</td><td>Link do título no card clicável.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

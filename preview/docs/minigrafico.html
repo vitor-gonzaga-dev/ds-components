@@ -1,0 +1,193 @@
+<article class="preview-doc" data-doc="minigrafico">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Minigráfico</h1>
+    <p class="preview-doc__lead">Linha ou barras sem eixo, para o indicador, a tabela e o card.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=medidor">Anterior: Medidor</a>
+  <span class="preview-pager__empty">Próximo</span>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-stat">
+              <p class="ds-stat__label">Receita</p>
+              <p class="ds-stat__value">R$ 34 mil</p>
+              <p class="ds-stat__change ds-stat__change--good"><span class="ds-stat__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 12.5V3.5M4 7.2 8 3.5l4 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Subiu</span></p>
+              <div class="ds-stat__spark">
+                <svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="Minigráfico da receita, de 18 a 34 mil">
+                  <polyline class="ds-chart__line ds-chart__series--1" points="2.0,16.2 10.4,14.7 18.7,13.9 27.1,11.6 35.5,13.2 43.8,10.1 52.2,8.6 60.5,7.1 68.9,5.5 77.3,4.0 85.6,6.3 94.0,4.0"/>
+                </svg>
+              </div>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Minigráfico da receita">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Ponto</th><th class="ds-table__num" scope="col">Valor</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td class="ds-table__num">18</td></tr>
+                      <tr><td>2</td><td class="ds-table__num">20</td></tr>
+                      <tr><td>3</td><td class="ds-table__num">21</td></tr>
+                      <tr><td>4</td><td class="ds-table__num">24</td></tr>
+                      <tr><td>5</td><td class="ds-table__num">22</td></tr>
+                      <tr><td>6</td><td class="ds-table__num">26</td></tr>
+                      <tr><td>7</td><td class="ds-table__num">28</td></tr>
+                      <tr><td>8</td><td class="ds-table__num">30</td></tr>
+                      <tr><td>9</td><td class="ds-table__num">32</td></tr>
+                      <tr><td>10</td><td class="ds-table__num">34</td></tr>
+                      <tr><td>11</td><td class="ds-table__num">31</td></tr>
+                      <tr><td>12</td><td class="ds-table__num">34</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="..."&gt;
+  &lt;polyline class="ds-chart__line ds-chart__series--1" points="..."&gt;&lt;/polyline&gt;
+&lt;/svg&gt;</code></pre></div>
+    <p><code>ds-chart__spark</code> cabe no indicador, na tabela e no card. Sem eixo e sem grade. As barras usam <code>ds-chart__spark-bar</code> com <code>--ds-chart-value</code>.</p>
+    <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-chart__spark</code>: o SVG pequeno.</li>
+      <li><code>ds-chart__spark-bar</code>: a barra.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Barras</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-chart__spark-bars" role="img" aria-label="Minigráfico de barras, de 18 a 34">
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 53"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 59"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 62"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 71"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 65"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 76"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 82"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 88"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 94"></span>
+              <span class="ds-chart__spark-bar ds-chart__series--1" style="--ds-chart-value: 100"></span>
+            </div>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Minigráfico de barras">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Ponto</th><th class="ds-table__num" scope="col">Valor</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td class="ds-table__num">18</td></tr>
+                      <tr><td>2</td><td class="ds-table__num">20</td></tr>
+                      <tr><td>3</td><td class="ds-table__num">21</td></tr>
+                      <tr><td>4</td><td class="ds-table__num">24</td></tr>
+                      <tr><td>5</td><td class="ds-table__num">22</td></tr>
+                      <tr><td>6</td><td class="ds-table__num">26</td></tr>
+                      <tr><td>7</td><td class="ds-table__num">28</td></tr>
+                      <tr><td>8</td><td class="ds-table__num">30</td></tr>
+                      <tr><td>9</td><td class="ds-table__num">32</td></tr>
+                      <tr><td>10</td><td class="ds-table__num">34</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Na tabela</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita com minigráfico">
+              <table class="ds-table">
+                <thead><tr><th scope="col">Canal</th><th class="ds-table__num" scope="col">Valor</th><th scope="col">Série</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Loja</td>
+                    <td class="ds-table__num">34 mil</td>
+                    <td>
+                      <svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="Série da loja">
+                        <polyline class="ds-chart__line ds-chart__series--1" points="2.0,16.2 10.4,14.7 18.7,13.9 27.1,11.6 35.5,13.2 43.8,10.1 52.2,8.6 60.5,7.1 68.9,5.5 77.3,4.0 85.6,6.3 94.0,4.0"/>
+                      </svg>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">No card</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <article class="ds-card">
+              <div class="ds-card__body">
+                <h3 class="ds-card__title">Pedidos</h3>
+                <p>Alta no fim do mês.</p>
+                <svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="Pedidos no mês">
+                  <polyline class="ds-chart__line ds-chart__series--2" points="2.0,16.2 10.4,14.7 18.7,13.9 27.1,11.6 35.5,13.2 43.8,10.1 52.2,8.6 60.5,7.1 68.9,5.5 77.3,4.0 85.6,6.3 94.0,4.0"/>
+                </svg>
+              </div>
+            </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack chart-stack--surface">
+            <svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="Minigráfico sobre surface">
+              <polyline class="ds-chart__line ds-chart__series--1" points="2,24 94,8"/>
+            </svg>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. O minigráfico não tem hover, desabilitado nem inválido próprios.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O SVG leva <code>role="img"</code> e um nome. O número ao lado continua visível.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os pontos, o SVG e o percentual das barras ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-chart__spark</code></td><td>classe</td><td>Minigráfico de linha.</td></tr>
+          <tr><td><code>ds-chart__spark-bars</code></td><td>classe</td><td>Conjunto de barras.</td></tr>
+          <tr><td><code>ds-chart__spark-bar</code></td><td>classe</td><td>Barra do minigráfico.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

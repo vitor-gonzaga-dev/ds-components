@@ -1,0 +1,155 @@
+<article class="preview-doc" data-doc="breadcrumb">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Breadcrumb</h1>
+    <p class="preview-doc__lead">Caminho até a página atual. O separador é desenhado e o leitor de tela não o lê.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=botao">Anterior: Botão</a>
+  <a class="ds-link preview-keep" href="componente.html?c=busca">Próximo: Busca</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="breadcrumb-stack">
+            <nav class="ds-breadcrumb" aria-label="Você está em">
+              <ol class="ds-breadcrumb__list">
+                <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#breadcrumb">Início</a></li>
+                <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#breadcrumb">Pedidos</a></li>
+                <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Pedido 1042</span></li>
+              </ol>
+            </nav>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;nav class="ds-breadcrumb" aria-label="Você está em"&gt;
+  &lt;ol class="ds-breadcrumb__list"&gt;
+    &lt;li class="ds-breadcrumb__item"&gt;&lt;a class="ds-breadcrumb__link" href="/"&gt;Início&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="ds-breadcrumb__item"&gt;&lt;span class="ds-breadcrumb__current" aria-current="page"&gt;Pedido 1042&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre></div>
+    <p>O caminho é <code>nav.ds-breadcrumb</code> com <code>ol.ds-breadcrumb__list</code>. O link é <code>ds-breadcrumb__link</code>. A página atual é <code>ds-breadcrumb__current</code> com <code>aria-current="page"</code>.</p>
+    <p>O separador sai do CSS, com texto alternativo vazio. No estreito, a lista quebra. O item do meio recolhido usa <code>ds-menu</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-breadcrumb</code>: a navegação.</li>
+      <li><code>ds-breadcrumb__list</code>: a lista.</li>
+      <li><code>ds-breadcrumb__item</code>: o item.</li>
+      <li><code>ds-breadcrumb__link</code>: o link.</li>
+      <li><code>ds-breadcrumb__current</code>: a página atual.</li>
+      <li><code>ds-menu</code>: o item do meio recolhido.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Meio recolhido</h3>
+  <div class="preview-example__demo">
+<div class="breadcrumb-stack">
+            <div class="breadcrumb-slot breadcrumb-slot--aberto">
+            <nav class="ds-breadcrumb" aria-label="Caminho recolhido">
+              <ol class="ds-breadcrumb__list">
+                <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#breadcrumb">Início</a></li>
+                <li class="ds-breadcrumb__item">
+                  <div class="ds-menu" id="breadcrumb-meio">
+                    <button class="ds-menu__trigger" type="button" id="breadcrumb-meio-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="breadcrumb-meio-lista" aria-label="Mais páginas">…</button>
+                    <div class="ds-menu__list" role="menu" id="breadcrumb-meio-lista" aria-labelledby="breadcrumb-meio-gatilho">
+                      <a class="ds-menu__item" role="menuitem" href="#breadcrumb"><span class="ds-menu__text">Pedidos</span></a>
+                      <a class="ds-menu__item" role="menuitem" href="#breadcrumb"><span class="ds-menu__text">Pedido 1042</span></a>
+                    </div>
+                  </div>
+                </li>
+                <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Entrega</span></li>
+              </ol>
+            </nav>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="breadcrumb-stack">
+            <nav class="ds-breadcrumb" aria-label="Caminho longo">
+              <ol class="ds-breadcrumb__list">
+                <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#breadcrumb">Início</a></li>
+                <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCaminho</span></li>
+              </ol>
+            </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="breadcrumb-stack">
+            <nav class="ds-breadcrumb" aria-label="Caminho com item bloqueado">
+              <ol class="ds-breadcrumb__list">
+                <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#breadcrumb" role="link" aria-disabled="true">Pedidos</a></li>
+                <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Pedido 1042</span></li>
+              </ol>
+            </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="breadcrumb-stack breadcrumb-stack--surface">
+            <nav class="ds-breadcrumb" aria-label="Caminho sobre surface">
+              <ol class="ds-breadcrumb__list">
+                <li class="ds-breadcrumb__item"><a class="ds-breadcrumb__link" href="#breadcrumb">Início</a></li>
+                <li class="ds-breadcrumb__item"><span class="ds-breadcrumb__current" aria-current="page">Conta</span></li>
+              </ol>
+            </nav>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover, o foco e o desabilitado aparecem nos exemplos. O breadcrumb não tem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O <code>nav</code> precisa de nome. A página atual leva <code>aria-current="page"</code>. O separador não entra na leitura.</p>
+    <p>O link usa <code>--ds-color-link</code>. A página atual usa <code>--ds-color-text</code>. O item tem 40px de altura.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os links, a página atual e o recolhimento do meio ficam com o app. Abrir o menu, Esc e o foco também ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-breadcrumb</code></td><td>classe</td><td>Navegação.</td></tr>
+          <tr><td><code>ds-breadcrumb__list</code></td><td>classe</td><td>Lista.</td></tr>
+          <tr><td><code>ds-breadcrumb__item</code></td><td>classe</td><td>Item, com separador.</td></tr>
+          <tr><td><code>ds-breadcrumb__link</code></td><td>classe</td><td>Link.</td></tr>
+          <tr><td><code>ds-breadcrumb__current</code></td><td>classe</td><td>Página atual.</td></tr>
+          <tr><td><code>aria-current="page"</code></td><td>atributo</td><td>Página atual.</td></tr>
+          <tr><td><code>aria-label</code></td><td>atributo</td><td>Nome da navegação.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

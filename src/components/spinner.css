@@ -1,0 +1,129 @@
+/* Spinner. Consome tokens da fundação; medidas fixas: lado pequeno, médio e grande, espessura de 1/8 do lado, opacidade do trilho no botão e duração da volta. Sem hover, foco, desabilitado próprio nem inválido. O role="status" já na página, o texto e o bloqueio do botão carregando ficam com o app. */
+
+.ds-spinner {
+  --ds-spinner-size: 1.5rem;
+  --ds-spinner-fill: var(--ds-button-primary-bg);
+  --ds-spinner-track: var(--ds-color-border);
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--ds-spinner-size);
+  height: var(--ds-spinner-size);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.ds-spinner--sm {
+  --ds-spinner-size: 1rem;
+}
+
+.ds-spinner--lg {
+  --ds-spinner-size: 2.5rem;
+}
+
+/* Trilho decorativo e arco. A espessura acompanha o lado: 1/8. */
+.ds-spinner::before,
+.ds-spinner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: calc(var(--ds-spinner-size) / 8);
+  border-radius: var(--ds-radius-pill);
+}
+
+.ds-spinner::before {
+  border-color: var(--ds-spinner-track);
+}
+
+.ds-spinner::after {
+  border-color: transparent;
+  border-block-start-color: var(--ds-spinner-fill);
+  /* Volta de 0,8s: os tokens de motion (150–300ms) são curtos demais para o giro. */
+  animation: ds-spinner-rotate 0.8s linear infinite;
+}
+
+.ds-spinner-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-spinner-status__text {
+  flex: 1 1 8rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-spinner-status--stack {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.ds-spinner-status--stack .ds-spinner-status__text {
+  flex: 0 1 auto;
+  width: 100%;
+}
+
+/* No botão, o arco segue o texto. O trilho fica mais fraco, para o arco continuar legível sobre o fundo. */
+.ds-button .ds-spinner {
+  --ds-spinner-fill: currentColor;
+  --ds-spinner-track: currentColor;
+}
+
+.ds-button .ds-spinner::before {
+  opacity: 0.3;
+}
+
+/*
+ * A opacidade 0.55 do botão desabilitado derruba o arco abaixo de 3:1.
+ * Com spinner, o botão mantém a opacidade cheia: o giro e o texto “Enviando” indicam a espera.
+ * O restante do visual de aria-disabled (pointer-events) continua valendo.
+ */
+@supports selector(:has(*)) {
+  .ds-button:disabled:has(.ds-spinner),
+  .ds-button[aria-disabled="true"]:has(.ds-spinner) {
+    opacity: 1;
+  }
+}
+
+@keyframes ds-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /*
+   * Um arco parado parece um anel quebrado. O anel completo e parado continua
+   * reconhecível; o texto ao lado segue dizendo que está carregando.
+   */
+  .ds-spinner::after {
+    border-color: var(--ds-spinner-fill);
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-spinner,
+  .ds-button .ds-spinner {
+    --ds-spinner-fill: Highlight;
+    --ds-spinner-track: GrayText;
+    forced-color-adjust: none;
+  }
+
+  .ds-button .ds-spinner::before {
+    opacity: 1;
+  }
+}

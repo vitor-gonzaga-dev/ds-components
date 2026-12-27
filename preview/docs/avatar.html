@@ -1,0 +1,148 @@
+<article class="preview-doc" data-doc="avatar">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Avatar</h1>
+    <p class="preview-doc__lead">Foto, iniciais ou ícone de uma pessoa. O ponto de estado leva texto para o leitor de tela.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=alternar">Anterior: Alternar</a>
+  <a class="ds-link preview-keep" href="componente.html?c=badge">Próximo: Badge</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="avatar-row">
+            <span class="ds-avatar" role="img" aria-label="Ana Souza">
+              <img class="ds-avatar__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect fill='%23c5d3e8' width='80' height='80'/%3E%3Ccircle fill='%235a5a7a' cx='40' cy='30' r='14'/%3E%3Cellipse fill='%235a5a7a' cx='40' cy='68' rx='22' ry='16'/%3E%3C/svg%3E" alt="" />
+            </span>
+            <span class="ds-avatar" aria-hidden="true">AS</span>
+            <span class="ds-avatar" role="img" aria-label="Pessoa sem foto">
+              <span class="ds-avatar__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 13c.6-2.4 2.3-3.5 4.5-3.5s3.9 1.1 4.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            </span>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;span class="ds-avatar"&gt;
+  &lt;img class="ds-avatar__img" src="foto.jpg" alt="" /&gt;
+&lt;/span&gt;
+&lt;span class="ds-avatar" aria-hidden="true"&gt;AS&lt;/span&gt;</code></pre></div>
+    <p>O avatar é <code>ds-avatar</code>. A foto usa <code>ds-avatar__img</code> com <code>object-fit: cover</code>. As iniciais ficam no próprio avatar, sobre o fundo soft. O ícone usa <code>ds-avatar__icon</code>.</p>
+    <p><code>ds-avatar--sm</code> e <code>ds-avatar--lg</code> mudam o lado. Sem modificador, o lado é 40px.</p>
+    <p>O ponto é <code>ds-avatar__status</code>, com o texto em <code>ds-sr-only</code>. O grupo é <code>ds-avatar-group</code>. O restante usa <code>ds-avatar--more</code>, como <code>+3</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-avatar</code>: o círculo.</li>
+      <li><code>ds-avatar__img</code>: a foto.</li>
+      <li><code>ds-avatar__icon</code>: o ícone.</li>
+      <li><code>ds-avatar__status</code>: o ponto de estado.</li>
+      <li><code>ds-avatar-group</code>: o grupo sobreposto.</li>
+      <li><code>ds-avatar--more</code>: o restante, como +3.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Tamanhos</h3>
+  <div class="preview-example__demo">
+<div class="avatar-row">
+            <span class="ds-avatar ds-avatar--sm" aria-hidden="true">AS</span>
+            <span class="ds-avatar" aria-hidden="true">AS</span>
+            <span class="ds-avatar ds-avatar--lg" aria-hidden="true">AS</span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estado</h3>
+  <div class="preview-example__demo">
+<div class="avatar-row">
+            <span class="ds-avatar"><span aria-hidden="true">AS</span><span class="ds-avatar__status ds-avatar__status--online"><span class="ds-sr-only">Ana Souza, online</span></span></span>
+            <span class="ds-avatar"><span aria-hidden="true">BL</span><span class="ds-avatar__status ds-avatar__status--away"><span class="ds-sr-only">Bruno Lima, ausente</span></span></span>
+            <span class="ds-avatar"><span aria-hidden="true">CM</span><span class="ds-avatar__status ds-avatar__status--busy"><span class="ds-sr-only">Carla Mendes, ocupada</span></span></span>
+            <span class="ds-avatar"><span aria-hidden="true">DR</span><span class="ds-avatar__status ds-avatar__status--offline"><span class="ds-sr-only">Diego Rocha, offline</span></span></span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Grupo</h3>
+  <div class="preview-example__demo">
+<div class="avatar-stack">
+            <div class="ds-avatar-group" aria-label="Pessoas do pedido">
+              <span class="ds-avatar" aria-hidden="true">AS</span>
+              <span class="ds-avatar" aria-hidden="true">BL</span>
+              <span class="ds-avatar" aria-hidden="true">CM</span>
+              <span class="ds-avatar ds-avatar--more" aria-label="Mais 3 pessoas">+3</span>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Link e desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="avatar-row">
+            <a class="ds-avatar" href="#avatar" aria-label="Ana Souza">AS</a>
+            <button class="ds-avatar" type="button" disabled aria-label="Bruno Lima, indisponível">BL</button>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="avatar-stack avatar-stack--surface">
+            <span class="ds-avatar" aria-hidden="true">AS</span>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. O hover e o foco valem quando o avatar é link ou botão. O desabilitado usa muted, sem opacidade.</p>
+    <p>O avatar estático não tem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A foto decorativa leva <code>alt=""</code>. As iniciais decorativas levam <code>aria-hidden="true"</code>, e o nome fica ao lado. O ponto traz o estado em <code>ds-sr-only</code>.</p>
+    <p>As iniciais usam <code>--ds-color-text</code> sobre <code>--ds-status-primary-soft</code>. O ponto usa a cor solid do estado.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>A imagem, as iniciais, o nome e o texto do estado ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-avatar</code></td><td>classe</td><td>Círculo. Sem modificador, 40px.</td></tr>
+          <tr><td><code>ds-avatar--sm</code></td><td>classe</td><td>Lado de 2rem.</td></tr>
+          <tr><td><code>ds-avatar--lg</code></td><td>classe</td><td>Lado de 3,5rem.</td></tr>
+          <tr><td><code>ds-avatar__img</code></td><td>classe</td><td>Foto com object-fit.</td></tr>
+          <tr><td><code>ds-avatar__icon</code></td><td>classe</td><td>Ícone.</td></tr>
+          <tr><td><code>ds-avatar__status</code></td><td>classe</td><td>Ponto de estado.</td></tr>
+          <tr><td><code>ds-avatar__status--online</code></td><td>classe</td><td>Online.</td></tr>
+          <tr><td><code>ds-avatar__status--away</code></td><td>classe</td><td>Ausente.</td></tr>
+          <tr><td><code>ds-avatar__status--busy</code></td><td>classe</td><td>Ocupado.</td></tr>
+          <tr><td><code>ds-avatar__status--offline</code></td><td>classe</td><td>Offline.</td></tr>
+          <tr><td><code>ds-avatar-group</code></td><td>classe</td><td>Grupo sobreposto.</td></tr>
+          <tr><td><code>ds-avatar--more</code></td><td>classe</td><td>Restante, como +3.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

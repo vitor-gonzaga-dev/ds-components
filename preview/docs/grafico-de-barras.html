@@ -1,0 +1,232 @@
+<article class="preview-doc" data-doc="grafico-de-barras">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Gráfico de barras</h1>
+    <p class="preview-doc__lead">Compara valores em barras. O valor pode ir em <code>--ds-chart-value</code>, de 0 a 100.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=grafico-de-area">Anterior: Gráfico de área</a>
+  <a class="ds-link preview-keep" href="componente.html?c=grafico-de-linha">Próximo: Gráfico de linha</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Receita do semestre</p>
+                <p class="ds-chart__subtitle">Máximo de 20 mil. A barra usa o percentual desse máximo.</p>
+              </figcaption>
+              <div class="ds-chart__bars" role="img" aria-label="Receita de janeiro a junho, de 8 a 18 mil">
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-value">8</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"></span><span class="ds-chart__label">Jan</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-value">12</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 60"></span><span class="ds-chart__label">Fev</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-value">10</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 50"></span><span class="ds-chart__label">Mar</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-value">16</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 80"></span><span class="ds-chart__label">Abr</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-value">14</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 70"></span><span class="ds-chart__label">Mai</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-value">18</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 90"></span><span class="ds-chart__label">Jun</span></div>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Receita, em mil</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita do semestre">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Receita</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16 mil</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-chart__bars"&gt;
+  &lt;div class="ds-chart__bar-col"&gt;
+    &lt;span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"&gt;&lt;/span&gt;
+    &lt;span class="ds-chart__label"&gt;Jan&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>A barra tem no máximo 24px, ponta com raio de 4px e base reta. <code>--ds-chart-value</code> vai de 0 a 100. O vão entre barras coladas é 2px.</p>
+    <p><code>ds-chart__bars--horizontal</code> deita as barras. O valor na ponta usa <code>ds-chart__bar-value</code>. A agrupada usa <code>ds-chart__group</code>. A empilhada usa <code>ds-chart__stack</code>. O título e a unidade ficam no cabeçalho.</p>
+    <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-chart__bars</code>: o conjunto.</li>
+      <li><code>ds-chart__bar-col</code>: a coluna.</li>
+      <li><code>ds-chart__bar-css</code>: a barra.</li>
+      <li><code>ds-chart__bar-value</code>: o valor na ponta.</li>
+      <li><code>ds-chart__group</code> e <code>__stack</code>: agrupada e empilhada.</li>
+      <li><code>--ds-chart-value</code>: o percentual.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Horizontal</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Receita do trimestre</p>
+                <p class="ds-chart__subtitle">Valores em mil.</p>
+              </figcaption>
+              <div class="ds-chart__bars ds-chart__bars--horizontal" role="img" aria-label="Receita de janeiro a março, de 8 a 12 mil">
+                <div class="ds-chart__bar-col"><span class="ds-chart__label">Jan</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"></span><span class="ds-chart__bar-value">8</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__label">Fev</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 60"></span><span class="ds-chart__bar-value">12</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__label">Mar</span><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 50"></span><span class="ds-chart__bar-value">10</span></div>
+              </div>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita horizontal">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Receita</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Agrupada</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Loja e site</p>
+                <p class="ds-chart__subtitle">Valores em mil.</p>
+              </figcaption>
+              <div class="ds-chart__bars" role="img" aria-label="Loja e site, de janeiro a março">
+                <div class="ds-chart__bar-col"><div class="ds-chart__group"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"></span><span class="ds-chart__bar-css ds-chart__series--2" style="--ds-chart-value: 30"></span></div><span class="ds-chart__label">Jan</span></div>
+                <div class="ds-chart__bar-col"><div class="ds-chart__group"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 60"></span><span class="ds-chart__bar-css ds-chart__series--2" style="--ds-chart-value: 45"></span></div><span class="ds-chart__label">Fev</span></div>
+                <div class="ds-chart__bar-col"><div class="ds-chart__group"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 50"></span><span class="ds-chart__bar-css ds-chart__series--2" style="--ds-chart-value: 55"></span></div><span class="ds-chart__label">Mar</span></div>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+                <li><span class="ds-chart__swatch ds-chart__series--2" aria-hidden="true"></span><span class="ds-chart__legend-text">Site</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Loja e site">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th><th class="ds-table__num" scope="col">Site</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td><td class="ds-table__num">6 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td><td class="ds-table__num">9 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td><td class="ds-table__num">11 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Empilhada</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Loja e site empilhados</p>
+                <p class="ds-chart__subtitle">Valores em mil.</p>
+              </figcaption>
+              <div class="ds-chart__bars" role="img" aria-label="Loja e site empilhados, janeiro a março">
+                <div class="ds-chart__bar-col"><div class="ds-chart__stack"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"></span><span class="ds-chart__bar-css ds-chart__series--2" style="--ds-chart-value: 20"></span></div><span class="ds-chart__label">Jan</span></div>
+                <div class="ds-chart__bar-col"><div class="ds-chart__stack"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 50"></span><span class="ds-chart__bar-css ds-chart__series--2" style="--ds-chart-value: 25"></span></div><span class="ds-chart__label">Fev</span></div>
+                <div class="ds-chart__bar-col"><div class="ds-chart__stack"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 45"></span><span class="ds-chart__bar-css ds-chart__series--2" style="--ds-chart-value: 30"></span></div><span class="ds-chart__label">Mar</span></div>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+                <li><span class="ds-chart__swatch ds-chart__series--2" aria-hidden="true"></span><span class="ds-chart__legend-text">Site</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Empilhada">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th><th class="ds-table__num" scope="col">Site</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td><td class="ds-table__num">4 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">10 mil</td><td class="ds-table__num">5 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">9 mil</td><td class="ds-table__num">6 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack chart-stack--surface">
+            <figure class="ds-chart">
+              <div class="ds-chart__bars" role="img" aria-label="Receita de janeiro, 8 mil">
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"></span><span class="ds-chart__label">Jan</span></div>
+              </div>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. A barra não tem hover, desabilitado nem inválido próprios. Com reduced motion, a entrada não anima.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O conjunto leva <code>role="img"</code> e um nome. A tabela repete os números. O valor na ponta usa a cor de texto.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os números, os rótulos e o percentual em <code>--ds-chart-value</code> ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-chart__bars</code></td><td>classe</td><td>Barras verticais.</td></tr>
+          <tr><td><code>ds-chart__bars--horizontal</code></td><td>classe</td><td>Barras horizontais.</td></tr>
+          <tr><td><code>ds-chart__bar-col</code></td><td>classe</td><td>Coluna.</td></tr>
+          <tr><td><code>ds-chart__bar-css</code></td><td>classe</td><td>Barra.</td></tr>
+          <tr><td><code>ds-chart__bar-value</code></td><td>classe</td><td>Valor na ponta.</td></tr>
+          <tr><td><code>ds-chart__group</code></td><td>classe</td><td>Barras agrupadas.</td></tr>
+          <tr><td><code>ds-chart__stack</code></td><td>classe</td><td>Barras empilhadas.</td></tr>
+          <tr><td><code>--ds-chart-value</code></td><td>propriedade</td><td>Percentual de 0 a 100.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

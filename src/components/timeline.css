@@ -1,0 +1,186 @@
+/* Linha do tempo. Consome tokens da fundação; medidas fixas: marcador de 1.5rem, linha de 2px e o recuo do conteúdo. Os eventos e as datas ficam com o app. Sem inválido. */
+
+.ds-timeline {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-timeline__item {
+  --ds-timeline-marker-bg: var(--ds-color-bg);
+  --ds-timeline-marker-border: var(--ds-color-border-strong);
+  --ds-timeline-marker-fg: var(--ds-color-text);
+  --ds-timeline-line: var(--ds-color-border-strong);
+  --ds-timeline-title: var(--ds-color-text);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: var(--ds-space-3);
+  min-width: 0;
+  max-width: 100%;
+  padding-bottom: var(--ds-space-4);
+}
+
+.ds-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.ds-timeline__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-block-end: 0;
+  inset-inline-start: calc(0.75rem - 1px);
+  width: 2px;
+  background-color: var(--ds-timeline-line);
+}
+
+.ds-timeline__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--ds-timeline-marker-border);
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-timeline-marker-bg);
+  color: var(--ds-timeline-marker-fg);
+}
+
+.ds-timeline__marker svg {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.ds-timeline__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-timeline__title,
+.ds-timeline__text,
+.ds-timeline__time {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.ds-timeline__title {
+  color: var(--ds-timeline-title);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-timeline__time {
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-timeline__text {
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-timeline__item--primary {
+  --ds-timeline-marker-bg: var(--ds-status-primary-soft);
+  --ds-timeline-marker-border: var(--ds-status-primary-solid);
+  --ds-timeline-marker-fg: var(--ds-status-primary-solid);
+}
+
+.ds-timeline__item--info {
+  --ds-timeline-marker-bg: var(--ds-status-info-soft);
+  --ds-timeline-marker-border: var(--ds-status-info-solid);
+  --ds-timeline-marker-fg: var(--ds-status-info-solid);
+}
+
+.ds-timeline__item--success {
+  --ds-timeline-marker-bg: var(--ds-status-success-soft);
+  --ds-timeline-marker-border: var(--ds-status-success-solid);
+  --ds-timeline-marker-fg: var(--ds-status-success-solid);
+}
+
+.ds-timeline__item--warning {
+  --ds-timeline-marker-bg: var(--ds-status-warning-soft);
+  --ds-timeline-marker-border: var(--ds-status-warning-solid);
+  --ds-timeline-marker-fg: var(--ds-status-warning-solid);
+}
+
+.ds-timeline__item--error {
+  --ds-timeline-marker-bg: var(--ds-status-error-soft);
+  --ds-timeline-marker-border: var(--ds-status-error-solid);
+  --ds-timeline-marker-fg: var(--ds-status-error-solid);
+  --ds-timeline-title: var(--ds-color-error-text);
+}
+
+.ds-timeline__item--current {
+  --ds-timeline-marker-bg: var(--ds-button-primary-bg);
+  --ds-timeline-marker-border: var(--ds-button-primary-bg);
+  --ds-timeline-marker-fg: var(--ds-button-primary-fg);
+}
+
+.ds-timeline__item--current .ds-timeline__title {
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.ds-timeline__item--future {
+  --ds-timeline-marker-bg: var(--ds-color-bg);
+  --ds-timeline-marker-border: var(--ds-color-border-strong);
+  --ds-timeline-marker-fg: var(--ds-color-text-muted);
+  --ds-timeline-line: var(--ds-color-border);
+  --ds-timeline-title: var(--ds-color-text-muted);
+}
+
+.ds-timeline__item--future .ds-timeline__text,
+.ds-timeline__item--future .ds-timeline__time {
+  color: var(--ds-color-text-muted);
+}
+
+@media (forced-colors: active) {
+  .ds-timeline__item:not(:last-child)::before {
+    background-color: CanvasText;
+  }
+
+  .ds-timeline__marker {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-timeline__item--current .ds-timeline__marker {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  .ds-timeline__title,
+  .ds-timeline__text,
+  .ds-timeline__time {
+    color: CanvasText;
+  }
+
+  .ds-timeline__item--future .ds-timeline__title,
+  .ds-timeline__item--future .ds-timeline__text,
+  .ds-timeline__item--future .ds-timeline__time {
+    color: GrayText;
+  }
+}

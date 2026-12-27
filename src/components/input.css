@@ -1,0 +1,161 @@
+/* Campos. Consome tokens da fundação; medidas fixas: altura mínima, borda, desconto de 1px no espaço interno vertical, opacidade do desabilitado, seta do select e alturas do textarea e do select multiple. */
+
+.ds-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-label {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-help,
+.ds-error {
+  max-width: 100%;
+  min-width: 0;
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+.ds-help {
+  color: var(--ds-color-text-muted);
+}
+
+.ds-error {
+  color: var(--ds-color-error-text);
+}
+
+.ds-input,
+.ds-textarea,
+.ds-select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: calc(var(--ds-space-2) - 1px) var(--ds-space-3);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.ds-select:not([multiple]):not([size]),
+.ds-select[size="1"]:not([multiple]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: calc(var(--ds-space-3) + 1.25rem);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ds-color-border-strong) 50%),
+    linear-gradient(135deg, var(--ds-color-border-strong) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) calc(50% - 0.12rem),
+    calc(100% - 0.8rem) calc(50% - 0.12rem);
+  background-size: 0.35rem 0.35rem, 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+
+.ds-select[multiple],
+.ds-select[size]:not([size="1"]) {
+  min-height: 8rem;
+  padding: var(--ds-space-2);
+}
+
+.ds-input::placeholder,
+.ds-textarea::placeholder {
+  color: var(--ds-color-text-muted);
+  opacity: 1;
+}
+
+.ds-input:hover:not(:disabled):not([readonly]),
+.ds-textarea:hover:not(:disabled):not([readonly]),
+.ds-select:hover:not(:disabled) {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-input[readonly],
+.ds-textarea[readonly] {
+  background-color: var(--ds-color-surface);
+}
+
+.ds-input:disabled,
+.ds-textarea:disabled,
+.ds-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-input[aria-invalid="true"],
+.ds-textarea[aria-invalid="true"],
+.ds-select[aria-invalid="true"] {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-input[aria-invalid="true"]:hover:not(:disabled):not([readonly]),
+.ds-textarea[aria-invalid="true"]:hover:not(:disabled):not([readonly]),
+.ds-select[aria-invalid="true"]:hover:not(:disabled) {
+  border-color: var(--ds-color-error-text);
+}
+
+@media (forced-colors: active) {
+  /* A seta desenhada some neste modo. O select de uma linha volta à aparência nativa e mantém os 40px. */
+  .ds-select:not([multiple]):not([size]),
+  .ds-select[size="1"]:not([multiple]) {
+    appearance: auto;
+    -webkit-appearance: auto;
+    padding-inline-end: var(--ds-space-3);
+    background-image: none;
+    min-height: 2.5rem;
+  }
+}
+
+/*
+ * Se a aparência nativa não existir, a seta volta a ser desenhada, com a cor do sistema.
+ * Com aparência nativa, esta regra não entra, para não haver duas setas.
+ */
+@supports not ((appearance: auto) or (-webkit-appearance: auto)) {
+  @media (forced-colors: active) {
+    .ds-select:not([multiple]):not([size]),
+    .ds-select[size="1"]:not([multiple]) {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-inline-end: calc(var(--ds-space-3) + 1.25rem);
+      background-image:
+        linear-gradient(45deg, transparent 50%, CanvasText 50%),
+        linear-gradient(135deg, CanvasText 50%, transparent 50%);
+      background-position:
+        calc(100% - 1.15rem) calc(50% - 0.12rem),
+        calc(100% - 0.8rem) calc(50% - 0.12rem);
+      background-size: 0.35rem 0.35rem, 0.35rem 0.35rem;
+      background-repeat: no-repeat;
+      min-height: 2.5rem;
+    }
+  }
+}

@@ -1,0 +1,196 @@
+/* Toast. Consome tokens da fundação; medidas fixas: canto com recuo de 1rem, vão da pilha, raio de 0.75rem, lado do ícone, lado do fechar, barra de tempo e sombra lg. Sem desabilitado nem inválido. Mostrar, o tempo e o fechamento ficam com o app. role="status" para aviso comum; role="alert" para erro. O tempo mínimo fica com o app: pelo menos 5 segundos, e mais se houver ação. */
+
+.ds-toast-region {
+  position: fixed;
+  z-index: var(--ds-z-toast);
+  inset-inline-end: var(--ds-space-3);
+  inset-block-end: var(--ds-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  width: min(22rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  min-width: 0;
+  pointer-events: none;
+}
+
+.ds-toast-region--start {
+  inset-inline-end: auto;
+  inset-inline-start: var(--ds-space-3);
+}
+
+.ds-toast-region--top {
+  inset-block-end: auto;
+  inset-block-start: var(--ds-space-3);
+}
+
+.ds-toast {
+  --ds-toast-icon: var(--ds-color-text-muted);
+  --ds-toast-bar: var(--ds-button-primary-bg);
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-color-border);
+  border-radius: 0.75rem;
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  box-shadow: var(--ds-shadow-lg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-toast--primary {
+  --ds-toast-icon: var(--ds-status-primary-solid);
+  --ds-toast-bar: var(--ds-status-primary-solid);
+}
+
+.ds-toast--info {
+  --ds-toast-icon: var(--ds-status-info-solid);
+  --ds-toast-bar: var(--ds-status-info-solid);
+}
+
+.ds-toast--success {
+  --ds-toast-icon: var(--ds-status-success-solid);
+  --ds-toast-bar: var(--ds-status-success-solid);
+}
+
+.ds-toast--warning {
+  --ds-toast-icon: var(--ds-status-warning-solid);
+  --ds-toast-bar: var(--ds-status-warning-solid);
+}
+
+.ds-toast--error {
+  --ds-toast-icon: var(--ds-status-error-solid);
+  --ds-toast-bar: var(--ds-status-error-solid);
+}
+
+.ds-toast__icon {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  color: var(--ds-toast-icon);
+}
+
+.ds-toast__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-toast__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-toast__title,
+.ds-toast__text {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text);
+}
+
+.ds-toast__title {
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-toast__action {
+  justify-self: start;
+  margin-top: var(--ds-space-1);
+}
+
+.ds-toast__close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+}
+
+.ds-toast__close svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-toast__close:hover {
+  background-color: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+}
+
+.ds-toast__time {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 0.1875rem;
+  border-end-start-radius: 0.75rem;
+  border-end-end-radius: 0.75rem;
+  background-color: var(--ds-toast-bar);
+  transform-origin: left center;
+  animation: ds-toast-time var(--ds-toast-duration, 5s) linear forwards;
+}
+
+@keyframes ds-toast-time {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-toast__time {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-toast {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .ds-toast__icon,
+  .ds-toast__title,
+  .ds-toast__text,
+  .ds-toast__close {
+    color: CanvasText;
+  }
+
+  .ds-toast__time {
+    background-color: Highlight;
+  }
+}

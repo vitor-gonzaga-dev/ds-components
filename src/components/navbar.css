@@ -1,0 +1,381 @@
+/* Navbar. Consome tokens da fundação; medidas fixas: área de clique de 40px, indicador de 3px, borda, lado do ícone do botão de menu, ponto de corte de 32rem do contêiner, teto de 20rem e 80vh do menu flutuante e o afastamento do foco. Sem inválido. Abrir e fechar, Esc, clique fora, devolver o foco, aria-expanded, data-collapse, data-open e o link atual ficam com o app. */
+
+.ds-navbar {
+  --ds-navbar-bg: var(--ds-color-bg);
+  --ds-navbar-fg: var(--ds-color-text);
+  --ds-navbar-border: var(--ds-color-border);
+  container-type: inline-size;
+  container-name: ds-navbar;
+  position: relative;
+  z-index: var(--ds-z-dropdown);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  overflow: visible;
+  border-bottom: 1px solid var(--ds-navbar-border);
+  background-color: var(--ds-navbar-bg);
+  color: var(--ds-navbar-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-navbar--surface {
+  --ds-navbar-bg: var(--ds-color-surface);
+}
+
+.ds-navbar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--ds-z-sticky);
+}
+
+.ds-navbar__brand {
+  display: block;
+  flex: 0 1 auto;
+  order: 1;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: var(--ds-space-2) 0;
+  color: var(--ds-navbar-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-navbar__brand:hover {
+  color: var(--ds-color-link-hover);
+}
+
+.ds-navbar__brand svg {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: 1.5rem;
+  max-width: 100%;
+}
+
+.ds-navbar__toggle {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  order: 0;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-navbar-bg);
+  color: var(--ds-color-text);
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-navbar__toggle:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--ds-color-border-strong-hover);
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-link-hover);
+}
+
+.ds-navbar__toggle:disabled,
+.ds-navbar__toggle[aria-disabled="true"] {
+  border-color: var(--ds-color-border-strong);
+  background-color: var(--ds-navbar-bg);
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.ds-navbar__toggle svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-navbar__nav {
+  display: flex;
+  flex: 1 1 0;
+  order: 2;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  min-width: min(100%, 16rem);
+}
+
+.ds-navbar__list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.ds-navbar__list > li {
+  display: block;
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-navbar__link {
+  --ds-navbar-link-fg: var(--ds-color-text);
+  --ds-navbar-link-bg: transparent;
+  --ds-navbar-indicator: transparent;
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: calc((2.5rem - 3px - 1.25em) / 2) var(--ds-space-3);
+  border: 0;
+  border-bottom: 3px solid var(--ds-navbar-indicator);
+  border-radius: var(--ds-radius-sm) var(--ds-radius-sm) 0 0;
+  background-color: var(--ds-navbar-link-bg);
+  color: var(--ds-navbar-link-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-navbar__link:hover:not([aria-disabled="true"]):not([aria-current="page"]) {
+  --ds-navbar-link-fg: var(--ds-color-link-hover);
+  --ds-navbar-link-bg: var(--ds-color-surface);
+}
+
+/* Atual: indicador de 3px. A cor do texto não é a única informação. O tamanho do item não muda. */
+.ds-navbar__link[aria-current="page"],
+.ds-navbar__brand[aria-current="page"] {
+  --ds-navbar-link-fg: var(--ds-color-text);
+  --ds-navbar-indicator: var(--ds-button-primary-bg);
+}
+
+.ds-navbar__brand[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--ds-button-primary-bg);
+}
+
+.ds-navbar__link[aria-disabled="true"] {
+  --ds-navbar-link-fg: var(--ds-color-text-muted);
+  --ds-navbar-link-bg: transparent;
+  --ds-navbar-indicator: transparent;
+  cursor: not-allowed;
+}
+
+.ds-navbar__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  order: 3;
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+/* Sem container query, vale o largo e os links continuam visíveis. No estreito, o botão aparece. Sem data-collapse, a navegação permanece aberta. Com data-collapse e sem data-open, ela fecha. */
+@container ds-navbar (max-width: 31.999rem) {
+  .ds-navbar__brand {
+    flex: 1 1 auto;
+    order: 1;
+  }
+
+  .ds-navbar__toggle {
+    display: inline-flex;
+    order: 0;
+  }
+
+  .ds-navbar__nav {
+    flex: 1 1 100%;
+    order: 3;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ds-navbar[data-collapse]:not([data-open]) .ds-navbar__nav {
+    display: none;
+  }
+
+  .ds-navbar__list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .ds-navbar__link {
+    width: 100%;
+    padding-block: calc((2.5rem - 1.25em) / 2);
+    padding-inline: var(--ds-space-3);
+    border-bottom: 0;
+    border-inline-start: 3px solid var(--ds-navbar-indicator);
+    border-radius: 0;
+    text-align: start;
+  }
+
+  .ds-navbar__actions {
+    flex: 0 1 auto;
+    order: 2;
+    margin-inline-start: auto;
+  }
+
+  /*
+   * Overlay: o menu aberto sai do fluxo e flutua abaixo da barra.
+   * A regra vale para o nav, descendente do contêiner; o header não se consulta.
+   * Sem data-collapse, a navegação estreita continua visível e também flutua.
+   */
+  .ds-navbar--overlay:not([data-collapse]) .ds-navbar__nav,
+  .ds-navbar--overlay[data-open] .ds-navbar__nav {
+    position: absolute;
+    z-index: var(--ds-z-dropdown);
+    inset-inline: 0;
+    top: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    max-height: min(20rem, 80vh);
+    /* Folga do anel de foco de fora: o padding cobre os 4px do anel. */
+    padding: var(--ds-space-2);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--ds-space-2);
+    border: 1px solid var(--ds-color-border-strong);
+    border-radius: 0 0 var(--ds-radius-md) var(--ds-radius-md);
+    background-color: var(--ds-navbar-bg);
+    box-shadow: var(--ds-shadow-md);
+  }
+
+  .ds-navbar--overlay:not([data-collapse]) .ds-navbar__list,
+  .ds-navbar--overlay[data-open] .ds-navbar__list,
+  .ds-navbar--overlay:not([data-collapse]) .ds-navbar__list > li,
+  .ds-navbar--overlay[data-open] .ds-navbar__list > li {
+    flex-shrink: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-navbar {
+    --ds-navbar-bg: Canvas;
+    --ds-navbar-fg: CanvasText;
+    --ds-navbar-border: CanvasText;
+  }
+
+  /* Só a marca: ela não recebe outros componentes. O ajuste fica fora do header, para o botão de dentro continuar com as cores do sistema. */
+  .ds-navbar__brand {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ds-navbar__brand:hover {
+    color: CanvasText;
+  }
+
+  .ds-navbar__brand[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 Highlight;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-navbar__toggle {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ds-navbar__toggle:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-navbar__toggle:disabled,
+  .ds-navbar__toggle[aria-disabled="true"] {
+    border-color: GrayText;
+    background-color: Canvas;
+    color: GrayText;
+  }
+
+  .ds-navbar__link {
+    --ds-navbar-link-fg: CanvasText;
+    --ds-navbar-link-bg: Canvas;
+    --ds-navbar-indicator: transparent;
+    forced-color-adjust: none;
+  }
+
+  .ds-navbar__link:hover:not([aria-disabled="true"]):not([aria-current="page"]) {
+    --ds-navbar-link-fg: CanvasText;
+    --ds-navbar-link-bg: Canvas;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-navbar__link[aria-current="page"] {
+    --ds-navbar-link-fg: CanvasText;
+    --ds-navbar-link-bg: Canvas;
+    --ds-navbar-indicator: Highlight;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-navbar__link[aria-disabled="true"] {
+    --ds-navbar-link-fg: GrayText;
+    --ds-navbar-link-bg: Canvas;
+    --ds-navbar-indicator: transparent;
+  }
+
+  .ds-navbar__link:focus-visible,
+  .ds-navbar__brand:focus-visible,
+  .ds-navbar__toggle:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* O painel flutuante só existe no estreito. No largo, a variante não muda a barra. */
+@media (forced-colors: active) {
+  @container ds-navbar (max-width: 31.999rem) {
+    .ds-navbar--overlay:not([data-collapse]) .ds-navbar__nav,
+    .ds-navbar--overlay[data-open] .ds-navbar__nav {
+      border-color: CanvasText;
+      background-color: Canvas;
+      box-shadow: none;
+    }
+  }
+}

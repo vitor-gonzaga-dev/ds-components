@@ -1,0 +1,213 @@
+/* Alerta. Consome tokens da fundação; medidas fixas: raio de 0.75rem, borda, lado do ícone, alinhamento do ícone, lado do botão de fechar, hover translúcido do fechar, espessura do sublinhado no hover e afastamento do sublinhado. Sem desabilitado nem inválido. Fechar de verdade fica com o app. */
+
+.ds-alert {
+  --ds-alert-bg: var(--ds-color-surface);
+  --ds-alert-border: var(--ds-color-border);
+  --ds-alert-icon: var(--ds-color-text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-3);
+  border: 1px solid var(--ds-alert-border);
+  border-radius: 0.75rem;
+  background-color: var(--ds-alert-bg);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+.ds-alert--primary {
+  --ds-alert-bg: var(--ds-status-primary-soft);
+  --ds-alert-border: var(--ds-status-primary-line);
+  --ds-alert-icon: var(--ds-status-primary-solid);
+}
+
+.ds-alert--info {
+  --ds-alert-bg: var(--ds-status-info-soft);
+  --ds-alert-border: var(--ds-status-info-line);
+  --ds-alert-icon: var(--ds-status-info-solid);
+}
+
+.ds-alert--success {
+  --ds-alert-bg: var(--ds-status-success-soft);
+  --ds-alert-border: var(--ds-status-success-line);
+  --ds-alert-icon: var(--ds-status-success-solid);
+}
+
+.ds-alert--warning {
+  --ds-alert-bg: var(--ds-status-warning-soft);
+  --ds-alert-border: var(--ds-status-warning-line);
+  --ds-alert-icon: var(--ds-status-warning-solid);
+}
+
+.ds-alert--error {
+  --ds-alert-bg: var(--ds-status-error-soft);
+  --ds-alert-border: var(--ds-status-error-line);
+  --ds-alert-icon: var(--ds-status-error-solid);
+}
+
+/* Combina com qualquer variante: o fundo e a borda ficam neutros, e só o ícone continua na cor do estado. */
+.ds-alert--outline {
+  --ds-alert-bg: var(--ds-color-bg);
+  --ds-alert-border: var(--ds-color-border);
+}
+
+.ds-alert__icon {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  color: var(--ds-alert-icon);
+}
+
+.ds-alert__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-alert__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-alert__title,
+.ds-alert__text,
+.ds-alert__list {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text);
+}
+
+.ds-alert__title {
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-alert__text,
+.ds-alert__list {
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-alert__list {
+  padding-inline-start: var(--ds-space-4);
+}
+
+ul.ds-alert__list {
+  list-style: disc;
+}
+
+ol.ds-alert__list {
+  list-style: decimal;
+}
+
+.ds-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  max-width: 100%;
+  /* O vão do conteúdo é 0.5rem. Mais 0.5rem deixa 1rem entre o texto e as ações. */
+  margin-block-start: var(--ds-space-2);
+}
+
+/* O fundo soft é claro o bastante para o link da marca passar 4,5:1. :where() deixa uma classe simples vencer o estilo do <a>, inclusive no hover e no desabilitado. */
+.ds-alert :where(a[href]:not(.ds-button)),
+.ds-alert .ds-link {
+  color: var(--ds-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ds-alert :where(a[href]:not(.ds-button):hover),
+.ds-alert .ds-link:hover {
+  color: var(--ds-color-link-hover);
+  text-decoration-thickness: 0.12em;
+}
+
+.ds-alert :where(a[href]:not(.ds-button)[aria-disabled="true"]),
+.ds-alert .ds-link[aria-disabled="true"] {
+  color: var(--ds-color-link);
+}
+
+.ds-alert :where(a[href]:not(.ds-button)[aria-disabled="true"]:hover),
+.ds-alert .ds-link[aria-disabled="true"]:hover {
+  color: var(--ds-color-link);
+}
+
+/* O amarelo do secundário some no fundo claro do alerta. */
+.ds-alert .ds-button--secondary {
+  border-color: currentColor;
+}
+
+.ds-alert__close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-alert__close svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-alert__close:hover {
+  background-color: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+}
+
+@media (forced-colors: active) {
+  .ds-alert {
+    --ds-alert-bg: Canvas;
+    --ds-alert-border: CanvasText;
+    --ds-alert-icon: CanvasText;
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-alert__title,
+  .ds-alert__text,
+  .ds-alert__list {
+    color: CanvasText;
+  }
+
+  .ds-alert .ds-button--secondary,
+  .ds-alert__close {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .ds-alert__close:hover {
+    background-color: Canvas;
+  }
+}

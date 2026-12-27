@@ -1,0 +1,178 @@
+/* Carrossel. Consome tokens da fundação; medidas fixas: vão, ponto de 0.625rem, botão de 40px e o recuo do trilho para o anel de foco. O item visível, as setas e o avanço ficam com o app. Sem avanço automático. Sem inválido. */
+
+.ds-carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-carousel__track {
+  display: flex;
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-2);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ds-space-2);
+  overscroll-behavior-x: contain;
+}
+
+.ds-carousel__track:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-carousel__item {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  scroll-snap-align: start;
+}
+
+.ds-carousel--cols-2 .ds-carousel__item {
+  flex-basis: calc((100% - var(--ds-space-3)) / 2);
+}
+
+.ds-carousel--cols-3 .ds-carousel__item {
+  flex-basis: calc((100% - 2 * var(--ds-space-3)) / 3);
+}
+
+@media (max-width: 40rem) {
+  .ds-carousel--cols-2 .ds-carousel__item,
+  .ds-carousel--cols-3 .ds-carousel__item {
+    flex-basis: 100%;
+  }
+}
+
+.ds-carousel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-carousel__prev,
+.ds-carousel__next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  cursor: pointer;
+}
+
+.ds-carousel__prev svg,
+.ds-carousel__next svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-carousel__prev:hover:not(:disabled),
+.ds-carousel__next:hover:not(:disabled) {
+  background-color: var(--ds-color-surface);
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-carousel__prev:disabled,
+.ds-carousel__next:disabled,
+.ds-carousel__prev[aria-disabled="true"],
+.ds-carousel__next[aria-disabled="true"] {
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.ds-carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+
+.ds-carousel__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ds-carousel__dot::after {
+  content: "";
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-color-border-strong);
+}
+
+.ds-carousel__dot[aria-current="true"]::after {
+  background-color: var(--ds-button-primary-bg);
+}
+
+.ds-carousel__dot:hover:not(:disabled)::after {
+  background-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-carousel__dot[aria-current="true"]:hover:not(:disabled)::after {
+  background-color: var(--ds-button-primary-bg-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-carousel__track {
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-carousel__prev,
+  .ds-carousel__next {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-carousel__dot::after {
+    background-color: CanvasText;
+  }
+
+  .ds-carousel__dot[aria-current="true"]::after {
+    background-color: Highlight;
+  }
+
+  .ds-carousel__prev:disabled,
+  .ds-carousel__next:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

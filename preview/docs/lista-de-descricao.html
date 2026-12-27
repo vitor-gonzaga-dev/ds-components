@@ -1,0 +1,142 @@
+<article class="preview-doc" data-doc="lista-de-descricao">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Lista de descrição</h1>
+    <p class="preview-doc__lead">Pares de nome e valor, em linhas com divisor fino. No largo, as colunas ficam lado a lado; no estreito, empilham.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=lista">Anterior: Lista</a>
+  <a class="ds-link preview-keep" href="componente.html?c=menu">Próximo: Menu</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="desc-stack">
+            <dl class="ds-description-list">
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Nome</dt>
+                <dd class="ds-description-list__value">Ana Souza</dd>
+              </div>
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Pedido</dt>
+                <dd class="ds-description-list__value">1042</dd>
+              </div>
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Valor</dt>
+                <dd class="ds-description-list__value">R$ 1.280,00</dd>
+              </div>
+            </dl>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;dl class="ds-description-list"&gt;
+  &lt;div class="ds-description-list__row"&gt;
+    &lt;dt class="ds-description-list__term"&gt;Nome&lt;/dt&gt;
+    &lt;dd class="ds-description-list__value"&gt;Ana Souza&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;</code></pre></div>
+    <p>A lista é <code>dl.ds-description-list</code>. Cada par fica em <code>ds-description-list__row</code>, com <code>dt.ds-description-list__term</code> e <code>dd.ds-description-list__value</code>.</p>
+    <p>O divisor fino separa as linhas. Sem modificador, o par empilha. <code>ds-description-list--columns</code> põe o termo e o valor lado a lado. Abaixo de 40rem, as colunas empilham.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-description-list</code>: a lista.</li>
+      <li><code>ds-description-list--columns</code>: termo e valor em colunas no largo.</li>
+      <li><code>ds-description-list__row</code>: o par.</li>
+      <li><code>ds-description-list__term</code>: o nome.</li>
+      <li><code>ds-description-list__value</code>: o valor.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Colunas</h3>
+  <div class="preview-example__demo">
+<div class="desc-stack">
+            <dl class="ds-description-list ds-description-list--columns">
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Entrega</dt>
+                <dd class="ds-description-list__value">Rua das Flores, 120</dd>
+              </div>
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Prazo</dt>
+                <dd class="ds-description-list__value">Dois dias úteis</dd>
+              </div>
+            </dl>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="desc-stack">
+            <dl class="ds-description-list ds-description-list--columns">
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Observação</dt>
+                <dd class="ds-description-list__value">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaLista</dd>
+              </div>
+            </dl>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="desc-stack desc-stack--surface">
+            <dl class="ds-description-list ds-description-list--columns">
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Cliente</dt>
+                <dd class="ds-description-list__value">Bruno Lima</dd>
+              </div>
+              <div class="ds-description-list__row">
+                <dt class="ds-description-list__term">Contato</dt>
+                <dd class="ds-description-list__value"><a class="ds-link" href="#lista-de-descricao">bruno@exemplo.com</a></dd>
+              </div>
+            </dl>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. A lista de descrição não tem hover, desabilitado nem inválido próprios. O link no valor segue o estado do link.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>Use <code>dl</code>, <code>dt</code> e <code>dd</code>. O termo usa <code>--ds-color-text-muted</code> e o valor usa <code>--ds-color-text</code>, acima de 4,5:1 sobre bg e surface.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os textos do termo e do valor ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-description-list</code></td><td>classe</td><td>Lista. Sem modificador, o par empilha.</td></tr>
+          <tr><td><code>ds-description-list--columns</code></td><td>classe</td><td>Colunas no largo; empilha no estreito.</td></tr>
+          <tr><td><code>ds-description-list__row</code></td><td>classe</td><td>Par com divisor.</td></tr>
+          <tr><td><code>ds-description-list__term</code></td><td>classe</td><td>Nome.</td></tr>
+          <tr><td><code>ds-description-list__value</code></td><td>classe</td><td>Valor.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

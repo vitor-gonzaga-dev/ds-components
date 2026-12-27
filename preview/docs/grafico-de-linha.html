@@ -1,0 +1,199 @@
+<article class="preview-doc" data-doc="grafico-de-linha">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Gráfico de linha</h1>
+    <p class="preview-doc__lead">Mostra a mudança ao longo do tempo. A linha tem 2px, pontas redondas e o ponto final com anel.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=grafico-de-barras">Anterior: Gráfico de barras</a>
+  <a class="ds-link preview-keep" href="componente.html?c=grafico-de-pizza">Próximo: Gráfico de pizza</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Receita da loja</p>
+                <p class="ds-chart__subtitle">Janeiro a junho. A meta é 12 mil.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Receita da loja de janeiro a junho, de 8 a 18 mil, meta de 12 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <line class="ds-chart__goal" x1="48" y1="72" x2="336" y2="72"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72 163.2,86 220.8,44 278.4,58 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+                <li><span class="ds-chart__swatch ds-chart__swatch--goal" aria-hidden="true"></span><span class="ds-chart__legend-text">Meta: 12 mil</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita da loja">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16 mil</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72"&gt;&lt;/polyline&gt;
+&lt;circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"&gt;&lt;/circle&gt;</code></pre></div>
+    <p>A linha é <code>ds-chart__line</code>. O ponto final é <code>ds-chart__dot</code>, com 8px e anel de 2px na cor do fundo. A meta é <code>ds-chart__goal</code>, tracejada, com nome e número. Na legenda, <code>ds-chart__swatch--goal</code> mostra o tracinho. O rótulo do fim fica depois do ponto, na altura dele, com o nome da série.</p>
+    <p>Não suavize demais: os pontos batem com a tabela. Nunca use dois eixos y.</p>
+    <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-chart__line</code>: a linha.</li>
+      <li><code>ds-chart__dot</code>: o ponto final.</li>
+      <li><code>ds-chart__goal</code>: a meta tracejada.</li>
+      <li><code>ds-chart__swatch--goal</code>: o marcador da meta na legenda.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Três séries</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Loja, site e app</p>
+                <p class="ds-chart__subtitle">Três séries, com a meta de 12 mil.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Loja, site e aplicativo de janeiro a junho, com meta de 12 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <line class="ds-chart__goal" x1="48" y1="72" x2="336" y2="72"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72 163.2,86 220.8,44 278.4,58 336,30"/>
+                  <polyline class="ds-chart__line ds-chart__series--2" points="48,114 105.6,93 163.2,79 220.8,65 278.4,72 336,51"/>
+                  <polyline class="ds-chart__line ds-chart__series--3" points="48,128 105.6,121 163.2,107 220.8,100 278.4,93 336,79"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <circle class="ds-chart__dot ds-chart__series--2" cx="336" cy="51" r="4"/>
+                  <circle class="ds-chart__dot ds-chart__series--3" cx="336" cy="79" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
+                  <text class="ds-chart__label" x="344" y="51" dominant-baseline="middle">Site 15 mil</text>
+                  <text class="ds-chart__label" x="344" y="79" dominant-baseline="middle">App 11 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+                <li><span class="ds-chart__swatch ds-chart__series--2" aria-hidden="true"></span><span class="ds-chart__legend-text">Site</span></li>
+                <li><span class="ds-chart__swatch ds-chart__series--3" aria-hidden="true"></span><span class="ds-chart__legend-text">App</span></li>
+                <li><span class="ds-chart__swatch ds-chart__swatch--goal" aria-hidden="true"></span><span class="ds-chart__legend-text">Meta: 12 mil</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Três séries">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th><th class="ds-table__num" scope="col">Site</th><th class="ds-table__num" scope="col">App</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8</td><td class="ds-table__num">6</td><td class="ds-table__num">4</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12</td><td class="ds-table__num">9</td><td class="ds-table__num">5</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10</td><td class="ds-table__num">11</td><td class="ds-table__num">7</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16</td><td class="ds-table__num">13</td><td class="ds-table__num">8</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14</td><td class="ds-table__num">12</td><td class="ds-table__num">9</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18</td><td class="ds-table__num">15</td><td class="ds-table__num">11</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack chart-stack--surface">
+            <figure class="ds-chart">
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 120" role="img" aria-label="Receita da loja, de 8 a 18 mil">
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,90 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
+                </svg>
+              </div>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. A linha não tem hover, desabilitado nem inválido próprios.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O SVG leva <code>role="img"</code> e um nome. A tabela e a legenda repetem as séries. O rótulo no fim usa a cor de texto.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os pontos, o SVG, a meta e a tabela ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-chart__line</code></td><td>classe</td><td>Linha de 2px.</td></tr>
+          <tr><td><code>ds-chart__dot</code></td><td>classe</td><td>Ponto final.</td></tr>
+          <tr><td><code>ds-chart__goal</code></td><td>classe</td><td>Meta tracejada.</td></tr>
+          <tr><td><code>ds-chart__swatch--goal</code></td><td>classe</td><td>Marcador da meta na legenda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

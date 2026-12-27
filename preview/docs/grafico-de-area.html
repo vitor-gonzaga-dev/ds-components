@@ -1,0 +1,189 @@
+<article class="preview-doc" data-doc="grafico-de-area">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Gráfico de área</h1>
+    <p class="preview-doc__lead">A linha com preenchimento de uns 10% da cor da série.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=tooltip">Anterior: Tooltip</a>
+  <a class="ds-link preview-keep" href="componente.html?c=grafico-de-barras">Próximo: Gráfico de barras</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Receita da loja</p>
+                <p class="ds-chart__subtitle">Janeiro a junho.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Receita da loja de janeiro a junho, de 8 a 18 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <polygon class="ds-chart__area ds-chart__series--1" points="48,156 48,100 105.6,72 163.2,86 220.8,44 278.4,58 336,30 336,156"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72 163.2,86 220.8,44 278.4,58 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita da loja em área">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16 mil</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;polygon class="ds-chart__area ds-chart__series--1" points="..."&gt;&lt;/polygon&gt;
+&lt;polyline class="ds-chart__line ds-chart__series--1" points="..."&gt;&lt;/polyline&gt;</code></pre></div>
+    <p>A área é <code>ds-chart__area</code>, com preenchimento de uns 10%. A linha continua em <code>ds-chart__line</code>. Na empilhada, cada faixa fecha sobre a de baixo. O rótulo do fim fica depois do ponto, na altura dele, com o nome da série.</p>
+    <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-chart__area</code>: o preenchimento.</li>
+      <li><code>ds-chart__line</code>: a linha por cima.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Empilhada</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Loja e site</p>
+                <p class="ds-chart__subtitle">A faixa de cima começa onde a de baixo termina.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Loja e site empilhados, totais de 12 a 20 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <polygon class="ds-chart__area ds-chart__series--1" points="48,156 48,100 105.6,86 163.2,93 220.8,72 278.4,79 336,58 336,156"/>
+                  <polygon class="ds-chart__area ds-chart__series--2" points="48,100 105.6,86 163.2,93 220.8,72 278.4,79 336,58 336,16 278.4,30 220.8,37 163.2,51 105.6,51 48,72"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,86 163.2,93 220.8,72 278.4,79 336,58"/>
+                  <polyline class="ds-chart__line ds-chart__series--2" points="48,72 105.6,51 163.2,51 220.8,37 278.4,30 336,16"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="58" r="4"/>
+                  <circle class="ds-chart__dot ds-chart__series--2" cx="336" cy="16" r="4"/>
+                  <text class="ds-chart__label" x="344" y="16" dominant-baseline="middle">Total 20 mil</text>
+                  <text class="ds-chart__label" x="344" y="58" dominant-baseline="middle">Loja 14 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+                <li><span class="ds-chart__swatch ds-chart__series--2" aria-hidden="true"></span><span class="ds-chart__legend-text">Site</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Área empilhada">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th><th class="ds-table__num" scope="col">Site</th><th class="ds-table__num" scope="col">Total</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8</td><td class="ds-table__num">4</td><td class="ds-table__num">12</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">10</td><td class="ds-table__num">5</td><td class="ds-table__num">15</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">9</td><td class="ds-table__num">6</td><td class="ds-table__num">15</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">12</td><td class="ds-table__num">5</td><td class="ds-table__num">17</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">11</td><td class="ds-table__num">7</td><td class="ds-table__num">18</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">14</td><td class="ds-table__num">6</td><td class="ds-table__num">20</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack chart-stack--surface">
+            <figure class="ds-chart">
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 120" role="img" aria-label="Receita da loja, área de 8 a 18 mil">
+                  <polygon class="ds-chart__area ds-chart__series--1" points="48,100 48,90 336,30 336,100"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,90 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
+                </svg>
+              </div>
+            </figure>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo. A área não tem hover, desabilitado nem inválido próprios.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O SVG leva <code>role="img"</code> e um nome. A tabela repete os números. O texto não usa a cor da série.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os pontos, os polígonos, o SVG e a tabela ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-chart__area</code></td><td>classe</td><td>Preenchimento de uns 10%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,125 @@
+/* Código de verificação. Consome tokens da fundação; medidas fixas: campo de 2.5rem, fonte grande com números tabulares, separador e opacidade do desabilitado. A troca de campo, a colagem e a conferência ficam com o app. */
+
+.ds-otp {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ds-space-1);
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 13.75rem;
+  min-width: 0;
+}
+
+.ds-otp--6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 20.5rem;
+}
+
+.ds-otp--sep.ds-otp--6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto repeat(3, minmax(0, 1fr));
+  max-width: 21.5rem;
+}
+
+.ds-otp--sep:not(.ds-otp--6) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto repeat(2, minmax(0, 1fr));
+  max-width: 14.75rem;
+}
+
+.ds-otp__input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: calc(2.5rem - 2px);
+  text-align: center;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-otp__input:hover:not(:disabled):not([readonly]) {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-otp__input:focus-visible {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-otp__input:not(:placeholder-shown) {
+  background-color: var(--ds-color-surface);
+}
+
+.ds-otp__input[aria-invalid="true"] {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-otp__input[aria-invalid="true"]:hover:not(:disabled) {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-otp__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-otp__sep {
+  display: block;
+  width: 0.5rem;
+  height: 0.125rem;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-color-border-strong);
+}
+
+.ds-otp:has(:disabled) .ds-otp__sep {
+  opacity: 0.55;
+}
+
+@media (forced-colors: active) {
+  .ds-otp__input {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-otp__input:not(:placeholder-shown) {
+    background-color: Canvas;
+  }
+
+  .ds-otp__input[aria-invalid="true"] {
+    border-width: 2px;
+    border-color: CanvasText;
+  }
+
+  .ds-otp__input:disabled {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .ds-otp__sep {
+    background-color: CanvasText;
+  }
+
+  .ds-otp:has(:disabled) .ds-otp__sep {
+    opacity: 1;
+    background-color: GrayText;
+  }
+
+  .ds-otp__input:focus-visible {
+    outline-color: Highlight;
+  }
+}

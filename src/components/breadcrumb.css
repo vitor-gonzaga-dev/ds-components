@@ -1,0 +1,101 @@
+/* Breadcrumb. Consome tokens da fundação; medidas fixas: área de clique de 40px no item, vão e o afastamento do sublinhado. Os links e a página atual ficam com o app. Sem inválido. O item do meio recolhido usa o menu; abrir, fechar e o foco ficam com o app. */
+
+.ds-breadcrumb {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Separador desenhado. O texto alternativo vazio tira o sinal da leitura. */
+.ds-breadcrumb__item:not(:last-child)::after {
+  content: "/" / "";
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-tight);
+}
+
+/* inline-block, e não flex: o texto solto do app precisa quebrar com overflow-wrap. */
+.ds-breadcrumb__link,
+.ds-breadcrumb__current {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.7rem 0;
+  color: var(--ds-color-link);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  vertical-align: middle;
+}
+
+.ds-breadcrumb__link:hover {
+  color: var(--ds-color-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ds-breadcrumb__current {
+  color: var(--ds-color-text);
+  font-weight: var(--ds-font-weight-medium);
+  cursor: default;
+}
+
+.ds-breadcrumb__link[aria-disabled="true"] {
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+  text-decoration: none;
+}
+
+.ds-breadcrumb .ds-menu {
+  max-width: 100%;
+}
+
+.ds-breadcrumb .ds-menu__trigger {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 var(--ds-space-2);
+}
+
+@media (forced-colors: active) {
+  .ds-breadcrumb__item:not(:last-child)::after {
+    color: CanvasText;
+  }
+
+  .ds-breadcrumb__link {
+    color: LinkText;
+  }
+
+  .ds-breadcrumb__current {
+    color: CanvasText;
+  }
+
+  .ds-breadcrumb__link[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

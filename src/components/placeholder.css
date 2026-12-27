@@ -1,0 +1,153 @@
+/* Placeholder. Consome tokens da fundação; medidas fixas: lado do círculo, altura do botão, largura do botão, proporção do bloco, última linha do grupo, folga de 0.2em da barra de texto, opacidade mínima da pulsação e duração do ciclo. Sem hover, foco, desabilitado nem inválido. Trocar o esqueleto pelo conteúdo, aria-busy e o aviso para leitor de tela ficam com o app. */
+
+.ds-placeholder {
+  --ds-placeholder-bg: var(--ds-color-placeholder);
+  /* flow-root: a margem do ::before fica dentro da caixa e não empurra o conteúdo. */
+  display: flow-root;
+  box-sizing: border-box;
+  /* Largura e proporção não são declaradas aqui: o app pode defini-las no ancestral. */
+  width: var(--ds-placeholder-width, 100%);
+  max-width: 100%;
+  min-width: 0;
+  /* A caixa acompanha a linha do lugar: 1em se o navegador não tiver 1lh; 1lh é a altura de linha da fonte herdada. */
+  height: 1em;
+  height: 1lh;
+  /* Ciclo de 1,2s: os tokens de motion (150–300ms) são curtos demais para a pulsação. */
+  animation: ds-placeholder-pulse 1.2s var(--ds-ease-standard) infinite;
+}
+
+/* A barra de texto fica menor que a caixa, com 0.2em livres em cima e embaixo, para as linhas do grupo não se encostarem. */
+.ds-placeholder::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(100% - 0.4em);
+  margin-block: 0.2em;
+  border-radius: var(--ds-radius-sm);
+  background-color: var(--ds-placeholder-bg);
+}
+
+.ds-placeholder--title {
+  font-size: var(--ds-font-size-xl);
+  font-weight: var(--ds-text-heading-weight);
+  line-height: var(--ds-text-heading-line);
+  height: 1em;
+  height: 1lh;
+}
+
+.ds-placeholder--circle {
+  --ds-placeholder-width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-placeholder-bg);
+  flex-shrink: 0;
+}
+
+.ds-placeholder--circle::before {
+  content: none;
+}
+
+.ds-placeholder--block {
+  height: auto;
+  aspect-ratio: var(--ds-placeholder-ratio, 16 / 9);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-placeholder-bg);
+}
+
+.ds-placeholder--block::before {
+  content: none;
+}
+
+.ds-placeholder--button {
+  --ds-placeholder-width: 6rem;
+  height: 2.5rem;
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-placeholder-bg);
+}
+
+.ds-placeholder--button::before {
+  content: none;
+}
+
+.ds-placeholder--w-25 {
+  --ds-placeholder-width: 25%;
+}
+
+.ds-placeholder--w-50 {
+  --ds-placeholder-width: 50%;
+}
+
+.ds-placeholder--w-75 {
+  --ds-placeholder-width: 75%;
+}
+
+.ds-placeholder--static {
+  animation: none;
+}
+
+.ds-placeholder-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-placeholder-lines > .ds-placeholder:last-child {
+  --ds-placeholder-width: 50%;
+}
+
+.ds-placeholder-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-placeholder-person > .ds-placeholder-lines {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+@keyframes ds-placeholder-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    /* 0.8: com o cinza claro, 0.6 deixava o bloco fraco demais no surface da B3. */
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-placeholder {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-placeholder {
+    --ds-placeholder-bg: Canvas;
+    forced-color-adjust: none;
+    animation: none;
+  }
+
+  .ds-placeholder::before {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+    background-color: Canvas;
+  }
+
+  .ds-placeholder--circle,
+  .ds-placeholder--block,
+  .ds-placeholder--button {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+    background-color: Canvas;
+  }
+}

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-brand="itau">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ds-components</title>
+    <link rel="stylesheet" href="../ds.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <script src="./preview.js"></script>
+  </head>
+  <body>
+    <a class="ds-sr-only ds-sr-only-focusable preview-skip preview-keep" href="#conteudo">Ir para o conteúdo</a>
+    <header class="ds-header ds-header--sticky preview-header">
+      <div class="ds-header__inner">
+        <a class="ds-header__brand preview-keep" href="index.html">
+          <span class="ds-header__brand-name">ds-components</span>
+        </a>
+        <nav class="ds-header__nav" aria-label="Seções do preview">
+          <a class="ds-header__link preview-keep" href="index.html" data-preview-header="inicio" aria-current="page"><span class="ds-header__link-text">Início</span></a>
+          <a class="ds-header__link preview-keep" href="componente.html?c=instalacao" data-preview-header="documentacao"><span class="ds-header__link-text">Documentação</span></a>
+          <a class="ds-header__link preview-keep" href="index.html#componentes" data-preview-header="componentes"><span class="ds-header__link-text">Componentes</span></a>
+        </nav>
+        <div class="ds-header__actions">
+          <div class="ds-menu ds-menu--align-end" id="preview-marca">
+            <button class="ds-menu__trigger" type="button" id="preview-marca-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="preview-marca-lista">
+              <span class="preview-brand-dot" data-preview-brand-dot="itau" aria-hidden="true"></span>
+              <span class="ds-menu__text" data-preview-brand-name>Itaú</span>
+            </button>
+            <div class="ds-menu__list" role="menu" id="preview-marca-lista" aria-labelledby="preview-marca-gatilho" hidden>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="itau" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="itau" aria-hidden="true"></span><span class="ds-menu__text">Itaú</span></button>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="nubank" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="nubank" aria-hidden="true"></span><span class="ds-menu__text">Nubank</span></button>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="b3" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="b3" aria-hidden="true"></span><span class="ds-menu__text">B3</span></button>
+            <button class="ds-menu__item" type="button" role="menuitemradio" data-preview-brand-btn="mercadopago" aria-checked="false"><span class="ds-menu__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="preview-brand-dot" data-preview-brand-dot="mercadopago" aria-hidden="true"></span><span class="ds-menu__text">Mercado Pago</span></button>
+            </div>
+          </div>
+        </div>
+        <button class="ds-header__toggle" type="button" popovertarget="preview-header-gaveta" aria-label="Menu">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="ds-sidebar ds-sidebar--drawer" popover id="preview-header-gaveta" aria-label="Menu do preview">
+      <div class="ds-sidebar__body">
+        <ul class="ds-sidebar__list">
+          <li><a class="ds-sidebar__link preview-keep" href="index.html" data-preview-header="inicio" aria-current="page"><span class="ds-sidebar__label">Início</span></a></li>
+          <li><a class="ds-sidebar__link preview-keep" href="componente.html?c=instalacao" data-preview-header="documentacao"><span class="ds-sidebar__label">Documentação</span></a></li>
+          <li><a class="ds-sidebar__link preview-keep" href="index.html#componentes" data-preview-header="componentes"><span class="ds-sidebar__label">Componentes</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <main id="conteudo" class="preview-home" data-preview-home="true" tabindex="-1">
+      <section class="preview-hero">
+        <p><span class="ds-badge ds-badge--primary">CSS puro</span></p>
+        <h1 id="preview-titulo" tabindex="-1">Um design system em CSS puro, para qualquer framework</h1>
+        <p class="preview-hero__lead">Tokens, temas e componentes sem JavaScript. A marca muda no html, e o mesmo arquivo serve Angular, React, Vue e HTML.</p>
+        <div class="preview-hero__actions">
+          <a class="ds-button preview-keep" href="componente.html?c=instalacao">Começar</a>
+          <a class="ds-button ds-button--outline preview-keep" href="#componentes">Ver componentes</a>
+        </div>
+      </section>
+
+      <section class="preview-mosaic" aria-label="Composições com os componentes">
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Resumo da conta</h2></div>
+          <div class="ds-card__body">
+            <p class="preview-balance">R$ 2.480,00</p>
+            <div class="ds-progress-group">
+              <div class="ds-progress-header">
+                <span class="ds-label" id="home-limite">Limite usado</span>
+                <span class="ds-progress-value">62%</span>
+              </div>
+              <progress class="ds-progress" max="100" value="62" aria-labelledby="home-limite">62%</progress>
+            </div>
+            <div class="ds-progress-group">
+              <div class="ds-progress-header">
+                <span class="ds-label" id="home-meta">Meta do mês</span>
+                <span class="ds-progress-value">40%</span>
+              </div>
+              <progress class="ds-progress ds-progress--success" max="100" value="40" aria-labelledby="home-meta">40%</progress>
+            </div>
+          </div>
+          <div class="ds-card__footer">
+            <button class="ds-button ds-button--outline" type="button">Ver extrato</button>
+          </div>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Acesso</h2></div>
+          <div class="ds-card__body">
+            <div class="ds-field">
+              <label class="ds-label" for="home-email">E-mail</label>
+              <input class="ds-input" id="home-email" name="home-email" type="email" autocomplete="username" />
+            </div>
+            <div class="ds-field">
+              <label class="ds-label" for="home-senha">Senha</label>
+              <input class="ds-input" id="home-senha" name="home-senha" type="password" autocomplete="current-password" />
+            </div>
+          </div>
+          <div class="ds-card__footer">
+            <button class="ds-button" type="button">Entrar</button>
+          </div>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Pedidos</h2></div>
+          <div class="ds-card__body">
+            <ul class="preview-orders">
+              <li><span>Pedido 1842 · R$ 86,40</span><span class="ds-badge ds-badge--success">Enviado</span></li>
+              <li><span>Pedido 1843 · R$ 214,00</span><span class="ds-badge ds-badge--warning">Em análise</span></li>
+              <li><span>Pedido 1844 · R$ 39,90</span><span class="ds-badge">Rascunho</span></li>
+              <li><span>Pedido 1845 · R$ 128,10</span><span class="ds-badge ds-badge--info">Separado</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Aviso com ação</h2></div>
+          <div class="ds-card__body">
+            <div class="ds-alert ds-alert--warning">
+              <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2 17.5 16.2H2.5L10 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.2" r="0.8" fill="currentColor"/></svg></span>
+              <div class="ds-alert__content">
+                <p class="ds-alert__title">Aviso</p>
+                <p class="ds-alert__text">Confira o endereço antes de continuar.</p>
+                <div class="ds-alert__actions">
+                  <button class="ds-button ds-button--outline" type="button">Revisar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Cadastro</h2></div>
+          <div class="ds-card__body">
+            <div class="ds-stepper-frame">
+              <nav aria-label="Etapas do cadastro">
+                <ol class="ds-stepper">
+                  <li class="ds-stepper__step ds-stepper__step--complete"><span class="ds-stepper__control"><span class="ds-stepper__marker" aria-hidden="true">1</span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></span></li>
+                  <li class="ds-stepper__step"><span class="ds-stepper__control" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></span></li>
+                  <li class="ds-stepper__step"><span class="ds-stepper__control"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></span></li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Notificações</h2></div>
+          <div class="ds-card__body">
+            <p class="preview-notice">
+              <span class="ds-badge-anchor">
+                <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-label="Notificações, 3 não lidas">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5a3.5 3.5 0 0 0-3.5 3.5v1.4L3.2 10h9.6L11.5 7.4V6A3.5 3.5 0 0 0 8 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 12.2a1.6 1.6 0 0 0 3.2 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+                <span class="ds-badge ds-badge--count ds-badge--solid ds-badge--error">3<span class="ds-sr-only"> não lidas</span></span>
+              </span>
+              Três avisos novos.
+            </p>
+            <ul class="preview-notices">
+              <li><span>O pedido 1842 saiu para entrega.</span><time datetime="2026-12-27T09:10">Hoje, 9:10</time></li>
+              <li><span>A fatura de dezembro está disponível.</span><time datetime="2026-12-27T08:40">Hoje, 8:40</time></li>
+              <li><span>O cadastro foi atualizado.</span><time datetime="2026-12-26T18:05">Ontem, 18:05</time></li>
+            </ul>
+          </div>
+        </article>
+        <article class="ds-card preview-mosaic__wide">
+          <div class="ds-card__header"><h2 class="ds-card__title">Detalhe do pedido</h2></div>
+          <div class="ds-card__body">
+            <div class="ds-tabs">
+              <div class="ds-tabs__list" role="tablist" aria-label="Seções do pedido">
+                <button class="ds-tabs__tab" type="button" role="tab" id="home-tab-resumo" aria-selected="true" aria-controls="home-painel-resumo" tabindex="0">Resumo</button>
+                <button class="ds-tabs__tab" type="button" role="tab" id="home-tab-entrega" aria-selected="false" aria-controls="home-painel-entrega" tabindex="-1">Entrega</button>
+              </div>
+              <div class="ds-tabs__panel" role="tabpanel" id="home-painel-resumo" aria-labelledby="home-tab-resumo" tabindex="0"><p>O pedido está em análise.</p></div>
+              <div class="ds-tabs__panel" role="tabpanel" id="home-painel-entrega" aria-labelledby="home-tab-entrega" tabindex="0" hidden><p>A entrega sai em dois dias úteis.</p></div>
+            </div>
+          </div>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Receita do semestre</h2></div>
+          <div class="ds-card__body">
+            <figure class="ds-chart">
+              <div class="ds-chart__bars" role="img" aria-label="Receita de janeiro a junho, de 8 a 18 mil">
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"></span><span class="ds-chart__label">Jan</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 60"></span><span class="ds-chart__label">Fev</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 50"></span><span class="ds-chart__label">Mar</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 80"></span><span class="ds-chart__label">Abr</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 70"></span><span class="ds-chart__label">Mai</span></div>
+                <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 90"></span><span class="ds-chart__label">Jun</span></div>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Receita, em mil</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita do semestre no início">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Receita</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16 mil</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+          </div>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__header"><h2 class="ds-card__title">Receita da loja</h2></div>
+          <div class="ds-card__body">
+            <figure class="ds-chart">
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Receita da loja de janeiro a junho, de 8 a 18 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72 163.2,86 220.8,44 278.4,58 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita da loja no início">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16 mil</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="preview-points" aria-label="Como a biblioteca funciona">
+        <article class="ds-card"><div class="ds-card__body"><h2 class="ds-card__title">Sem JavaScript</h2><p>A biblioteca é só CSS. O comportamento que o HTML não cobre fica com o app.</p></div></article>
+        <article class="ds-card"><div class="ds-card__body"><h2 class="ds-card__title">Quatro marcas</h2><p>Itaú, Nubank, B3 e Mercado Pago trocam só as cores. Espaço, tipo e motion são iguais.</p></div></article>
+        <article class="ds-card"><div class="ds-card__body"><h2 class="ds-card__title">Qualquer framework</h2><p>O consumo é HTML e CSS. Não há wrapper obrigatório de Angular, React ou Vue.</p></div></article>
+      </section>
+
+      <section class="preview-catalog" id="componentes">
+        <h2>Componentes</h2>
+        <ul class="preview-catalog__list">
+          <li><a class="ds-link preview-keep" href="componente.html?c=accordion">Accordion</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=alerta">Alerta</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=alternar">Alternar</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=avatar">Avatar</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=badge">Badge</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=botao">Botão</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Breadcrumb</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=busca">Busca</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=calendario">Calendário</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=campos">Campos</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=card">Card</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=carrossel">Carrossel</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=checkbox">Checkbox e radio</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=codigo-de-verificacao">Código de verificação</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=combobox">Combobox</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=divisor">Divisor</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=arquivo">Envio de arquivo</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=footer">Footer</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=gaveta">Gaveta</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=grupo-de-botoes">Grupo de botões</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=grupo-de-campo">Grupo de campo</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=header">Header</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=indicador">Indicador</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=linha-do-tempo">Linha do tempo</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=link">Link</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=lista">Lista</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Lista de descrição</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=menu">Menu</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=menu-lateral">Menu lateral</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=modal">Modal</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=navbar">Navbar</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=pagination">Pagination</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=placeholder">Placeholder</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=popover">Popover</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=slider">Slider</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=spinner">Spinner</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=stepper">Stepper</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=switch">Switch</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=tab">Tab</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=tabela">Tabela</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=tag">Tag removível</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=toast">Toast</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=tooltip">Tooltip</a></li>
+        </ul>
+      </section>
+
+      <section class="preview-catalog" id="graficos">
+        <h2>Gráficos</h2>
+        <ul class="preview-catalog__list">
+          <li><a class="ds-link preview-keep" href="componente.html?c=grafico-de-area">Gráfico de área</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=grafico-de-barras">Gráfico de barras</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=grafico-de-linha">Gráfico de linha</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=grafico-de-pizza">Gráfico de pizza</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=graficos">Gráficos</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=medidor">Medidor</a></li>
+          <li><a class="ds-link preview-keep" href="componente.html?c=minigrafico">Minigráfico</a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="ds-footer">
+      <div class="ds-footer__inner">
+        <div class="ds-footer__brand">
+          <p class="ds-footer__name">ds-components</p>
+          <p class="ds-footer__text">Biblioteca CSS pura, sem JavaScript, para qualquer framework.</p>
+        </div>
+        <div class="ds-footer__columns">
+          <div class="ds-footer__group">
+            <p class="ds-footer__title">Começar</p>
+            <ul class="ds-footer__list">
+              <li><a class="ds-footer__link preview-keep" href="index.html">Início</a></li>
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=instalacao">Instalação</a></li>
+            </ul>
+          </div>
+          <div class="ds-footer__group">
+            <p class="ds-footer__title">Fundações</p>
+            <ul class="ds-footer__list">
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=cores">Cores</a></li>
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=tipografia">Tipografia</a></li>
+            </ul>
+          </div>
+          <div class="ds-footer__group">
+            <p class="ds-footer__title">Componentes</p>
+            <ul class="ds-footer__list">
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=botao">Botão</a></li>
+              <li><a class="ds-footer__link preview-keep" href="componente.html?c=alerta">Alerta</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-footer__bottom">
+          <p class="ds-footer__copy">© 2026 ds-components</p>
+          <p class="ds-footer__text">Projeto de estudo, sem vínculo com Itaú, Nubank, B3 e Mercado Pago; os temas usam cores próximas às dessas marcas.</p>
+        </div>
+      </div>
+    </footer>
+    <button class="ds-button ds-button--icon preview-topo" type="button" id="preview-topo" hidden aria-label="Voltar ao topo">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V3.5M4 7.2 8 3.5l4 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="ds-sr-only" id="preview-status" role="status"></p>
+    <div class="ds-popover preview-link-pop" id="preview-link-pop" hidden aria-hidden="true">
+      <div class="ds-popover__panel" id="preview-link-pop-painel">
+        <div class="ds-popover__body">
+          <p id="preview-link-pop-texto"></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

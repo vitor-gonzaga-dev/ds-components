@@ -1,0 +1,211 @@
+<article class="preview-doc" data-doc="slider">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Slider</h1>
+    <p class="preview-doc__lead">Escolhe um número numa faixa. O valor visível fica à direita do rótulo.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=progress">Anterior: Progress</a>
+  <a class="ds-link preview-keep" href="componente.html?c=spinner">Próximo: Spinner</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="slider-stack">
+            <div class="ds-slider-group">
+              <div class="ds-slider-header">
+                <label class="ds-label" for="slider-limite">Limite do cartão</label>
+                <span class="ds-slider-value" id="slider-limite-valor">R$ 4.000</span>
+              </div>
+              <input class="ds-slider" id="slider-limite" name="slider-limite" type="range" min="0" max="10000" step="100" value="4000" style="--ds-slider-value: 40%" aria-describedby="slider-limite-ajuda" />
+              <div class="ds-slider-bounds">
+                <span class="ds-slider-bound">R$ 0</span>
+                <span class="ds-slider-bound">R$ 10.000</span>
+              </div>
+              <p class="ds-help" id="slider-limite-ajuda">O valor muda de mil em mil reais no passo de 100.</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-slider-group&quot;&gt;
+  &lt;div class=&quot;ds-slider-header&quot;&gt;
+    &lt;label class=&quot;ds-label&quot; for=&quot;limite&quot;&gt;Limite do cartão&lt;/label&gt;
+    &lt;span class=&quot;ds-slider-value&quot;&gt;R$ 4.000&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;input class=&quot;ds-slider&quot; id=&quot;limite&quot; name=&quot;limite&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;10000&quot; value=&quot;4000&quot; style=&quot;--ds-slider-value: 40%&quot; /&gt;
+  &lt;div class=&quot;ds-slider-bounds&quot;&gt;
+    &lt;span class=&quot;ds-slider-bound&quot;&gt;R$ 0&lt;/span&gt;
+    &lt;span class=&quot;ds-slider-bound&quot;&gt;R$ 10.000&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O controle é <code>input.ds-slider</code> com <code>type="range"</code>. O grupo é <code>ds-slider-group</code>. O valor visível é <code>ds-slider-value</code>. O mínimo e o máximo ficam em <code>ds-slider-bounds</code>.</p>
+    <p>O trilho mede 0,5rem. A bolinha mede 1,25rem, com borda da marca e fundo <code>--ds-color-bg</code>. O alvo tem 2,5rem de altura.</p>
+    <p>No Firefox, o preenchimento usa <code>::-moz-range-progress</code>. No Safari e no Chrome, o preenchimento é um degradê lido de <code>--ds-slider-value</code>. O app atualiza essa propriedade junto com o <code>value</code>, em porcentagem, por exemplo <code>40%</code>. Sem a propriedade, o degradê fica em 0%.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-slider</code>: o controle nativo.</li>
+      <li><code>ds-slider-group</code>: rótulo, valor, faixa e limites.</li>
+      <li><code>ds-slider-header</code>: rótulo e valor.</li>
+      <li><code>ds-slider-value</code>: o valor à direita.</li>
+      <li><code>ds-slider-bounds</code> e <code>ds-slider-bound</code>: mínimo e máximo.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Extremos</h3>
+  <div class="preview-example__demo">
+<div class="slider-stack">
+            <div class="ds-slider-group">
+              <div class="ds-slider-header">
+                <label class="ds-label" for="slider-zero">Volume</label>
+                <span class="ds-slider-value">0</span>
+              </div>
+              <input class="ds-slider" id="slider-zero" name="slider-zero" type="range" min="0" max="10" value="0" style="--ds-slider-value: 0%" />
+              <div class="ds-slider-bounds">
+                <span class="ds-slider-bound">0</span>
+                <span class="ds-slider-bound">10</span>
+              </div>
+            </div>
+            <div class="ds-slider-group">
+              <div class="ds-slider-header">
+                <label class="ds-label" for="slider-cheio">Brilho</label>
+                <span class="ds-slider-value">100%</span>
+              </div>
+              <input class="ds-slider" id="slider-cheio" name="slider-cheio" type="range" min="0" max="100" value="100" style="--ds-slider-value: 100%" />
+              <div class="ds-slider-bounds">
+                <span class="ds-slider-bound">0%</span>
+                <span class="ds-slider-bound">100%</span>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Rótulo longo</h3>
+  <div class="preview-example__demo">
+<div class="slider-stack">
+            <div class="ds-slider-group">
+              <div class="ds-slider-header">
+                <label class="ds-label" for="slider-longo">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoSlider</label>
+                <span class="ds-slider-value">35%</span>
+              </div>
+              <input class="ds-slider" id="slider-longo" name="slider-longo" type="range" min="0" max="100" value="35" style="--ds-slider-value: 35%" />
+              <div class="ds-slider-bounds">
+                <span class="ds-slider-bound">Mínimo</span>
+                <span class="ds-slider-bound">Máximo</span>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="slider-stack">
+            <div class="ds-slider-group">
+              <div class="ds-slider-header">
+                <label class="ds-label" for="slider-off">Limite bloqueado</label>
+                <span class="ds-slider-value">R$ 2.000</span>
+              </div>
+              <input class="ds-slider" id="slider-off" name="slider-off" type="range" min="0" max="10000" value="2000" style="--ds-slider-value: 20%" disabled />
+              <div class="ds-slider-bounds">
+                <span class="ds-slider-bound">R$ 0</span>
+                <span class="ds-slider-bound">R$ 10.000</span>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="slider-stack">
+            <div class="ds-slider-group">
+              <div class="ds-slider-header">
+                <label class="ds-label" for="slider-erro">Parcela</label>
+                <span class="ds-slider-value">12</span>
+              </div>
+              <input class="ds-slider" id="slider-erro" name="slider-erro" type="range" min="1" max="24" value="12" style="--ds-slider-value: 48%" aria-invalid="true" aria-describedby="slider-erro-msg" />
+              <div class="ds-slider-bounds">
+                <span class="ds-slider-bound">1</span>
+                <span class="ds-slider-bound">24</span>
+              </div>
+              <p class="ds-error" id="slider-erro-msg">Escolha no máximo 10 parcelas.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="slider-stack slider-stack--surface">
+            <div class="ds-slider-group">
+              <div class="ds-slider-header">
+                <label class="ds-label" for="slider-surface">Limite sobre surface</label>
+                <span class="ds-slider-value">R$ 4.000</span>
+              </div>
+              <input class="ds-slider" id="slider-surface" name="slider-surface" type="range" min="0" max="10000" value="4000" style="--ds-slider-value: 40%" />
+              <div class="ds-slider-bounds">
+                <span class="ds-slider-bound">R$ 0</span>
+                <span class="ds-slider-bound">R$ 10.000</span>
+              </div>
+            </div>
+            <p class="preview__note">A bolinha e o preenchimento continuam identificáveis sobre surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco na bolinha aparecem nos exemplos. O desabilitado e o inválido têm exemplo.</p>
+    <p>O inválido pinta o preenchimento e a borda da bolinha com <code>--ds-color-error-text</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O rótulo se liga com <code>for</code> e <code>id</code>. O valor visível não substitui o valor nativo do controle.</p>
+    <p>O foco aparece na bolinha, com o anel de fora.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O valor, o mínimo, o máximo, o passo e o texto do valor ficam com o app.</p>
+    <p>No Safari e no Chrome, o app também atualiza <code>--ds-slider-value</code> quando o valor muda. Sem JavaScript, o preview mostra valores fixos.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-slider</code></td><td>classe</td><td>Controle.</td></tr>
+          <tr><td><code>ds-slider-group</code></td><td>classe</td><td>Grupo.</td></tr>
+          <tr><td><code>ds-slider-header</code></td><td>classe</td><td>Rótulo e valor.</td></tr>
+          <tr><td><code>ds-slider-value</code></td><td>classe</td><td>Valor visível.</td></tr>
+          <tr><td><code>ds-slider-bounds</code></td><td>classe</td><td>Linha do mínimo e do máximo.</td></tr>
+          <tr><td><code>ds-slider-bound</code></td><td>classe</td><td>Mínimo ou máximo.</td></tr>
+          <tr><td><code>--ds-slider-value</code></td><td>propriedade</td><td>Porcentagem do preenchimento no Safari e no Chrome.</td></tr>
+          <tr><td><code>min</code>, <code>max</code>, <code>value</code>, <code>step</code></td><td>atributo</td><td>Faixa e valor nativos.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Bloqueado.</td></tr>
+          <tr><td><code>aria-invalid="true"</code></td><td>atributo</td><td>Inválido.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

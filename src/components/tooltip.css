@@ -1,0 +1,228 @@
+/* Tooltip. Consome tokens da fundação; medidas fixas: largura máxima do balão, espaço interno, borda, lado da seta de 0.625rem, raio da ponta e a escala da entrada. Sem inválido. Fechar com Esc, atraso mais longo, virar de lado e toque no celular ficam com o app. */
+
+.ds-tooltip {
+  /* Vão maior que --ds-space-2: a seta e o anel de foco do gatilho cabem juntos. */
+  --ds-tooltip-gap: calc(var(--ds-space-2) + var(--ds-space-1));
+  --ds-tooltip-inset-block-start: auto;
+  --ds-tooltip-inset-block-end: calc(100% + var(--ds-tooltip-gap));
+  --ds-tooltip-inset-inline-start: 50%;
+  --ds-tooltip-inset-inline-end: auto;
+  --ds-tooltip-translate: -50% 0;
+  --ds-tooltip-arrow-block-start: 100%;
+  --ds-tooltip-arrow-block-end: auto;
+  --ds-tooltip-arrow-inline-start: 50%;
+  --ds-tooltip-arrow-inline-end: auto;
+  --ds-tooltip-arrow-translate: -50% -50%;
+  --ds-tooltip-bridge-inset-block-start: 100%;
+  --ds-tooltip-bridge-inset-block-end: auto;
+  --ds-tooltip-bridge-inset-inline-start: 0;
+  --ds-tooltip-bridge-inset-inline-end: 0;
+  --ds-tooltip-bridge-width: auto;
+  --ds-tooltip-bridge-height: var(--ds-tooltip-gap);
+  --ds-tooltip-origin: 50% 100%;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+.ds-tooltip--bottom {
+  --ds-tooltip-inset-block-start: calc(100% + var(--ds-tooltip-gap));
+  --ds-tooltip-inset-block-end: auto;
+  --ds-tooltip-arrow-block-start: auto;
+  --ds-tooltip-arrow-block-end: 100%;
+  --ds-tooltip-arrow-translate: -50% 50%;
+  --ds-tooltip-bridge-inset-block-start: auto;
+  --ds-tooltip-bridge-inset-block-end: 100%;
+  --ds-tooltip-bridge-inset-inline-start: 0;
+  --ds-tooltip-bridge-inset-inline-end: 0;
+  --ds-tooltip-bridge-width: auto;
+  --ds-tooltip-bridge-height: var(--ds-tooltip-gap);
+  --ds-tooltip-origin: 50% 0%;
+}
+
+.ds-tooltip--start {
+  --ds-tooltip-inset-block-start: 50%;
+  --ds-tooltip-inset-block-end: auto;
+  --ds-tooltip-inset-inline-start: auto;
+  --ds-tooltip-inset-inline-end: calc(100% + var(--ds-tooltip-gap));
+  --ds-tooltip-translate: 0 -50%;
+  --ds-tooltip-arrow-block-start: 50%;
+  --ds-tooltip-arrow-block-end: auto;
+  --ds-tooltip-arrow-inline-start: 100%;
+  --ds-tooltip-arrow-inline-end: auto;
+  --ds-tooltip-arrow-translate: -50% -50%;
+  --ds-tooltip-bridge-inset-block-start: 0;
+  --ds-tooltip-bridge-inset-block-end: 0;
+  --ds-tooltip-bridge-inset-inline-start: 100%;
+  --ds-tooltip-bridge-inset-inline-end: auto;
+  --ds-tooltip-bridge-width: var(--ds-tooltip-gap);
+  --ds-tooltip-bridge-height: auto;
+  --ds-tooltip-origin: 100% 50%;
+}
+
+.ds-tooltip--end {
+  --ds-tooltip-inset-block-start: 50%;
+  --ds-tooltip-inset-block-end: auto;
+  --ds-tooltip-inset-inline-start: calc(100% + var(--ds-tooltip-gap));
+  --ds-tooltip-inset-inline-end: auto;
+  --ds-tooltip-translate: 0 -50%;
+  --ds-tooltip-arrow-block-start: 50%;
+  --ds-tooltip-arrow-block-end: auto;
+  --ds-tooltip-arrow-inline-start: auto;
+  --ds-tooltip-arrow-inline-end: 100%;
+  --ds-tooltip-arrow-translate: 50% -50%;
+  --ds-tooltip-bridge-inset-block-start: 0;
+  --ds-tooltip-bridge-inset-block-end: 0;
+  --ds-tooltip-bridge-inset-inline-start: auto;
+  --ds-tooltip-bridge-inset-inline-end: 100%;
+  --ds-tooltip-bridge-width: var(--ds-tooltip-gap);
+  --ds-tooltip-bridge-height: auto;
+  --ds-tooltip-origin: 0% 50%;
+}
+
+.ds-tooltip--align-start:not(.ds-tooltip--start):not(.ds-tooltip--end) {
+  --ds-tooltip-inset-inline-start: 0;
+  --ds-tooltip-inset-inline-end: auto;
+  --ds-tooltip-translate: 0 0;
+  --ds-tooltip-arrow-inline-start: var(--ds-space-3);
+  --ds-tooltip-arrow-inline-end: auto;
+}
+
+.ds-tooltip--align-end:not(.ds-tooltip--start):not(.ds-tooltip--end) {
+  --ds-tooltip-inset-inline-start: auto;
+  --ds-tooltip-inset-inline-end: 0;
+  --ds-tooltip-translate: 0 0;
+  --ds-tooltip-arrow-inline-start: auto;
+  --ds-tooltip-arrow-inline-end: var(--ds-space-3);
+}
+
+.ds-tooltip--start.ds-tooltip--align-start,
+.ds-tooltip--end.ds-tooltip--align-start {
+  --ds-tooltip-inset-block-start: 0;
+  --ds-tooltip-inset-block-end: auto;
+  --ds-tooltip-translate: 0 0;
+  --ds-tooltip-arrow-block-start: var(--ds-space-2);
+  --ds-tooltip-arrow-block-end: auto;
+}
+
+.ds-tooltip--start.ds-tooltip--align-end,
+.ds-tooltip--end.ds-tooltip--align-end {
+  --ds-tooltip-inset-block-start: auto;
+  --ds-tooltip-inset-block-end: 0;
+  --ds-tooltip-translate: 0 0;
+  --ds-tooltip-arrow-block-start: auto;
+  --ds-tooltip-arrow-block-end: var(--ds-space-2);
+}
+
+.ds-tooltip__content {
+  --ds-tooltip-bg: var(--ds-color-text);
+  --ds-tooltip-fg: var(--ds-color-bg);
+  display: none;
+  position: absolute;
+  z-index: var(--ds-z-dropdown);
+  inset-block-start: var(--ds-tooltip-inset-block-start);
+  inset-block-end: var(--ds-tooltip-inset-block-end);
+  inset-inline-start: var(--ds-tooltip-inset-inline-start);
+  inset-inline-end: var(--ds-tooltip-inset-inline-end);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - 8rem));
+  min-width: 0;
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  overflow: visible;
+  border: 1px solid var(--ds-tooltip-bg);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-tooltip-bg);
+  color: var(--ds-tooltip-fg);
+  box-shadow: var(--ds-shadow-md);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  text-align: start;
+  overflow-wrap: break-word;
+  white-space: normal;
+  opacity: 1;
+  pointer-events: auto;
+  translate: var(--ds-tooltip-translate);
+  transform-origin: var(--ds-tooltip-origin);
+}
+
+/* Ponte transparente no vão: o mouse passa do gatilho ao balão sem fechar. */
+.ds-tooltip__content::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--ds-tooltip-bridge-inset-block-start);
+  inset-block-end: var(--ds-tooltip-bridge-inset-block-end);
+  inset-inline-start: var(--ds-tooltip-bridge-inset-inline-start);
+  inset-inline-end: var(--ds-tooltip-bridge-inset-inline-end);
+  width: var(--ds-tooltip-bridge-width);
+  height: var(--ds-tooltip-bridge-height);
+}
+
+/* Seta: parte do balão, sempre. Quadrado girado com a ponta arredondada. Sem alinhamento, fica no centro do gatilho. */
+.ds-tooltip__content::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--ds-tooltip-arrow-block-start);
+  inset-block-end: var(--ds-tooltip-arrow-block-end);
+  inset-inline-start: var(--ds-tooltip-arrow-inline-start);
+  inset-inline-end: var(--ds-tooltip-arrow-inline-end);
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 0.125rem;
+  background-color: var(--ds-tooltip-bg);
+  translate: var(--ds-tooltip-arrow-translate);
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.ds-tooltip:hover > .ds-tooltip__content,
+.ds-tooltip > :focus-visible + .ds-tooltip__content,
+.ds-tooltip[data-open] > .ds-tooltip__content {
+  display: block;
+  animation: ds-tooltip-abrir var(--ds-duration-fast) var(--ds-ease-standard) var(--ds-duration-fast) both;
+}
+
+.ds-tooltip[data-open] > .ds-tooltip__content {
+  animation-delay: 0s;
+}
+
+@keyframes ds-tooltip-abrir {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-tooltip:hover > .ds-tooltip__content,
+  .ds-tooltip > :focus-visible + .ds-tooltip__content,
+  .ds-tooltip[data-open] > .ds-tooltip__content {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-tooltip__content {
+    --ds-tooltip-bg: Canvas;
+    --ds-tooltip-fg: CanvasText;
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .ds-tooltip__content::after {
+    background-color: CanvasText;
+  }
+}

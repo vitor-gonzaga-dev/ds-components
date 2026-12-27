@@ -1,0 +1,178 @@
+<article class="preview-doc" data-doc="carrossel">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Carrossel</h1>
+    <p class="preview-doc__lead">Itens que passam de lado com scroll-snap. Sem avanço automático. As setas e os pontos têm visual pronto; o comportamento no app fica com o app.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=card">Anterior: Card</a>
+  <a class="ds-link preview-keep" href="componente.html?c=checkbox">Próximo: Checkbox e radio</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="carousel-stack">
+            <div class="ds-carousel">
+              <div class="ds-carousel__track" tabindex="0" role="region" aria-label="Destaques">
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">Pedido 1042</h3><p>Em análise.</p></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">Pedido 1043</h3><p>Enviado hoje.</p></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">Pedido 1044</h3><p>Aguardando pagamento.</p></div></article></div>
+              </div>
+              <div class="ds-carousel__controls">
+                <button class="ds-carousel__prev" type="button" aria-label="Anterior"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="ds-carousel__dots">
+                  <button class="ds-carousel__dot" type="button" aria-label="Ir para o item 1" aria-current="true"></button>
+                  <button class="ds-carousel__dot" type="button" aria-label="Ir para o item 2"></button>
+                  <button class="ds-carousel__dot" type="button" aria-label="Ir para o item 3"></button>
+                </div>
+                <button class="ds-carousel__next" type="button" aria-label="Próximo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-carousel"&gt;
+  &lt;div class="ds-carousel__track" tabindex="0" role="region" aria-label="Destaques"&gt;
+    &lt;div class="ds-carousel__item"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O conjunto é <code>ds-carousel</code>. O trilho é <code>ds-carousel__track</code>, com foco, nome e <code>scroll-snap</code>. Cada item é <code>ds-carousel__item</code>.</p>
+    <p><code>ds-carousel--cols-2</code> e <code>--cols-3</code> mostram várias colunas no largo. No estreito, volta a uma. Os botões e os pontos têm visual; o clique fica com o app. No preview, um apoio pequeno em <code>preview.js</code> só demonstra o avanço. Não há avanço automático.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-carousel</code>: o conjunto.</li>
+      <li><code>ds-carousel__track</code>: o trilho.</li>
+      <li><code>ds-carousel__item</code>: o item.</li>
+      <li><code>ds-carousel__controls</code>, <code>__prev</code> e <code>__next</code>: as setas.</li>
+      <li><code>ds-carousel__dots</code> e <code>__dot</code>: os pontos.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Duas colunas</h3>
+  <div class="preview-example__demo">
+<div class="carousel-stack">
+            <div class="ds-carousel ds-carousel--cols-2">
+              <div class="ds-carousel__track" tabindex="0" role="region" aria-label="Pedidos em duas colunas">
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1042</h3></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1043</h3></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1044</h3></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1045</h3></div></article></div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Três colunas</h3>
+  <div class="preview-example__demo">
+<div class="carousel-stack">
+            <div class="ds-carousel ds-carousel--cols-3">
+              <div class="ds-carousel__track" tabindex="0" role="region" aria-label="Pedidos em três colunas">
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1042</h3></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1043</h3></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1044</h3></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">1045</h3></div></article></div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="carousel-stack">
+            <div class="ds-carousel">
+              <div class="ds-carousel__track" tabindex="0" role="region" aria-label="Destaque com texto longo">
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCarrossel</h3><p>O título quebra dentro do item.</p></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">Segundo</h3></div></article></div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="carousel-stack">
+            <div class="ds-carousel">
+              <div class="ds-carousel__track" tabindex="0" role="region" aria-label="Destaque único">
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">Único item</h3></div></article></div>
+              </div>
+              <div class="ds-carousel__controls">
+                <button class="ds-carousel__prev" type="button" disabled aria-label="Anterior"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="ds-carousel__next" type="button" disabled aria-label="Próximo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="carousel-stack carousel-stack--surface">
+            <div class="ds-carousel">
+              <div class="ds-carousel__track" tabindex="0" role="region" aria-label="Destaques sobre surface">
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">Surface</h3><p>O trilho continua com nome e foco.</p></div></article></div>
+                <div class="ds-carousel__item"><article class="ds-card"><div class="ds-card__body"><h3 class="ds-card__title">Segundo</h3></div></article></div>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco das setas, dos pontos e do trilho aparecem nos exemplos. O desabilitado vale nas setas. O carrossel não tem inválido.</p>
+    <p>Com reduced motion, a rolagem do preview não anima.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O trilho precisa de <code>tabindex="0"</code> e de nome. As setas e os pontos precisam de nome. O ponto atual usa <code>aria-current="true"</code>.</p>
+    <p>A borda das setas usa <code>--ds-color-border-strong</code>, acima de 3:1. O ponto atual usa <code>--ds-button-primary-bg</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O item visível, as setas, os pontos e o avanço ficam com o app. A biblioteca não avança sozinha. O preview só demonstra o clique.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-carousel</code></td><td>classe</td><td>Conjunto. Sem modificador, uma coluna.</td></tr>
+          <tr><td><code>ds-carousel--cols-2</code></td><td>classe</td><td>Duas colunas no largo.</td></tr>
+          <tr><td><code>ds-carousel--cols-3</code></td><td>classe</td><td>Três colunas no largo.</td></tr>
+          <tr><td><code>ds-carousel__track</code></td><td>classe</td><td>Trilho com snap.</td></tr>
+          <tr><td><code>ds-carousel__item</code></td><td>classe</td><td>Item.</td></tr>
+          <tr><td><code>ds-carousel__controls</code></td><td>classe</td><td>Faixa das setas e dos pontos.</td></tr>
+          <tr><td><code>ds-carousel__prev</code></td><td>classe</td><td>Anterior.</td></tr>
+          <tr><td><code>ds-carousel__next</code></td><td>classe</td><td>Próximo.</td></tr>
+          <tr><td><code>ds-carousel__dots</code></td><td>classe</td><td>Grupo de pontos.</td></tr>
+          <tr><td><code>ds-carousel__dot</code></td><td>classe</td><td>Ponto.</td></tr>
+          <tr><td><code>tabindex="0"</code></td><td>atributo</td><td>Foco do trilho.</td></tr>
+          <tr><td><code>aria-label</code></td><td>atributo</td><td>Nome do trilho, da seta ou do ponto.</td></tr>
+          <tr><td><code>aria-current="true"</code></td><td>atributo</td><td>Ponto atual.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

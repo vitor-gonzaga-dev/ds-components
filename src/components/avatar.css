@@ -1,0 +1,166 @@
+/* Avatar. Consome tokens da fundação; medidas fixas: 2rem no sm, 2.5rem no padrão, 3.5rem no lg, ponto de estado, anel de 2px e a sobreposição do grupo. A imagem, as iniciais e o nome ficam com o app. Sem inválido. O desabilitado usa muted, sem opacidade. O grupo sobreposto não é controle. */
+
+.ds-avatar {
+  --ds-avatar-size: 2.5rem;
+  --ds-avatar-bg: var(--ds-status-primary-soft);
+  --ds-avatar-fg: var(--ds-color-text);
+  --ds-avatar-status: var(--ds-color-text-muted);
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ds-avatar-size);
+  height: var(--ds-avatar-size);
+  overflow: visible;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-avatar-bg);
+  color: var(--ds-avatar-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.ds-avatar--sm {
+  --ds-avatar-size: 2rem;
+  font-size: var(--ds-font-size-xs);
+}
+
+.ds-avatar--lg {
+  --ds-avatar-size: 3.5rem;
+  font-size: var(--ds-font-size-lg);
+}
+
+.ds-avatar__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.ds-avatar__icon {
+  display: block;
+  width: 50%;
+  height: 50%;
+  color: var(--ds-color-text-muted);
+}
+
+.ds-avatar__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-avatar__status {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-avatar-status);
+  box-shadow: 0 0 0 2px var(--ds-color-bg);
+}
+
+.ds-avatar--lg .ds-avatar__status {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.ds-avatar__status--online {
+  --ds-avatar-status: var(--ds-status-success-solid);
+}
+
+.ds-avatar__status--away {
+  --ds-avatar-status: var(--ds-status-warning-solid);
+}
+
+.ds-avatar__status--busy {
+  --ds-avatar-status: var(--ds-status-error-solid);
+}
+
+.ds-avatar__status--offline {
+  --ds-avatar-status: var(--ds-color-text-muted);
+}
+
+a.ds-avatar,
+button.ds-avatar {
+  cursor: pointer;
+  border: 1px solid transparent;
+  padding: 0;
+}
+
+a.ds-avatar:hover,
+button.ds-avatar:hover:not(:disabled) {
+  color: var(--ds-avatar-fg);
+  text-decoration: none;
+}
+
+.ds-avatar:disabled,
+.ds-avatar[aria-disabled="true"] {
+  --ds-avatar-bg: var(--ds-color-bg);
+  --ds-avatar-fg: var(--ds-color-text-muted);
+  border-color: var(--ds-color-border-strong);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.ds-avatar[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.ds-avatar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-avatar-group .ds-avatar {
+  box-shadow: 0 0 0 2px var(--ds-color-bg);
+}
+
+.ds-avatar-group .ds-avatar + .ds-avatar {
+  margin-inline-start: -0.5rem;
+}
+
+.ds-avatar--more {
+  --ds-avatar-bg: var(--ds-status-neutral-bg);
+  --ds-avatar-fg: var(--ds-color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .ds-avatar {
+    background-color: Canvas;
+    color: CanvasText;
+    outline: 1px solid CanvasText;
+  }
+
+  .ds-avatar__icon,
+  .ds-avatar--more {
+    color: CanvasText;
+  }
+
+  .ds-avatar__status {
+    background-color: CanvasText;
+    box-shadow: 0 0 0 2px Canvas;
+  }
+
+  .ds-avatar-group .ds-avatar {
+    box-shadow: 0 0 0 2px Canvas;
+  }
+
+  .ds-avatar:disabled,
+  .ds-avatar[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

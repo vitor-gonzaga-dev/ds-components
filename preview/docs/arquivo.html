@@ -1,0 +1,245 @@
+<article class="preview-doc" data-doc="arquivo">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Envio de arquivo</h1>
+    <p class="preview-doc__lead">Escolhe um arquivo pelo controle nativo ou pela área de soltar. A lista mostra o nome, o tamanho e o andamento.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=divisor">Anterior: Divisor</a>
+  <a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Próximo: Estado vazio</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="file-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="arquivo-nativo">Comprovante</label>
+              <div class="ds-file">
+                <input class="ds-file__input" id="arquivo-nativo" name="arquivo-nativo" type="file" aria-describedby="arquivo-nativo-ajuda" />
+              </div>
+              <p class="ds-help" id="arquivo-nativo-ajuda">PDF ou imagem, até 5 MB.</p>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;comprovante&quot;&gt;Comprovante&lt;/label&gt;
+  &lt;div class=&quot;ds-file&quot;&gt;
+    &lt;input class=&quot;ds-file__input&quot; id=&quot;comprovante&quot; name=&quot;comprovante&quot; type=&quot;file&quot; /&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-file ds-file--drop&quot;&gt;
+  &lt;input class=&quot;ds-file__input&quot; id=&quot;anexo&quot; name=&quot;anexo&quot; type=&quot;file&quot; /&gt;
+  &lt;label class=&quot;ds-file__drop&quot; for=&quot;anexo&quot;&gt;
+    &lt;span class=&quot;ds-file__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- ícone --&gt;&lt;/span&gt;
+    &lt;span class=&quot;ds-file__text&quot;&gt;Solte o arquivo aqui&lt;/span&gt;
+    &lt;span class=&quot;ds-file__hint&quot;&gt;ou escolha no computador&lt;/span&gt;
+    &lt;span class=&quot;ds-button ds-button--outline&quot;&gt;Escolher arquivo&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O controle nativo é <code>input.ds-file__input</code> com <code>type="file"</code>. O botão do arquivo usa <code>::file-selector-button</code>.</p>
+    <p><code>ds-file--drop</code> é a área tracejada. O <code>label</code> aponta para o input. O input continua acessível por teclado. O estado de arrasto entra em <code>data-dragover</code>, colocado pelo app.</p>
+    <p>A lista é <code>ds-file__list</code>. Cada item tem nome, tamanho, <code>ds-progress</code>, erro e o botão de remover.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-file</code>: o grupo.</li>
+      <li><code>ds-file__input</code>: o input nativo.</li>
+      <li><code>ds-file--drop</code> e <code>ds-file__drop</code>: a área de soltar.</li>
+      <li><code>ds-file__icon</code>, <code>ds-file__text</code> e <code>ds-file__hint</code>: o recado da área.</li>
+      <li><code>ds-file__list</code> e <code>ds-file__item</code>: a lista.</li>
+      <li><code>ds-file__name</code>, <code>ds-file__size</code>, <code>ds-file__error</code> e <code>ds-file__remove</code>: o item.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Área de soltar</h3>
+  <div class="preview-example__demo">
+<div class="file-stack">
+            <div class="ds-file ds-file--drop">
+              <input class="ds-file__input" id="arquivo-drop" name="arquivo-drop" type="file" aria-describedby="arquivo-drop-ajuda" />
+              <label class="ds-file__drop" for="arquivo-drop">
+                <span class="ds-file__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 10 12 6.5 15.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <span class="ds-file__text">Solte o arquivo aqui</span>
+                <span class="ds-file__hint" id="arquivo-drop-ajuda">PDF ou imagem, até 5 MB.</span>
+                <span class="ds-button ds-button--outline">Escolher arquivo</span>
+              </label>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Arrastando</h3>
+  <div class="preview-example__demo">
+<div class="file-stack">
+            <div class="ds-file ds-file--drop" data-dragover>
+              <input class="ds-file__input" id="arquivo-arraste" name="arquivo-arraste" type="file" />
+              <label class="ds-file__drop" for="arquivo-arraste">
+                <span class="ds-file__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 10 12 6.5 15.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <span class="ds-file__text">Solte para enviar</span>
+                <span class="ds-file__hint">O app coloca data-dragover enquanto o arquivo está sobre a área.</span>
+                <span class="ds-button ds-button--outline">Escolher arquivo</span>
+              </label>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Lista de arquivos</h3>
+  <div class="preview-example__demo">
+<div class="file-stack">
+            <ul class="ds-file__list">
+              <li class="ds-file__item">
+                <div class="ds-file__meta">
+                  <span class="ds-file__name">comprovante-residencia.pdf</span>
+                  <span class="ds-file__size">240 KB</span>
+                  <div class="ds-progress-group">
+                    <div class="ds-progress-header">
+                      <span class="ds-label" id="arquivo-envio">Enviando</span>
+                      <span class="ds-progress-value">35%</span>
+                    </div>
+                    <progress class="ds-progress ds-progress--sm" max="100" value="35" aria-labelledby="arquivo-envio">35%</progress>
+                  </div>
+                </div>
+                <button class="ds-file__remove" type="button" aria-label="Remover comprovante-residencia.pdf"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </li>
+              <li class="ds-file__item">
+                <div class="ds-file__meta">
+                  <span class="ds-file__name">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoArquivo.pdf</span>
+                  <span class="ds-file__size">1,2 MB</span>
+                  <p class="ds-file__error">O arquivo passa de 5 MB.</p>
+                </div>
+                <button class="ds-file__remove" type="button" aria-label="Remover o arquivo com nome longo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </li>
+            </ul>
+            <p class="preview__note">O progresso, o erro e a remoção ficam com o app.</p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="file-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="arquivo-off">Comprovante bloqueado</label>
+              <div class="ds-file">
+                <input class="ds-file__input" id="arquivo-off" name="arquivo-off" type="file" disabled />
+              </div>
+            </div>
+            <div class="ds-file ds-file--drop">
+              <input class="ds-file__input" id="arquivo-drop-off" name="arquivo-drop-off" type="file" disabled />
+              <label class="ds-file__drop" for="arquivo-drop-off">
+                <span class="ds-file__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 10 12 6.5 15.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <span class="ds-file__text">Envio indisponível</span>
+                <span class="ds-button ds-button--outline">Escolher arquivo</span>
+              </label>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="file-stack">
+            <div class="ds-field">
+              <label class="ds-label" for="arquivo-erro">Comprovante</label>
+              <div class="ds-file">
+                <input class="ds-file__input" id="arquivo-erro" name="arquivo-erro" type="file" aria-invalid="true" aria-describedby="arquivo-erro-msg" />
+              </div>
+              <p class="ds-error" id="arquivo-erro-msg">Anexe o comprovante para continuar.</p>
+            </div>
+            <div class="ds-file ds-file--drop">
+              <input class="ds-file__input" id="arquivo-drop-erro" name="arquivo-drop-erro" type="file" aria-invalid="true" aria-describedby="arquivo-drop-erro-msg" />
+              <label class="ds-file__drop" for="arquivo-drop-erro">
+                <span class="ds-file__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 10 12 6.5 15.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <span class="ds-file__text">Solte o arquivo aqui</span>
+                <span class="ds-button ds-button--outline">Escolher arquivo</span>
+              </label>
+              <p class="ds-error" id="arquivo-drop-erro-msg">Anexe o comprovante para continuar.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="file-stack file-stack--surface">
+            <div class="ds-field">
+              <label class="ds-label" for="arquivo-surface">Comprovante sobre surface</label>
+              <div class="ds-file">
+                <input class="ds-file__input" id="arquivo-surface" name="arquivo-surface" type="file" />
+              </div>
+            </div>
+            <div class="ds-file ds-file--drop">
+              <input class="ds-file__input" id="arquivo-drop-surface" name="arquivo-drop-surface" type="file" />
+              <label class="ds-file__drop" for="arquivo-drop-surface">
+                <span class="ds-file__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 10 12 6.5 15.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <span class="ds-file__text">Solte o arquivo aqui</span>
+                <span class="ds-button ds-button--outline">Escolher arquivo</span>
+              </label>
+            </div>
+            <p class="preview__note">A borda e o tracejado precisam continuar visíveis sobre surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover, o foco, o arrasto, o desabilitado e o inválido aparecem nos exemplos.</p>
+    <p>Na área de soltar, o foco do input desenha o anel em volta da área.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O input nativo permanece no documento e recebe o teclado. O rótulo se liga com <code>for</code> e <code>id</code>.</p>
+    <p>O botão de remover precisa de nome. O nome longo do arquivo quebra com <code>overflow-wrap: break-word</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O arquivo, o progresso, o erro de envio, o arrastar e soltar e a remoção da lista ficam com o app.</p>
+    <p>Colocar e tirar <code>data-dragover</code> também fica com o app. Sem JavaScript, o preview só mostra o visual desse estado.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-file</code></td><td>classe</td><td>Grupo do envio.</td></tr>
+          <tr><td><code>ds-file__input</code></td><td>classe</td><td>Input nativo de arquivo.</td></tr>
+          <tr><td><code>ds-file--drop</code></td><td>classe</td><td>Área de soltar.</td></tr>
+          <tr><td><code>ds-file__drop</code></td><td>classe</td><td>Rótulo da área.</td></tr>
+          <tr><td><code>ds-file__icon</code></td><td>classe</td><td>Ícone.</td></tr>
+          <tr><td><code>ds-file__text</code></td><td>classe</td><td>Texto principal.</td></tr>
+          <tr><td><code>ds-file__hint</code></td><td>classe</td><td>Texto de apoio.</td></tr>
+          <tr><td><code>ds-file__list</code></td><td>classe</td><td>Lista de arquivos.</td></tr>
+          <tr><td><code>ds-file__item</code></td><td>classe</td><td>Item da lista.</td></tr>
+          <tr><td><code>ds-file__name</code></td><td>classe</td><td>Nome do arquivo.</td></tr>
+          <tr><td><code>ds-file__size</code></td><td>classe</td><td>Tamanho.</td></tr>
+          <tr><td><code>ds-file__error</code></td><td>classe</td><td>Erro do item.</td></tr>
+          <tr><td><code>ds-file__remove</code></td><td>classe</td><td>Remover.</td></tr>
+          <tr><td><code>data-dragover</code></td><td>atributo</td><td>Arquivo sobre a área.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Bloqueado.</td></tr>
+          <tr><td><code>aria-invalid="true"</code></td><td>atributo</td><td>Inválido.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

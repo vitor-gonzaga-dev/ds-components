@@ -1,0 +1,199 @@
+/* Footer. Consome tokens da fundação; medidas fixas: largura padrão do conteúdo, espaço generoso, grade de 1 a 4 colunas e a borda de cima. Sem hover de controle próprio além do link, sem foco extra, sem desabilitado nem inválido. O texto, o href e o ano ficam com o app. */
+
+.ds-footer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border-top: 1px solid var(--ds-color-border);
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+}
+
+.ds-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-5);
+  box-sizing: border-box;
+  width: min(100%, var(--ds-footer-max, 72rem));
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--ds-space-6) var(--ds-space-4);
+}
+
+.ds-footer__brand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  max-width: 28rem;
+  min-width: 0;
+}
+
+.ds-footer__name {
+  margin: 0;
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  overflow-wrap: break-word;
+}
+
+.ds-footer__text {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+.ds-footer__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-5);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-footer__group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  align-content: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-footer__title {
+  margin: 0;
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  overflow-wrap: break-word;
+}
+
+.ds-footer__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  margin: 0;
+  min-width: 0;
+}
+
+.ds-footer__link {
+  display: inline;
+  max-width: 100%;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-footer__link:hover:not([aria-disabled="true"]) {
+  color: var(--ds-color-text);
+}
+
+.ds-footer__link[aria-disabled="true"] {
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.ds-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  max-width: 100%;
+  min-width: 0;
+  padding-top: var(--ds-space-4);
+  border-top: 1px solid var(--ds-color-border);
+}
+
+.ds-footer__copy {
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+.ds-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-footer--simple .ds-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  padding-block: var(--ds-space-4);
+}
+
+.ds-footer--simple .ds-footer__bottom {
+  flex: 1 1 100%;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 40rem) {
+  .ds-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .ds-footer__columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 39.999rem) {
+  .ds-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-footer {
+    border-top-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-footer__name,
+  .ds-footer__title,
+  .ds-footer__text,
+  .ds-footer__copy,
+  .ds-footer__link {
+    color: CanvasText;
+  }
+
+  .ds-footer__link:hover:not([aria-disabled="true"]) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .ds-footer__bottom {
+    border-top-color: CanvasText;
+  }
+
+  .ds-footer__link[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

@@ -1,0 +1,217 @@
+<article class="preview-doc" data-doc="header">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Header</h1>
+    <p class="preview-doc__lead">Moldura do topo da página. A navegação de links continua sendo a navbar, quando ela for o componente certo.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=grupo-de-campo">Anterior: Grupo de campo</a>
+  <a class="ds-link preview-keep" href="componente.html?c=indicador">Próximo: Indicador</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="header-frame" id="header-padrao">
+              <header class="ds-header">
+                <div class="ds-header__inner">
+                  <a class="ds-header__brand" href="#header">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                    <span class="ds-header__brand-name">Documentação</span>
+                  </a>
+                  <nav class="ds-header__nav" aria-label="Seções do site">
+                    <a class="ds-header__link" href="#header" aria-current="page"><span class="ds-header__link-text">Início</span></a>
+                    <a class="ds-header__link" href="#header"><span class="ds-header__link-text">Guias</span></a>
+                    <a class="ds-header__link" role="link" aria-disabled="true"><span class="ds-header__link-text">Arquivo</span></a>
+                  </nav>
+                  <div class="ds-header__search">
+                    <label class="ds-sr-only" for="header-busca">Buscar</label>
+                    <input class="ds-input" id="header-busca" name="header-busca" type="search" placeholder="Buscar" />
+                  </div>
+                  <div class="ds-header__actions">
+                    <button class="ds-button" type="button">Entrar</button>
+                  </div>
+                  <button class="ds-header__toggle" type="button" popovertarget="header-gaveta-padrao" aria-label="Menu">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </header>
+            </div>
+            <nav class="ds-sidebar ds-sidebar--drawer" popover id="header-gaveta-padrao" aria-label="Menu do header padrão">
+              <div class="ds-sidebar__body">
+                <ul class="ds-sidebar__list">
+                  <li><a class="ds-sidebar__link" href="#header" aria-current="page"><span class="ds-sidebar__label">Início</span></a></li>
+                  <li><a class="ds-sidebar__link" href="#header"><span class="ds-sidebar__label">Guias</span></a></li>
+                </ul>
+              </div>
+            </nav>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;header class=&quot;ds-header&quot;&gt;
+  &lt;div class=&quot;ds-header__inner&quot;&gt;
+    &lt;a class=&quot;ds-header__brand&quot; href=&quot;/&quot;&gt;
+      &lt;span class=&quot;ds-header__brand-name&quot;&gt;Documentação&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;nav class=&quot;ds-header__nav&quot; aria-label=&quot;Seções&quot;&gt;
+      &lt;a class=&quot;ds-header__link&quot; href=&quot;/&quot; aria-current=&quot;page&quot;&gt;Início&lt;/a&gt;
+      &lt;a class=&quot;ds-header__link&quot; href=&quot;/guias&quot;&gt;Guias&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class=&quot;ds-header__search&quot;&gt;
+      &lt;label class=&quot;ds-sr-only&quot; for=&quot;busca&quot;&gt;Buscar&lt;/label&gt;
+      &lt;input class=&quot;ds-input&quot; id=&quot;busca&quot; type=&quot;search&quot; /&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ds-header__actions&quot;&gt;
+      &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Entrar&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ds-header__toggle&quot; type=&quot;button&quot; popovertarget=&quot;menu-gaveta&quot; aria-label=&quot;Menu&quot;&gt;...&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre></div>
+    <p>A barra é <code>header.ds-header</code>. O conteúdo fica em <code>ds-header__inner</code>. A largura máxima segue <code>--ds-header-max</code>, com padrão 72rem.</p>
+    <p>A marca é <code>a.ds-header__brand</code>. Os links ficam em <code>nav.ds-header__nav</code>. O texto do link fica em <code>ds-header__link-text</code>. O atual leva <code>aria-current="page"</code>.</p>
+    <p><code>ds-header--sticky</code> gruda no topo. <code>ds-header--transparent</code> tira o fundo. No estreito, a barra fica em uma linha e o botão de menu abre a gaveta, que fica fora do header.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-header__brand</code> e <code>ds-header__brand-name</code>: marca.</li>
+      <li><code>ds-header__nav</code> e <code>ds-header__link</code>: links.</li>
+      <li><code>ds-header__search</code>: espaço da busca.</li>
+      <li><code>ds-header__actions</code>: ações.</li>
+      <li><code>ds-header__toggle</code>: botão de menu no estreito.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Transparente</h3>
+  <div class="preview-example__demo">
+<div class="header-frame header-frame--hero" id="header-transparente">
+              <header class="ds-header ds-header--transparent">
+                <div class="ds-header__inner">
+                  <a class="ds-header__brand" href="#header">
+                    <span class="ds-header__brand-name">Documentação</span>
+                  </a>
+                  <nav class="ds-header__nav" aria-label="Seções sobre o destaque">
+                    <a class="ds-header__link" href="#header" aria-current="page"><span class="ds-header__link-text">Início</span></a>
+                    <a class="ds-header__link" href="#header"><span class="ds-header__link-text">Guias</span></a>
+                  </nav>
+                  <div class="ds-header__actions">
+                    <button class="ds-button ds-button--outline" type="button">Entrar</button>
+                  </div>
+                  <button class="ds-header__toggle" type="button" popovertarget="header-gaveta-hero" aria-label="Menu">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </header>
+              <p class="header-frame__hero">O fundo suave da marca aparece atrás da barra transparente.</p>
+            </div>
+            <nav class="ds-sidebar ds-sidebar--drawer" popover id="header-gaveta-hero" aria-label="Menu do header transparente">
+              <div class="ds-sidebar__body">
+                <ul class="ds-sidebar__list">
+                  <li><a class="ds-sidebar__link" href="#header"><span class="ds-sidebar__label">Início</span></a></li>
+                </ul>
+              </div>
+            </nav>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estreito</h3>
+  <div class="preview-example__demo">
+<div class="header-frame header-frame--narrow" id="header-estreito">
+              <header class="ds-header">
+                <div class="ds-header__inner">
+                  <a class="ds-header__brand" href="#header">
+                    <span class="ds-header__brand-name">Docs</span>
+                  </a>
+                  <nav class="ds-header__nav" aria-label="Seções no estreito">
+                    <a class="ds-header__link" href="#header" aria-current="page"><span class="ds-header__link-text">Início</span></a>
+                  </nav>
+                  <div class="ds-header__actions">
+                    <button class="ds-button" type="button">Entrar</button>
+                  </div>
+                  <button class="ds-header__toggle" type="button" popovertarget="header-gaveta-estreito" aria-label="Menu">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+              </header>
+            </div>
+            <nav class="ds-sidebar ds-sidebar--drawer" popover id="header-gaveta-estreito" aria-label="Menu do header estreito">
+              <div class="ds-sidebar__body">
+                <ul class="ds-sidebar__list">
+                  <li><a class="ds-sidebar__link" href="#header" aria-current="page"><span class="ds-sidebar__label">Início</span></a></li>
+                  <li><a class="ds-sidebar__link" href="#header"><span class="ds-sidebar__label">Guias</span></a></li>
+                </ul>
+              </div>
+            </nav>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Fixo no topo</h3>
+  <div class="preview-example__demo">
+<div class="header-frame" id="header-fixo">
+              <header class="ds-header ds-header--sticky">
+                <div class="ds-header__inner">
+                  <a class="ds-header__brand" href="#header"><span class="ds-header__brand-name">Documentação</span></a>
+                  <nav class="ds-header__nav" aria-label="Seções do header fixo">
+                    <a class="ds-header__link" href="#header" aria-current="page"><span class="ds-header__link-text">Início</span></a>
+                    <a class="ds-header__link" href="#header"><span class="ds-header__link-text">Guias</span></a>
+                  </nav>
+                </div>
+              </header>
+              <p class="header-frame__hero">A classe sticky gruda a barra no topo da página. Dentro desta caixa, o efeito depende da rolagem da própria página.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O atual, o hover, o foco e o desabilitado aparecem no exemplo padrão.</p>
+    <p>Header não tem inválido. O ponto de corte é 48rem.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O <code>nav</code> precisa de nome. O botão de menu precisa de <code>aria-label</code>.</p>
+    <p>O atual não depende só da cor: o fundo suave e o peso marcam o link.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O <code>href</code>, o texto, a busca, o link atual e o <code>popovertarget</code> ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-header</code></td><td>classe</td><td>Barra do topo.</td></tr>
+          <tr><td><code>ds-header--sticky</code></td><td>classe</td><td>Fixa no topo.</td></tr>
+          <tr><td><code>ds-header--transparent</code></td><td>classe</td><td>Sem fundo.</td></tr>
+          <tr><td><code>ds-header__inner</code></td><td>classe</td><td>Conteúdo.</td></tr>
+          <tr><td><code>ds-header__brand</code></td><td>classe</td><td>Marca.</td></tr>
+          <tr><td><code>ds-header__brand-name</code></td><td>classe</td><td>Nome da marca.</td></tr>
+          <tr><td><code>ds-header__nav</code></td><td>classe</td><td>Links.</td></tr>
+          <tr><td><code>ds-header__link</code></td><td>classe</td><td>Link.</td></tr>
+          <tr><td><code>ds-header__link-text</code></td><td>classe</td><td>Texto do link.</td></tr>
+          <tr><td><code>ds-header__search</code></td><td>classe</td><td>Busca.</td></tr>
+          <tr><td><code>ds-header__actions</code></td><td>classe</td><td>Ações.</td></tr>
+          <tr><td><code>ds-header__toggle</code></td><td>classe</td><td>Botão de menu.</td></tr>
+          <tr><td><code>--ds-header-max</code></td><td>propriedade</td><td>Largura máxima. O app pode definir no ancestral.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

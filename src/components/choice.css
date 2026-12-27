@@ -1,0 +1,140 @@
+/* Checkbox e radio. Consome tokens da fundação; medidas fixas: lado do controle, borda, marca do radio, opacidade do desabilitado e o branco da marca do checkbox no SVG. */
+
+.ds-choice-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  min-width: 0;
+  min-inline-size: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ds-choice-group > legend {
+  max-width: 100%;
+  padding: 0;
+  margin-bottom: var(--ds-space-1);
+}
+
+.ds-choice {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: var(--ds-space-2);
+  align-items: start;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-choice .ds-label {
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+
+.ds-checkbox,
+.ds-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--ds-color-border-strong);
+  background-color: var(--ds-color-bg);
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-checkbox {
+  border-radius: var(--ds-radius-sm);
+  background-size: 0.875rem 0.875rem;
+}
+
+.ds-radio {
+  border-radius: var(--ds-radius-pill);
+}
+
+.ds-checkbox:hover:not(:disabled):not(:checked):not(:indeterminate),
+.ds-radio:hover:not(:disabled):not(:checked),
+.ds-choice:hover .ds-checkbox:not(:disabled):not(:checked):not(:indeterminate),
+.ds-choice:hover .ds-radio:not(:disabled):not(:checked) {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-checkbox:checked,
+.ds-checkbox:indeterminate {
+  border-color: var(--ds-button-primary-bg);
+  background-color: var(--ds-button-primary-bg);
+}
+
+/* A marca do checkbox vai em SVG porque o input não aceita ::after em todos os navegadores. O traço é #ffffff, o mesmo valor de --ds-button-primary-fg. */
+.ds-checkbox:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.4 6.6 11.6 12.8 4.4'/%3E%3C/svg%3E");
+}
+
+.ds-checkbox:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' d='M3.5 8h9'/%3E%3C/svg%3E");
+}
+
+.ds-checkbox:checked:hover:not(:disabled),
+.ds-checkbox:indeterminate:hover:not(:disabled),
+.ds-choice:hover .ds-checkbox:checked:not(:disabled),
+.ds-choice:hover .ds-checkbox:indeterminate:not(:disabled) {
+  border-color: var(--ds-button-primary-bg-hover);
+  background-color: var(--ds-button-primary-bg-hover);
+}
+
+.ds-radio:checked {
+  border-color: var(--ds-button-primary-bg);
+  background-image: radial-gradient(circle, var(--ds-button-primary-bg) 0 0.3125rem, transparent 0.35rem);
+}
+
+.ds-radio:checked:hover:not(:disabled),
+.ds-choice:hover .ds-radio:checked:not(:disabled) {
+  border-color: var(--ds-button-primary-bg-hover);
+  background-image: radial-gradient(circle, var(--ds-button-primary-bg-hover) 0 0.3125rem, transparent 0.35rem);
+}
+
+.ds-checkbox:disabled,
+.ds-radio:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-choice:has(:disabled) .ds-label {
+  cursor: not-allowed;
+}
+
+.ds-checkbox[aria-invalid="true"],
+.ds-radio[aria-invalid="true"] {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-checkbox[aria-invalid="true"]:hover:not(:disabled),
+.ds-radio[aria-invalid="true"]:hover:not(:disabled),
+.ds-choice:hover .ds-checkbox[aria-invalid="true"]:not(:disabled),
+.ds-choice:hover .ds-radio[aria-invalid="true"]:not(:disabled) {
+  border-color: var(--ds-color-error-text);
+}
+
+@media (forced-colors: active) {
+  .ds-checkbox,
+  .ds-radio {
+    appearance: auto;
+    -webkit-appearance: auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-image: none;
+    opacity: 1;
+    forced-color-adjust: auto;
+  }
+}

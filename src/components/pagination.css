@@ -1,0 +1,139 @@
+/* Pagination. Consome tokens da fundação; medidas fixas: área de clique de 40px, borda, afastamento do sublinhado da página atual e lado do SVG. Sem inválido. Calcular páginas, reticências e href fica com o app. */
+
+.ds-pagination {
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.ds-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-pagination__item {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-pagination__link {
+  --ds-pagination-bg: var(--ds-color-bg);
+  --ds-pagination-fg: var(--ds-color-link);
+  --ds-pagination-border: var(--ds-color-border-strong);
+  --ds-pagination-border-style: solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-1);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: var(--ds-space-2);
+  border: 1px var(--ds-pagination-border-style) var(--ds-pagination-border);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-pagination-bg);
+  color: var(--ds-pagination-fg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-pagination__link svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-pagination__link:hover:not(:disabled):not([aria-disabled="true"]):not([aria-current="page"]) {
+  --ds-pagination-bg: var(--ds-color-surface);
+  --ds-pagination-fg: var(--ds-color-link-hover);
+  --ds-pagination-border: var(--ds-color-border-strong-hover);
+}
+
+/* Página atual: preenchimento, negrito e sublinhado. A cor não é a única informação. */
+.ds-pagination__link[aria-current="page"] {
+  --ds-pagination-bg: var(--ds-button-primary-bg);
+  --ds-pagination-fg: var(--ds-button-primary-fg);
+  --ds-pagination-border: var(--ds-button-primary-bg);
+  font-weight: var(--ds-font-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ds-pagination__link:disabled,
+.ds-pagination__link[aria-disabled="true"] {
+  --ds-pagination-bg: var(--ds-color-bg);
+  --ds-pagination-fg: var(--ds-color-text-muted);
+  --ds-pagination-border: var(--ds-color-border-strong);
+  --ds-pagination-border-style: dashed;
+  cursor: not-allowed;
+}
+
+.ds-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: var(--ds-space-2);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-align: center;
+  overflow-wrap: break-word;
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .ds-pagination__link {
+    --ds-pagination-bg: Canvas;
+    --ds-pagination-fg: LinkText;
+    --ds-pagination-border: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .ds-pagination__link:hover:not(:disabled):not([aria-disabled="true"]):not([aria-current="page"]) {
+    --ds-pagination-bg: Canvas;
+    --ds-pagination-fg: LinkText;
+    --ds-pagination-border: CanvasText;
+  }
+
+  .ds-pagination__link[aria-current="page"] {
+    --ds-pagination-bg: Highlight;
+    --ds-pagination-fg: HighlightText;
+    --ds-pagination-border: Highlight;
+    font-weight: var(--ds-font-weight-bold);
+    text-decoration: underline;
+  }
+
+  .ds-pagination__link:disabled,
+  .ds-pagination__link[aria-disabled="true"] {
+    --ds-pagination-bg: Canvas;
+    --ds-pagination-fg: GrayText;
+    --ds-pagination-border: GrayText;
+    --ds-pagination-border-style: dashed;
+  }
+
+  .ds-pagination__ellipsis {
+    color: CanvasText;
+  }
+}

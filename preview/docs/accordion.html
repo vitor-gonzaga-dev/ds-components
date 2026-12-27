@@ -1,0 +1,171 @@
+<article class="preview-doc" data-doc="accordion">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Accordion</h1>
+    <p class="preview-doc__lead">Seções que abrem e fecham com <code>details</code> nativo. A seta gira. O triângulo nativo some, também no Safari.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=tipografia">Anterior: Tipografia</a>
+  <a class="ds-link preview-keep" href="componente.html?c=alerta">Próximo: Alerta</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="accordion-stack">
+            <div class="ds-accordion ds-accordion--boxed">
+              <details class="ds-accordion__item" name="accordion-padrao" open>
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">Como acompanho o pedido?</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>O andamento aparece na linha do tempo do pedido.</p></div>
+              </details>
+              <details class="ds-accordion__item" name="accordion-padrao">
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">Qual o prazo de entrega?</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>O prazo é de dois dias úteis.</p></div>
+              </details>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-accordion ds-accordion--boxed"&gt;
+  &lt;details class="ds-accordion__item" name="ajuda"&gt;
+    &lt;summary class="ds-accordion__summary"&gt;&lt;span class="ds-accordion__label"&gt;Pergunta&lt;/span&gt;&lt;span class="ds-accordion__arrow" aria-hidden="true"&gt;&lt;/span&gt;&lt;/summary&gt;
+    &lt;div class="ds-accordion__body"&gt;Resposta.&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O conjunto é <code>ds-accordion</code>. Cada seção é <code>details.ds-accordion__item</code>. O mesmo <code>name</code> fecha as outras. Sem <code>name</code>, várias podem ficar abertas.</p>
+    <p><code>ds-accordion--boxed</code> fecha numa caixa. Sem ela, fica só o divisor. Onde o navegador tiver <code>::details-content</code> e <code>interpolate-size</code>, a abertura é suave. Onde não tiver, abre na hora.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-accordion</code>: o conjunto.</li>
+      <li><code>ds-accordion--boxed</code>: a caixa.</li>
+      <li><code>ds-accordion__item</code>: o <code>details</code>.</li>
+      <li><code>ds-accordion__summary</code>, <code>__label</code> e <code>__arrow</code>: o resumo.</li>
+      <li><code>ds-accordion__body</code>: o conteúdo.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Só divisor</h3>
+  <div class="preview-example__demo">
+<div class="accordion-stack">
+            <div class="ds-accordion">
+              <details class="ds-accordion__item">
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">Endereço</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>Rua das Flores, 120.</p></div>
+              </details>
+              <details class="ds-accordion__item" open>
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">Pagamento</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>Cartão final 2048.</p></div>
+              </details>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Vários abertos</h3>
+  <div class="preview-example__demo">
+<div class="accordion-stack">
+            <div class="ds-accordion ds-accordion--boxed">
+              <details class="ds-accordion__item" open>
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">Primeira</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>Esta seção começa aberta.</p></div>
+              </details>
+              <details class="ds-accordion__item" open>
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">Segunda</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>Esta também começa aberta.</p></div>
+              </details>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="accordion-stack">
+            <div class="ds-accordion ds-accordion--boxed">
+              <details class="ds-accordion__item ds-accordion__item--disabled">
+                <summary class="ds-accordion__summary" aria-disabled="true" tabindex="-1"><span class="ds-accordion__label">Indisponível</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>Esta seção não abre.</p></div>
+              </details>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="accordion-stack">
+            <div class="ds-accordion">
+              <details class="ds-accordion__item" open>
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoAccordion</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>O resumo quebra dentro da linha.</p></div>
+              </details>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="accordion-stack accordion-stack--surface">
+            <div class="ds-accordion ds-accordion--boxed">
+              <details class="ds-accordion__item" open>
+                <summary class="ds-accordion__summary"><span class="ds-accordion__label">Sobre surface</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                <div class="ds-accordion__body"><p>O texto continua legível.</p></div>
+              </details>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover, o foco, o aberto e o desabilitado aparecem nos exemplos. O accordion não tem inválido.</p>
+    <p>Com reduced motion, a seta e a abertura não animam.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O <code>summary</code> já informa se a seção está aberta. A seta é decorativa. O resumo tem 40px de altura. O anel de foco fica de fora.</p>
+    <p>O texto usa <code>--ds-color-text</code>. O desabilitado usa <code>--ds-color-text-muted</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O HTML nativo abre sem JavaScript. O estado inicial, o <code>name</code> e o conteúdo ficam com o app. Na seção desabilitada, o app põe <code>tabindex="-1"</code> no resumo, para o teclado não abrir o <code>details</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-accordion</code></td><td>classe</td><td>Conjunto. Sem caixa, só o divisor.</td></tr>
+          <tr><td><code>ds-accordion--boxed</code></td><td>classe</td><td>Caixa.</td></tr>
+          <tr><td><code>ds-accordion__item</code></td><td>classe</td><td>Seção.</td></tr>
+          <tr><td><code>ds-accordion__item--disabled</code></td><td>classe</td><td>Seção bloqueada.</td></tr>
+          <tr><td><code>ds-accordion__summary</code></td><td>classe</td><td>Resumo clicável.</td></tr>
+          <tr><td><code>ds-accordion__label</code></td><td>classe</td><td>Texto do resumo.</td></tr>
+          <tr><td><code>ds-accordion__arrow</code></td><td>classe</td><td>Seta que gira.</td></tr>
+          <tr><td><code>ds-accordion__body</code></td><td>classe</td><td>Conteúdo.</td></tr>
+          <tr><td><code>name</code></td><td>atributo</td><td>Grupo exclusivo do details.</td></tr>
+          <tr><td><code>open</code></td><td>atributo</td><td>Seção aberta.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

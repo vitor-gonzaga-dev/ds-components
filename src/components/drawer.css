@@ -1,0 +1,212 @@
+/* Gaveta. Consome tokens da fundação; medidas fixas: largura de 20rem, teto de 85vw, altura da gaveta de baixo de 70vh, alça, raio de 0.75rem e sombra lg. Sem inválido. Abrir, fechar e o foco ficam com o app. O HTML nativo cobre parte disso. Esta gaveta é um dialog de conteúdo. A gaveta do menu lateral é navegação em popover, não este componente. Fechado, o dialog fica em display none: o display só entra com [open]. */
+
+.ds-drawer {
+  box-sizing: border-box;
+  width: min(var(--ds-drawer-size, 20rem), 85vw);
+  max-width: 85vw;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-inline-start: 1px solid var(--ds-color-border);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  box-shadow: var(--ds-shadow-lg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-drawer--start {
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  border-inline-start: 0;
+  border-inline-end: 1px solid var(--ds-color-border);
+}
+
+.ds-drawer--bottom {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 70vh;
+  margin: auto 0 0;
+  border-inline-start: 0;
+  border-block-start: 1px solid var(--ds-color-border);
+  border-start-start-radius: 0.75rem;
+  border-start-end-radius: 0.75rem;
+}
+
+.ds-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  translate: 0 0;
+  transition:
+    translate var(--ds-duration-base) var(--ds-ease-standard),
+    overlay var(--ds-duration-base) allow-discrete,
+    display var(--ds-duration-base) allow-discrete;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .ds-drawer[open] {
+    translate: 100% 0;
+  }
+
+  .ds-drawer--start[open] {
+    translate: -100% 0;
+  }
+
+  .ds-drawer--bottom[open] {
+    translate: 0 100%;
+  }
+}
+
+.ds-drawer::backdrop {
+  background-color: color-mix(in srgb, var(--ds-color-text) 40%, transparent);
+}
+
+.ds-drawer__handle {
+  display: block;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin: var(--ds-space-2) auto 0;
+  border-radius: var(--ds-radius-pill);
+  background-color: var(--ds-color-border-strong);
+}
+
+.ds-drawer__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-3);
+  padding-bottom: var(--ds-space-2);
+}
+
+.ds-drawer__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  overflow-wrap: break-word;
+}
+
+.ds-drawer__close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+}
+
+.ds-drawer__close svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-drawer__close:hover:not(:disabled) {
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-text);
+}
+
+.ds-drawer__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  padding: var(--ds-space-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ds-drawer__body > * {
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-drawer__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-3);
+  border-top: 1px solid var(--ds-color-border);
+}
+
+@media (max-width: 40rem) {
+  .ds-drawer__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ds-drawer__footer .ds-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-drawer[open] {
+    transition: none;
+    translate: 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-drawer {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .ds-drawer::backdrop {
+    background-color: CanvasText;
+    opacity: 0.4;
+  }
+
+  .ds-drawer__handle {
+    background-color: CanvasText;
+  }
+
+  .ds-drawer__close {
+    color: CanvasText;
+  }
+
+  .ds-drawer__footer {
+    border-top-color: CanvasText;
+  }
+}

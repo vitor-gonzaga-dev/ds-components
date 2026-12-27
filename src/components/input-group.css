@@ -1,0 +1,163 @@
+/* Grupo de campo. Consome tokens da fundação; medidas fixas: altura mínima de 2.5rem, borda e opacidade do desabilitado. O texto do prefixo, o ícone e o valor ficam com o app. */
+
+.ds-input-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-input-group:hover:not(:focus-within) {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-input-group:focus-within {
+  border-color: var(--ds-color-border-strong-hover);
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-input-group:has([aria-invalid="true"]) {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-input-group:has([aria-invalid="true"]):hover,
+.ds-input-group:has([aria-invalid="true"]):focus-within {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-input-group:has(:disabled) {
+  opacity: 0.55;
+}
+
+.ds-input-group__addon,
+.ds-input-group__icon {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  max-width: 50%;
+  min-width: 0;
+  padding-inline: var(--ds-space-3);
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-tight);
+  background-color: var(--ds-color-surface);
+}
+
+/* O complemento não encolhe nem quebra. Texto longo corta com reticências e o conjunto fica com 40px. */
+.ds-input-group__addon {
+  display: block;
+  overflow: hidden;
+  padding-block: calc((2.5rem - 1.25em - 2px) / 2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ds-input-group__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--ds-space-2);
+}
+
+.ds-input-group__icon svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.ds-input-group .ds-input,
+.ds-input-group .ds-select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: calc(2.5rem - 2px);
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.ds-input-group .ds-input:hover:not(:disabled):not([readonly]),
+.ds-input-group .ds-select:hover:not(:disabled) {
+  border-color: transparent;
+}
+
+.ds-input-group .ds-input:focus-visible,
+.ds-input-group .ds-select:focus-visible {
+  outline: none;
+}
+
+.ds-input-group .ds-button {
+  flex: 0 0 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 0;
+  max-height: 100%;
+  /* A borda do conjunto já ocupa 2px. O botão completa só a altura interna e mantém o padding do texto. */
+  padding: calc((2.5rem - 2px - 1.25em - 2px) / 2) var(--ds-space-3);
+  border-radius: 0;
+  border-color: transparent;
+  white-space: nowrap;
+}
+
+.ds-input-group .ds-button:focus-visible {
+  outline-offset: calc(-1 * var(--ds-focus-offset));
+}
+
+.ds-input-group__addon:first-child,
+.ds-input-group__icon:first-child {
+  border-start-start-radius: calc(var(--ds-radius-md) - 1px);
+  border-end-start-radius: calc(var(--ds-radius-md) - 1px);
+}
+
+.ds-input-group__addon:last-child,
+.ds-input-group__icon:last-child,
+.ds-input-group .ds-button:last-child {
+  border-start-end-radius: calc(var(--ds-radius-md) - 1px);
+  border-end-end-radius: calc(var(--ds-radius-md) - 1px);
+}
+
+.ds-input-group .ds-button:first-child {
+  border-start-start-radius: calc(var(--ds-radius-md) - 1px);
+  border-end-start-radius: calc(var(--ds-radius-md) - 1px);
+}
+
+@media (forced-colors: active) {
+  .ds-input-group {
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .ds-input-group:focus-within {
+    outline-color: Highlight;
+  }
+
+  .ds-input-group:has([aria-invalid="true"]) {
+    border-color: CanvasText;
+    border-width: 2px;
+  }
+
+  .ds-input-group__addon,
+  .ds-input-group__icon {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-input-group:has(:disabled) {
+    opacity: 1;
+    border-color: GrayText;
+  }
+}

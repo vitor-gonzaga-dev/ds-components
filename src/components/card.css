@@ -1,0 +1,154 @@
+/* Card. Consome tokens da fundação; medidas fixas: borda, z-index das ações acima da área do link e afastamento do sublinhado do título. */
+
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-card--elevated {
+  border-color: transparent;
+  box-shadow: var(--ds-shadow-md);
+}
+
+.ds-card--surface {
+  background-color: var(--ds-color-surface);
+}
+
+.ds-card__media {
+  overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-card__media:first-child {
+  border-radius: calc(var(--ds-radius-md) - 1px) calc(var(--ds-radius-md) - 1px) 0 0;
+}
+
+.ds-card__media:last-child {
+  border-radius: 0 0 calc(var(--ds-radius-md) - 1px) calc(var(--ds-radius-md) - 1px);
+}
+
+.ds-card__media:first-child:last-child {
+  border-radius: calc(var(--ds-radius-md) - 1px);
+}
+
+.ds-card__media img,
+.ds-card__media video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.ds-card__header,
+.ds-card__body,
+.ds-card__footer {
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--ds-space-3) var(--ds-space-4);
+}
+
+.ds-card__header {
+  padding-bottom: var(--ds-space-2);
+}
+
+.ds-card__header + .ds-card__body {
+  padding-top: 0;
+}
+
+.ds-card__body {
+  overflow-wrap: break-word;
+}
+
+.ds-card__title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text);
+}
+
+.ds-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-top: auto;
+  padding-top: var(--ds-space-2);
+}
+
+/* O card inteiro é clicável pela área do único link do título; o card em si não vira <a>. */
+.ds-card--link {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--ds-color-border-strong);
+  cursor: pointer;
+}
+
+.ds-card--link.ds-card--elevated {
+  border-color: var(--ds-color-border-strong);
+}
+
+.ds-card__link {
+  color: var(--ds-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: break-word;
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-card__link:hover {
+  color: var(--ds-color-link-hover);
+}
+
+.ds-card--link .ds-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ds-card--link:hover {
+  border-color: var(--ds-color-border-strong-hover);
+  background-color: var(--ds-color-surface);
+}
+
+.ds-card--link.ds-card--surface:hover {
+  background-color: var(--ds-color-bg);
+}
+
+.ds-card--link.ds-card--elevated:hover {
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-card--link:has(.ds-card__link:focus-visible) {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+@supports selector(:has(*)) {
+  .ds-card--link .ds-card__link:focus-visible {
+    outline: none;
+  }
+}
+
+.ds-card--link a:not(.ds-card__link),
+.ds-card--link button,
+.ds-card--link input,
+.ds-card--link select,
+.ds-card--link textarea,
+.ds-card--link label,
+.ds-card--link summary {
+  position: relative;
+  z-index: 1;
+}

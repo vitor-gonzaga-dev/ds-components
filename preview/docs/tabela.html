@@ -1,0 +1,411 @@
+<article class="preview-doc" data-doc="tabela">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Tabela</h1>
+    <p class="preview-doc__lead">Linhas e colunas de dados. O invólucro rola de lado quando a tabela não cabe.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=tab">Anterior: Tab</a>
+  <a class="ds-link preview-keep" href="componente.html?c=tag">Próximo: Tag removível</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th class="ds-table__num" scope="col">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1042</td>
+                    <td>Ana Souza</td>
+                    <td class="ds-table__num">1.280,00</td>
+                  </tr>
+                  <tr>
+                    <td>1043</td>
+                    <td>Bruno Lima</td>
+                    <td class="ds-table__num">96,50</td>
+                  </tr>
+                  <tr>
+                    <td>1044</td>
+                    <td>Carla Mendes</td>
+                    <td class="ds-table__num">430,00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-table-wrap&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Pedidos&quot;&gt;
+  &lt;table class=&quot;ds-table&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Pedido&lt;/th&gt;
+        &lt;th class=&quot;ds-table__num&quot; scope=&quot;col&quot;&gt;Valor&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;1042&lt;/td&gt;
+        &lt;td class=&quot;ds-table__num&quot;&gt;1.280,00&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>A tabela é <code>table.ds-table</code> dentro de <code>ds-table-wrap</code>. O invólucro rola de lado, com <code>tabindex="0"</code> e um nome.</p>
+    <p>O cabeçalho é discreto. As linhas têm divisor fino e hover. O número usa <code>ds-table__num</code>, à direita, com <code>tabular-nums</code>.</p>
+    <p>A linha selecionada usa o checkbox marcado ou <code>aria-selected="true"</code>. A ordenação usa <code>aria-sort</code>, um botão <code>ds-table__sort</code> e a seta <code>ds-table__sort-icon</code>.</p>
+    <p><code>ds-table--sticky</code> prende o cabeçalho. <code>ds-table--zebra</code> e <code>ds-table--dense</code> mudam o ritmo. <code>ds-table--stack</code> vira bloco na tela estreita, com <code>data-label</code> em cada célula.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-table-wrap</code>: o invólucro que rola.</li>
+      <li><code>ds-table</code>: a tabela.</li>
+      <li><code>ds-table__num</code>: número à direita.</li>
+      <li><code>ds-table__sort</code>, <code>__sort-text</code> e <code>__sort-icon</code>: ordenação.</li>
+      <li><code>ds-table--sticky</code>, <code>--zebra</code>, <code>--dense</code> e <code>--stack</code>: variantes.</li>
+      <li><code>ds-table__empty</code>, <code>__loading</code> e <code>__actions</code>: vazio, carga e ação.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Selecionada</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos selecionáveis">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Escolher</th>
+                    <th scope="col">Pedido</th>
+                    <th class="ds-table__num" scope="col">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input class="ds-checkbox" id="tabela-sel-1" type="checkbox" aria-label="Selecionar pedido 1042" checked /></td>
+                    <td>1042</td>
+                    <td class="ds-table__num">1.280,00</td>
+                  </tr>
+                  <tr>
+                    <td><input class="ds-checkbox" id="tabela-sel-2" type="checkbox" aria-label="Selecionar pedido 1043" /></td>
+                    <td>1043</td>
+                    <td class="ds-table__num">96,50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Ordenação</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos ordenáveis">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="ascending">
+                      <button class="ds-table__sort" type="button"><span class="ds-table__sort-text">Pedido</span><span class="ds-table__sort-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button class="ds-table__sort" type="button"><span class="ds-table__sort-text">Cliente</span><span class="ds-table__sort-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+                    </th>
+                    <th class="ds-table__num" scope="col" aria-sort="descending">
+                      <button class="ds-table__sort" type="button"><span class="ds-table__sort-text">Valor</span><span class="ds-table__sort-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1042</td>
+                    <td>Ana Souza</td>
+                    <td class="ds-table__num">1.280,00</td>
+                  </tr>
+                  <tr>
+                    <td>1043</td>
+                    <td>Bruno Lima</td>
+                    <td class="ds-table__num">96,50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Cabeçalho fixo</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap table-wrap-slot" tabindex="0" role="region" aria-label="Pedidos com cabeçalho fixo">
+              <table class="ds-table ds-table--sticky">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th class="ds-table__num" scope="col">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1042</td><td>Ana Souza</td><td class="ds-table__num">1.280,00</td></tr>
+                  <tr><td>1043</td><td>Bruno Lima</td><td class="ds-table__num">96,50</td></tr>
+                  <tr><td>1044</td><td>Carla Mendes</td><td class="ds-table__num">430,00</td></tr>
+                  <tr><td>1045</td><td>Diego Alves</td><td class="ds-table__num">210,00</td></tr>
+                  <tr><td>1046</td><td>Elena Rocha</td><td class="ds-table__num">75,00</td></tr>
+                  <tr><td>1047</td><td>Fábio Nunes</td><td class="ds-table__num">540,00</td></tr>
+                  <tr><td>1048</td><td>Gina Costa</td><td class="ds-table__num">18,90</td></tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Zebra</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos em zebra">
+              <table class="ds-table ds-table--zebra">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1042</td><td>Ana Souza</td></tr>
+                  <tr><td>1043</td><td>Bruno Lima</td></tr>
+                  <tr><td>1044</td><td>Carla Mendes</td></tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Densa</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos densos">
+              <table class="ds-table ds-table--dense">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th class="ds-table__num" scope="col">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1042</td><td>Ana Souza</td><td class="ds-table__num">1.280,00</td></tr>
+                  <tr><td>1043</td><td>Bruno Lima</td><td class="ds-table__num">96,50</td></tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Vazia</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos vazios">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="ds-table__empty" colspan="2">Nenhum pedido neste filtro.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Carregando</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos carregando" aria-busy="true">
+              <p class="ds-sr-only">Carregando pedidos</p>
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th class="ds-table__num" scope="col">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="ds-table__loading"><span class="ds-placeholder" aria-hidden="true"></span></td>
+                    <td class="ds-table__loading"><span class="ds-placeholder" aria-hidden="true"></span></td>
+                    <td class="ds-table__num ds-table__loading"><span class="ds-placeholder" aria-hidden="true"></span></td>
+                  </tr>
+                  <tr>
+                    <td class="ds-table__loading"><span class="ds-placeholder" aria-hidden="true"></span></td>
+                    <td class="ds-table__loading"><span class="ds-placeholder" aria-hidden="true"></span></td>
+                    <td class="ds-table__num ds-table__loading"><span class="ds-placeholder" aria-hidden="true"></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Badge e menu</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="table-slot--aberto">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos com ação">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1042</td>
+                    <td><span class="ds-badge ds-badge--success">Pago</span></td>
+                    <td>
+                      <div class="ds-table__actions">
+                        <div class="ds-menu ds-menu--align-end" id="tabela-menu-fechado">
+                          <button class="ds-button ds-button--outline ds-button--icon" type="button" id="tabela-menu-fechado-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="tabela-menu-fechado-lista" aria-label="Ações do pedido 1042"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.5" cy="8" r="1.25"/></svg></button>
+                          <div class="ds-menu__list" role="menu" id="tabela-menu-fechado-lista" aria-labelledby="tabela-menu-fechado-gatilho" hidden>
+                            <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Ver</span></button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>1043</td>
+                    <td><span class="ds-badge ds-badge--warning">Pendente</span></td>
+                    <td>
+                      <div class="ds-table__actions">
+                        <div class="ds-menu ds-menu--align-end" id="tabela-menu-aberto">
+                          <button class="ds-button ds-button--outline ds-button--icon" type="button" id="tabela-menu-aberto-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="tabela-menu-aberto-lista" aria-label="Ações do pedido 1043"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.5" cy="8" r="1.25"/></svg></button>
+                          <div class="ds-menu__list" role="menu" id="tabela-menu-aberto-lista" aria-labelledby="tabela-menu-aberto-gatilho">
+                            <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Ver</span></button>
+                            <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Cancelar</span></button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Empilhada</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos empilhados">
+              <table class="ds-table ds-table--stack">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Cliente</th>
+                    <th class="ds-table__num" scope="col">Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Pedido">1042</td>
+                    <td data-label="Cliente">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaTabela</td>
+                    <td class="ds-table__num" data-label="Valor">1.280,00</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Pedido">1043</td>
+                    <td data-label="Cliente">Bruno Lima</td>
+                    <td class="ds-table__num" data-label="Valor">96,50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover da linha, o foco do invólucro e da ordenação aparecem nos exemplos. A linha marcada fica selecionada.</p>
+    <p>A tabela não tem desabilitado nem inválido próprios. O checkbox e o menu seguem os estados deles.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O invólucro precisa de <code>tabindex="0"</code> e de nome, para a rolagem pelo teclado. O cabeçalho usa <code>scope="col"</code>.</p>
+    <p>A ordenação usa <code>aria-sort</code>. O checkbox da linha precisa de nome. Na carga, <code>aria-busy</code> e o texto para leitor de tela ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Os dados, a ordenação, a página, a seleção e o menu da linha ficam com o app.</p>
+    <p><code>--ds-table-max-height</code> troca a altura do invólucro com cabeçalho fixo. O padrão é 16rem.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-table-wrap</code></td><td>classe</td><td>Invólucro que rola.</td></tr>
+          <tr><td><code>ds-table</code></td><td>classe</td><td>Tabela.</td></tr>
+          <tr><td><code>ds-table__num</code></td><td>classe</td><td>Número à direita.</td></tr>
+          <tr><td><code>ds-table__sort</code></td><td>classe</td><td>Botão de ordenar.</td></tr>
+          <tr><td><code>ds-table__sort-text</code></td><td>classe</td><td>Texto que pode quebrar.</td></tr>
+          <tr><td><code>ds-table__sort-icon</code></td><td>classe</td><td>Seta.</td></tr>
+          <tr><td><code>ds-table--sticky</code></td><td>classe</td><td>Cabeçalho fixo.</td></tr>
+          <tr><td><code>ds-table--zebra</code></td><td>classe</td><td>Linhas alternadas.</td></tr>
+          <tr><td><code>ds-table--dense</code></td><td>classe</td><td>Espaço menor.</td></tr>
+          <tr><td><code>ds-table--stack</code></td><td>classe</td><td>Bloco na tela estreita.</td></tr>
+          <tr><td><code>ds-table__empty</code></td><td>classe</td><td>Sem dados.</td></tr>
+          <tr><td><code>ds-table__loading</code></td><td>classe</td><td>Célula de carga.</td></tr>
+          <tr><td><code>ds-table__actions</code></td><td>classe</td><td>Ação da linha.</td></tr>
+          <tr><td><code>--ds-table-max-height</code></td><td>propriedade</td><td>Altura com cabeçalho fixo. Padrão 16rem no <code>var()</code>.</td></tr>
+          <tr><td><code>tabindex="0"</code></td><td>atributo</td><td>Foco do invólucro.</td></tr>
+          <tr><td><code>aria-label</code></td><td>atributo</td><td>Nome do invólucro.</td></tr>
+          <tr><td><code>aria-sort</code></td><td>atributo</td><td>Ordem da coluna.</td></tr>
+          <tr><td><code>aria-selected</code></td><td>atributo</td><td>Linha selecionada.</td></tr>
+          <tr><td><code>data-label</code></td><td>atributo</td><td>Rótulo da célula empilhada.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

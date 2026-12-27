@@ -1,0 +1,371 @@
+/* Popover. Consome tokens da fundação; medidas fixas: largura de 20rem, recuo de 6rem da largura máxima, teto de 20rem e 80vh da altura máxima, raio de 0.75rem, borda, vão de 1rem, lado da seta de 0.75rem, raio da ponta, recuo da seta, corte de 40rem dos lados e o afastamento negativo do foco no corpo com tabindex. Sem inválido. Abrir, fechar com Esc e com clique fora, mover o foco para dentro, devolver o foco ao gatilho e virar de lado ficam com o app. */
+
+.ds-popover {
+  /* Vão de 1rem: a seta de 0.75rem, o anel de foco do gatilho e uma folga cabem juntos. */
+  --ds-popover-gap: 1rem;
+  /* 1.5rem da ponta: a seta entra num gatilho de 40px e não alcança o canto de 0.75rem. */
+  --ds-popover-arrow-inset: 1.5rem;
+  --ds-popover-inset-block-start: calc(100% + var(--ds-popover-gap));
+  --ds-popover-inset-block-end: auto;
+  --ds-popover-inset-inline-start: 0;
+  --ds-popover-inset-inline-end: auto;
+  --ds-popover-arrow-block-start: 0;
+  --ds-popover-arrow-block-end: auto;
+  --ds-popover-arrow-inline-start: var(--ds-popover-arrow-inset);
+  --ds-popover-arrow-inline-end: auto;
+  --ds-popover-arrow-translate: -50% -50%;
+  --ds-popover-arrow-border-block-start: 1px solid var(--ds-popover-border);
+  --ds-popover-arrow-border-block-end: 0;
+  --ds-popover-arrow-border-inline-start: 1px solid var(--ds-popover-border);
+  --ds-popover-arrow-border-inline-end: 0;
+  --ds-popover-bg: var(--ds-color-bg);
+  --ds-popover-fg: var(--ds-color-text);
+  --ds-popover-border: var(--ds-color-border);
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+.ds-popover--align-end {
+  --ds-popover-inset-inline-start: auto;
+  --ds-popover-inset-inline-end: 0;
+  --ds-popover-arrow-inline-start: auto;
+  --ds-popover-arrow-inline-end: var(--ds-popover-arrow-inset);
+  --ds-popover-arrow-translate: 50% -50%;
+}
+
+.ds-popover--top {
+  --ds-popover-inset-block-start: auto;
+  --ds-popover-inset-block-end: calc(100% + var(--ds-popover-gap));
+  --ds-popover-arrow-block-start: auto;
+  --ds-popover-arrow-block-end: 0;
+  --ds-popover-arrow-translate: -50% 50%;
+  --ds-popover-arrow-border-block-start: 0;
+  --ds-popover-arrow-border-block-end: 1px solid var(--ds-popover-border);
+  --ds-popover-arrow-border-inline-start: 0;
+  --ds-popover-arrow-border-inline-end: 1px solid var(--ds-popover-border);
+}
+
+.ds-popover--top.ds-popover--align-end {
+  --ds-popover-arrow-translate: 50% 50%;
+}
+
+/*
+ * Lados: o painel fica à esquerda (start) ou à direita (end) do gatilho.
+ * Sem --align-end, alinha ao topo. Com --align-end, alinha ao fim.
+ * Estas regras vêm depois de --align-end, para o alinhamento lateral não herdar o inset de baixo.
+ */
+.ds-popover--start {
+  --ds-popover-inset-block-start: 0;
+  --ds-popover-inset-block-end: auto;
+  --ds-popover-inset-inline-start: auto;
+  --ds-popover-inset-inline-end: calc(100% + var(--ds-popover-gap));
+  --ds-popover-arrow-block-start: var(--ds-popover-arrow-inset);
+  --ds-popover-arrow-block-end: auto;
+  --ds-popover-arrow-inline-start: 100%;
+  --ds-popover-arrow-inline-end: auto;
+  --ds-popover-arrow-translate: -50% -50%;
+  --ds-popover-arrow-border-block-start: 1px solid var(--ds-popover-border);
+  --ds-popover-arrow-border-block-end: 0;
+  --ds-popover-arrow-border-inline-start: 0;
+  --ds-popover-arrow-border-inline-end: 1px solid var(--ds-popover-border);
+}
+
+.ds-popover--end {
+  --ds-popover-inset-block-start: 0;
+  --ds-popover-inset-block-end: auto;
+  --ds-popover-inset-inline-start: calc(100% + var(--ds-popover-gap));
+  --ds-popover-inset-inline-end: auto;
+  --ds-popover-arrow-block-start: var(--ds-popover-arrow-inset);
+  --ds-popover-arrow-block-end: auto;
+  --ds-popover-arrow-inline-start: 0;
+  --ds-popover-arrow-inline-end: auto;
+  --ds-popover-arrow-translate: -50% -50%;
+  --ds-popover-arrow-border-block-start: 0;
+  --ds-popover-arrow-border-block-end: 1px solid var(--ds-popover-border);
+  --ds-popover-arrow-border-inline-start: 1px solid var(--ds-popover-border);
+  --ds-popover-arrow-border-inline-end: 0;
+}
+
+.ds-popover--start.ds-popover--align-end,
+.ds-popover--end.ds-popover--align-end {
+  --ds-popover-inset-block-start: auto;
+  --ds-popover-inset-block-end: 0;
+  --ds-popover-arrow-block-start: auto;
+  --ds-popover-arrow-block-end: var(--ds-popover-arrow-inset);
+  --ds-popover-arrow-translate: -50% 50%;
+}
+
+/*
+ * Tela estreita: o painel de 20rem não cabe ao lado do gatilho. Os lados caem para baixo.
+ * --end abre a partir da borda esquerda e cresce para a direita, como na tela larga.
+ * --start abre a partir da borda direita e cresce para a esquerda.
+ * --align-end, no lado, só alinhava a base; no estreito não vira alinhamento à direita.
+ */
+@media (max-width: 40rem) {
+  .ds-popover--start:not(.ds-popover--top),
+  .ds-popover--end:not(.ds-popover--top) {
+    --ds-popover-inset-block-start: calc(100% + var(--ds-popover-gap));
+    --ds-popover-inset-block-end: auto;
+    --ds-popover-arrow-block-start: 0;
+    --ds-popover-arrow-block-end: auto;
+    --ds-popover-arrow-border-block-start: 1px solid var(--ds-popover-border);
+    --ds-popover-arrow-border-block-end: 0;
+    --ds-popover-arrow-border-inline-start: 1px solid var(--ds-popover-border);
+    --ds-popover-arrow-border-inline-end: 0;
+  }
+
+  .ds-popover--end:not(.ds-popover--top),
+  .ds-popover--end.ds-popover--align-end:not(.ds-popover--top) {
+    --ds-popover-inset-inline-start: 0;
+    --ds-popover-inset-inline-end: auto;
+    --ds-popover-arrow-inline-start: var(--ds-popover-arrow-inset);
+    --ds-popover-arrow-inline-end: auto;
+    --ds-popover-arrow-translate: -50% -50%;
+  }
+
+  .ds-popover--start:not(.ds-popover--top),
+  .ds-popover--start.ds-popover--align-end:not(.ds-popover--top) {
+    --ds-popover-inset-inline-start: auto;
+    --ds-popover-inset-inline-end: 0;
+    --ds-popover-arrow-inline-start: auto;
+    --ds-popover-arrow-inline-end: var(--ds-popover-arrow-inset);
+    --ds-popover-arrow-translate: 50% -50%;
+  }
+}
+
+/* Visual do painel. Posição, inset e display ficam de fora: o painel nativo usa o padrão do navegador. */
+.ds-popover__panel {
+  box-sizing: border-box;
+  /* Largura e altura máxima não são declaradas aqui: o app pode defini-las no ancestral. */
+  width: var(--ds-popover-width, min(20rem, calc(100vw - 6rem)));
+  max-width: min(20rem, calc(100vw - 6rem));
+  max-height: var(--ds-popover-max-height, min(20rem, 80vh));
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--ds-popover-border);
+  border-radius: 0.75rem;
+  background-color: var(--ds-popover-bg);
+  color: var(--ds-popover-fg);
+  box-shadow: var(--ds-shadow-lg);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+/* Painel posicionado no contêiner. O nativo [popover] não entra aqui: no topo, absolute e inset o tirariam do centro. */
+.ds-popover__panel:not([popover]) {
+  position: absolute;
+  z-index: var(--ds-z-dropdown);
+  inset-block-start: var(--ds-popover-inset-block-start);
+  inset-block-end: var(--ds-popover-inset-block-end);
+  inset-inline-start: var(--ds-popover-inset-inline-start);
+  inset-inline-end: var(--ds-popover-inset-inline-end);
+  margin: 0;
+}
+
+/* Fechado usa hidden. O display só vale sem esse atributo, para o CSS não anulá-lo. */
+.ds-popover__panel:not([popover]):not([hidden]) {
+  display: flex;
+}
+
+/* Nativo fechado continua com o display none do navegador. Aberto, o flex entra só com :popover-open. */
+@supports selector(:popover-open) {
+  .ds-popover__panel[popover]:popover-open {
+    display: flex;
+  }
+}
+
+.ds-popover__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  /* Espaço do anel de foco do botão de fechar, que não entra na rolagem do corpo. */
+  padding: var(--ds-space-3);
+  padding-bottom: var(--ds-space-2);
+}
+
+.ds-popover__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: inherit;
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  overflow-wrap: break-word;
+}
+
+.ds-popover__close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-popover__close svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-popover__close:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: currentColor;
+  background-color: var(--ds-color-surface);
+}
+
+.ds-popover__close:disabled,
+.ds-popover__close[aria-disabled="true"] {
+  color: var(--ds-color-text-muted);
+  cursor: not-allowed;
+}
+
+.ds-popover__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-space-3);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  /* Folga do anel de foco de fora: o padding já cobre os 4px do anel. */
+  padding: var(--ds-space-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--ds-space-3);
+  overflow-wrap: break-word;
+}
+
+/* Filhos do corpo não encolhem: o corpo rola em vez de espremer o conteúdo. */
+.ds-popover__body > * {
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* O corpo com tabindex encosta na borda do painel: o anel de fora seria cortado. */
+.ds-popover__body[tabindex="0"]:focus-visible {
+  outline-offset: calc(-1 * var(--ds-focus-offset));
+}
+
+.ds-popover__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-3);
+}
+
+/*
+ * Seta em todo painel preso a um gatilho, sem classe. O nativo [popover] não entra.
+ * O aviso de link do preview fica só com o painel dentro do .ds-popover, sem gatilho: :has() evita a seta ali.
+ * Quadrado girado, ponta arredondada, borda igual à do painel. O fundo cobre a borda, e o contorno fica contínuo.
+ */
+.ds-popover:has(> :not(.ds-popover__panel)) > .ds-popover__panel:not([popover]):not([hidden])::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--ds-popover-arrow-block-start);
+  inset-block-end: var(--ds-popover-arrow-block-end);
+  inset-inline-start: var(--ds-popover-arrow-inline-start);
+  inset-inline-end: var(--ds-popover-arrow-inline-end);
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0;
+  border-radius: 0.125rem;
+  border-block-start: var(--ds-popover-arrow-border-block-start);
+  border-block-end: var(--ds-popover-arrow-border-block-end);
+  border-inline-start: var(--ds-popover-arrow-border-inline-start);
+  border-inline-end: var(--ds-popover-arrow-border-inline-end);
+  background-color: var(--ds-popover-bg);
+  translate: var(--ds-popover-arrow-translate);
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+/* Painel nativo: mantém o centro, a margem automática e a camada do topo. Sem seta, porque o painel não fica junto do gatilho. */
+@supports selector(:popover-open) {
+  .ds-popover__panel[popover] {
+    position: fixed;
+    inset: 0;
+    width: var(--ds-popover-width, min(20rem, calc(100vw - 6rem)));
+    height: fit-content;
+    margin: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-popover__panel {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-popover {
+    --ds-popover-bg: Canvas;
+    --ds-popover-fg: CanvasText;
+    --ds-popover-border: CanvasText;
+  }
+
+  .ds-popover__panel {
+    box-shadow: none;
+  }
+
+  .ds-popover__close {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .ds-popover__close:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: Canvas;
+  }
+
+  .ds-popover__close:disabled,
+  .ds-popover__close[aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .ds-popover:has(> :not(.ds-popover__panel)) > .ds-popover__panel:not([popover]):not([hidden])::after {
+    background-color: Canvas;
+    forced-color-adjust: none;
+  }
+}

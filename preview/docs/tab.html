@@ -1,0 +1,274 @@
+<article class="preview-doc" data-doc="tab">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Tab</h1>
+    <p class="preview-doc__lead">Abas de conteúdo ou de navegação entre páginas.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=switch">Anterior: Switch</a>
+  <a class="ds-link preview-keep" href="componente.html?c=tabela">Próximo: Tabela</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="tabs-stack">
+            <div class="ds-tabs" id="tabs-conteudo">
+                            <div class="ds-tabs__list" role="tablist" aria-label="Seções do pedido">
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-resumo" aria-selected="true" aria-controls="painel-resumo" tabindex="0">Resumo</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-entrega" aria-selected="false" aria-controls="painel-entrega" tabindex="-1">Entrega</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-pagamento" aria-selected="false" aria-controls="painel-pagamento" tabindex="-1">Pagamento</button>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-resumo" aria-labelledby="tab-resumo" tabindex="0">
+                              <p>O pedido está em análise. A troca de aba fica com o app.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-entrega" aria-labelledby="tab-entrega" tabindex="0" hidden>
+                              <p>A entrega sai em dois dias úteis.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-pagamento" aria-labelledby="tab-pagamento" tabindex="0" hidden>
+                              <p>O pagamento foi confirmado.</p>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-tabs&quot;&gt;
+  &lt;div class=&quot;ds-tabs__list&quot; role=&quot;tablist&quot; aria-label=&quot;Seções do pedido&quot;&gt;
+    &lt;button class=&quot;ds-tabs__tab&quot; type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-resumo&quot; aria-selected=&quot;true&quot; aria-controls=&quot;painel-resumo&quot; tabindex=&quot;0&quot;&gt;Resumo&lt;/button&gt;
+    &lt;button class=&quot;ds-tabs__tab&quot; type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-entrega&quot; aria-selected=&quot;false&quot; aria-controls=&quot;painel-entrega&quot; tabindex=&quot;-1&quot;&gt;Entrega&lt;/button&gt;
+    &lt;button class=&quot;ds-tabs__tab&quot; type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-pagamento&quot; aria-selected=&quot;false&quot; aria-controls=&quot;painel-pagamento&quot; tabindex=&quot;-1&quot; disabled&gt;Pagamento&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-tabs__panel&quot; role=&quot;tabpanel&quot; id=&quot;painel-resumo&quot; aria-labelledby=&quot;tab-resumo&quot; tabindex=&quot;0&quot;&gt;
+    &lt;p&gt;O pedido está em análise.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-tabs__panel&quot; role=&quot;tabpanel&quot; id=&quot;painel-entrega&quot; aria-labelledby=&quot;tab-entrega&quot; tabindex=&quot;0&quot; hidden&gt;
+    &lt;p&gt;A entrega sai em dois dias úteis.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-tabs__panel&quot; role=&quot;tabpanel&quot; id=&quot;painel-pagamento&quot; aria-labelledby=&quot;tab-pagamento&quot; tabindex=&quot;0&quot; hidden&gt;
+    &lt;p&gt;O pagamento ainda não foi confirmado.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;nav class=&quot;ds-tabs&quot; aria-label=&quot;Seções da conta&quot;&gt;
+  &lt;ul class=&quot;ds-tabs__list&quot;&gt;
+    &lt;li&gt;
+      &lt;a class=&quot;ds-tabs__tab&quot; href=&quot;/conta/dados&quot; aria-current=&quot;page&quot;&gt;Dados&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a class=&quot;ds-tabs__tab&quot; href=&quot;/conta/enderecos&quot;&gt;Endereços&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a class=&quot;ds-tabs__tab&quot; role=&quot;link&quot; aria-disabled=&quot;true&quot;&gt;Cartões&lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre></div>
+    <p>Nas abas de conteúdo, o conjunto é <code>div.ds-tabs</code>. A lista leva <code>role="tablist"</code>. Cada aba é um botão com <code>role="tab"</code>, <code>aria-selected</code> e <code>aria-controls</code>. O painel leva <code>role="tabpanel"</code> e <code>hidden</code> quando fechado.</p>
+    <p>Nas abas de navegação, use <code>nav.ds-tabs</code> com links <code>a.ds-tabs__tab</code> e <code>aria-current="page"</code> na página atual.</p>
+    <p>A selecionada ganha um indicador de 3px. O nome da aba fica em uma linha. Em tela estreita, a lista rola dentro dela mesma.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-tabs</code>: o conjunto.</li>
+      <li><code>ds-tabs__list</code>: a lista de abas.</li>
+      <li><code>ds-tabs__tab</code>: a aba.</li>
+      <li><code>ds-tabs__panel</code>: o painel.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="tabs-stack">
+            <div class="ds-tabs" id="tabs-desabilitada">
+                            <div class="ds-tabs__list" role="tablist" aria-label="Seções com aba desabilitada">
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-dados" aria-selected="true" aria-controls="painel-dados" tabindex="0">Dados</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-historico" aria-selected="false" aria-controls="painel-historico" tabindex="-1">Histórico</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-bloqueada" aria-selected="false" aria-controls="painel-bloqueada" tabindex="-1" disabled>Bloqueada</button>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-dados" aria-labelledby="tab-dados" tabindex="0">
+                              <p>A aba desabilitada usa <code>disabled</code> no botão.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-historico" aria-labelledby="tab-historico" tabindex="0" hidden>
+                              <p>O histórico ainda não tem lançamentos.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-bloqueada" aria-labelledby="tab-bloqueada" tabindex="0" hidden>
+                              <p>Este painel fica fechado enquanto a aba estiver desabilitada.</p>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Nome longo</h3>
+  <div class="preview-example__demo">
+<div class="tabs-stack">
+            <div class="ds-tabs" id="tabs-longa">
+                            <div class="ds-tabs__list" role="tablist" aria-label="Seções com nome longo">
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-longa" aria-selected="true" aria-controls="painel-longa" tabindex="0">Documentação complementar do atendimento</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-palavra" aria-selected="false" aria-controls="painel-palavra" tabindex="-1">Supercalifragilisticexpialidocious</button>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-longa" aria-labelledby="tab-longa" tabindex="0">
+                              <p>O nome longo permanece na lista, sem alargar a página.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-palavra" aria-labelledby="tab-palavra" tabindex="0" hidden>
+                              <p>Palavra longa no painel: Supercalifragilisticexpialidocious.</p>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Muitas abas</h3>
+  <div class="preview-example__demo">
+<div class="tabs-stack">
+            <div class="ds-tabs" id="tabs-varias">
+                            <div class="ds-tabs__list" role="tablist" aria-label="Muitas seções do cadastro">
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-identificacao" aria-selected="true" aria-controls="painel-identificacao" tabindex="0">Identificação</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-contato" aria-selected="false" aria-controls="painel-contato" tabindex="-1">Contato</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-endereco" aria-selected="false" aria-controls="painel-endereco" tabindex="-1">Endereço</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-documentos" aria-selected="false" aria-controls="painel-documentos" tabindex="-1">Documentos</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-preferencias" aria-selected="false" aria-controls="painel-preferencias" tabindex="-1">Preferências</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-permissoes" aria-selected="false" aria-controls="painel-permissoes" tabindex="-1">Permissões</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-notificacoes" aria-selected="false" aria-controls="painel-notificacoes" tabindex="-1">Notificações</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-seguranca" aria-selected="false" aria-controls="painel-seguranca" tabindex="-1">Segurança</button>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-identificacao" aria-labelledby="tab-identificacao" tabindex="0">
+                              <p>Muitas abas: a lista rola na horizontal, sem barra de rolagem. Todas continuam no HTML, então o teclado alcança cada uma.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-contato" aria-labelledby="tab-contato" tabindex="0" hidden>
+                              <p>Informe um telefone com DDD.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-endereco" aria-labelledby="tab-endereco" tabindex="0" hidden>
+                              <p>O endereço de correspondência.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-documentos" aria-labelledby="tab-documentos" tabindex="0" hidden>
+                              <p>Os documentos enviados.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-preferencias" aria-labelledby="tab-preferencias" tabindex="0" hidden>
+                              <p>As preferências da conta.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-permissoes" aria-labelledby="tab-permissoes" tabindex="0" hidden>
+                              <p>As permissões de acesso.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-notificacoes" aria-labelledby="tab-notificacoes" tabindex="0" hidden>
+                              <p>Os avisos da conta.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-seguranca" aria-labelledby="tab-seguranca" tabindex="0" hidden>
+                              <p>A senha e os dispositivos.</p>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Navegação</h3>
+  <div class="preview-example__demo">
+<div class="tabs-stack">
+            <nav class="ds-tabs" id="tabs-nav" aria-label="Seções da conta">
+                            <ul class="ds-tabs__list">
+                              <li>
+                                <a class="ds-tabs__tab" href="#tab" aria-current="page">Dados</a>
+                              </li>
+                              <li>
+                                <a class="ds-tabs__tab" href="#tab">Endereços</a>
+                              </li>
+                              <li>
+                                <a class="ds-tabs__tab" href="#tab">Pedidos</a>
+                              </li>
+                              <li>
+                                <a class="ds-tabs__tab" role="link" aria-disabled="true">Cartões</a>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="tabs-stack tabs-stack--surface">
+            <div class="ds-tabs" id="tabs-surface">
+                            <div class="ds-tabs__list" role="tablist" aria-label="Seções sobre surface">
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-surface-resumo" aria-selected="true" aria-controls="painel-surface-resumo" tabindex="0">Resumo</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-surface-detalhe" aria-selected="false" aria-controls="painel-surface-detalhe" tabindex="-1">Detalhe</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-surface-bloqueada" aria-selected="false" aria-controls="painel-surface-bloqueada" tabindex="-1" disabled>Bloqueada</button>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-surface-resumo" aria-labelledby="tab-surface-resumo" tabindex="0">
+                              <p>As mesmas abas sobre o fundo surface. O indicador da selecionada continua identificável.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-surface-detalhe" aria-labelledby="tab-surface-detalhe" tabindex="0" hidden>
+                              <p>O detalhe da seção.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-surface-bloqueada" aria-labelledby="tab-surface-bloqueada" tabindex="0" hidden>
+                              <p>Painel da aba desabilitada.</p>
+                            </div>
+                          </div>
+            <nav class="ds-tabs" id="tabs-nav-surface" aria-label="Seções da conta sobre surface">
+                            <ul class="ds-tabs__list">
+                              <li>
+                                <a class="ds-tabs__tab" href="#tab" aria-current="page">Dados</a>
+                              </li>
+                              <li>
+                                <a class="ds-tabs__tab" href="#tab">Endereços</a>
+                              </li>
+                              <li>
+                                <a class="ds-tabs__tab" role="link" aria-disabled="true">Cartões</a>
+                              </li>
+                            </ul>
+                          </nav>
+            <p class="preview__note">As mesmas abas sobre o fundo surface. A linha de baixo e o indicador continuam identificáveis.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>A selecionada, o hover e o foco aparecem no exemplo padrão. O desabilitado tem exemplo.</p>
+    <p>Tab não tem inválido. O foco da aba é desenhado para dentro, porque a lista rola.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A lista de conteúdo precisa de <code>aria-label</code>. O painel aponta para a aba com <code>aria-labelledby</code>.</p>
+    <p>A selecionada não depende só da cor: o indicador e <code>aria-selected</code> marcam o estado.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O CSS não troca a aba, não atualiza <code>tabindex</code> nem <code>aria-selected</code>, e não trata setas, Home nem End.</p>
+    <p>Clique, teclado, <code>hidden</code> e o estado da aba ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-tabs</code></td><td>classe</td><td>Conjunto de abas.</td></tr>
+          <tr><td><code>ds-tabs__list</code></td><td>classe</td><td>Lista.</td></tr>
+          <tr><td><code>ds-tabs__tab</code></td><td>classe</td><td>Aba.</td></tr>
+          <tr><td><code>ds-tabs__panel</code></td><td>classe</td><td>Painel.</td></tr>
+          <tr><td><code>aria-selected</code></td><td>atributo</td><td>Aba selecionada.</td></tr>
+          <tr><td><code>aria-current="page"</code></td><td>atributo</td><td>Aba de navegação atual.</td></tr>
+          <tr><td><code>hidden</code></td><td>atributo</td><td>Painel fechado.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Aba em botão bloqueada.</td></tr>
+          <tr><td><code>aria-disabled="true"</code></td><td>atributo</td><td>Aba em link indisponível.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

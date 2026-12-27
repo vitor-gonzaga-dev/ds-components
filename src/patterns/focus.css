@@ -1,0 +1,15 @@
+/* Foco visível reutilizável. Componentes futuros devem herdar este padrão. */
+
+:focus {
+  outline: none;
+}
+
+:focus-visible,
+.ds-focus-ring:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-focus-ring:focus:not(:focus-visible) {
+  outline: none;
+}

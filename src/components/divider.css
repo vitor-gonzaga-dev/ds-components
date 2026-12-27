@@ -1,0 +1,94 @@
+/* Divisor. Consome tokens da fundação; medidas fixas: linha de 1px, vão do texto e o espaço menor. O uso no layout fica com o app. Sem hover, foco, desabilitado nem inválido. */
+
+.ds-divider {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: var(--ds-space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--ds-color-border);
+  color: var(--ds-color-text-muted);
+}
+
+.ds-divider--tight {
+  margin-block: var(--ds-space-2);
+}
+
+.ds-divider--dashed {
+  border-top-style: dashed;
+}
+
+.ds-divider--vertical {
+  display: inline-block;
+  width: 0;
+  height: auto;
+  min-height: 1.5rem;
+  margin: 0 var(--ds-space-3);
+  border-top: 0;
+  border-inline-start: 1px solid var(--ds-color-border);
+  align-self: stretch;
+  vertical-align: middle;
+}
+
+.ds-divider--vertical.ds-divider--dashed {
+  border-inline-start-style: dashed;
+}
+
+.ds-divider--label {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: var(--ds-space-4) 0;
+  border: 0;
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  text-align: center;
+}
+
+.ds-divider--label::before,
+.ds-divider--label::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top: 1px solid var(--ds-color-border);
+}
+
+.ds-divider--label.ds-divider--dashed::before,
+.ds-divider--label.ds-divider--dashed::after {
+  border-top-style: dashed;
+}
+
+.ds-divider--label.ds-divider--tight {
+  margin-block: var(--ds-space-2);
+}
+
+.ds-divider__text {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+@media (forced-colors: active) {
+  .ds-divider {
+    border-top-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .ds-divider--vertical {
+    border-inline-start-color: CanvasText;
+  }
+
+  .ds-divider--label::before,
+  .ds-divider--label::after {
+    border-top-color: CanvasText;
+  }
+}

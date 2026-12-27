@@ -1,0 +1,243 @@
+<article class="preview-doc" data-doc="busca">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Busca</h1>
+    <p class="preview-doc__lead">Campo para procurar, com lupa, limpar e espera. A lista de resultados usa o visual do menu.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Anterior: Breadcrumb</a>
+  <a class="ds-link preview-keep" href="componente.html?c=calendario">Próximo: Calendário</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="ds-search">
+              <label class="ds-label" for="busca-padrao">Buscar</label>
+              <div class="ds-search__control">
+                <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <input class="ds-search__input" id="busca-padrao" name="busca-padrao" type="search" placeholder="Pedido, nome ou código" autocomplete="off" />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-search&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;busca&quot;&gt;Buscar&lt;/label&gt;
+  &lt;div class=&quot;ds-search__control&quot;&gt;
+    &lt;span class=&quot;ds-search__icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- lupa --&gt;&lt;/span&gt;
+    &lt;input class=&quot;ds-search__input&quot; id=&quot;busca&quot; name=&quot;busca&quot; type=&quot;search&quot; placeholder=&quot;Pedido, nome ou código&quot; /&gt;
+    &lt;button class=&quot;ds-search__action&quot; type=&quot;button&quot; aria-label=&quot;Limpar busca&quot;&gt;&lt;!-- x --&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O conjunto é <code>div.ds-search</code>. O campo é <code>input.ds-search__input</code> com <code>type="search"</code>. O X nativo some, para não duplicar o botão de limpar.</p>
+    <p><code>ds-search--sm</code> serve no header. A altura continua 40px, alinhada ao botão da barra.</p>
+    <p>A lista de resultados reutiliza <code>ds-menu</code> e <code>ds-menu__list</code>. Abrir, filtrar e escolher ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-search</code>: o conjunto.</li>
+      <li><code>ds-search__control</code>: lupa, campo e ações.</li>
+      <li><code>ds-search__icon</code>: a lupa.</li>
+      <li><code>ds-search__input</code>: o campo.</li>
+      <li><code>ds-search__action</code>: limpar.</li>
+      <li><code>ds-search__status</code>: o spinner de carregamento.</li>
+      <li><code>ds-menu</code>: a lista de resultados, só o visual.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Com limpar</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="ds-search">
+              <label class="ds-label" for="busca-limpar">Buscar pedido</label>
+              <div class="ds-search__control">
+                <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <input class="ds-search__input" id="busca-limpar" name="busca-limpar" type="search" value="1842" autocomplete="off" />
+                <button class="ds-search__action" id="busca-limpar-botao" type="button" aria-label="Limpar busca"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Carregando</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="ds-search">
+              <label class="ds-label" for="busca-carga">Buscar</label>
+              <div class="ds-search__control">
+                <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <input class="ds-search__input" id="busca-carga" name="busca-carga" type="search" value="fatura" autocomplete="off" />
+                <span class="ds-search__status">
+                  <span class="ds-spinner ds-spinner--sm" aria-hidden="true"></span>
+                  <span class="ds-sr-only">Buscando</span>
+                </span>
+              </div>
+            </div>
+            <p class="preview__note">O texto de carregamento precisa estar na página. Atualizar a lista fica com o app.</p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Pequeno no header</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="header-frame" id="busca-header">
+              <header class="ds-header">
+                <div class="ds-header__inner">
+                  <a class="ds-header__brand" href="#busca">
+                    <span class="ds-header__brand-name">Conta</span>
+                  </a>
+                  <div class="ds-header__actions">
+                    <div class="ds-search ds-search--sm">
+                      <label class="ds-sr-only" for="busca-sm">Buscar no header</label>
+                      <div class="ds-search__control">
+                        <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                        <input class="ds-search__input" id="busca-sm" name="busca-sm" type="search" placeholder="Buscar" autocomplete="off" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </header>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Resultados</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="search-slot search-slot--aberto">
+              <div class="ds-search">
+                <label class="ds-label" for="busca-lista">Buscar</label>
+                <div class="ds-search__control">
+                  <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                  <input class="ds-search__input" id="busca-lista" name="busca-lista" type="search" value="pedido" autocomplete="off" aria-expanded="true" aria-controls="busca-lista-menu" />
+                </div>
+                <div class="ds-menu">
+                  <div class="ds-menu__list" id="busca-lista-menu" role="listbox" aria-label="Resultados">
+                    <button class="ds-menu__item" type="button" role="option"><span class="ds-menu__text">Pedido 1842</span></button>
+                    <button class="ds-menu__item" type="button" role="option"><span class="ds-menu__text">Pedido 1843</span></button>
+                    <button class="ds-menu__item" type="button" role="option"><span class="ds-menu__text">Pedido 1844</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="preview__note">A lista usa o visual do menu. Abrir, setas e o valor escolhido ficam com o app.</p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Termo longo</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="ds-search">
+              <label class="ds-label" for="busca-longo">Buscar</label>
+              <div class="ds-search__control">
+                <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <input class="ds-search__input" id="busca-longo" name="busca-longo" type="search" value="PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaBusca" autocomplete="off" />
+                <button class="ds-search__action" type="button" aria-label="Limpar busca"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="ds-search">
+              <label class="ds-label" for="busca-off">Buscar</label>
+              <div class="ds-search__control">
+                <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <input class="ds-search__input" id="busca-off" name="busca-off" type="search" value="Indisponível" disabled />
+              </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Inválido</h3>
+  <div class="preview-example__demo">
+<div class="search-stack">
+            <div class="ds-search">
+              <label class="ds-label" for="busca-erro">Buscar</label>
+              <div class="ds-search__control">
+                <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <input class="ds-search__input" id="busca-erro" name="busca-erro" type="search" value="?" aria-invalid="true" aria-describedby="busca-erro-msg" />
+              </div>
+              <p class="ds-error" id="busca-erro-msg">Digite pelo menos três letras.</p>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="search-stack search-stack--surface">
+            <div class="ds-search">
+              <label class="ds-label" for="busca-surface">Buscar sobre surface</label>
+              <div class="ds-search__control">
+                <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <input class="ds-search__input" id="busca-surface" name="busca-surface" type="search" placeholder="Pedido, nome ou código" autocomplete="off" />
+              </div>
+            </div>
+            <p class="preview__note">A borda precisa continuar visível sobre surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover, o foco, o limpar e o carregando aparecem nos exemplos. O desabilitado e o inválido têm exemplo.</p>
+    <p>O anel de foco fica para fora do controle. A lista aberta reserva o vão do anel.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O rótulo se liga ao campo. No header, o nome pode ficar em <code>ds-sr-only</code>.</p>
+    <p>O botão de limpar precisa de nome. O spinner sozinho leva texto em <code>ds-sr-only</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O termo, o envio, limpar o campo, mostrar o carregando e montar a lista de resultados ficam com o app.</p>
+    <p>Abrir e fechar a lista, as setas e o valor escolhido também ficam com o app. O CSS só pinta o visual do menu.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-search</code></td><td>classe</td><td>Conjunto da busca.</td></tr>
+          <tr><td><code>ds-search--sm</code></td><td>classe</td><td>Uso no header.</td></tr>
+          <tr><td><code>ds-search__control</code></td><td>classe</td><td>Campo com lupa e ações.</td></tr>
+          <tr><td><code>ds-search__icon</code></td><td>classe</td><td>Lupa.</td></tr>
+          <tr><td><code>ds-search__input</code></td><td>classe</td><td>Campo <code>type="search"</code>.</td></tr>
+          <tr><td><code>ds-search__action</code></td><td>classe</td><td>Limpar.</td></tr>
+          <tr><td><code>ds-search__status</code></td><td>classe</td><td>Carregando.</td></tr>
+          <tr><td><code>ds-spinner</code></td><td>classe</td><td>Espera na busca.</td></tr>
+          <tr><td><code>ds-menu</code></td><td>classe</td><td>Lista de resultados, só o visual.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

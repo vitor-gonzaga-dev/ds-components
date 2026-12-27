@@ -1,0 +1,204 @@
+<article class="preview-doc" data-doc="lista">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Lista</h1>
+    <p class="preview-doc__lead">Itens em sequência, com texto, mídia e ação no fim.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=link">Anterior: Link</a>
+  <a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Próximo: Lista de descrição</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="list-stack">
+            <ul class="ds-list">
+              <li class="ds-list__item">
+                <span class="ds-list__media" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.25" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                <span class="ds-list__content">
+                  <span class="ds-list__title">Pedido 1042</span>
+                  <span class="ds-list__text">Ana Souza · enviado hoje</span>
+                </span>
+                <span class="ds-list__end"><span class="ds-badge ds-badge--success">Pago</span></span>
+              </li>
+              <li class="ds-list__item">
+                <span class="ds-list__media" aria-hidden="true">BL</span>
+                <span class="ds-list__content">
+                  <span class="ds-list__title">Pedido 1043</span>
+                  <span class="ds-list__text">Bruno Lima · aguardando</span>
+                </span>
+                <span class="ds-list__end"><span class="ds-badge ds-badge--warning">Pendente</span></span>
+              </li>
+            </ul>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;ul class=&quot;ds-list&quot;&gt;
+  &lt;li class=&quot;ds-list__item&quot;&gt;
+    &lt;span class=&quot;ds-list__media&quot; aria-hidden=&quot;true&quot;&gt;&lt;!-- ícone ou iniciais --&gt;&lt;/span&gt;
+    &lt;span class=&quot;ds-list__content&quot;&gt;
+      &lt;span class=&quot;ds-list__title&quot;&gt;Pedido 1042&lt;/span&gt;
+      &lt;span class=&quot;ds-list__text&quot;&gt;Ana Souza&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;ds-list__end&quot;&gt;&lt;span class=&quot;ds-badge&quot;&gt;Pago&lt;/span&gt;&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+    <p>A lista é <code>ds-list</code>. O item é <code>ds-list__item</code>. As partes são <code>__media</code>, <code>__content</code>, <code>__title</code>, <code>__text</code> e <code>__end</code>.</p>
+    <p>O item clicável é <code>a.ds-list__item</code> ou <code>button.ds-list__item</code>, com foco visível. A classe vence o estilo automático do link.</p>
+    <p><code>ds-list--divided</code> põe o divisor. <code>ds-list--boxed</code> fecha a lista numa caixa. O selecionado usa <code>aria-selected</code> ou <code>aria-current</code>. O desabilitado usa <code>disabled</code> ou <code>aria-disabled</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-list</code>: a lista.</li>
+      <li><code>ds-list--divided</code> e <code>ds-list--boxed</code>: divisor e caixa.</li>
+      <li><code>ds-list__item</code>: o item.</li>
+      <li><code>ds-list__media</code>: ícone, iniciais ou imagem.</li>
+      <li><code>ds-list__content</code>, <code>__title</code> e <code>__text</code>: o texto.</li>
+      <li><code>ds-list__end</code>: o fim da linha.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Link</h3>
+  <div class="preview-example__demo">
+<div class="list-stack">
+            <ul class="ds-list ds-list--divided ds-list--boxed">
+              <li>
+                <a class="ds-list__item" href="#lista">
+                  <span class="ds-list__media" aria-hidden="true">AS</span>
+                  <span class="ds-list__content">
+                    <span class="ds-list__title">Ana Souza</span>
+                    <span class="ds-list__text">Abrir o pedido</span>
+                  </span>
+                  <span class="ds-list__end"><span class="ds-badge">1042</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="ds-list__item" href="#lista" aria-current="true">
+                  <span class="ds-list__media" aria-hidden="true">BL</span>
+                  <span class="ds-list__content">
+                    <span class="ds-list__title">Bruno Lima</span>
+                    <span class="ds-list__text">Pedido atual</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Botão</h3>
+  <div class="preview-example__demo">
+<div class="list-stack">
+            <ul class="ds-list ds-list--boxed">
+              <li>
+                <button class="ds-list__item" type="button" aria-selected="true">
+                  <span class="ds-list__media" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="ds-list__content">
+                    <span class="ds-list__title">Conta principal</span>
+                    <span class="ds-list__text">Selecionada</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="ds-list__item" type="button">
+                  <span class="ds-list__media" aria-hidden="true">CM</span>
+                  <span class="ds-list__content">
+                    <span class="ds-list__title">Conta reserva</span>
+                    <span class="ds-list__text">Toque para escolher</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button class="ds-list__item" type="button" disabled>
+                  <span class="ds-list__media" aria-hidden="true">DR</span>
+                  <span class="ds-list__content">
+                    <span class="ds-list__title">Conta bloqueada</span>
+                    <span class="ds-list__text">Indisponível</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="list-stack">
+            <ul class="ds-list ds-list--divided">
+              <li class="ds-list__item">
+                <span class="ds-list__media" aria-hidden="true">TX</span>
+                <span class="ds-list__content">
+                  <span class="ds-list__title">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaLista</span>
+                  <span class="ds-list__text">O título e o texto quebram dentro do conteúdo.</span>
+                </span>
+              </li>
+              <li>
+                <a class="ds-list__item" href="#lista" aria-disabled="true">
+                  <span class="ds-list__content">
+                    <span class="ds-list__title">Link desabilitado</span>
+                    <span class="ds-list__text">Sem clique</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover, o foco, o selecionado e o desabilitado aparecem nos exemplos.</p>
+    <p>A lista não tem inválido. Com reduced motion, o hover não anima.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A lista usa <code>ul</code> e <code>li</code>. O item clicável é link ou botão, com nome no título.</p>
+    <p>O selecionado se marca com <code>aria-selected</code> ou <code>aria-current</code>. A mídia decorativa usa <code>aria-hidden</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O conteúdo, o clique, a seleção e o destino do link ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-list</code></td><td>classe</td><td>Lista.</td></tr>
+          <tr><td><code>ds-list--divided</code></td><td>classe</td><td>Divisor entre itens.</td></tr>
+          <tr><td><code>ds-list--boxed</code></td><td>classe</td><td>Caixa.</td></tr>
+          <tr><td><code>ds-list__item</code></td><td>classe</td><td>Item.</td></tr>
+          <tr><td><code>ds-list__media</code></td><td>classe</td><td>Ícone, iniciais ou imagem.</td></tr>
+          <tr><td><code>ds-list__content</code></td><td>classe</td><td>Texto.</td></tr>
+          <tr><td><code>ds-list__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-list__text</code></td><td>classe</td><td>Texto de apoio.</td></tr>
+          <tr><td><code>ds-list__end</code></td><td>classe</td><td>Fim da linha.</td></tr>
+          <tr><td><code>aria-selected</code></td><td>atributo</td><td>Item selecionado.</td></tr>
+          <tr><td><code>aria-current</code></td><td>atributo</td><td>Item atual.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Botão bloqueado.</td></tr>
+          <tr><td><code>aria-disabled</code></td><td>atributo</td><td>Link bloqueado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

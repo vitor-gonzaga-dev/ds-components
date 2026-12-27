@@ -1,0 +1,65 @@
+/* Base do documento. Consome só tokens semânticos e tipográficos. */
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  font-family: var(--ds-text-body-family);
+  font-size: var(--ds-text-body-size);
+  font-weight: var(--ds-text-body-weight);
+  line-height: var(--ds-text-body-line);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--ds-text-heading-family);
+  font-weight: var(--ds-text-heading-weight);
+  line-height: var(--ds-text-heading-line);
+  color: var(--ds-color-text);
+}
+
+h1 {
+  font-size: var(--ds-font-size-3xl);
+}
+
+h2 {
+  font-size: var(--ds-font-size-2xl);
+}
+
+h3 {
+  font-size: var(--ds-font-size-xl);
+}
+
+h4 {
+  font-size: var(--ds-font-size-lg);
+}
+
+h5 {
+  font-size: var(--ds-font-size-md);
+}
+
+h6 {
+  font-size: var(--ds-font-size-sm);
+}
+
+small {
+  font-size: var(--ds-text-small-size);
+  color: var(--ds-color-text-muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--ds-color-border);
+}
+
+::selection {
+  background-color: var(--ds-color-text);
+  color: var(--ds-color-bg);
+}

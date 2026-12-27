@@ -1,0 +1,163 @@
+<article class="preview-doc" data-doc="gaveta">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Gaveta</h1>
+    <p class="preview-doc__lead">Painel de conteúdo que entra pela lateral ou por baixo. Não é a gaveta de navegação do menu lateral.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=footer">Anterior: Footer</a>
+  <a class="ds-link preview-keep" href="componente.html?c=grupo-de-botoes">Próximo: Grupo de botões</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="drawer-stack">
+            <button class="ds-button" type="button" command="show-modal" commandfor="gaveta-padrao">Abrir gaveta</button>
+            <dialog class="ds-drawer" id="gaveta-padrao" aria-labelledby="gaveta-padrao-titulo">
+              <div class="ds-drawer__header">
+                <h2 class="ds-drawer__title" id="gaveta-padrao-titulo">Filtros</h2>
+                <button class="ds-drawer__close" type="button" command="close" commandfor="gaveta-padrao" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-drawer__body">
+                <p>Escolha o período e o estado do pedido.</p>
+              </div>
+              <div class="ds-drawer__footer">
+                <button class="ds-button ds-button--outline" type="button" command="close" commandfor="gaveta-padrao">Limpar</button>
+                <button class="ds-button" type="button" command="close" commandfor="gaveta-padrao">Aplicar</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;dialog class=&quot;ds-drawer&quot; id=&quot;filtros&quot; aria-labelledby=&quot;filtros-titulo&quot;&gt;
+  &lt;div class=&quot;ds-drawer__header&quot;&gt;
+    &lt;h2 class=&quot;ds-drawer__title&quot; id=&quot;filtros-titulo&quot;&gt;Filtros&lt;/h2&gt;
+    &lt;button class=&quot;ds-drawer__close&quot; type=&quot;button&quot; aria-label=&quot;Fechar&quot;&gt;&lt;!-- x --&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-drawer__body&quot;&gt;&lt;p&gt;Conteúdo.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-drawer__footer&quot;&gt;
+    &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Aplicar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></div>
+    <p>O componente é <code>dialog.ds-drawer</code>. O padrão entra pela direita. <code>ds-drawer--start</code> entra pela esquerda. <code>ds-drawer--bottom</code> entra por baixo e mostra a alça <code>ds-drawer__handle</code>.</p>
+    <p>As partes repetem o modal: cabeçalho, título, fechar, corpo que rola e rodapé. Fechado, o dialog fica em <code>display: none</code>.</p>
+    <p>A gaveta do menu lateral é outra peça: <code>ds-sidebar--drawer</code>, um popover de navegação. Esta gaveta é um dialog de conteúdo, com fundo escurecido e <code>showModal()</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-drawer</code>: o dialog à direita.</li>
+      <li><code>ds-drawer--start</code>: à esquerda.</li>
+      <li><code>ds-drawer--bottom</code>: por baixo.</li>
+      <li><code>ds-drawer__handle</code>: alça da gaveta de baixo.</li>
+      <li><code>ds-drawer__header</code>, <code>__title</code>, <code>__close</code>, <code>__body</code> e <code>__footer</code>: as partes.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estático à direita</h3>
+  <div class="preview-example__demo">
+<div class="drawer-stack">
+            <div class="drawer-frame">
+              <dialog class="ds-drawer" id="gaveta-estatico" open aria-labelledby="gaveta-estatico-titulo">
+                <div class="ds-drawer__header">
+                  <h2 class="ds-drawer__title" id="gaveta-estatico-titulo">Filtros</h2>
+                  <button class="ds-drawer__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                </div>
+                <div class="ds-drawer__body"><p>Exemplo aberto dentro da moldura.</p></div>
+                <div class="ds-drawer__footer">
+                  <button class="ds-button" type="button">Aplicar</button>
+                </div>
+              </dialog>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Esquerda</h3>
+  <div class="preview-example__demo">
+<div class="drawer-stack">
+            <button class="ds-button ds-button--outline" type="button" command="show-modal" commandfor="gaveta-esquerda">Abrir à esquerda</button>
+            <dialog class="ds-drawer ds-drawer--start" id="gaveta-esquerda" aria-labelledby="gaveta-esquerda-titulo">
+              <div class="ds-drawer__header">
+                <h2 class="ds-drawer__title" id="gaveta-esquerda-titulo">Conta</h2>
+                <button class="ds-drawer__close" type="button" command="close" commandfor="gaveta-esquerda" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-drawer__body"><p>A gaveta entra pela esquerda.</p></div>
+              <div class="ds-drawer__footer">
+                <button class="ds-button" type="button" command="close" commandfor="gaveta-esquerda">Fechar</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Embaixo</h3>
+  <div class="preview-example__demo">
+<div class="drawer-stack">
+            <button class="ds-button ds-button--outline" type="button" command="show-modal" commandfor="gaveta-baixo">Abrir embaixo</button>
+            <dialog class="ds-drawer ds-drawer--bottom" id="gaveta-baixo" aria-labelledby="gaveta-baixo-titulo">
+              <span class="ds-drawer__handle" aria-hidden="true"></span>
+              <div class="ds-drawer__header">
+                <h2 class="ds-drawer__title" id="gaveta-baixo-titulo">Ações</h2>
+                <button class="ds-drawer__close" type="button" command="close" commandfor="gaveta-baixo" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-drawer__body"><p>A alça marca a gaveta de baixo.</p></div>
+              <div class="ds-drawer__footer">
+                <button class="ds-button" type="button" command="close" commandfor="gaveta-baixo">Fechar</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no clique e no exemplo estático. O hover e o foco aparecem no fechar e nos botões.</p>
+    <p>Com reduced motion, a gaveta aparece sem deslizar.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O título se liga com <code>aria-labelledby</code>. O fechar precisa de nome. Esc fecha o dialog nativo.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Abrir, fechar e o foco ficam com o app. O HTML nativo cobre parte disso.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-drawer</code></td><td>classe</td><td>Gaveta à direita.</td></tr>
+          <tr><td><code>ds-drawer--start</code></td><td>classe</td><td>À esquerda.</td></tr>
+          <tr><td><code>ds-drawer--bottom</code></td><td>classe</td><td>Por baixo.</td></tr>
+          <tr><td><code>ds-drawer__handle</code></td><td>classe</td><td>Alça.</td></tr>
+          <tr><td><code>ds-drawer__header</code></td><td>classe</td><td>Cabeçalho.</td></tr>
+          <tr><td><code>ds-drawer__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-drawer__close</code></td><td>classe</td><td>Fechar.</td></tr>
+          <tr><td><code>ds-drawer__body</code></td><td>classe</td><td>Corpo que rola.</td></tr>
+          <tr><td><code>ds-drawer__footer</code></td><td>classe</td><td>Ações.</td></tr>
+          <tr><td><code>--ds-drawer-size</code></td><td>propriedade</td><td>Largura. Padrão 20rem no <code>var()</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

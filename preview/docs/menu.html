@@ -1,0 +1,330 @@
+<article class="preview-doc" data-doc="menu">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Menu</h1>
+    <p class="preview-doc__lead">Lista de ações aberta a partir de um gatilho.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Anterior: Lista de descrição</a>
+  <a class="ds-link preview-keep" href="componente.html?c=menu-lateral">Próximo: Menu lateral</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Fechado</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot">
+                            <div class="ds-menu" id="menu-fechado">
+                              <button class="ds-button" type="button" id="menu-fechado-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-fechado-lista">Ações</button>
+                              <div class="ds-menu__list" role="menu" id="menu-fechado-lista" aria-labelledby="menu-fechado-gatilho" hidden>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Editar</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Duplicar</span></button>
+                              </div>
+                            </div>
+                            <div class="ds-menu" id="menu-gatilho">
+                              <button class="ds-menu__trigger" type="button" id="menu-gatilho-botao" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-gatilho-lista">Mais opções</button>
+                              <div class="ds-menu__list" role="menu" id="menu-gatilho-lista" aria-labelledby="menu-gatilho-botao" hidden>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Renomear</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Mover</span></button>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-menu&quot;&gt;
+  &lt;button class=&quot;ds-button&quot; type=&quot;button&quot; id=&quot;acoes-gatilho&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;acoes-lista&quot;&gt;Ações&lt;/button&gt;
+  &lt;div class=&quot;ds-menu__list&quot; role=&quot;menu&quot; id=&quot;acoes-lista&quot; aria-labelledby=&quot;acoes-gatilho&quot; hidden&gt;
+    &lt;button class=&quot;ds-menu__item&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;ds-menu__text&quot;&gt;Ver detalhes&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;ds-menu__item&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;ds-menu__icon&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M11.2 2.8 13.2 4.8 6 12H4v-2z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linejoin=&quot;round&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/span&gt;
+      &lt;span class=&quot;ds-menu__text&quot;&gt;Editar&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;ds-menu__item&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;ds-menu__text&quot;&gt;Duplicar&lt;/span&gt;
+      &lt;span class=&quot;ds-menu__meta&quot;&gt;Ctrl D&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;a class=&quot;ds-menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot; href=&quot;/pedido&quot;&gt;
+      &lt;span class=&quot;ds-menu__text&quot;&gt;Abrir em nova página&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;div class=&quot;ds-menu__separator&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;ds-menu__group&quot; role=&quot;group&quot; aria-labelledby=&quot;acoes-exibicao&quot;&gt;
+      &lt;div class=&quot;ds-menu__label&quot; id=&quot;acoes-exibicao&quot;&gt;Exibição&lt;/div&gt;
+      &lt;button class=&quot;ds-menu__item&quot; type=&quot;button&quot; role=&quot;menuitemradio&quot; tabindex=&quot;-1&quot; aria-checked=&quot;true&quot;&gt;
+        &lt;span class=&quot;ds-menu__check&quot;&gt;
+          &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+            &lt;path d=&quot;M3.5 8.2 6.6 11.2 12.5 4.8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span class=&quot;ds-menu__text&quot;&gt;Lista&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;ds-menu__item&quot; type=&quot;button&quot; role=&quot;menuitemradio&quot; tabindex=&quot;-1&quot; aria-checked=&quot;false&quot;&gt;
+        &lt;span class=&quot;ds-menu__check&quot;&gt;
+          &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+            &lt;path d=&quot;M3.5 8.2 6.6 11.2 12.5 4.8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span class=&quot;ds-menu__text&quot;&gt;Grade&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ds-menu__item&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot; aria-disabled=&quot;true&quot;&gt;
+      &lt;span class=&quot;ds-menu__text&quot;&gt;Arquivar&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;ds-menu__item ds-menu__item--danger&quot; type=&quot;button&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;
+      &lt;span class=&quot;ds-menu__text&quot;&gt;Excluir pedido&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O contêiner é <code>div.ds-menu</code>. O gatilho é um botão com <code>aria-haspopup="menu"</code>, <code>aria-expanded</code> e <code>aria-controls</code>. A lista é <code>div.ds-menu__list</code> com <code>role="menu"</code>. Fechada, ela leva <code>hidden</code>.</p>
+    <p>O item é <code>button.ds-menu__item</code> ou <code>a.ds-menu__item</code>. Sem modificador, a lista abre abaixo. <code>ds-menu--align-end</code> alinha ao fim. <code>ds-menu--top</code> abre acima.</p>
+    <p>No item, use <code>aria-disabled="true"</code>, e não <code>disabled</code>. O item destrutivo usa <code>ds-menu__item--danger</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-menu__trigger</code>: gatilho próprio. Também vale <code>ds-button</code>.</li>
+      <li><code>ds-menu__list</code>: a lista.</li>
+      <li><code>ds-menu__item</code>: o item.</li>
+      <li><code>ds-menu__text</code>, <code>ds-menu__icon</code>, <code>ds-menu__meta</code> e <code>ds-menu__check</code>: partes do item.</li>
+      <li><code>ds-menu__group</code>, <code>ds-menu__label</code> e <code>ds-menu__separator</code>: grupo, título e linha.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Aberto</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot menu-slot--acoes">
+                            <div class="ds-menu" id="menu-aberto">
+                              <button class="ds-button" type="button" id="menu-aberto-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-aberto-lista">Pedido</button>
+                              <div class="ds-menu__list" role="menu" id="menu-aberto-lista" aria-labelledby="menu-aberto-gatilho">
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Ver detalhes</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.2 2.8 13.2 4.8 6 12H4v-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.8 4.2 11.8 6.2" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="ds-menu__text">Editar</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4.5A1 1 0 0 0 9.5 3.5h-5A1 1 0 0 0 3.5 4.5v5A1 1 0 0 0 4.5 10.5h1" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="ds-menu__text">Duplicar</span><span class="ds-menu__meta">Ctrl D</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Compartilhar</span><span class="ds-menu__meta">Somente leitura</span></button>
+                                <a class="ds-menu__item" role="menuitem" tabindex="-1" href="#menu"><span class="ds-menu__text">Abrir em nova página</span></a>
+                                <div class="ds-menu__separator" role="separator"></div>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1" aria-disabled="true"><span class="ds-menu__text">Arquivar</span></button>
+                                <button class="ds-menu__item ds-menu__item--danger" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 4.5h9M6 4.5V3.5h4v1M5 4.5l.5 8h5l.5-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-menu__text">Excluir pedido</span></button>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Preferências</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot menu-slot--grupos">
+                            <div class="ds-menu" id="menu-marcado">
+                              <button class="ds-button" type="button" id="menu-marcado-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-marcado-lista">Preferências</button>
+                              <div class="ds-menu__list" role="menu" id="menu-marcado-lista" aria-labelledby="menu-marcado-gatilho">
+                                <div class="ds-menu__group" role="group" aria-labelledby="menu-marcado-exibicao">
+                                  <div class="ds-menu__label" id="menu-marcado-exibicao">Exibição</div>
+                                  <button class="ds-menu__item" type="button" role="menuitemradio" tabindex="-1" aria-checked="true"><span class="ds-menu__check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-menu__text">Lista</span></button>
+                                  <button class="ds-menu__item" type="button" role="menuitemradio" tabindex="-1" aria-checked="false"><span class="ds-menu__check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-menu__text">Grade</span></button>
+                                </div>
+                                <div class="ds-menu__group" role="group" aria-labelledby="menu-marcado-avisos">
+                                  <div class="ds-menu__label" id="menu-marcado-avisos">Avisos</div>
+                                  <button class="ds-menu__item" type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="true"><span class="ds-menu__check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-menu__text">Receber e-mail</span></button>
+                                  <button class="ds-menu__item" type="button" role="menuitemcheckbox" tabindex="-1" aria-checked="false"><span class="ds-menu__check"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-menu__text">Receber SMS</span></button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Alinhar ao fim</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot menu-slot--fim menu-slot--end">
+                            <div class="ds-menu ds-menu--align-end" id="menu-fim">
+                              <button class="ds-button ds-button--outline" type="button" id="menu-fim-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-fim-lista">Alinhar ao fim</button>
+                              <div class="ds-menu__list" role="menu" id="menu-fim-lista" aria-labelledby="menu-fim-gatilho">
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Exportar</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Imprimir</span><span class="ds-menu__meta">Ctrl P</span></button>
+                                <button class="ds-menu__item ds-menu__item--danger" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Cancelar pedido</span></button>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Acima</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot menu-slot--cima">
+                            <div class="ds-menu ds-menu--top" id="menu-cima">
+                              <button class="ds-button ds-button--secondary" type="button" id="menu-cima-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-cima-lista">Acima</button>
+                              <div class="ds-menu__list" role="menu" id="menu-cima-lista" aria-labelledby="menu-cima-gatilho">
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Voltar</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Atualizar</span></button>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Nome longo</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot menu-slot--longo">
+                            <div class="ds-menu" id="menu-longo">
+                              <button class="ds-button" type="button" id="menu-longo-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-longo-lista">Nome longo</button>
+                              <div class="ds-menu__list" role="menu" id="menu-longo-lista" aria-labelledby="menu-longo-gatilho">
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Documentação complementar do atendimento</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">SupercalifragilisticexpialidociousNaoPodeVazarDoMenu</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Atalho longo</span><span class="ds-menu__meta">Supercalifragilisticexpialidocious</span></button>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Lista comprida</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot menu-slot--rolagem">
+                            <div class="ds-menu" id="menu-rolagem">
+                              <button class="ds-button ds-button--outline" type="button" id="menu-rolagem-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-rolagem-lista">Lista comprida</button>
+                              <div class="ds-menu__list" role="menu" id="menu-rolagem-lista" aria-labelledby="menu-rolagem-gatilho">
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Identificação</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Documentação complementar do atendimento</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Contato</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Endereço</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Documentos</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Preferências</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Permissões</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Notificações</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Segurança</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Sessões</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Histórico</span></button>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre o card</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack">
+            <div class="menu-slot menu-slot--camada">
+                            <div class="ds-menu" id="menu-camada">
+                              <button class="ds-button" type="button" id="menu-camada-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-camada-lista">Sobre o card</button>
+                              <div class="ds-menu__list" role="menu" id="menu-camada-lista" aria-labelledby="menu-camada-gatilho">
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">O menu aberto fica acima do card seguinte.</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Fechar</span></button>
+                              </div>
+                            </div>
+                          </div>
+            <article class="ds-card ds-card--link" id="menu-card-camada">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">
+                                <a class="ds-card__link" id="menu-card-camada-titulo" href="#menu">Card depois do menu</a>
+                              </h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O menu aberto precisa aparecer por cima deste card.</p>
+                            </div>
+                          </article>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="menu-stack menu-stack--surface">
+            <div class="menu-slot">
+                            <div class="ds-menu" id="menu-surface-fechado">
+                              <button class="ds-button" type="button" id="menu-surface-fechado-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-surface-fechado-lista">Fechado sobre surface</button>
+                              <div class="ds-menu__list" role="menu" id="menu-surface-fechado-lista" aria-labelledby="menu-surface-fechado-gatilho" hidden>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Editar</span></button>
+                              </div>
+                            </div>
+                          </div>
+            <div class="menu-slot menu-slot--surface-aberto">
+                            <div class="ds-menu" id="menu-surface">
+                              <button class="ds-button ds-button--outline" type="button" id="menu-surface-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="menu-surface-lista">Aberto sobre surface</button>
+                              <div class="ds-menu__list" role="menu" id="menu-surface-lista" aria-labelledby="menu-surface-gatilho">
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__icon"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M11.2 2.8 13.2 4.8 6 12H4v-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.8 4.2 11.8 6.2" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="ds-menu__text">Editar</span></button>
+                                <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1" aria-disabled="true"><span class="ds-menu__text">Arquivar</span></button>
+                                <button class="ds-menu__item ds-menu__item--danger" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Excluir pedido</span></button>
+                              </div>
+                            </div>
+                          </div>
+            <p class="preview__note">Os mesmos menus sobre o fundo surface. A borda da lista continua identificável.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O fechado e o aberto aparecem nos exemplos. O hover e o foco do item são distintos.</p>
+    <p>O desabilitado do gatilho e do item usa <code>aria-disabled</code> ou <code>disabled</code> no gatilho. Menu não tem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>A lista aponta para o gatilho. Os itens usam <code>role="menuitem"</code> e <code>tabindex="-1"</code> enquanto o app controla o foco.</p>
+    <p>Lista de links de página não é menu: use <code>nav</code>, sem <code>role="menu"</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Abrir e fechar, setas, Home, End, Esc, clique fora, devolver o foco e virar de lado ficam com o app.</p>
+    <p><code>hidden</code>, <code>aria-expanded</code>, <code>aria-checked</code> e o texto dos itens também ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-menu</code></td><td>classe</td><td>Contêiner.</td></tr>
+          <tr><td><code>ds-menu--align-end</code></td><td>classe</td><td>Lista alinhada ao fim.</td></tr>
+          <tr><td><code>ds-menu--top</code></td><td>classe</td><td>Lista acima do gatilho.</td></tr>
+          <tr><td><code>ds-menu__trigger</code></td><td>classe</td><td>Gatilho.</td></tr>
+          <tr><td><code>ds-menu__list</code></td><td>classe</td><td>Lista.</td></tr>
+          <tr><td><code>ds-menu__item</code></td><td>classe</td><td>Item.</td></tr>
+          <tr><td><code>ds-menu__item--danger</code></td><td>classe</td><td>Ação destrutiva.</td></tr>
+          <tr><td><code>ds-menu__text</code></td><td>classe</td><td>Texto do item.</td></tr>
+          <tr><td><code>ds-menu__icon</code></td><td>classe</td><td>Ícone.</td></tr>
+          <tr><td><code>ds-menu__check</code></td><td>classe</td><td>Marca do item escolhido.</td></tr>
+          <tr><td><code>ds-menu__meta</code></td><td>classe</td><td>Atalho ou texto secundário.</td></tr>
+          <tr><td><code>ds-menu__group</code></td><td>classe</td><td>Grupo.</td></tr>
+          <tr><td><code>ds-menu__label</code></td><td>classe</td><td>Título do grupo.</td></tr>
+          <tr><td><code>ds-menu__separator</code></td><td>classe</td><td>Separador.</td></tr>
+          <tr><td><code>hidden</code></td><td>atributo</td><td>Lista fechada.</td></tr>
+          <tr><td><code>aria-expanded</code></td><td>atributo</td><td>Estado do gatilho.</td></tr>
+          <tr><td><code>aria-checked</code></td><td>atributo</td><td>Item marcado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

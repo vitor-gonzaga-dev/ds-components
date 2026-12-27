@@ -1,0 +1,398 @@
+<article class="preview-doc" data-doc="pagination">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Pagination</h1>
+    <p class="preview-doc__lead">Navegação entre páginas de uma lista.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=navbar">Anterior: Navbar</a>
+  <a class="ds-link preview-keep" href="componente.html?c=placeholder">Próximo: Placeholder</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack">
+            <nav class="ds-pagination" id="pagination-completa" aria-label="Paginação dos resultados">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página anterior">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 1">1</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-current="page" aria-label="Página 2">2</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 3">3</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <span class="ds-pagination__ellipsis">
+                                  <span aria-hidden="true">…</span>
+                                  <span class="ds-sr-only">Páginas omitidas</span>
+                                </span>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 8">8</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Próxima página">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;nav class=&quot;ds-pagination&quot; aria-label=&quot;Paginação dos resultados&quot;&gt;
+  &lt;ul class=&quot;ds-pagination__list&quot;&gt;
+    &lt;li class=&quot;ds-pagination__item&quot;&gt;
+      &lt;a class=&quot;ds-pagination__link&quot; href=&quot;/pagina/1&quot; aria-label=&quot;Página anterior&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M10 3.5 5.5 8 10 12.5&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;ds-pagination__item&quot;&gt;
+      &lt;a class=&quot;ds-pagination__link&quot; href=&quot;/pagina/1&quot; aria-label=&quot;Página 1&quot;&gt;1&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;ds-pagination__item&quot;&gt;
+      &lt;a class=&quot;ds-pagination__link&quot; href=&quot;/pagina/2&quot; aria-current=&quot;page&quot; aria-label=&quot;Página 2&quot;&gt;2&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;ds-pagination__item&quot;&gt;
+      &lt;a class=&quot;ds-pagination__link&quot; href=&quot;/pagina/3&quot; aria-label=&quot;Página 3&quot;&gt;3&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;ds-pagination__item&quot;&gt;
+      &lt;span class=&quot;ds-pagination__ellipsis&quot;&gt;
+        &lt;span aria-hidden=&quot;true&quot;&gt;…&lt;/span&gt;
+        &lt;span class=&quot;ds-sr-only&quot;&gt;Páginas omitidas&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;ds-pagination__item&quot;&gt;
+      &lt;a class=&quot;ds-pagination__link&quot; href=&quot;/pagina/8&quot; aria-label=&quot;Página 8&quot;&gt;8&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;ds-pagination__item&quot;&gt;
+      &lt;a class=&quot;ds-pagination__link&quot; href=&quot;/pagina/3&quot; aria-label=&quot;Próxima página&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M6 3.5 10.5 8 6 12.5&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre></div>
+    <p>Use <code>nav.ds-pagination</code> com <code>aria-label</code> e uma lista. O item clicável é <code>a.ds-pagination__link</code> ou <code>button.ds-pagination__link</code>.</p>
+    <p>A página atual leva <code>aria-current="page"</code>, negrito e sublinhado. As reticências usam <code>span.ds-pagination__ellipsis</code>, com o texto “Páginas omitidas” em <code>ds-sr-only</code>.</p>
+    <p>Na primeira ou na última página, o link desabilitado perde o <code>href</code> e leva <code>role="link"</code> e <code>aria-disabled="true"</code>. No botão, prefira <code>disabled</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-pagination</code>: a navegação.</li>
+      <li><code>ds-pagination__list</code> e <code>ds-pagination__item</code>: a lista.</li>
+      <li><code>ds-pagination__link</code>: página, anterior ou próxima.</li>
+      <li><code>ds-pagination__ellipsis</code>: páginas omitidas.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Primeira página</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack">
+            <nav class="ds-pagination" id="pagination-primeira" aria-label="Paginação da primeira página">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" role="link" aria-disabled="true" aria-label="Página anterior">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-current="page" aria-label="Página 1">1</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 2">2</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 3">3</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Próxima página">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Última página</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack">
+            <nav class="ds-pagination" id="pagination-ultima" aria-label="Paginação da última página">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página anterior">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 6">6</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 7">7</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-current="page" aria-label="Página 8">8</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" role="link" aria-disabled="true" aria-label="Próxima página">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack">
+            <nav class="ds-pagination" id="pagination-desabilitada" aria-label="Paginação com página desabilitada">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página anterior">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 1">1</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-current="page" aria-label="Página 2">2</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" role="link" aria-disabled="true" aria-label="Página 3">3</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 4">4</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Próxima página">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Botões</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack">
+            <nav class="ds-pagination" id="pagination-botoes" aria-label="Paginação em botões">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <button class="ds-pagination__link" type="button" aria-label="Página anterior">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </button>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <button class="ds-pagination__link" type="button" aria-label="Página 1">1</button>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <button class="ds-pagination__link" type="button" aria-current="page" aria-label="Página 2">2</button>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <button class="ds-pagination__link" type="button" disabled aria-label="Página 3">3</button>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <button class="ds-pagination__link" type="button" aria-label="Próxima página">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </button>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Só anterior e próxima</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack">
+            <nav class="ds-pagination" id="pagination-texto" aria-label="Paginação só com anterior e próxima">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                  Anterior
+                                </a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination">
+                                  Próxima
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Muitas páginas</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack">
+            <nav class="ds-pagination" id="pagination-varias" aria-label="Paginação com várias páginas">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página anterior">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 1">1</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 2">2</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-current="page" aria-label="Página 3">3</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 4">4</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 5">5</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 6">6</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 7">7</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 8">8</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 9">9</a></li>
+                              <li class="ds-pagination__item"><a class="ds-pagination__link" href="#pagination" aria-label="Página 10">10</a></li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Próxima página">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="pagination-stack pagination-stack--surface">
+            <nav class="ds-pagination" id="pagination-surface" aria-label="Paginação sobre surface">
+                            <ul class="ds-pagination__list">
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página anterior">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 1">1</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-current="page" aria-label="Página 2">2</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Página 3">3</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <span class="ds-pagination__ellipsis">
+                                  <span aria-hidden="true">…</span>
+                                  <span class="ds-sr-only">Páginas omitidas</span>
+                                </span>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" role="link" aria-disabled="true" aria-label="Página 9">9</a>
+                              </li>
+                              <li class="ds-pagination__item">
+                                <a class="ds-pagination__link" href="#pagination" aria-label="Próxima página">
+                                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                  </svg>
+                                </a>
+                              </li>
+                            </ul>
+                          </nav>
+            <p class="preview__note">A mesma pagination sobre o fundo surface. O contorno dos itens continua identificável.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco aparecem nos itens. A página atual e o desabilitado têm exemplo.</p>
+    <p>Pagination não tem inválido. A área de clique mede 40px.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O <code>nav</code> precisa de nome. A seta leva <code>aria-label</code>.</p>
+    <p>A página atual não depende só da cor: há negrito e sublinhado.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Calcular páginas, reticências, <code>href</code> e a página atual fica com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-pagination</code></td><td>classe</td><td>Navegação de páginas.</td></tr>
+          <tr><td><code>ds-pagination__list</code></td><td>classe</td><td>Lista.</td></tr>
+          <tr><td><code>ds-pagination__item</code></td><td>classe</td><td>Item.</td></tr>
+          <tr><td><code>ds-pagination__link</code></td><td>classe</td><td>Link ou botão da página.</td></tr>
+          <tr><td><code>ds-pagination__ellipsis</code></td><td>classe</td><td>Reticências.</td></tr>
+          <tr><td><code>aria-current="page"</code></td><td>atributo</td><td>Página atual.</td></tr>
+          <tr><td><code>aria-disabled="true"</code></td><td>atributo</td><td>Item indisponível.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Botão bloqueado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

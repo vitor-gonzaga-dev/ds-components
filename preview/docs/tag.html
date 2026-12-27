@@ -1,0 +1,138 @@
+<article class="preview-doc" data-doc="tag">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Tag removível</h1>
+    <p class="preview-doc__lead">Etiqueta com botão para tirar. O badge informa estado; a tag entra num grupo e pode sair.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=tabela">Anterior: Tabela</a>
+  <a class="ds-link preview-keep" href="componente.html?c=toast">Próximo: Toast</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="tag-stack">
+            <div class="ds-tag-group">
+              <span class="ds-tag">
+                <span class="ds-tag__text">Curitiba</span>
+                <button class="ds-tag__remove" type="button" aria-label="Remover Curitiba"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </span>
+              <span class="ds-tag">
+                <span class="ds-tag__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 13.5s4.5-3.6 4.5-6.5a4.5 4.5 0 1 0-9 0c0 2.9 4.5 6.5 4.5 6.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="7" r="1.5" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                <span class="ds-tag__text">São Paulo</span>
+                <button class="ds-tag__remove" type="button" aria-label="Remover São Paulo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </span>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;span class="ds-tag"&gt;
+  &lt;span class="ds-tag__text"&gt;Curitiba&lt;/span&gt;
+  &lt;button class="ds-tag__remove" type="button" aria-label="Remover Curitiba"&gt;&lt;/button&gt;
+&lt;/span&gt;</code></pre></div>
+    <p>A tag é <code>ds-tag</code>. O texto é <code>ds-tag__text</code>. O ícone opcional é <code>ds-tag__icon</code>. O botão de remover é <code>ds-tag__remove</code>, com alvo de pelo menos 24px e nome próprio, como “Remover Curitiba”.</p>
+    <p>A tag selecionável é <code>button.ds-tag</code> com <code>aria-pressed</code>. A selecionada ganha um check e a borda da marca, para não depender só da cor. O grupo é <code>ds-tag-group</code> e quebra linha.</p>
+    <p>O badge informa um estado e não sai da tela. A tag entra num filtro ou numa lista e o app a remove.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-tag</code>: a etiqueta.</li>
+      <li><code>ds-tag__text</code>: o texto.</li>
+      <li><code>ds-tag__icon</code>: o ícone opcional.</li>
+      <li><code>ds-tag__remove</code>: o botão de remover.</li>
+      <li><code>ds-tag-group</code>: o grupo que quebra linha.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Selecionável</h3>
+  <div class="preview-example__demo">
+<div class="tag-stack">
+            <div class="ds-tag-group">
+              <button class="ds-tag" type="button" aria-pressed="true"><span class="ds-tag__text">Pago</span></button>
+              <button class="ds-tag" type="button" aria-pressed="false"><span class="ds-tag__text">Pendente</span></button>
+              </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitada</h3>
+  <div class="preview-example__demo">
+<div class="tag-stack">
+            <span class="ds-tag" aria-disabled="true">
+              <span class="ds-tag__text">Bloqueada</span>
+              <button class="ds-tag__remove" type="button" disabled aria-label="Remover Bloqueada"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </span>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Grupo</h3>
+  <div class="preview-example__demo">
+<div class="tag-stack">
+            <div class="ds-tag-group">
+              <span class="ds-tag"><span class="ds-tag__text">Curitiba</span><button class="ds-tag__remove" type="button" aria-label="Remover Curitiba no grupo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>
+              <span class="ds-tag"><span class="ds-tag__text">Florianópolis</span><button class="ds-tag__remove" type="button" aria-label="Remover Florianópolis"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>
+              <span class="ds-tag"><span class="ds-tag__text">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaTag</span><button class="ds-tag__remove" type="button" aria-label="Remover texto longo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="tag-stack tag-stack--surface">
+            <span class="ds-tag"><span class="ds-tag__text">Curitiba</span><button class="ds-tag__remove" type="button" aria-label="Remover Curitiba no surface"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover do remover, o foco, a selecionada e a desabilitada aparecem nos exemplos.</p>
+    <p>A tag não tem inválido. Com reduced motion, o hover do remover não anima.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O botão de remover precisa de nome próprio. O alvo tem pelo menos 24px. A selecionada usa <code>aria-pressed</code>.</p>
+    <p>O texto usa o par neutro do badge, acima de 4,5:1. O remover usa <code>--ds-color-text-muted</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Remover a tag, atualizar a lista e o estado selecionado ficam com o app. O preview não tira a tag da vitrine.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-tag</code></td><td>classe</td><td>Etiqueta.</td></tr>
+          <tr><td><code>ds-tag__text</code></td><td>classe</td><td>Texto.</td></tr>
+          <tr><td><code>ds-tag__icon</code></td><td>classe</td><td>Ícone opcional.</td></tr>
+          <tr><td><code>ds-tag__remove</code></td><td>classe</td><td>Botão de remover, alvo de 24px.</td></tr>
+          <tr><td><code>ds-tag-group</code></td><td>classe</td><td>Grupo que quebra linha.</td></tr>
+          <tr><td><code>aria-pressed</code></td><td>atributo</td><td>Tag selecionável.</td></tr>
+          <tr><td><code>aria-disabled</code></td><td>atributo</td><td>Tag bloqueada.</td></tr>
+          <tr><td><code>aria-label</code></td><td>atributo</td><td>Nome do remover.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>

@@ -1,0 +1,237 @@
+<article class="preview-doc" data-doc="progress">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Progress</h1>
+    <p class="preview-doc__lead">Barra de andamento com percentual ou espera sem medida. O texto diz o estado.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=popover">Anterior: Popover</a>
+  <a class="ds-link preview-keep" href="componente.html?c=slider">Próximo: Slider</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="progress-stack">
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-parcial">Envio de arquivo</label>
+                  <span class="ds-progress-value" id="progress-parcial-valor">35%</span>
+                </div>
+                <progress class="ds-progress" id="progress-parcial" max="100" value="35">35%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-zero">Não iniciado</label>
+                  <span class="ds-progress-value" id="progress-zero-valor">0%</span>
+                </div>
+                <progress class="ds-progress" id="progress-zero" max="100" value="0">0%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-completo">Meta concluída</label>
+                  <span class="ds-progress-value" id="progress-completo-valor">100%</span>
+                </div>
+                <progress class="ds-progress ds-progress--success" id="progress-completo" max="100" value="100">100%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-aviso">Limite usado</label>
+                  <span class="ds-progress-value" id="progress-aviso-valor">90%</span>
+                </div>
+                <progress class="ds-progress ds-progress--warning" id="progress-aviso" max="100" value="90">90%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-erro">Envio interrompido</label>
+                  <span class="ds-progress-value" id="progress-erro-valor">20%</span>
+                </div>
+                <progress class="ds-progress ds-progress--error" id="progress-erro" max="100" value="20">20%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-indeterminado">Preparando o envio</label>
+                  <span class="ds-progress-value" id="progress-indeterminado-valor">Em andamento</span>
+                </div>
+                <progress class="ds-progress" id="progress-indeterminado">Carregando</progress>
+              </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-progress-group&quot;&gt;
+  &lt;div class=&quot;ds-progress-header&quot;&gt;
+    &lt;label class=&quot;ds-label&quot; for=&quot;envio&quot;&gt;Envio em andamento&lt;/label&gt;
+    &lt;span class=&quot;ds-progress-value&quot;&gt;35%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class=&quot;ds-progress&quot; id=&quot;envio&quot; max=&quot;100&quot; value=&quot;35&quot;&gt;35%&lt;/progress&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-progress-group&quot;&gt;
+  &lt;div class=&quot;ds-progress-header&quot;&gt;
+    &lt;label class=&quot;ds-label&quot; for=&quot;carga&quot;&gt;Carregando, sem percentual&lt;/label&gt;
+    &lt;span class=&quot;ds-progress-value&quot;&gt;Em andamento&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class=&quot;ds-progress&quot; id=&quot;carga&quot;&gt;Carregando&lt;/progress&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-progress-group&quot;&gt;
+  &lt;div class=&quot;ds-progress-header&quot;&gt;
+    &lt;span class=&quot;ds-label&quot;&gt;Sucesso: arquivos enviados&lt;/span&gt;
+    &lt;span class=&quot;ds-progress-value&quot;&gt;80%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class=&quot;ds-progress ds-progress--sm ds-progress--success&quot; max=&quot;100&quot; value=&quot;80&quot; aria-label=&quot;Sucesso: arquivos enviados&quot;&gt;80%&lt;/progress&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-progress-group&quot;&gt;
+  &lt;div class=&quot;ds-progress-header&quot;&gt;
+    &lt;label class=&quot;ds-label&quot; for=&quot;meta&quot;&gt;Meta concluída&lt;/label&gt;
+    &lt;span class=&quot;ds-progress-value&quot;&gt;100%&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;progress class=&quot;ds-progress ds-progress--lg ds-progress--success&quot; id=&quot;meta&quot; max=&quot;100&quot; value=&quot;100&quot;&gt;100%&lt;/progress&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>Use o nativo <code>progress.ds-progress</code>. Sem <code>value</code>, a barra fica indeterminada. Com <code>value</code>, use também <code>max</code>.</p>
+    <p>Sem modificador, o preenchimento é da marca. <code>ds-progress--primary</code> é a mesma marca. As outras cores são <code>ds-progress--success</code>, <code>ds-progress--warning</code> e <code>ds-progress--error</code>.</p>
+    <p><code>ds-progress--sm</code> e <code>ds-progress--lg</code> mudam a altura. <code>ds-progress-group</code> empilha o rótulo, o valor e a barra.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-progress</code>: a barra nativa.</li>
+      <li><code>ds-progress-group</code>: grupo com cabeçalho e barra.</li>
+      <li><code>ds-progress-header</code>: rótulo e valor.</li>
+      <li><code>ds-progress-value</code>: percentual ou estado.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Tamanhos</h3>
+  <div class="preview-example__demo">
+<div class="progress-stack">
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-pequeno">Tamanho pequeno</label>
+                  <span class="ds-progress-value" id="progress-pequeno-valor">50%</span>
+                </div>
+                <progress class="ds-progress ds-progress--sm" id="progress-pequeno" max="100" value="50">50%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-grande">Tamanho grande</label>
+                  <span class="ds-progress-value" id="progress-grande-valor">70%</span>
+                </div>
+                <progress class="ds-progress ds-progress--lg" id="progress-grande" max="100" value="70">70%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <span class="ds-label">Nome só no aria-label</span>
+                  <span class="ds-progress-value" id="progress-aria-valor">40%</span>
+                </div>
+                <progress class="ds-progress" id="progress-aria" max="100" value="40" aria-label="Sincronização">40%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-longo">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoProgress</label>
+                  <span class="ds-progress-value" id="progress-longo-valor">15%</span>
+                </div>
+                <progress class="ds-progress" id="progress-longo" max="100" value="15">15%</progress>
+              </div>
+            </div>
+            <p class="preview__note">Atualizar <code>value</code> fica com o app.</p>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="progress-stack progress-stack--surface">
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-surface-parcial">Envio sobre surface</label>
+                  <span class="ds-progress-value" id="progress-surface-parcial-valor">35%</span>
+                </div>
+                <progress class="ds-progress" id="progress-surface-parcial" max="100" value="35">35%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-surface-sucesso">Meta sobre surface</label>
+                  <span class="ds-progress-value" id="progress-surface-sucesso-valor">100%</span>
+                </div>
+                <progress class="ds-progress ds-progress--success" id="progress-surface-sucesso" max="100" value="100">100%</progress>
+              </div>
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-surface-indeterminado">Carregando sobre surface</label>
+                  <span class="ds-progress-value" id="progress-surface-indeterminado-valor">Em andamento</span>
+                </div>
+                <progress class="ds-progress" id="progress-surface-indeterminado">Carregando</progress>
+              </div>
+              <p class="preview__note">Os mesmos progress sobre o fundo surface. O trilho continua visível pela diferença com o preenchimento.</p>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Marca explícita</h3>
+  <div class="preview-example__demo">
+<div class="progress-stack">
+              <div class="ds-progress-group">
+                <div class="ds-progress-header">
+                  <label class="ds-label" for="progress-marca">Sincronização</label>
+                  <span class="ds-progress-value">55%</span>
+                </div>
+                <progress class="ds-progress ds-progress--primary" id="progress-marca" max="100" value="55">55%</progress>
+              </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>Os exemplos mostram 0%, um valor parcial, 100% e o indeterminado.</p>
+    <p>Progress não tem hover, foco, desabilitado nem inválido. Com reduced motion, a faixa indeterminada para.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O nome vem de um <code>label</code> com <code>for</code>, ou de <code>aria-label</code> no <code>progress</code>.</p>
+    <p>A cor não é a única informação: o texto diz o estado.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p><code>value</code>, <code>max</code>, o texto visível e o nome acessível ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-progress</code></td><td>classe</td><td>Barra de progresso.</td></tr>
+          <tr><td><code>ds-progress--primary</code></td><td>classe</td><td>Preenchimento da marca.</td></tr>
+          <tr><td><code>ds-progress--success</code></td><td>classe</td><td>Sucesso.</td></tr>
+          <tr><td><code>ds-progress--warning</code></td><td>classe</td><td>Aviso.</td></tr>
+          <tr><td><code>ds-progress--error</code></td><td>classe</td><td>Erro.</td></tr>
+          <tr><td><code>ds-progress--sm</code></td><td>classe</td><td>Barra fina.</td></tr>
+          <tr><td><code>ds-progress--lg</code></td><td>classe</td><td>Barra grossa.</td></tr>
+          <tr><td><code>ds-progress-group</code></td><td>classe</td><td>Grupo.</td></tr>
+          <tr><td><code>ds-progress-header</code></td><td>classe</td><td>Rótulo e valor.</td></tr>
+          <tr><td><code>ds-progress-value</code></td><td>classe</td><td>Percentual ou estado.</td></tr>
+          <tr><td><code>value</code></td><td>atributo</td><td>Valor atual. Sem ele, a barra é indeterminada.</td></tr>
+          <tr><td><code>max</code></td><td>atributo</td><td>Valor máximo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

@@ -1,0 +1,170 @@
+<article class="preview-doc" data-doc="grupo-de-botoes">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Grupo de botões</h1>
+    <p class="preview-doc__lead">Ações lado a lado, com uma borda só entre elas e cantos só nas pontas.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=gaveta">Anterior: Gaveta</a>
+  <a class="ds-link preview-keep" href="componente.html?c=grupo-de-campo">Próximo: Grupo de campo</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="button-group-stack">
+            <div class="ds-button-group" role="group" aria-label="Ações do pedido">
+              <button class="ds-button ds-button--outline" type="button">Editar</button>
+              <button class="ds-button ds-button--outline" type="button">Duplicar</button>
+              <button class="ds-button ds-button--outline" type="button">Arquivar</button>
+            </div>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-button-group&quot; role=&quot;group&quot; aria-label=&quot;Ações do pedido&quot;&gt;
+  &lt;button class=&quot;ds-button ds-button--outline&quot; type=&quot;button&quot;&gt;Editar&lt;/button&gt;
+  &lt;button class=&quot;ds-button ds-button--outline&quot; type=&quot;button&quot;&gt;Duplicar&lt;/button&gt;
+  &lt;button class=&quot;ds-button ds-button--outline&quot; type=&quot;button&quot;&gt;Arquivar&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+    <p>O conjunto é <code>div.ds-button-group</code>. Os botões reutilizam <code>ds-button</code>. A borda do meio se sobrepõe em 1px. Os cantos ficam só nas pontas.</p>
+    <p><code>ds-button-group--vertical</code> empilha. <code>ds-button-group--split</code> junta a ação principal e o menu ao lado.</p>
+    <p>O anel de foco sobe acima do vizinho. A altura continua 40px.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-button-group</code>: o conjunto horizontal.</li>
+      <li><code>ds-button-group--vertical</code>: o conjunto em coluna.</li>
+      <li><code>ds-button-group--split</code>: ação e menu.</li>
+      <li><code>ds-button</code>: cada ação.</li>
+      <li><code>ds-menu</code>: o menu do botão dividido.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Primário</h3>
+  <div class="preview-example__demo">
+<div class="button-group-stack">
+            <div class="ds-button-group" role="group" aria-label="Paginação curta">
+              <button class="ds-button" type="button">Anterior</button>
+              <button class="ds-button" type="button">Próximo</button>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Vertical</h3>
+  <div class="preview-example__demo">
+<div class="button-group-stack">
+            <div class="ds-button-group ds-button-group--vertical" role="group" aria-label="Ordem">
+              <button class="ds-button ds-button--outline" type="button">Mover para cima</button>
+              <button class="ds-button ds-button--outline" type="button">Mover para baixo</button>
+              <button class="ds-button ds-button--outline" type="button">Remover</button>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Botão dividido</h3>
+  <div class="preview-example__demo">
+<div class="button-group-stack">
+            <div class="button-group-slot button-group-slot--aberto">
+            <div class="ds-button-group ds-button-group--split" role="group" aria-label="Salvar">
+              <button class="ds-button" type="button">Salvar</button>
+              <div class="ds-menu">
+                <button class="ds-button ds-menu__trigger" type="button" id="grupo-split-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="grupo-split-lista" aria-label="Mais ações"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="ds-menu__list" role="menu" id="grupo-split-lista" aria-labelledby="grupo-split-gatilho">
+                  <button class="ds-menu__item" type="button" role="menuitem">Salvar e continuar</button>
+                  <button class="ds-menu__item" type="button" role="menuitem">Salvar como rascunho</button>
+                </div>
+              </div>
+            </div>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Texto longo</h3>
+  <div class="preview-example__demo">
+<div class="button-group-stack">
+            <div class="ds-button-group" role="group" aria-label="Ação longa">
+              <button class="ds-button ds-button--outline" type="button">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoGrupo</button>
+              <button class="ds-button ds-button--outline" type="button">Ok</button>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="button-group-stack">
+            <div class="ds-button-group" role="group" aria-label="Ações bloqueadas">
+              <button class="ds-button ds-button--outline" type="button" disabled>Editar</button>
+              <button class="ds-button ds-button--outline" type="button" disabled>Duplicar</button>
+              <button class="ds-button ds-button--outline" type="button">Arquivar</button>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre surface</h3>
+  <div class="preview-example__demo">
+<div class="button-group-stack button-group-stack--surface">
+            <div class="ds-button-group" role="group" aria-label="Ações sobre surface">
+              <button class="ds-button ds-button--outline" type="button">Editar</button>
+              <button class="ds-button ds-button--outline" type="button">Duplicar</button>
+            </div>
+            <p class="preview__note">A borda do conjunto precisa continuar visível sobre surface.</p>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão, o hover e o foco aparecem nos botões. O desabilitado tem exemplo.</p>
+    <p>O anel de foco fica para fora e acima do vizinho. Com reduced motion, a cor troca sem transição.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O conjunto leva <code>role="group"</code> e um nome. Cada botão mantém o próprio texto.</p>
+    <p>No botão dividido, o gatilho do menu precisa de nome e de <code>aria-expanded</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Qual botão está ativo, quando for o caso, e a ação de cada um ficam com o app.</p>
+    <p>Abrir o menu do botão dividido, o foco e o fechamento também ficam com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-button-group</code></td><td>classe</td><td>Conjunto horizontal.</td></tr>
+          <tr><td><code>ds-button-group--vertical</code></td><td>classe</td><td>Conjunto em coluna.</td></tr>
+          <tr><td><code>ds-button-group--split</code></td><td>classe</td><td>Ação e menu ao lado.</td></tr>
+          <tr><td><code>ds-button</code></td><td>classe</td><td>Cada ação.</td></tr>
+          <tr><td><code>ds-menu</code></td><td>classe</td><td>Menu do botão dividido.</td></tr>
+          <tr><td><code>role="group"</code></td><td>atributo</td><td>Papel do conjunto.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Botão bloqueado.</td></tr>
+          <tr><td><code>aria-expanded</code></td><td>atributo</td><td>Menu aberto ou fechado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

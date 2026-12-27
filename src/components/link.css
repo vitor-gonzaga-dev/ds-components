@@ -1,0 +1,26 @@
+/* Link. Consome tokens de cor e o padrão de foco da fundação; medidas fixas: afastamento do sublinhado e opacidade do desabilitado. */
+
+:where(a[href]:not(.ds-button)),
+.ds-link {
+  color: var(--ds-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+:where(a[href]:not(.ds-button):hover),
+.ds-link:hover {
+  color: var(--ds-color-link-hover);
+}
+
+:where(a[href]:not(.ds-button)[aria-disabled="true"]),
+.ds-link[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:where(a[href]:not(.ds-button)[aria-disabled="true"]:hover),
+.ds-link[aria-disabled="true"]:hover {
+  color: var(--ds-color-link);
+}

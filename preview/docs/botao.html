@@ -1,0 +1,122 @@
+<article class="preview-doc" data-doc="botao">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Botão</h1>
+    <p class="preview-doc__lead">Ação principal, secundária ou de contorno, inclusive como link.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=badge">Anterior: Badge</a>
+  <a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Próximo: Breadcrumb</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Variantes</h3>
+  <div class="preview-example__demo">
+<div class="button-row">
+            <button class="ds-button" type="button">Primário</button>
+            <button class="ds-button ds-button--secondary" type="button">Secundário</button>
+            <button class="ds-button ds-button--outline" type="button">Contorno</button>
+            <a class="ds-button" href="#botao">Link botão</a>
+            <button class="ds-button ds-button--icon" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V3.5M4 7.2 8 3.5l4 3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Primário&lt;/button&gt;
+&lt;button class=&quot;ds-button ds-button--secondary&quot; type=&quot;button&quot;&gt;Secundário&lt;/button&gt;
+&lt;button class=&quot;ds-button ds-button--outline&quot; type=&quot;button&quot;&gt;Contorno&lt;/button&gt;
+&lt;button class=&quot;ds-button&quot; type=&quot;button&quot; disabled&gt;Desabilitado&lt;/button&gt;
+&lt;a class=&quot;ds-button&quot; href=&quot;/destino&quot;&gt;Link com aparência de botão&lt;/a&gt;
+&lt;button class=&quot;ds-button ds-button--icon&quot; type=&quot;button&quot; aria-label=&quot;Voltar ao topo&quot;&gt;&lt;!-- ícone --&gt;&lt;/button&gt;</code></pre></div>
+    <p>Use <code>button.ds-button</code> ou <code>a.ds-button</code>. Sem modificador, o botão é o primário. <code>ds-button--secondary</code> é o secundário. <code>ds-button--outline</code> é o de contorno.</p>
+    <p>A altura mínima é 40px. O texto usa o tom acessível da marca, não a cor crua. O anel de foco fica de fora.</p>
+    <p><code>ds-button--icon</code> é o botão só com ícone: 40px por 40px, padding 0 e o desenho no centro. O nome fica no <code>aria-label</code>.</p>
+    <p>Em <code>button</code>, <code>disabled</code> bloqueia a ação. <code>aria-disabled="true"</code> muda o visual e impede o mouse. O CSS não bloqueia Enter nem Espaço.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <p>O controle é um único elemento. Não há partes internas obrigatórias.</p>
+    <p>O texto fica dentro do botão. Palavra longa deve caber na largura do container.</p>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="button-row">
+            <button class="ds-button" type="button" disabled>Primário desabilitado</button>
+            <button class="ds-button ds-button--secondary" type="button" disabled>Secundário desabilitado</button>
+            <button class="ds-button ds-button--outline" type="button" disabled>Contorno desabilitado</button>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Indisponível</h3>
+  <div class="preview-example__demo">
+<div class="button-row">
+            <button class="ds-button" type="button" aria-disabled="true">Primário indisponível</button>
+            <button class="ds-button ds-button--secondary" type="button" aria-disabled="true">Secundário indisponível</button>
+            <button class="ds-button ds-button--outline" type="button" aria-disabled="true">Contorno indisponível</button>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Palavra longa</h3>
+  <div class="preview-example__demo">
+<div class="button-row">
+            <button class="ds-button" type="button">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoBotao</button>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo de variantes. O hover troca o fundo. O foco mostra o anel de fora.</p>
+    <p>O desabilitado usa <code>disabled</code>. O indisponível usa <code>aria-disabled="true"</code>. Botão não tem inválido.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O nome acessível é o texto do botão. Botão só com ícone precisa de <code>aria-label</code>.</p>
+    <p>O texto do primário usa <code>--ds-button-primary-fg</code> sobre <code>--ds-button-primary-bg</code>. O contorno usa <code>--ds-color-link</code> e a borda na mesma cor, acima de 3:1.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>O texto, o <code>type</code>, o <code>href</code> do link com aparência de botão e a ação do clique ficam com o app.</p>
+    <p>No <code>aria-disabled</code>, impedir a ação pelo teclado fica com o app.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-button</code></td><td>classe</td><td>Botão primário, ou link com essa aparência.</td></tr>
+          <tr><td><code>ds-button--secondary</code></td><td>classe</td><td>Variante secundária.</td></tr>
+          <tr><td><code>ds-button--outline</code></td><td>classe</td><td>Variante de contorno.</td></tr>
+          <tr><td><code>ds-button--icon</code></td><td>classe</td><td>Só ícone, 40px por 40px.</td></tr>
+          <tr><td><code>disabled</code></td><td>atributo</td><td>Bloqueia o botão.</td></tr>
+          <tr><td><code>aria-disabled="true"</code></td><td>atributo</td><td>Visual de indisponível. O teclado continua com o app.</td></tr>
+          <tr><td><code>--ds-button-primary-bg</code></td><td>propriedade</td><td>Fundo do primário.</td></tr>
+          <tr><td><code>--ds-button-primary-fg</code></td><td>propriedade</td><td>Texto do primário.</td></tr>
+          <tr><td><code>--ds-button-primary-bg-hover</code></td><td>propriedade</td><td>Fundo do primário no hover.</td></tr>
+          <tr><td><code>--ds-button-secondary-bg</code></td><td>propriedade</td><td>Fundo do secundário.</td></tr>
+          <tr><td><code>--ds-button-secondary-fg</code></td><td>propriedade</td><td>Texto do secundário.</td></tr>
+          <tr><td><code>--ds-button-secondary-bg-hover</code></td><td>propriedade</td><td>Fundo do secundário no hover.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

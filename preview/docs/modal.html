@@ -1,0 +1,214 @@
+<article class="preview-doc" data-doc="modal">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Modal</h1>
+    <p class="preview-doc__lead">Janela no centro, com fundo escurecido. O dialog nativo prende o foco enquanto está aberto.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=menu-lateral">Anterior: Menu lateral</a>
+  <a class="ds-link preview-keep" href="componente.html?c=navbar">Próximo: Navbar</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="exemplo">
+    <h2>Exemplo</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="modal-stack">
+            <button class="ds-button" type="button" command="show-modal" commandfor="modal-padrao">Abrir modal</button>
+            <dialog class="ds-modal" id="modal-padrao" aria-labelledby="modal-padrao-titulo">
+              <div class="ds-modal__header">
+                <h2 class="ds-modal__title" id="modal-padrao-titulo">Editar pedido</h2>
+                <button class="ds-modal__close" type="button" command="close" commandfor="modal-padrao" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-modal__body">
+                <p>Altere o endereço de entrega antes de confirmar.</p>
+              </div>
+              <div class="ds-modal__footer">
+                <button class="ds-button ds-button--outline" type="button" command="close" commandfor="modal-padrao">Cancelar</button>
+                <button class="ds-button" type="button" command="close" commandfor="modal-padrao">Salvar</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="como-usar">
+    <h2>Como usar</h2>
+    <div class="preview-code" tabindex="0"><pre><code>&lt;button class=&quot;ds-button&quot; type=&quot;button&quot; command=&quot;show-modal&quot; commandfor=&quot;editar&quot;&gt;Abrir modal&lt;/button&gt;
+&lt;dialog class=&quot;ds-modal&quot; id=&quot;editar&quot; aria-labelledby=&quot;editar-titulo&quot;&gt;
+  &lt;div class=&quot;ds-modal__header&quot;&gt;
+    &lt;h2 class=&quot;ds-modal__title&quot; id=&quot;editar-titulo&quot;&gt;Editar pedido&lt;/h2&gt;
+    &lt;button class=&quot;ds-modal__close&quot; type=&quot;button&quot; command=&quot;close&quot; commandfor=&quot;editar&quot; aria-label=&quot;Fechar&quot;&gt;&lt;!-- x --&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ds-modal__body&quot;&gt;&lt;p&gt;Conteúdo.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;ds-modal__footer&quot;&gt;
+    &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Salvar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></div>
+    <p>O componente é <code>dialog.ds-modal</code>. Aberto com <code>showModal()</code>, o fundo usa <code>::backdrop</code>. Fechado, o navegador mantém <code>display: none</code>. O CSS só define <code>display</code> com <code>[open]</code>.</p>
+    <p>As partes são <code>__header</code>, <code>__title</code>, <code>__close</code>, <code>__body</code> e <code>__footer</code>. O corpo rola. <code>ds-modal--sm</code> e <code>ds-modal--lg</code> mudam a largura.</p>
+    <p>Na tela estreita, a margem é 1rem e os botões do rodapé empilham. A entrada usa opacidade e escala leve.</p>
+  </section>
+
+  <section class="preview-doc__section" id="composicao">
+    <h2>Composição</h2>
+    <ul>
+      <li><code>ds-modal</code>: o dialog.</li>
+      <li><code>ds-modal--sm</code> e <code>ds-modal--lg</code>: larguras.</li>
+      <li><code>ds-modal--confirm</code>: confirmação, com a ação destrutiva.</li>
+      <li><code>ds-modal__header</code>, <code>__title</code>, <code>__close</code>, <code>__body</code> e <code>__footer</code>: as partes.</li>
+      <li><code>ds-modal__danger</code>: ação destrutiva.</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="variantes">
+    <h2>Variantes</h2>
+    <section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Estático</h3>
+  <div class="preview-example__demo">
+<div class="modal-stack">
+            <div class="modal-frame">
+              <dialog class="ds-modal" id="modal-estatico" open aria-labelledby="modal-estatico-titulo">
+                <div class="ds-modal__header">
+                  <h2 class="ds-modal__title" id="modal-estatico-titulo">Editar pedido</h2>
+                  <button class="ds-modal__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                </div>
+                <div class="ds-modal__body">
+                  <p>Este exemplo fica aberto dentro da moldura, sem cobrir a página.</p>
+                </div>
+                <div class="ds-modal__footer">
+                  <button class="ds-button ds-button--outline" type="button">Cancelar</button>
+                  <button class="ds-button" type="button">Salvar</button>
+                </div>
+              </dialog>
+            </div>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Pequeno</h3>
+  <div class="preview-example__demo">
+<div class="modal-stack">
+            <button class="ds-button ds-button--outline" type="button" command="show-modal" commandfor="modal-sm">Abrir pequeno</button>
+            <dialog class="ds-modal ds-modal--sm" id="modal-sm" aria-labelledby="modal-sm-titulo">
+              <div class="ds-modal__header">
+                <h2 class="ds-modal__title" id="modal-sm-titulo">Aviso curto</h2>
+                <button class="ds-modal__close" type="button" command="close" commandfor="modal-sm" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-modal__body"><p>A largura pequena serve para um recado.</p></div>
+              <div class="ds-modal__footer">
+                <button class="ds-button" type="button" command="close" commandfor="modal-sm">Entendi</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Grande</h3>
+  <div class="preview-example__demo">
+<div class="modal-stack">
+            <button class="ds-button ds-button--outline" type="button" command="show-modal" commandfor="modal-lg">Abrir grande</button>
+            <dialog class="ds-modal ds-modal--lg" id="modal-lg" aria-labelledby="modal-lg-titulo">
+              <div class="ds-modal__header">
+                <h2 class="ds-modal__title" id="modal-lg-titulo">Detalhe do pedido</h2>
+                <button class="ds-modal__close" type="button" command="close" commandfor="modal-lg" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-modal__body"><p>A largura grande cabe um formulário com mais campos.</p></div>
+              <div class="ds-modal__footer">
+                <button class="ds-button" type="button" command="close" commandfor="modal-lg">Fechar</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Confirmação</h3>
+  <div class="preview-example__demo">
+<div class="modal-stack">
+            <button class="ds-button ds-button--outline" type="button" command="show-modal" commandfor="modal-confirma">Excluir pedido</button>
+            <dialog class="ds-modal ds-modal--sm ds-modal--confirm" id="modal-confirma" aria-labelledby="modal-confirma-titulo">
+              <div class="ds-modal__header">
+                <h2 class="ds-modal__title" id="modal-confirma-titulo">Excluir este pedido?</h2>
+                <button class="ds-modal__close" type="button" command="close" commandfor="modal-confirma" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-modal__body"><p>Esta ação não pode ser desfeita.</p></div>
+              <div class="ds-modal__footer">
+                <button class="ds-button ds-button--outline" type="button" command="close" commandfor="modal-confirma">Cancelar</button>
+                <button class="ds-button ds-modal__danger" type="button" command="close" commandfor="modal-confirma">Excluir</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Corpo longo</h3>
+  <div class="preview-example__demo">
+<div class="modal-stack">
+            <button class="ds-button ds-button--outline" type="button" command="show-modal" commandfor="modal-longo">Abrir texto longo</button>
+            <dialog class="ds-modal" id="modal-longo" aria-labelledby="modal-longo-titulo">
+              <div class="ds-modal__header">
+                <h2 class="ds-modal__title" id="modal-longo-titulo">Termos</h2>
+                <button class="ds-modal__close" type="button" command="close" commandfor="modal-longo" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <div class="ds-modal__body">
+                <p>PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoModal. O corpo rola quando o texto passa da altura.</p>
+                <p>Linha seguinte para mostrar a rolagem do corpo.</p>
+                <p>Outra linha do texto longo.</p>
+                <p>Mais uma linha do texto longo.</p>
+                <p>Última linha do texto longo.</p>
+              </div>
+              <div class="ds-modal__footer">
+                <button class="ds-button" type="button" command="close" commandfor="modal-longo">Fechar</button>
+              </div>
+            </dialog>
+            </div>
+  </div>
+</section>
+  </section>
+
+  <section class="preview-doc__section" id="estados">
+    <h2>Estados</h2>
+    <p>O padrão aparece no exemplo estático e no clique. O hover e o foco aparecem nos botões e no fechar.</p>
+    <p>Com reduced motion, a entrada não anima. Fechado, o dialog some.</p>
+  </section>
+
+  <section class="preview-doc__section" id="acessibilidade">
+    <h2>Acessibilidade</h2>
+    <p>O título se liga com <code>aria-labelledby</code>. O fechar precisa de nome. O <code>showModal()</code> prende o foco.</p>
+    <p>Esc fecha o dialog nativo. Devolver o foco ao gatilho fica com o app, se o navegador não fizer.</p>
+  </section>
+
+  <section class="preview-doc__section" id="app">
+    <h2>O que fica com o app</h2>
+    <p>Abrir, fechar, prender o foco e devolver o foco ficam com o app. O HTML nativo cobre parte disso.</p>
+    <p><code>command="show-modal"</code> e <code>commandfor</code> abrem no preview. Onde o navegador ainda não tiver, o app chama <code>showModal()</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="referencia">
+    <h2>Classes, atributos e propriedades</h2>
+    <div class="preview-table" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ds-modal</code></td><td>classe</td><td>Dialog do modal.</td></tr>
+          <tr><td><code>ds-modal--sm</code></td><td>classe</td><td>Largura pequena.</td></tr>
+          <tr><td><code>ds-modal--lg</code></td><td>classe</td><td>Largura grande.</td></tr>
+          <tr><td><code>ds-modal--confirm</code></td><td>classe</td><td>Confirmação.</td></tr>
+          <tr><td><code>ds-modal__header</code></td><td>classe</td><td>Cabeçalho.</td></tr>
+          <tr><td><code>ds-modal__title</code></td><td>classe</td><td>Título.</td></tr>
+          <tr><td><code>ds-modal__close</code></td><td>classe</td><td>Fechar.</td></tr>
+          <tr><td><code>ds-modal__body</code></td><td>classe</td><td>Corpo que rola.</td></tr>
+          <tr><td><code>ds-modal__footer</code></td><td>classe</td><td>Ações.</td></tr>
+          <tr><td><code>ds-modal__danger</code></td><td>classe</td><td>Ação destrutiva.</td></tr>
+          <tr><td><code>--ds-modal-width</code></td><td>propriedade</td><td>Largura. Padrão 28rem no <code>var()</code>.</td></tr>
+          <tr><td><code>command="show-modal"</code></td><td>atributo</td><td>Abre o dialog.</td></tr>
+          <tr><td><code>commandfor</code></td><td>atributo</td><td>Id do dialog.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+</article>

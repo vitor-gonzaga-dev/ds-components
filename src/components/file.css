@@ -1,0 +1,311 @@
+/* Envio de arquivo. Consome tokens da fundação; medidas fixas: altura do input de 2.5rem, área tracejada, lado do ícone e opacidade do desabilitado. O arquivo, o progresso e o erro de envio ficam com o app. O estado de arrasto entra em data-dragover. */
+
+.ds-file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ds-file__input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+  cursor: pointer;
+}
+
+.ds-file__input::file-selector-button {
+  box-sizing: border-box;
+  min-height: calc(2.5rem - 2px);
+  margin: 0;
+  margin-inline-end: var(--ds-space-3);
+  padding: calc((2.5rem - 1.25em - 2px) / 2) var(--ds-space-3);
+  border: 0;
+  border-inline-end: 1px solid var(--ds-color-border-strong);
+  border-radius: 0;
+  background-color: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+  cursor: pointer;
+}
+
+.ds-file__input:hover:not(:disabled) {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-file__input:hover:not(:disabled)::file-selector-button {
+  background-color: var(--ds-color-bg);
+}
+
+.ds-file__input:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-file__input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-file__input[aria-invalid="true"] {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-file--drop {
+  position: relative;
+}
+
+.ds-file__drop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--ds-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-4) var(--ds-space-3);
+  border: 1px dashed var(--ds-color-border-strong);
+  border-radius: 0.75rem;
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-ease-standard),
+    background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+
+.ds-file__drop:hover {
+  border-color: var(--ds-color-border-strong-hover);
+  background-color: var(--ds-color-surface);
+}
+
+.ds-file--drop[data-dragover] .ds-file__drop {
+  border-style: solid;
+  border-color: var(--ds-button-primary-bg);
+  background-color: var(--ds-status-primary-soft);
+}
+
+.ds-file--drop:has(.ds-file__input:focus-visible) .ds-file__drop {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.ds-file--drop:has(.ds-file__input[aria-invalid="true"]) .ds-file__drop {
+  border-color: var(--ds-color-error-text);
+}
+
+.ds-file--drop:has(.ds-file__input:disabled) .ds-file__drop {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-file__icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--ds-color-text-muted);
+}
+
+.ds-file__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-file__text {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-base);
+}
+
+.ds-file__hint {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-base);
+}
+
+/* O input nativo continua no fluxo, acessível por teclado, sem cobrir o desenho. */
+.ds-file--drop .ds-file__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ds-file__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-file__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ds-space-2);
+  align-items: start;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-color-bg);
+}
+
+.ds-file__meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ds-file__name {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-file__size {
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-tight);
+}
+
+.ds-file__error {
+  color: var(--ds-color-error-text);
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-base);
+  overflow-wrap: break-word;
+}
+
+.ds-file__remove {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+}
+
+.ds-file__remove svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-file__remove:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ds-color-text) 8%, transparent);
+  color: var(--ds-color-text);
+}
+
+.ds-file__remove:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
+@media (forced-colors: active) {
+  .ds-file__input {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-file__input::file-selector-button {
+    border-inline-end-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-file__drop {
+    border-color: CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ds-file--drop[data-dragover] .ds-file__drop {
+    border-color: Highlight;
+    background-color: Canvas;
+  }
+
+  .ds-file__item {
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .ds-file__name,
+  .ds-file__text {
+    color: CanvasText;
+  }
+
+  .ds-file__size,
+  .ds-file__hint,
+  .ds-file__icon,
+  .ds-file__remove {
+    color: CanvasText;
+  }
+
+  .ds-file__error {
+    color: CanvasText;
+  }
+
+  .ds-file__input:disabled,
+  .ds-file--drop:has(.ds-file__input:disabled) .ds-file__drop {
+    opacity: 1;
+    border-color: GrayText;
+  }
+}
