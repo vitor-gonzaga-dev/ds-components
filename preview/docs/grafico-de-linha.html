@@ -20,7 +20,7 @@
                 <p class="ds-chart__title">Receita da loja</p>
                 <p class="ds-chart__subtitle">Janeiro a junho. A meta é 12 mil.</p>
               </figcaption>
-              <div class="ds-chart__plot">
+              <div class="ds-chart__plot" tabindex="0" role="region" aria-label="Receita da loja de janeiro a junho, meta de 12 mil">
                 <svg viewBox="0 0 460 200" role="img" aria-label="Receita da loja de janeiro a junho, de 8 a 18 mil, meta de 12 mil">
                   <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
                   <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
@@ -94,7 +94,7 @@
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72"&gt;&lt;/polyline&gt;
 &lt;circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"&gt;&lt;/circle&gt;</code></pre></div>
-<p>A linha é <code>ds-chart__line</code>. O ponto final é <code>ds-chart__dot</code>, com 8px e anel de 2px na cor do fundo. A meta é <code>ds-chart__goal</code>, tracejada, com nome e número. Na legenda, <code>ds-chart__swatch--goal</code> mostra o tracinho. O rótulo do fim fica depois do ponto, na altura dele, com o nome da série.</p>
+<p>A linha é <code>ds-chart__line</code>. O ponto final é <code>ds-chart__dot</code>, com 8px e anel de 2px na cor do fundo. A meta é <code>ds-chart__goal</code>, tracejada, com nome e número. Na legenda, <code>ds-chart__swatch--goal</code> mostra o tracinho. O rótulo do fim fica depois do ponto, na altura dele, com o nome da série. O <code>ds-chart__plot</code> dos exemplos traz <code>tabindex="0"</code>, <code>role="region"</code> e um nome, para o desenho largo rolar com o teclado no celular.</p>
     <p>Não suavize demais: os pontos batem com a tabela. Nunca use dois eixos y.</p>
     <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
   </section>
@@ -120,7 +120,7 @@
                 <p class="ds-chart__title">Loja, site e app</p>
                 <p class="ds-chart__subtitle">Três séries, com a meta de 12 mil.</p>
               </figcaption>
-              <div class="ds-chart__plot">
+              <div class="ds-chart__plot" tabindex="0" role="region" aria-label="Loja, site e aplicativo de janeiro a junho, com meta de 12 mil">
                 <svg viewBox="0 0 460 200" role="img" aria-label="Loja, site e aplicativo de janeiro a junho, com meta de 12 mil">
                   <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
                   <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
@@ -177,7 +177,7 @@
   <div class="preview-example__demo">
 <div class="chart-stack chart-stack--surface">
             <figure class="ds-chart">
-              <div class="ds-chart__plot">
+              <div class="ds-chart__plot" tabindex="0" role="region" aria-label="Receita da loja, de 8 a 18 mil">
                 <svg viewBox="0 0 460 120" role="img" aria-label="Receita da loja, de 8 a 18 mil">
                   <polyline class="ds-chart__line ds-chart__series--1" points="48,90 336,30"/>
                   <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>

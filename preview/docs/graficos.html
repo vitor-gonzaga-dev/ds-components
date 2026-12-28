@@ -20,7 +20,7 @@
                 <p class="ds-chart__title">Receita do semestre</p>
                 <p class="ds-chart__subtitle">Valores em mil reais. A meta é 12 mil.</p>
               </figcaption>
-              <div class="ds-chart__plot">
+              <div class="ds-chart__plot" tabindex="0" role="region" aria-label="Receita de janeiro a junho, com meta de 12 mil">
                 <svg viewBox="0 0 460 200" role="img" aria-label="Receita de janeiro a junho, de 8 a 18 mil, com meta de 12 mil">
                   <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
                   <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
@@ -100,7 +100,7 @@
     &lt;svg viewBox="0 0 460 200" role="img" aria-label="Receita do semestre"&gt;&lt;/svg&gt;
   &lt;/div&gt;
 &lt;/figure&gt;</code></pre></div>
-<p>O bloco é <code>figure.ds-chart</code>. O SVG tem <code>role="img"</code> e um nome que resume o gráfico. O texto usa as cores de texto, nunca a cor da série. O plot não cresce além do viewBox, para o texto ficar perto de 12px. A grade termina no fim do desenho; o rótulo do fim fica depois do ponto.</p>
+<p>O bloco é <code>figure.ds-chart</code>. O SVG tem <code>role="img"</code> e um nome que resume o gráfico. O texto usa as cores de texto, nunca a cor da série. O plot não cresce além do viewBox, para o texto ficar perto de 12px. Em telas estreitas, o plot com viewBox <code>0 0 460 …</code> mantém a largura do desenho e rola por dentro; o app coloca nele <code>tabindex="0"</code>, <code>role="region"</code> e um nome, como nos exemplos de linha e área. A grade termina no fim do desenho; o rótulo do fim fica depois do ponto.</p>
     <p>As séries usam <code>--ds-chart-1</code> a <code>--ds-chart-6</code>, nesta ordem. Mais de seis: junte em Outros. Nunca repita cor. Algumas cores ficam abaixo de 3:1; por isso todo gráfico tem legenda ou rótulo direto e uma tabela com os mesmos dados.</p>
     <p>Numa biblioteca de gráficos, leia os tokens com <code>getComputedStyle(document.documentElement).getPropertyValue("--ds-chart-1")</code> e passe a cor para a série. A marca muda no <code>html</code>.</p>
   </section>
@@ -145,7 +145,7 @@
                 <p class="ds-chart__title">Balão com valores</p>
                 <p class="ds-chart__subtitle">O visual fica pronto. Mostrar e esconder ficam com o app.</p>
               </figcaption>
-              <div class="ds-chart__plot">
+              <div class="ds-chart__plot" tabindex="0" role="region" aria-label="Receita de junho, 18 mil">
                 <div class="ds-chart__tooltip">Jun · 18 mil</div>
                 <svg viewBox="0 0 460 120" role="img" aria-label="Receita de junho, 18 mil">
                   <line class="ds-chart__axis" x1="48" y1="96" x2="336" y2="96"/>

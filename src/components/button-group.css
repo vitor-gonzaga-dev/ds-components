@@ -30,7 +30,7 @@
   margin-inline-start: -1px;
 }
 
-.ds-button-group .ds-button:first-child {
+.ds-button-group > .ds-button:first-child {
   border-start-start-radius: var(--ds-radius-md);
   border-end-start-radius: var(--ds-radius-md);
 }
@@ -67,7 +67,7 @@
   margin-block-start: -1px;
 }
 
-.ds-button-group--vertical .ds-button:first-child {
+.ds-button-group--vertical > .ds-button:first-child {
   border-start-start-radius: var(--ds-radius-md);
   border-start-end-radius: var(--ds-radius-md);
   border-end-start-radius: 0;
@@ -112,9 +112,37 @@
   position: relative;
 }
 
-.ds-button-group--split .ds-button:first-child {
+.ds-button-group--split > .ds-button:first-child {
   border-start-end-radius: 0;
   border-end-end-radius: 0;
+}
+
+.ds-button-group:not(.ds-button-group--vertical) > * + .ds-menu > .ds-button.ds-menu__trigger {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.ds-button-group:not(.ds-button-group--vertical) > * + .ds-menu > .ds-button.ds-menu__trigger:not(.ds-button--outline) {
+  box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.ds-button-group:not(.ds-button-group--vertical) > .ds-menu:first-child > .ds-button.ds-menu__trigger {
+  border-start-start-radius: var(--ds-radius-md);
+  border-end-start-radius: var(--ds-radius-md);
+}
+
+.ds-button-group--vertical > .ds-menu > .ds-button.ds-menu__trigger {
+  border-radius: 0;
+}
+
+.ds-button-group--vertical > .ds-menu:first-child > .ds-button.ds-menu__trigger {
+  border-start-start-radius: var(--ds-radius-md);
+  border-start-end-radius: var(--ds-radius-md);
+}
+
+.ds-button-group--vertical > .ds-menu:last-child > .ds-button.ds-menu__trigger {
+  border-end-start-radius: var(--ds-radius-md);
+  border-end-end-radius: var(--ds-radius-md);
 }
 
 /* O menu alinha ao início do grupo inteiro, não ao botão da seta. */
@@ -140,6 +168,12 @@
   display: block;
   width: 1rem;
   height: 1rem;
+}
+
+@media (max-width: 22.5rem) {
+  .ds-button-group:not(.ds-button-group--split) .ds-button {
+    padding-inline: var(--ds-space-2);
+  }
 }
 
 @media (forced-colors: active) {

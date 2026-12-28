@@ -1,6 +1,6 @@
 {
   "name": "ds-components",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Biblioteca CSS pura, sem JavaScript, para Angular, React, Vue e HTML.",
   "private": true,
   "license": "MIT",

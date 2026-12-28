@@ -157,6 +157,20 @@
   overflow-wrap: break-word;
 }
 
+@media (max-width: 40rem) {
+  .ds-toggle-group {
+    gap: var(--ds-space-1);
+  }
+
+  .ds-toggle-group .ds-toggle + .ds-toggle {
+    margin-inline-start: 0;
+  }
+
+  .ds-toggle-group .ds-toggle {
+    border-radius: var(--ds-radius-md);
+  }
+}
+
 @media (forced-colors: active) {
   .ds-toggle {
     border-color: CanvasText;

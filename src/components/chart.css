@@ -44,6 +44,11 @@
   max-width: 100%;
 }
 
+.ds-chart__plot:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus);
+  outline-offset: var(--ds-focus-offset);
+}
+
 .ds-chart__plot svg {
   display: block;
   width: 100%;
@@ -614,6 +619,19 @@
 }
 
 @media (max-width: 40rem) {
+  .ds-chart__plot:has(svg[viewBox="0 0 460 200"]),
+  .ds-chart__plot:has(svg[viewBox="0 0 460 120"]) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ds-chart__plot svg[viewBox="0 0 460 200"],
+  .ds-chart__plot svg[viewBox="0 0 460 120"] {
+    width: 28.75rem;
+    min-width: 28.75rem;
+    max-width: none;
+  }
+
   .ds-chart__bars--horizontal .ds-chart__bar-col {
     grid-template-columns: minmax(0, 1fr);
   }

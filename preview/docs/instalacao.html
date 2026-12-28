@@ -25,13 +25,13 @@
 
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
-    <p>O pacote se chama <code>ds-components</code>, versão <code>0.2.0</code>. Não há dependências nem script de build. <code>private</code> está <code>true</code>: um <code>npm publish</code> por engano é recusado, e instalar pelo GitHub continua funcionando. <code>files</code> leva <code>ds.css</code>, <code>src</code>, o catálogo em <code>catalog</code> e <code>preview/logo/logo-clara.svg</code>. Os exports são <code>.</code>, <code>./ds.css</code>, <code>./src/*</code>, <code>./catalog/*</code>, <code>./preview/logo/logo-clara.svg</code> e <code>./package.json</code>.</p>
-    <p>Instalação pelo GitHub, na tag <code>v0.2.0</code>:</p>
-    <div class="preview-code" tabindex="0"><pre><code>npm install --allow-git=root github:vitor-gonzaga-dev/ds-components#v0.2.0</code></pre></div>
+    <p>O pacote se chama <code>ds-components</code>, versão <code>0.2.1</code>. Não há dependências nem script de build. <code>private</code> está <code>true</code>: um <code>npm publish</code> por engano é recusado, e instalar pelo GitHub continua funcionando. <code>files</code> leva <code>ds.css</code>, <code>src</code>, o catálogo em <code>catalog</code> e <code>preview/logo/logo-clara.svg</code>. Os exports são <code>.</code>, <code>./ds.css</code>, <code>./src/*</code>, <code>./catalog/*</code>, <code>./preview/logo/logo-clara.svg</code> e <code>./package.json</code>.</p>
+    <p>Instalação pelo GitHub, na tag <code>v0.2.1</code>:</p>
+    <div class="preview-code" tabindex="0"><pre><code>npm install --allow-git=root github:vitor-gonzaga-dev/ds-components#v0.2.1</code></pre></div>
     <p>O npm 12 bloqueia por padrão pacotes vindos do GitHub (<code>allow-git=none</code>); em versões antigas do npm, a opção <code>--allow-git=root</code> pode ser omitida.</p>
     <p>O pacote leva o catálogo da biblioteca, com a documentação dos componentes, os exemplos de HTML, os temas e as fundações.</p>
-    <div class="preview-code" tabindex="0"><pre><code>pnpm add github:vitor-gonzaga-dev/ds-components#v0.2.0</code></pre></div>
-    <div class="preview-code" tabindex="0"><pre><code>yarn add github:vitor-gonzaga-dev/ds-components#v0.2.0</code></pre></div>
+    <div class="preview-code" tabindex="0"><pre><code>pnpm add github:vitor-gonzaga-dev/ds-components#v0.2.1</code></pre></div>
+    <div class="preview-code" tabindex="0"><pre><code>yarn add github:vitor-gonzaga-dev/ds-components#v0.2.1</code></pre></div>
     <p>No React com Vite e no Vue, importe <code>ds-components/ds.css</code> no arquivo de entrada. O export <code>.</code> continua existindo e aponta para <code>ds.css</code>. Com TypeScript, o caminho do import precisa terminar em <code>.css</code>. No Angular, em <code>angular.json</code>, acrescente <code>node_modules/ds-components/ds.css</code> em <code>styles</code>. No HTML puro, ligue o mesmo arquivo.</p>
     <div class="preview-code" tabindex="0"><pre><code>import "ds-components/ds.css";</code></pre></div>
     <div class="preview-code" tabindex="0"><pre><code>&lt;link rel="stylesheet" href="node_modules/ds-components/ds.css" /&gt;</code></pre></div>
