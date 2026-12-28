@@ -1,0 +1,136 @@
+{
+  "id": "placeholder",
+  "cssFile": "src/components/placeholder.css",
+  "name": "Placeholder",
+  "shortDescription": "Esqueleto que ocupa o lugar do conteúdo enquanto os dados não chegam. Não é o atributo placeholder dos campos. Os blocos são vazios, com aria-hidden=\"true\".",
+  "previewLeadCode": ["placeholder", "aria-hidden=\"true\""],
+  "description": "Blocos que imitam a forma do conteúdo enquanto os dados carregam. Há formas para texto, título, círculo, imagem e botão. Os blocos pulsam, a menos que usem a variante parada.",
+  "category": "feedback",
+  "previewPages": [
+    "placeholder"
+  ],
+  "synonyms": {
+    "pt": ["esqueleto", "tela de carregamento", "conteúdo provisório", "pré-carregamento"],
+    "en": ["skeleton", "skeleton loader", "skeleton screen", "loading placeholder", "shimmer"]
+  },
+  "whenToUse": [
+    "Quando se conhece a forma do conteúdo que ainda está chegando, como um card ou uma lista.",
+    "Para reservar o espaço do conteúdo e evitar que a página mude de altura quando os dados chegarem."
+  ],
+  "whenNotToUse": [
+    "Para uma espera curta ou em um conteúdo de forma desconhecida: use Spinner.",
+    "Para mostrar o percentual de uma tarefa: use Progress.",
+    "Para dar uma dica dentro de um campo de formulário: use o atributo placeholder de Campos.",
+    "Para informar que não há nenhum resultado: use Estado vazio."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<p><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></p>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-padrao.html"
+    },
+    {
+      "id": "formas",
+      "title": "Formas",
+      "html": "<p><span class=\"ds-placeholder ds-placeholder--title ds-placeholder--w-75\" aria-hidden=\"true\"></span></p>\n<span class=\"ds-placeholder ds-placeholder--circle\" aria-hidden=\"true\"></span>\n<span class=\"ds-placeholder ds-placeholder--button\" aria-hidden=\"true\"></span>\n<button class=\"ds-button\" type=\"button\">Ação</button>\n<div class=\"ds-placeholder ds-placeholder--block\" aria-hidden=\"true\"></div>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-formas.html"
+    },
+    {
+      "id": "larguras",
+      "title": "Larguras",
+      "html": "<span class=\"ds-placeholder ds-placeholder--w-25\" aria-hidden=\"true\"></span>\n<span class=\"ds-placeholder ds-placeholder--w-50\" aria-hidden=\"true\"></span>\n<span class=\"ds-placeholder ds-placeholder--w-75\" aria-hidden=\"true\"></span>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-larguras.html"
+    },
+    {
+      "id": "grupo-de-linhas",
+      "title": "Grupo de linhas",
+      "html": "<div class=\"ds-placeholder-lines\">\n  <span class=\"ds-placeholder\" aria-hidden=\"true\"></span>\n  <span class=\"ds-placeholder\" aria-hidden=\"true\"></span>\n  <span class=\"ds-placeholder\" aria-hidden=\"true\"></span>\n</div>\n<div class=\"ds-placeholder-person\">\n  <span class=\"ds-placeholder ds-placeholder--circle\" aria-hidden=\"true\"></span>\n  <div class=\"ds-placeholder-lines\">\n    <span class=\"ds-placeholder ds-placeholder--title ds-placeholder--w-50\" aria-hidden=\"true\"></span>\n    <span class=\"ds-placeholder\" aria-hidden=\"true\"></span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-grupo-de-linhas.html"
+    },
+    {
+      "id": "sem-animacao",
+      "title": "Sem animação",
+      "html": "<p><span class=\"ds-placeholder ds-placeholder--static\" aria-hidden=\"true\"></span></p>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-sem-animacao.html"
+    },
+    {
+      "id": "tamanho-pequeno",
+      "title": "Tamanho pequeno",
+      "html": "<p style=\"font-size: var(--ds-font-size-sm); line-height: var(--ds-line-height-base)\"><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></p>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-tamanho-pequeno.html"
+    },
+    {
+      "id": "card",
+      "title": "Card",
+      "html": "<article class=\"ds-card\" aria-busy=\"true\">\n  <p class=\"ds-sr-only\">Carregando pedido</p>\n  <div class=\"ds-card__media\" style=\"--ds-placeholder-ratio: 800 / 280\">\n    <div class=\"ds-placeholder ds-placeholder--block\" aria-hidden=\"true\"></div>\n  </div>\n  <div class=\"ds-card__header\">\n    <div class=\"ds-card__title\">\n      <span class=\"ds-placeholder ds-placeholder--title\" aria-hidden=\"true\"></span>\n    </div>\n  </div>\n  <div class=\"ds-card__body\">\n    <p><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></p>\n  </div>\n  <div class=\"ds-card__footer\">\n    <span class=\"ds-placeholder ds-placeholder--button\" aria-hidden=\"true\"></span>\n  </div>\n</article>\n<article class=\"ds-card\">\n  <div class=\"ds-card__media\">\n    <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E\" alt=\"Ilustração do pedido\" width=\"800\" height=\"280\" />\n  </div>\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">Pedido 1842</h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>Em análise.</p>\n  </div>\n  <div class=\"ds-card__footer\">\n    <button class=\"ds-button\" type=\"button\">Ação</button>\n  </div>\n</article>\n<div aria-busy=\"true\">\n  <p class=\"ds-sr-only\">Carregando pedidos</p>\n  <div class=\"ds-placeholder-lines\">\n    <span class=\"ds-placeholder\" aria-hidden=\"true\"></span>\n    <span class=\"ds-placeholder\" aria-hidden=\"true\"></span>\n    <span class=\"ds-placeholder\" aria-hidden=\"true\"></span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-card.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<p><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></p>\n<span class=\"ds-placeholder ds-placeholder--circle\" aria-hidden=\"true\"></span>\n<span class=\"ds-placeholder ds-placeholder--button\" aria-hidden=\"true\"></span>\n<div class=\"ds-placeholder ds-placeholder--block\" aria-hidden=\"true\"></div>",
+      "previewFragment": "catalog/fragments/placeholder/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/placeholder/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/placeholder/como-usar-texto.html",
+    "composicao": "catalog/fragments/placeholder/composicao.html",
+    "variantes": "catalog/fragments/placeholder/variantes.html",
+    "estados": "catalog/fragments/placeholder/estados.html",
+    "acessibilidade": "catalog/fragments/placeholder/acessibilidade.html",
+    "app": "catalog/fragments/placeholder/app.html"
+  },
+  "classes": [
+    { "name": "ds-placeholder", "role": "base", "description": "Linha de texto." },
+    { "name": "ds-placeholder--title", "role": "variant", "description": "Linha de título." },
+    { "name": "ds-placeholder--circle", "role": "variant", "description": "Círculo." },
+    { "name": "ds-placeholder--block", "role": "variant", "description": "Bloco de imagem." },
+    { "name": "ds-placeholder--button", "role": "variant", "description": "Lugar do botão." },
+    { "name": "ds-placeholder--w-25", "role": "size", "description": "Largura de 25%." },
+    { "name": "ds-placeholder--w-50", "role": "size", "description": "Largura de 50%." },
+    { "name": "ds-placeholder--w-75", "role": "size", "description": "Largura de 75%." },
+    { "name": "ds-placeholder--static", "role": "variant", "description": "Sem pulsação." },
+    { "name": "ds-placeholder-lines", "role": "part", "description": "Grupo de linhas." },
+    { "name": "ds-placeholder-person", "role": "part", "description": "Círculo e linhas." }
+  ],
+  "attributes": [
+    { "name": "aria-hidden", "values": ["true"], "required": true, "setBy": "html", "description": "Esconde os blocos vazios dos leitores de tela." },
+    { "name": "aria-busy", "values": ["true"], "required": false, "setBy": "app", "description": "Indica que a região está carregando." },
+    { "name": "style", "values": ["font-size", "line-height", "--ds-placeholder-width", "--ds-placeholder-ratio"], "required": false, "setBy": "html", "description": "Ajusta no elemento pai o tamanho do texto, a largura ou a proporção dos blocos." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-placeholder-width", "values": ["medida", "porcentagem"], "required": false, "setBy": "app", "description": "Largura. O app pode definir no ancestral. Padrão 100%. O círculo, o botão, as classes de largura e a última linha de um grupo definem a própria largura." },
+    { "name": "--ds-placeholder-ratio", "values": ["proporção"], "required": false, "setBy": "app", "description": "Proporção do bloco. Padrão 16 / 9." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Linha de texto, sem modificador." },
+    { "id": "title", "className": "ds-placeholder--title", "description": "Linha de título." },
+    { "id": "circle", "className": "ds-placeholder--circle", "description": "Círculo." },
+    { "id": "block", "className": "ds-placeholder--block", "description": "Bloco de imagem." },
+    { "id": "button", "className": "ds-placeholder--button", "description": "Lugar do botão." },
+    { "id": "static", "className": "ds-placeholder--static", "description": "Sem pulsação." }
+  ],
+  "sizes": [
+    { "id": "w-25", "className": "ds-placeholder--w-25", "description": "Largura de 25%." },
+    { "id": "w-50", "className": "ds-placeholder--w-50", "description": "Largura de 50%." },
+    { "id": "w-75", "className": "ds-placeholder--w-75", "description": "Largura de 75%." }
+  ],
+  "states": [
+    { "id": "loading", "how": "Os blocos pulsam; a região usa aria-busy=\"true\"" },
+    { "id": "static", "how": "ds-placeholder--static" },
+    { "id": "reduced-motion", "how": "prefers-reduced-motion: reduce para a pulsação" }
+  ],
+  "accessibility": "Os blocos vazios usam aria-hidden=\"true\". A região que carrega usa aria-busy=\"true\" e tem um texto em ds-sr-only para o leitor de tela.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Mostrar o esqueleto somente quando a espera for longa o bastante.",
+      "Marcar a região com aria-busy=\"true\" e informar o carregamento ao leitor de tela.",
+      "Trocar o esqueleto pelo conteúdo quando os dados chegarem e atualizar aria-busy."
+    ]
+  },
+  "related": ["spinner", "progress", "avatar", "button"],
+  "dependsOn": ["card"]
+}

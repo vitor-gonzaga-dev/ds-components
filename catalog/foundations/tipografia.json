@@ -1,0 +1,80 @@
+{
+  "id": "tipografia",
+  "name": "Tipografia",
+  "shortDescription": "Escala de tipo com a stack de sistema, igual em todas as marcas.",
+  "synonyms": {
+    "pt": ["tipografia", "tipo", "fonte", "texto"],
+    "en": ["typography", "type", "font"]
+  },
+  "previewPage": "tipografia",
+  "guidelines": [
+    "A família é a stack de sistema em --ds-font-family. O código usa --ds-font-family-mono.",
+    "O corpo usa --ds-text-body-family, --ds-text-body-size, --ds-text-body-weight e --ds-text-body-line.",
+    "Os títulos usam --ds-text-heading-family, --ds-text-heading-weight e --ds-text-heading-line.",
+    "Os tamanhos vão de --ds-font-size-xs a --ds-font-size-3xl. small usa --ds-text-small-size. A legenda usa --ds-text-caption-size.",
+    "Os pesos disponíveis são regular, medium e bold.",
+    "A escala é a mesma em todas as marcas. Só as cores mudam com data-brand."
+  ],
+  "tokenGroups": [
+    {
+      "id": "familia",
+      "name": "Famílias",
+      "description": "Stack de sistema e monoespaçada.",
+      "tokens": ["--ds-font-family", "--ds-font-family-mono"]
+    },
+    {
+      "id": "tamanho",
+      "name": "Tamanhos",
+      "description": "Escala de 12px a 40px, em rem.",
+      "tokens": [
+        "--ds-font-size-xs",
+        "--ds-font-size-sm",
+        "--ds-font-size-md",
+        "--ds-font-size-lg",
+        "--ds-font-size-xl",
+        "--ds-font-size-2xl",
+        "--ds-font-size-3xl"
+      ]
+    },
+    {
+      "id": "peso",
+      "name": "Pesos",
+      "description": "Regular, medium e bold.",
+      "tokens": [
+        "--ds-font-weight-regular",
+        "--ds-font-weight-medium",
+        "--ds-font-weight-bold"
+      ]
+    },
+    {
+      "id": "altura",
+      "name": "Altura de linha",
+      "description": "Apertada para título e base para corpo.",
+      "tokens": ["--ds-line-height-tight", "--ds-line-height-base"]
+    },
+    {
+      "id": "papeis",
+      "name": "Papéis",
+      "description": "Corpo, texto pequeno, legenda e título.",
+      "tokens": [
+        "--ds-text-body-family",
+        "--ds-text-body-size",
+        "--ds-text-body-weight",
+        "--ds-text-body-line",
+        "--ds-text-small-size",
+        "--ds-text-caption-size",
+        "--ds-text-heading-family",
+        "--ds-text-heading-weight",
+        "--ds-text-heading-line"
+      ]
+    }
+  ],
+  "classes": [],
+  "examples": [
+    {
+      "id": "escala",
+      "title": "Escala",
+      "html": "<h1>Título de marca</h1>\n<p>Texto de corpo com a stack de sistema, igual em todas as marcas.</p>\n<small>Texto auxiliar</small>"
+    }
+  ]
+}

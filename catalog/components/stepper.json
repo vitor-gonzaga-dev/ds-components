@@ -1,0 +1,151 @@
+{
+  "id": "stepper",
+  "cssFile": "src/components/stepper.css",
+  "name": "Stepper",
+  "shortDescription": "Passos de um processo, como um cadastro em etapas.",
+  "description": "Lista ordenada de passos que podem ser links, botões ou apenas texto. Os passos ficam na horizontal quando há espaço e na vertical quando o espaço é pequeno.",
+  "category": "navegacao",
+  "previewPages": ["stepper"],
+  "synonyms": {
+    "pt": ["etapas", "passos", "passo a passo", "indicador de etapas", "cadastro em etapas", "formulário em etapas", "assistente"],
+    "en": ["steps", "step indicator", "wizard", "multi-step form", "step by step", "checkout steps"]
+  },
+  "whenToUse": [
+    "Para mostrar em que etapa a pessoa está em um processo sequencial, como um cadastro ou uma compra.",
+    "Para informar quais etapas foram concluídas, qual é a atual e qual tem erro."
+  ],
+  "whenNotToUse": [
+    "Para alternar livremente entre conteúdos independentes: use Tab.",
+    "Para mostrar um percentual de conclusão: use Progress.",
+    "Para mostrar eventos em ordem cronológica, com datas: use Linha do tempo.",
+    "Para dividir uma lista de resultados em páginas: use Pagination."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas do cadastro\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-stepper__desc\">Nome e documento</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/entrega\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span><span class=\"ds-stepper__desc\">Endereço e prazo</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/pagamento\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/revisao\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">4</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Revisão</span><span class=\"ds-stepper__desc\">Confira o pedido</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-padrao.html"
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas verticais do cadastro\">\n    <ol class=\"ds-stepper ds-stepper--vertical\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-stepper__desc\">Nome, documento e um texto de várias linhas para a linha continuar até o próximo marcador.</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/entrega\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span><span class=\"ds-stepper__desc\">Endereço</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/pagamento\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-vertical.html"
+    },
+    {
+      "id": "dois-passos",
+      "title": "Dois passos",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas curtas\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/inicio\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">1</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Início</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/fim\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Fim</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-dois-passos.html"
+    },
+    {
+      "id": "seis-passos",
+      "title": "Seis passos",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas longas do pedido\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-stepper__desc\">Nome</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/contato\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Contato</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/endereco\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Endereço</span><span class=\"ds-stepper__desc\">Rua e número</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/documentos\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">4</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Documentos</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/revisao\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">5</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Revisão</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/envio\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">6</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Envio</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-seis-passos.html"
+    },
+    {
+      "id": "titulo-longo",
+      "title": "Título longo",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas com título longo\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/identificacao\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Identificação do titular da conta</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados-adicionais\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">SupercalifragilisticexpialidociousNaoPodeVazarDoStepper</span><span class=\"ds-stepper__desc\">Cancelar continua inteiro quando o título cabe.</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/confirmacao\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Confirmação</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-titulo-longo.html"
+    },
+    {
+      "id": "em-botao",
+      "title": "Em botão",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas em botão\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><button class=\"ds-stepper__control\" type=\"button\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-stepper__desc\">Nome e documento</span><span class=\"ds-sr-only\">Concluído</span></span></button></li>\n      <li class=\"ds-stepper__step\"><button class=\"ds-stepper__control\" type=\"button\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span><span class=\"ds-stepper__desc\">Endereço e prazo</span></span></button></li>\n      <li class=\"ds-stepper__step\"><button class=\"ds-stepper__control\" type=\"button\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span></span></button></li>\n      <li class=\"ds-stepper__step\"><button class=\"ds-stepper__control\" type=\"button\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">4</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Revisão</span><span class=\"ds-stepper__desc\">Confira o pedido</span></span></button></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-em-botao.html"
+    },
+    {
+      "id": "so-texto",
+      "title": "Só texto",
+      "html": "<div class=\"ds-stepper-frame\">\n  <ol class=\"ds-stepper\" aria-label=\"Andamento do pedido\">\n    <li class=\"ds-stepper__step ds-stepper__step--complete\"><span class=\"ds-stepper__control\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Recebido</span><span class=\"ds-sr-only\">Concluído</span></span></span></li>\n    <li class=\"ds-stepper__step\"><span class=\"ds-stepper__control\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Em análise</span></span></span></li>\n    <li class=\"ds-stepper__step\"><span class=\"ds-stepper__control\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Concluído</span></span></span></li>\n  </ol>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-so-texto.html"
+    },
+    {
+      "id": "erro",
+      "title": "Erro",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas com erro\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step ds-stepper__step--error\"><a class=\"ds-stepper__control\" href=\"/cadastro/entrega\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 4.2v4.4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"8\" cy=\"11.4\" r=\"0.8\" fill=\"currentColor\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span><span class=\"ds-stepper__desc\">Informe o CEP.</span><span class=\"ds-sr-only\">Com erro</span></span></a></li>\n      <li class=\"ds-stepper__step ds-stepper__step--disabled\"><a class=\"ds-stepper__control\" role=\"link\" aria-disabled=\"true\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span><span class=\"ds-sr-only\">Desabilitado</span></span></a></li>\n      <li class=\"ds-stepper__step ds-stepper__step--disabled\"><a class=\"ds-stepper__control\" role=\"link\" aria-disabled=\"true\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">4</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Revisão</span><span class=\"ds-sr-only\">Desabilitado</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-erro.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas com botão desabilitado\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><button class=\"ds-stepper__control\" type=\"button\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-sr-only\">Concluído</span></span></button></li>\n      <li class=\"ds-stepper__step\"><button class=\"ds-stepper__control\" type=\"button\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span></span></button></li>\n      <li class=\"ds-stepper__step ds-stepper__step--disabled\"><button class=\"ds-stepper__control\" type=\"button\" disabled><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span><span class=\"ds-sr-only\">Desabilitado</span></span></button></li>\n    </ol>\n  </nav>\n</div>\n<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas com link desabilitado\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/entrega\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span></span></a></li>\n      <li class=\"ds-stepper__step ds-stepper__step--disabled\"><a class=\"ds-stepper__control\" role=\"link\" aria-disabled=\"true\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span><span class=\"ds-sr-only\">Desabilitado</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-desabilitado.html"
+    },
+    {
+      "id": "faixa-estreita",
+      "title": "Faixa estreita",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas estreitas\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-stepper__desc\">Nome e documento</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/entrega\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/pagamento\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span><span class=\"ds-stepper__desc\">Cartão</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-faixa-estreita.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-stepper-frame\">\n  <nav aria-label=\"Etapas do cadastro sobre surface\">\n    <ol class=\"ds-stepper\">\n      <li class=\"ds-stepper__step ds-stepper__step--complete\"><a class=\"ds-stepper__control\" href=\"/cadastro/dados\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Dados</span><span class=\"ds-stepper__desc\">Nome e documento</span><span class=\"ds-sr-only\">Concluído</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/entrega\" aria-current=\"step\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">2</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Entrega</span><span class=\"ds-stepper__desc\">Endereço e prazo</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/pagamento\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">3</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Pagamento</span></span></a></li>\n      <li class=\"ds-stepper__step\"><a class=\"ds-stepper__control\" href=\"/cadastro/revisao\"><span class=\"ds-stepper__marker\" aria-hidden=\"true\">4</span><span class=\"ds-stepper__text\"><span class=\"ds-stepper__title\">Revisão</span><span class=\"ds-stepper__desc\">Confira o pedido</span></span></a></li>\n    </ol>\n  </nav>\n</div>",
+      "previewFragment": "catalog/fragments/stepper/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/stepper/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/stepper/como-usar-texto.html",
+    "composicao": "catalog/fragments/stepper/composicao.html",
+    "variantes": "catalog/fragments/stepper/variantes.html",
+    "estados": "catalog/fragments/stepper/estados.html",
+    "acessibilidade": "catalog/fragments/stepper/acessibilidade.html",
+    "app": "catalog/fragments/stepper/app.html"
+  },
+  "classes": [
+    { "name": "ds-stepper-frame", "role": "part", "description": "Contêiner da largura." },
+    { "name": "ds-stepper", "role": "base", "description": "Lista de passos." },
+    { "name": "ds-stepper--vertical", "role": "variant", "description": "Sempre em coluna." },
+    { "name": "ds-stepper__step", "role": "part", "description": "Um passo." },
+    { "name": "ds-stepper__step--complete", "role": "variant", "description": "Concluído." },
+    { "name": "ds-stepper__step--error", "role": "variant", "description": "Com erro." },
+    { "name": "ds-stepper__step--disabled", "role": "variant", "description": "Desabilitado." },
+    { "name": "ds-stepper__control", "role": "part", "description": "Área do passo." },
+    { "name": "ds-stepper__marker", "role": "part", "description": "Marcador." },
+    { "name": "ds-stepper__text", "role": "part", "description": "Bloco de texto." },
+    { "name": "ds-stepper__title", "role": "part", "description": "Título." },
+    { "name": "ds-stepper__desc", "role": "part", "description": "Descrição." }
+  ],
+  "attributes": [
+    { "name": "aria-current", "values": ["step"], "required": false, "setBy": "app", "description": "Passo atual." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Nome da navegação ou da lista de passos sem navegação." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde do leitor de tela o marcador e os ícones." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Passo indisponível. No link, use sem href." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "app", "description": "Bloqueia o botão de um passo." },
+    { "name": "role", "values": ["link"], "required": false, "setBy": "app", "description": "Mantém o papel de link em um passo indisponível sem href." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Endereço do passo quando o controle é um link." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo do controle quando o passo é um botão." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Horizontal quando há espaço e vertical em contêineres estreitos." },
+    { "id": "vertical", "className": "ds-stepper--vertical", "description": "Sempre em coluna." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "default", "how": "ds-stepper__step sem modificador e sem aria-current: passo por fazer" },
+    { "id": "current", "how": "aria-current=\"step\" em ds-stepper__control ou ds-stepper__step" },
+    { "id": "complete", "how": "ds-stepper__step--complete no passo" },
+    { "id": "error", "how": "ds-stepper__step--error no passo" },
+    { "id": "disabled", "how": "ds-stepper__step--disabled no passo, com disabled no botão ou aria-disabled=\"true\" no link" },
+    { "id": "hover", "how": "CSS :hover no link ou botão disponível" },
+    { "id": "focus", "how": "Anel :focus-visible da base" }
+  ],
+  "accessibility": "Quando os passos são links, envolva a lista em nav com nome. O número no marcador leva aria-hidden=\"true\". Concluído e erro levam o texto do estado em ds-sr-only. Os links funcionam com Tab. Não há navegação por setas.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Trocar o passo atual, atualizando aria-current=\"step\" e as classes de cada passo.",
+      "Mover o foco quando a pessoa mudar de passo.",
+      "Liberar ou bloquear passos, removendo o href dos links bloqueados e usando disabled nos botões bloqueados.",
+      "Avisar o leitor de tela quando o passo mudar."
+    ]
+  },
+  "related": ["tabs", "progress", "timeline", "breadcrumb", "pagination"],
+  "dependsOn": []
+}

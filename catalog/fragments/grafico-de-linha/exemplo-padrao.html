@@ -1,0 +1,53 @@
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Padrão</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Receita da loja</p>
+                <p class="ds-chart__subtitle">Janeiro a junho. A meta é 12 mil.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Receita da loja de janeiro a junho, de 8 a 18 mil, meta de 12 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <line class="ds-chart__goal" x1="48" y1="72" x2="336" y2="72"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72 163.2,86 220.8,44 278.4,58 336,30"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"/>
+                  <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+                <li><span class="ds-chart__swatch ds-chart__swatch--goal" aria-hidden="true"></span><span class="ds-chart__legend-text">Meta: 12 mil</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita da loja">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">12 mil</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">10 mil</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">16 mil</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">14 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>

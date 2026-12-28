@@ -1,0 +1,126 @@
+{
+  "id": "tooltip",
+  "cssFile": "src/components/tooltip.css",
+  "name": "Tooltip",
+  "shortDescription": "Dica curta no hover e no foco, sem conteúdo clicável. A seta faz parte do balão.",
+  "description": "Balão com um texto curto que descreve um botão ou link. Aparece quando o mouse passa sobre o gatilho ou quando ele recebe foco pelo teclado.",
+  "category": "sobreposicao",
+  "previewPages": ["tooltip"],
+  "synonyms": {
+    "pt": ["dica", "dica ao passar o mouse", "dica flutuante", "texto de dica", "balão de dica"],
+    "en": ["hint", "hover hint", "hover text", "tip", "tool tip"]
+  },
+  "whenToUse": [
+    "Para dar uma explicação curta sobre um botão ou link, como o destino de um link de ajuda.",
+    "Para explicar por que um botão com aria-disabled=\"true\" está indisponível."
+  ],
+  "whenNotToUse": [
+    "Para mostrar links, botões ou campos: use Popover.",
+    "Para dar uma orientação permanente sobre um campo: use a ajuda de Campos.",
+    "Para mostrar uma informação essencial que precisa ficar sempre visível: use Alerta."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<span class=\"ds-tooltip\" id=\"tooltip-aberto\" data-open>\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-aberto-balao\">Padrão</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-aberto-balao\">O atributo data-open deixa o balão visível para revisão.</span>\n</span>",
+      "previewFragment": "catalog/fragments/tooltip/exemplo-padrao.html"
+    },
+    {
+      "id": "posicoes-e-alinhamentos",
+      "title": "Posições e alinhamentos",
+      "html": "<span class=\"ds-tooltip\" id=\"tooltip-cima\" data-open>\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-cima-balao\">Em cima</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-cima-balao\">O prazo aparece depois do envio.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--bottom\" id=\"tooltip-aberto-baixo\" data-open>\n  <button class=\"ds-button ds-button--outline\" type=\"button\" aria-describedby=\"tooltip-aberto-baixo-balao\">Embaixo</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-aberto-baixo-balao\">A dica fica abaixo do gatilho.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--start\" id=\"tooltip-aberto-inicio\" data-open>\n  <button class=\"ds-button ds-button--secondary\" type=\"button\" aria-describedby=\"tooltip-aberto-inicio-balao\">Início</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-aberto-inicio-balao\">À esquerda.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--end\" id=\"tooltip-aberto-fim\" data-open>\n  <button class=\"ds-button ds-button--secondary\" type=\"button\" aria-describedby=\"tooltip-aberto-fim-balao\">Fim</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-aberto-fim-balao\">À direita.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-alinhar-inicio\" data-open>\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-alinhar-inicio-balao\">Alinhar ao início</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-alinhar-inicio-balao\">A seta aponta para dentro do gatilho.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--align-end\" id=\"tooltip-alinhar-fim\" data-open>\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-alinhar-fim-balao\">Perto da borda</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-alinhar-fim-balao\">Alinha o balão ao fim do gatilho.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-curto\" data-open>\n  <button class=\"ds-button ds-button--outline ds-button--icon\" type=\"button\" aria-label=\"Ajuda\" aria-describedby=\"tooltip-curto-balao\">?</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-curto-balao\">Gatilho curto.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--end ds-tooltip--align-end\" id=\"tooltip-lado-fim\" data-open>\n  <button class=\"ds-button ds-button--secondary\" type=\"button\" aria-describedby=\"tooltip-lado-fim-balao\">Lado e fim</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-lado-fim-balao\">Ao fim.</span>\n</span>",
+      "previewFragment": "catalog/fragments/tooltip/exemplo-posicoes-e-alinhamentos.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-longo\" data-open>\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-longo-balao\">Texto longo</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-longo-balao\">Esta dica tem um texto longo para conferir a quebra de linha dentro da largura máxima, sem alargar a página.</span>\n</span>",
+      "previewFragment": "catalog/fragments/tooltip/exemplo-texto-longo.html"
+    },
+    {
+      "id": "palavra-longa",
+      "title": "Palavra longa",
+      "html": "<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-aberto-palavra\" data-open>\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-aberto-palavra-balao\">Palavra longa</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-aberto-palavra-balao\">SupercalifragilisticexpialidociousNaoPodeVazarDoBalao</span>\n</span>",
+      "previewFragment": "catalog/fragments/tooltip/exemplo-palavra-longa.html"
+    },
+    {
+      "id": "sobre-o-card",
+      "title": "Sobre o card",
+      "html": "<article class=\"ds-card ds-card--link\" id=\"tooltip-card-camada\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">\n      <a class=\"ds-card__link\" id=\"tooltip-card-camada-titulo\" href=\"/pedido\">Card antes do tooltip</a>\n    </h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>O balão aberto cobre o corpo deste card. O título continua visível.</p>\n    <p>A sobreposição mostra que o balão fica acima do card.</p>\n  </div>\n</article>\n<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-camada\" data-open>\n  <button class=\"ds-button ds-button--outline\" type=\"button\" aria-describedby=\"tooltip-camada-balao\">Sobre o card</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-camada-balao\">O balão cobre o corpo, sem tapar o título.</span>\n</span>",
+      "previewFragment": "catalog/fragments/tooltip/exemplo-sobre-o-card.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-surface\" data-open>\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-surface-balao\">Sobre surface</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-surface-balao\">O fundo invertido continua distinto do surface.</span>\n</span>",
+      "previewFragment": "catalog/fragments/tooltip/exemplo-sobre-surface.html"
+    },
+    {
+      "id": "no-hover-e-no-foco",
+      "title": "No hover e no foco",
+      "html": "<span class=\"ds-tooltip\" id=\"tooltip-padrao\">\n  <button class=\"ds-button\" type=\"button\" aria-describedby=\"tooltip-padrao-balao\">Padrão</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-padrao-balao\">O prazo aparece depois do envio.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-link\">\n  <a class=\"ds-link\" href=\"/ajuda\" aria-describedby=\"tooltip-link-balao\">Link com dica</a>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-link-balao\">Abre a seção de ajuda.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-desabilitado\">\n  <button class=\"ds-button\" type=\"button\" disabled aria-describedby=\"tooltip-desabilitado-balao\">Desabilitado</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-desabilitado-balao\">O botão com disabled não recebe foco.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--align-start\" id=\"tooltip-aria\">\n  <button class=\"ds-button\" type=\"button\" aria-disabled=\"true\" aria-describedby=\"tooltip-aria-balao\">Indisponível</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-aria-balao\">Com aria-disabled, o gatilho ainda recebe foco e a dica abre.</span>\n</span>\n<span class=\"ds-tooltip ds-tooltip--bottom ds-tooltip--align-start\" id=\"tooltip-surface-hover\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\" aria-describedby=\"tooltip-surface-hover-balao\">Hover sobre surface</button>\n  <span class=\"ds-tooltip__content\" role=\"tooltip\" id=\"tooltip-surface-hover-balao\">A dica abre no hover e no foco.</span>\n</span>",
+      "previewFragment": "catalog/fragments/tooltip/exemplo-no-hover-e-no-foco.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/tooltip/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/tooltip/como-usar-texto.html",
+    "composicao": "catalog/fragments/tooltip/composicao.html",
+    "variantes": "catalog/fragments/tooltip/variantes.html",
+    "estados": "catalog/fragments/tooltip/estados.html",
+    "acessibilidade": "catalog/fragments/tooltip/acessibilidade.html",
+    "app": "catalog/fragments/tooltip/app.html"
+  },
+  "classes": [
+    { "name": "ds-tooltip", "role": "base", "description": "Contêiner." },
+    { "name": "ds-tooltip--bottom", "role": "variant", "description": "Balão embaixo." },
+    { "name": "ds-tooltip--start", "role": "variant", "description": "Balão à esquerda." },
+    { "name": "ds-tooltip--end", "role": "variant", "description": "Balão à direita." },
+    { "name": "ds-tooltip--align-start", "role": "variant", "description": "Alinha o balão ao início." },
+    { "name": "ds-tooltip--align-end", "role": "variant", "description": "Alinha o balão ao fim." },
+    { "name": "ds-tooltip__content", "role": "part", "description": "Balão." }
+  ],
+  "attributes": [
+    { "name": "data-open", "values": ["presença"], "required": false, "setBy": "app", "description": "Deixa o balão visível." },
+    { "name": "role", "values": ["tooltip"], "required": true, "setBy": "html", "description": "Papel do balão." },
+    { "name": "aria-describedby", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o gatilho ao balão." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do balão." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Tira o gatilho do foco." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Gatilho indisponível que continua recebendo foco e abre a dica." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do gatilho que só mostra um ícone ou símbolo." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino do gatilho quando ele é um link." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Balão em cima, centralizado." },
+    { "id": "bottom", "className": "ds-tooltip--bottom", "description": "Balão embaixo." },
+    { "id": "start", "className": "ds-tooltip--start", "description": "Balão à esquerda." },
+    { "id": "end", "className": "ds-tooltip--end", "description": "Balão à direita." },
+    { "id": "align-start", "className": "ds-tooltip--align-start", "description": "Alinha o balão ao início." },
+    { "id": "align-end", "className": "ds-tooltip--align-end", "description": "Alinha o balão ao fim." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "closed", "how": "padrão, sem hover, sem foco e sem data-open" },
+    { "id": "hover", "how": "CSS .ds-tooltip:hover" },
+    { "id": "focus", "how": "CSS :focus-visible no gatilho imediatamente antes do balão" },
+    { "id": "open", "how": "atributo data-open no contêiner" },
+    { "id": "disabled", "how": "disabled no gatilho, que sai do foco" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" no gatilho; a dica ainda abre" }
+  ],
+  "accessibility": "O balão leva role=\"tooltip\" e um id, e o gatilho focável aponta para ele com aria-describedby. O balão não tem conteúdo clicável. Informação essencial não deve ficar só no tooltip.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o texto da dica e ligar o gatilho ao balão com id e aria-describedby.",
+      "Colocar e tirar data-open para manter o balão visível ou voltar ao comportamento normal.",
+      "Fechar a dica com Esc.",
+      "Aumentar o atraso de abertura quando for preciso.",
+      "Mudar o lado do balão quando faltar espaço.",
+      "Tratar o toque no celular."
+    ]
+  },
+  "related": ["popover", "card", "input"],
+  "dependsOn": ["button", "link"]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "tabs",
+  "cssFile": "src/components/tabs.css",
+  "name": "Tab",
+  "shortDescription": "Abas de conteúdo ou de navegação entre páginas.",
+  "description": "Abas que alternam painéis na mesma página ou levam a páginas relacionadas. A aba selecionada tem um indicador. Quando não cabem, as abas rolam na horizontal.",
+  "category": "navegacao",
+  "previewPages": ["tab"],
+  "synonyms": {
+    "pt": ["aba", "abas", "guias de conteúdo", "painel com abas"],
+    "en": ["tab bar", "tab panel", "tabbed content", "tab view"]
+  },
+  "whenToUse": [
+    "Para dividir o conteúdo de uma página em partes, como resumo, entrega e pagamento de um pedido.",
+    "Para navegar entre páginas relacionadas, como as seções de uma conta."
+  ],
+  "whenNotToUse": [
+    "Para um processo em ordem, como um cadastro em etapas: use Stepper.",
+    "Para mostrar vários blocos que abrem e fecham um abaixo do outro: use Accordion.",
+    "Para a navegação principal do site: use Navbar.",
+    "Para escolher uma opção de visualização sem trocar painéis: use Alternar."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-tabs\" id=\"tabs-conteudo\">\n  <div class=\"ds-tabs__list\" role=\"tablist\" aria-label=\"Seções do pedido\">\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-resumo\" aria-selected=\"true\" aria-controls=\"painel-resumo\" tabindex=\"0\">Resumo</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-entrega\" aria-selected=\"false\" aria-controls=\"painel-entrega\" tabindex=\"-1\">Entrega</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-pagamento\" aria-selected=\"false\" aria-controls=\"painel-pagamento\" tabindex=\"-1\">Pagamento</button>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-resumo\" aria-labelledby=\"tab-resumo\" tabindex=\"0\">\n    <p>O pedido está em análise.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-entrega\" aria-labelledby=\"tab-entrega\" tabindex=\"0\" hidden>\n    <p>A entrega sai em dois dias úteis.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-pagamento\" aria-labelledby=\"tab-pagamento\" tabindex=\"0\" hidden>\n    <p>O pagamento foi confirmado.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/tab/exemplo-padrao.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-tabs\" id=\"tabs-desabilitada\">\n  <div class=\"ds-tabs__list\" role=\"tablist\" aria-label=\"Seções da conta\">\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-dados\" aria-selected=\"true\" aria-controls=\"painel-dados\" tabindex=\"0\">Dados</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-historico\" aria-selected=\"false\" aria-controls=\"painel-historico\" tabindex=\"-1\">Histórico</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-bloqueada\" aria-selected=\"false\" aria-controls=\"painel-bloqueada\" tabindex=\"-1\" disabled>Bloqueada</button>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-dados\" aria-labelledby=\"tab-dados\" tabindex=\"0\">\n    <p>Os dados da sua conta.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-historico\" aria-labelledby=\"tab-historico\" tabindex=\"0\" hidden>\n    <p>O histórico ainda não tem lançamentos.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-bloqueada\" aria-labelledby=\"tab-bloqueada\" tabindex=\"0\" hidden>\n    <p>Este painel fica fechado enquanto a aba estiver desabilitada.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/tab/exemplo-desabilitado.html"
+    },
+    {
+      "id": "nome-longo",
+      "title": "Nome longo",
+      "html": "<div class=\"ds-tabs\" id=\"tabs-longa\">\n  <div class=\"ds-tabs__list\" role=\"tablist\" aria-label=\"Seções do atendimento\">\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-longa\" aria-selected=\"true\" aria-controls=\"painel-longa\" tabindex=\"0\">Documentação complementar do atendimento</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-palavra\" aria-selected=\"false\" aria-controls=\"painel-palavra\" tabindex=\"-1\">Supercalifragilisticexpialidocious</button>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-longa\" aria-labelledby=\"tab-longa\" tabindex=\"0\">\n    <p>O nome longo permanece na lista, sem alargar a página.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-palavra\" aria-labelledby=\"tab-palavra\" tabindex=\"0\" hidden>\n    <p>Palavra longa no painel: Supercalifragilisticexpialidocious.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/tab/exemplo-nome-longo.html"
+    },
+    {
+      "id": "muitas-abas",
+      "title": "Muitas abas",
+      "html": "<div class=\"ds-tabs\" id=\"tabs-varias\">\n  <div class=\"ds-tabs__list\" role=\"tablist\" aria-label=\"Seções do cadastro\">\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-identificacao\" aria-selected=\"true\" aria-controls=\"painel-identificacao\" tabindex=\"0\">Identificação</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-contato\" aria-selected=\"false\" aria-controls=\"painel-contato\" tabindex=\"-1\">Contato</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-endereco\" aria-selected=\"false\" aria-controls=\"painel-endereco\" tabindex=\"-1\">Endereço</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-documentos\" aria-selected=\"false\" aria-controls=\"painel-documentos\" tabindex=\"-1\">Documentos</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-preferencias\" aria-selected=\"false\" aria-controls=\"painel-preferencias\" tabindex=\"-1\">Preferências</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-permissoes\" aria-selected=\"false\" aria-controls=\"painel-permissoes\" tabindex=\"-1\">Permissões</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-notificacoes\" aria-selected=\"false\" aria-controls=\"painel-notificacoes\" tabindex=\"-1\">Notificações</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-seguranca\" aria-selected=\"false\" aria-controls=\"painel-seguranca\" tabindex=\"-1\">Segurança</button>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-identificacao\" aria-labelledby=\"tab-identificacao\" tabindex=\"0\">\n    <p>Os dados de identificação.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-contato\" aria-labelledby=\"tab-contato\" tabindex=\"0\" hidden>\n    <p>Informe um telefone com DDD.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-endereco\" aria-labelledby=\"tab-endereco\" tabindex=\"0\" hidden>\n    <p>O endereço de correspondência.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-documentos\" aria-labelledby=\"tab-documentos\" tabindex=\"0\" hidden>\n    <p>Os documentos enviados.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-preferencias\" aria-labelledby=\"tab-preferencias\" tabindex=\"0\" hidden>\n    <p>As preferências da conta.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-permissoes\" aria-labelledby=\"tab-permissoes\" tabindex=\"0\" hidden>\n    <p>As permissões de acesso.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-notificacoes\" aria-labelledby=\"tab-notificacoes\" tabindex=\"0\" hidden>\n    <p>Os avisos da conta.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-seguranca\" aria-labelledby=\"tab-seguranca\" tabindex=\"0\" hidden>\n    <p>A senha e os dispositivos.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/tab/exemplo-muitas-abas.html"
+    },
+    {
+      "id": "navegacao",
+      "title": "Navegação",
+      "html": "<nav class=\"ds-tabs\" id=\"tabs-nav\" aria-label=\"Seções da conta\">\n  <ul class=\"ds-tabs__list\">\n    <li>\n      <a class=\"ds-tabs__tab\" href=\"/conta/dados\" aria-current=\"page\">Dados</a>\n    </li>\n    <li>\n      <a class=\"ds-tabs__tab\" href=\"/conta/enderecos\">Endereços</a>\n    </li>\n    <li>\n      <a class=\"ds-tabs__tab\" href=\"/conta/pedidos\">Pedidos</a>\n    </li>\n    <li>\n      <a class=\"ds-tabs__tab\" role=\"link\" aria-disabled=\"true\">Cartões</a>\n    </li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/tab/exemplo-navegacao.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-tabs\" id=\"tabs-surface\">\n  <div class=\"ds-tabs__list\" role=\"tablist\" aria-label=\"Seções do pedido\">\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-surface-resumo\" aria-selected=\"true\" aria-controls=\"painel-surface-resumo\" tabindex=\"0\">Resumo</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-surface-detalhe\" aria-selected=\"false\" aria-controls=\"painel-surface-detalhe\" tabindex=\"-1\">Detalhe</button>\n    <button class=\"ds-tabs__tab\" type=\"button\" role=\"tab\" id=\"tab-surface-bloqueada\" aria-selected=\"false\" aria-controls=\"painel-surface-bloqueada\" tabindex=\"-1\" disabled>Bloqueada</button>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-surface-resumo\" aria-labelledby=\"tab-surface-resumo\" tabindex=\"0\">\n    <p>O resumo do pedido.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-surface-detalhe\" aria-labelledby=\"tab-surface-detalhe\" tabindex=\"0\" hidden>\n    <p>O detalhe da seção.</p>\n  </div>\n  <div class=\"ds-tabs__panel\" role=\"tabpanel\" id=\"painel-surface-bloqueada\" aria-labelledby=\"tab-surface-bloqueada\" tabindex=\"0\" hidden>\n    <p>Painel da aba desabilitada.</p>\n  </div>\n</div>\n<nav class=\"ds-tabs\" id=\"tabs-nav-surface\" aria-label=\"Seções da conta\">\n  <ul class=\"ds-tabs__list\">\n    <li>\n      <a class=\"ds-tabs__tab\" href=\"/conta/dados\" aria-current=\"page\">Dados</a>\n    </li>\n    <li>\n      <a class=\"ds-tabs__tab\" href=\"/conta/enderecos\">Endereços</a>\n    </li>\n    <li>\n      <a class=\"ds-tabs__tab\" role=\"link\" aria-disabled=\"true\">Cartões</a>\n    </li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/tab/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/tab/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/tab/como-usar-texto.html",
+    "composicao": "catalog/fragments/tab/composicao.html",
+    "variantes": "catalog/fragments/tab/variantes.html",
+    "estados": "catalog/fragments/tab/estados.html",
+    "acessibilidade": "catalog/fragments/tab/acessibilidade.html",
+    "app": "catalog/fragments/tab/app.html"
+  },
+  "classes": [
+    { "name": "ds-tabs", "role": "base", "description": "Conjunto de abas." },
+    { "name": "ds-tabs__list", "role": "part", "description": "Lista." },
+    { "name": "ds-tabs__tab", "role": "part", "description": "Aba." },
+    { "name": "ds-tabs__panel", "role": "part", "description": "Painel." }
+  ],
+  "attributes": [
+    { "name": "aria-selected", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Aba selecionada." },
+    { "name": "aria-current", "values": ["page"], "required": false, "setBy": "app", "description": "Aba de navegação atual." },
+    { "name": "hidden", "values": ["presença"], "required": false, "setBy": "app", "description": "Painel fechado." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Aba em botão bloqueada." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Aba em link indisponível." },
+    { "name": "role", "values": ["tablist", "tab", "tabpanel", "link"], "required": false, "setBy": "html", "description": "Papéis da lista, das abas e dos painéis de conteúdo; link na aba de navegação indisponível." },
+    { "name": "id", "values": ["id"], "required": false, "setBy": "html", "description": "Identificador único de cada aba e de cada painel." },
+    { "name": "aria-controls", "values": ["id"], "required": false, "setBy": "html", "description": "Liga a aba ao id do seu painel." },
+    { "name": "aria-labelledby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o painel ao id da sua aba." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Nome da lista de abas ou da navegação." },
+    { "name": "tabindex", "values": ["0", "-1"], "required": false, "setBy": "app", "description": "0 na aba selecionada e no painel; -1 nas outras abas." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo da aba em botão." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino da aba de navegação. Fica de fora no link indisponível." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "selected", "how": "aria-selected=\"true\" na aba de conteúdo" },
+    { "id": "current", "how": "aria-current=\"page\" na aba de navegação" },
+    { "id": "hover", "how": "CSS :hover na aba disponível que não está selecionada" },
+    { "id": "focus", "how": "Anel :focus-visible para dentro da aba" },
+    { "id": "disabled", "how": "atributo disabled na aba em botão" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" na aba" },
+    { "id": "hidden", "how": "atributo hidden no painel fechado" }
+  ],
+  "accessibility": "A lista de conteúdo precisa de aria-label. O painel aponta para a aba com aria-labelledby. A selecionada não depende só da cor: o indicador e aria-selected marcam o estado.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Trocar a aba quando a pessoa clicar nela.",
+      "Mover o foco entre as abas com as setas, Home e End.",
+      "Atualizar aria-selected e tabindex das abas.",
+      "Mostrar o painel da aba escolhida e esconder os outros com hidden.",
+      "Nas abas de navegação, definir os destinos e marcar a página atual com aria-current=\"page\"."
+    ]
+  },
+  "related": ["navbar", "accordion", "stepper", "toggle"],
+  "dependsOn": []
+}

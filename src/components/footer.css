@@ -1,4 +1,4 @@
-/* Footer. Consome tokens da fundação; medidas fixas: largura padrão do conteúdo, espaço generoso, grade de 1 a 4 colunas e a borda de cima. Sem hover de controle próprio além do link, sem foco extra, sem desabilitado nem inválido. O texto, o href e o ano ficam com o app. */
+/* Footer. Consome tokens da fundação; medidas fixas: largura padrão do conteúdo, espaço generoso, grade de 1 a 4 colunas e a borda de cima. Sem hover de controle próprio além do link, sem foco extra, sem inválido. O texto, o href e o ano ficam com o app. */
 
 .ds-footer {
   box-sizing: border-box;
@@ -101,6 +101,7 @@
 
 .ds-footer__link[aria-disabled="true"] {
   color: var(--ds-color-text-muted);
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -195,5 +196,6 @@
 
   .ds-footer__link[aria-disabled="true"] {
     color: GrayText;
+    opacity: 1;
   }
 }

@@ -1,0 +1,121 @@
+{
+  "id": "carousel",
+  "cssFile": "src/components/carousel.css",
+  "name": "Carrossel",
+  "shortDescription": "Itens que passam de lado com scroll-snap. Sem avanço automático. As setas e os pontos têm visual pronto; o comportamento no app fica com o app.",
+  "description": "Faixa horizontal de itens que se encaixam ao rolar. Mostra uma, duas ou três colunas e pode ter setas e pontos controlados pelo app.",
+  "category": "layout",
+  "previewPages": ["carrossel"],
+  "synonyms": {
+    "pt": ["galeria deslizante", "apresentação de slides", "rolagem horizontal", "faixa deslizante", "galeria de imagens"],
+    "en": ["slideshow", "image gallery", "horizontal scroll", "swiper", "slides", "scroller"]
+  },
+  "whenToUse": [
+    "Para mostrar alguns pedidos ou produtos em destaque em uma faixa que a pessoa rola para o lado.",
+    "Para mostrar dois ou três itens lado a lado em telas largas e um item por vez em telas estreitas."
+  ],
+  "whenNotToUse": [
+    "Para dividir muitos resultados em páginas numeradas: use Pagination.",
+    "Para mostrar todos os itens de uma vez, um abaixo do outro: use Lista.",
+    "Para alternar entre seções com assuntos diferentes: use Tab.",
+    "Para escolher um valor numérico arrastando um controle: use Slider."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-carousel\">\n  <div class=\"ds-carousel__track\" tabindex=\"0\" role=\"region\" aria-label=\"Destaques\">\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Pedido 1042</h3><p>Em análise.</p></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Pedido 1043</h3><p>Enviado hoje.</p></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Pedido 1044</h3><p>Aguardando pagamento.</p></div></article></div>\n  </div>\n  <div class=\"ds-carousel__controls\">\n    <button class=\"ds-carousel__prev\" type=\"button\" aria-label=\"Anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <div class=\"ds-carousel__dots\">\n      <button class=\"ds-carousel__dot\" type=\"button\" aria-label=\"Ir para o item 1\" aria-current=\"true\"></button>\n      <button class=\"ds-carousel__dot\" type=\"button\" aria-label=\"Ir para o item 2\"></button>\n      <button class=\"ds-carousel__dot\" type=\"button\" aria-label=\"Ir para o item 3\"></button>\n    </div>\n    <button class=\"ds-carousel__next\" type=\"button\" aria-label=\"Próximo\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/carrossel/exemplo-padrao.html"
+    },
+    {
+      "id": "duas-colunas",
+      "title": "Duas colunas",
+      "html": "<div class=\"ds-carousel ds-carousel--cols-2\">\n  <div class=\"ds-carousel__track\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos em duas colunas\">\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1042</h3></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1043</h3></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1044</h3></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1045</h3></div></article></div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/carrossel/exemplo-duas-colunas.html"
+    },
+    {
+      "id": "tres-colunas",
+      "title": "Três colunas",
+      "html": "<div class=\"ds-carousel ds-carousel--cols-3\">\n  <div class=\"ds-carousel__track\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos em três colunas\">\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1042</h3></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1043</h3></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1044</h3></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">1045</h3></div></article></div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/carrossel/exemplo-tres-colunas.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<div class=\"ds-carousel\">\n  <div class=\"ds-carousel__track\" tabindex=\"0\" role=\"region\" aria-label=\"Destaque com texto longo\">\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCarrossel</h3><p>O título quebra dentro do item.</p></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Segundo</h3></div></article></div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/carrossel/exemplo-texto-longo.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-carousel\">\n  <div class=\"ds-carousel__track\" tabindex=\"0\" role=\"region\" aria-label=\"Destaque único\">\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Único item</h3></div></article></div>\n  </div>\n  <div class=\"ds-carousel__controls\">\n    <button class=\"ds-carousel__prev\" type=\"button\" disabled aria-label=\"Anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <button class=\"ds-carousel__next\" type=\"button\" disabled aria-label=\"Próximo\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/carrossel/exemplo-desabilitado.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-carousel\">\n  <div class=\"ds-carousel__track\" tabindex=\"0\" role=\"region\" aria-label=\"Destaques sobre surface\">\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Surface</h3><p>O trilho continua com nome e foco.</p></div></article></div>\n    <div class=\"ds-carousel__item\"><article class=\"ds-card\"><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Segundo</h3></div></article></div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/carrossel/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/carrossel/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/carrossel/como-usar-texto.html",
+    "composicao": "catalog/fragments/carrossel/composicao.html",
+    "variantes": "catalog/fragments/carrossel/variantes.html",
+    "estados": "catalog/fragments/carrossel/estados.html",
+    "acessibilidade": "catalog/fragments/carrossel/acessibilidade.html",
+    "app": "catalog/fragments/carrossel/app.html"
+  },
+  "classes": [
+    { "name": "ds-carousel", "role": "base", "description": "Conjunto. Sem modificador, uma coluna." },
+    { "name": "ds-carousel--cols-2", "role": "variant", "description": "Duas colunas no largo." },
+    { "name": "ds-carousel--cols-3", "role": "variant", "description": "Três colunas no largo." },
+    { "name": "ds-carousel__track", "role": "part", "description": "Trilho com snap." },
+    { "name": "ds-carousel__item", "role": "part", "description": "Item." },
+    { "name": "ds-carousel__controls", "role": "part", "description": "Faixa das setas e dos pontos." },
+    { "name": "ds-carousel__prev", "role": "part", "description": "Anterior." },
+    { "name": "ds-carousel__next", "role": "part", "description": "Próximo." },
+    { "name": "ds-carousel__dots", "role": "part", "description": "Grupo de pontos." },
+    { "name": "ds-carousel__dot", "role": "part", "description": "Ponto." }
+  ],
+  "attributes": [
+    { "name": "tabindex", "values": ["0"], "required": true, "setBy": "html", "description": "Foco do trilho." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Nome do trilho, da seta ou do ponto." },
+    { "name": "aria-current", "values": ["true"], "required": false, "setBy": "app", "description": "Ponto atual." },
+    { "name": "role", "values": ["region"], "required": true, "setBy": "html", "description": "Papel do trilho." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "app", "description": "Desabilita a seta." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Visual de indisponível na seta." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde os ícones das setas dos leitores de tela." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo dos botões das setas e dos pontos." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-button-primary-bg", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ponto atual." },
+    { "name": "--ds-button-primary-bg-hover", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ponto atual no hover." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Uma coluna." },
+    { "id": "cols-2", "className": "ds-carousel--cols-2", "description": "Duas colunas. Em telas de até 40rem, uma coluna." },
+    { "id": "cols-3", "className": "ds-carousel--cols-3", "description": "Três colunas. Em telas de até 40rem, uma coluna." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "current", "how": "aria-current=\"true\" no ponto atual" },
+    { "id": "hover", "how": "CSS :hover nas setas e nos pontos disponíveis" },
+    { "id": "focus", "how": "Anel :focus-visible no trilho, nas setas e nos pontos" },
+    { "id": "disabled", "how": "atributo disabled nas setas" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" nas setas" }
+  ],
+  "accessibility": "O trilho precisa de tabindex=\"0\" e de nome. As setas e os pontos precisam de nome. O ponto atual usa aria-current=\"true\".",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Montar os itens do carrossel e acompanhar qual item está visível.",
+      "Rolar o trilho ao clicar nas setas ou nos pontos.",
+      "Atualizar aria-current no ponto atual e desabilitar as setas no início e no fim.",
+      "Respeitar a preferência por movimento reduzido ao rolar o trilho."
+    ]
+  },
+  "related": ["card", "pagination", "list", "tabs"],
+  "dependsOn": []
+}

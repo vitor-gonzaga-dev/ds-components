@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/sidebar.json, catalog/fragments/menu-lateral/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="menu-lateral">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Menu lateral</h1>
     <p class="preview-doc__lead">Navegação vertical da página ou do app. O link atual usa o fundo suave da marca.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=menu">Anterior: Menu</a>
   <a class="ds-link preview-keep" href="componente.html?c=modal">Próximo: Modal</a>
 </nav>
@@ -90,6 +91,29 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para navegar entre muitas páginas organizadas em grupos, como em uma documentação ou um painel.</li>
+      <li>Para mostrar só ícones quando há pouco espaço, mantendo os nomes para o leitor de tela.</li>
+      <li>Para abrir a navegação pela lateral em telas pequenas.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para poucos links no topo da página: use Navbar.</li>
+      <li>Para um painel lateral com formulário ou detalhes: use Gaveta.</li>
+      <li>Para uma lista pequena de ações presa a um botão: use Menu.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=navbar">Navbar</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=gaveta">Gaveta</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=menu">Menu</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=accordion">Accordion</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;nav class=&quot;ds-sidebar&quot; aria-label=&quot;Seções&quot;&gt;
@@ -122,7 +146,7 @@
 &lt;nav class=&quot;ds-sidebar ds-sidebar--drawer&quot; popover id=&quot;menu-gaveta&quot; aria-label=&quot;Menu&quot;&gt;
   ...
 &lt;/nav&gt;</code></pre></div>
-    <p>O menu é <code>nav.ds-sidebar</code>. A largura segue <code>--ds-sidebar-width</code>, com padrão 16rem. A classe não declara essa propriedade. O compacto fica com 4rem e ignora essa largura.</p>
+<p>O menu é <code>nav.ds-sidebar</code>. A largura segue <code>--ds-sidebar-width</code>, com padrão 16rem. A classe não declara essa propriedade. O compacto fica com 4rem e ignora essa largura.</p>
     <p>O atual leva <code>aria-current="page"</code> ou <code>aria-current="location"</code>. O submenu usa <code>details</code> e <code>summary</code>, sem JavaScript.</p>
     <p><code>ds-sidebar--compact</code> deixa só os ícones. <code>ds-sidebar--drawer</code> com <code>popover</code> é a gaveta. Fechada, ela fica em <code>display: none</code>. Esc e o clique fora são do navegador.</p>
   </section>
@@ -228,7 +252,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -258,5 +282,4 @@
       </table>
     </div>
   </section>
-  
 </article>

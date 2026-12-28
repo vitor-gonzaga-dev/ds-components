@@ -1,0 +1,108 @@
+{
+  "id": "progress",
+  "cssFile": "src/components/progress.css",
+  "name": "Progress",
+  "shortDescription": "Barra de andamento com percentual ou espera sem medida. O texto diz o estado.",
+  "description": "Barra nativa que mostra o andamento de uma tarefa. Com value, mostra quanto já foi feito. Sem value, indica uma espera sem medida.",
+  "category": "feedback",
+  "previewPages": [
+    "progress"
+  ],
+  "synonyms": {
+    "pt": ["progresso", "barra de progresso", "barra de carregamento", "andamento", "porcentagem concluída"],
+    "en": ["progress bar", "loading bar", "completion bar"]
+  },
+  "whenToUse": [
+    "Para mostrar quanto falta de uma tarefa, como o envio de um arquivo.",
+    "Para mostrar uma espera em forma de barra quando ainda não se sabe o percentual."
+  ],
+  "whenNotToUse": [
+    "Para uma espera curta em um botão ou em uma área pequena: use Spinner.",
+    "Para mostrar a forma do conteúdo enquanto os dados chegam: use Placeholder.",
+    "Para permitir que a pessoa escolha um número: use Slider.",
+    "Para mostrar as etapas de um processo: use Stepper."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-parcial\">Envio de arquivo</label>\n    <span class=\"ds-progress-value\" id=\"progress-parcial-valor\">35%</span>\n  </div>\n  <progress class=\"ds-progress\" id=\"progress-parcial\" max=\"100\" value=\"35\">35%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-zero\">Não iniciado</label>\n    <span class=\"ds-progress-value\" id=\"progress-zero-valor\">0%</span>\n  </div>\n  <progress class=\"ds-progress\" id=\"progress-zero\" max=\"100\" value=\"0\">0%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-completo\">Meta concluída</label>\n    <span class=\"ds-progress-value\" id=\"progress-completo-valor\">100%</span>\n  </div>\n  <progress class=\"ds-progress ds-progress--success\" id=\"progress-completo\" max=\"100\" value=\"100\">100%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-aviso\">Limite usado</label>\n    <span class=\"ds-progress-value\" id=\"progress-aviso-valor\">90%</span>\n  </div>\n  <progress class=\"ds-progress ds-progress--warning\" id=\"progress-aviso\" max=\"100\" value=\"90\">90%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-erro\">Envio interrompido</label>\n    <span class=\"ds-progress-value\" id=\"progress-erro-valor\">20%</span>\n  </div>\n  <progress class=\"ds-progress ds-progress--error\" id=\"progress-erro\" max=\"100\" value=\"20\">20%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-indeterminado\">Preparando o envio</label>\n    <span class=\"ds-progress-value\" id=\"progress-indeterminado-valor\">Em andamento</span>\n  </div>\n  <progress class=\"ds-progress\" id=\"progress-indeterminado\">Carregando</progress>\n</div>",
+      "previewFragment": "catalog/fragments/progress/exemplo-padrao.html"
+    },
+    {
+      "id": "tamanhos",
+      "title": "Tamanhos",
+      "html": "<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-pequeno\">Tamanho pequeno</label>\n    <span class=\"ds-progress-value\" id=\"progress-pequeno-valor\">50%</span>\n  </div>\n  <progress class=\"ds-progress ds-progress--sm\" id=\"progress-pequeno\" max=\"100\" value=\"50\">50%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-grande\">Tamanho grande</label>\n    <span class=\"ds-progress-value\" id=\"progress-grande-valor\">70%</span>\n  </div>\n  <progress class=\"ds-progress ds-progress--lg\" id=\"progress-grande\" max=\"100\" value=\"70\">70%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <span class=\"ds-label\">Nome só no aria-label</span>\n    <span class=\"ds-progress-value\" id=\"progress-aria-valor\">40%</span>\n  </div>\n  <progress class=\"ds-progress\" id=\"progress-aria\" max=\"100\" value=\"40\" aria-label=\"Sincronização\">40%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-longo\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoProgress</label>\n    <span class=\"ds-progress-value\" id=\"progress-longo-valor\">15%</span>\n  </div>\n  <progress class=\"ds-progress\" id=\"progress-longo\" max=\"100\" value=\"15\">15%</progress>\n</div>",
+      "previewFragment": "catalog/fragments/progress/exemplo-tamanhos.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-surface-parcial\">Envio sobre surface</label>\n    <span class=\"ds-progress-value\" id=\"progress-surface-parcial-valor\">35%</span>\n  </div>\n  <progress class=\"ds-progress\" id=\"progress-surface-parcial\" max=\"100\" value=\"35\">35%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-surface-sucesso\">Meta sobre surface</label>\n    <span class=\"ds-progress-value\" id=\"progress-surface-sucesso-valor\">100%</span>\n  </div>\n  <progress class=\"ds-progress ds-progress--success\" id=\"progress-surface-sucesso\" max=\"100\" value=\"100\">100%</progress>\n</div>\n<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-surface-indeterminado\">Carregando sobre surface</label>\n    <span class=\"ds-progress-value\" id=\"progress-surface-indeterminado-valor\">Em andamento</span>\n  </div>\n  <progress class=\"ds-progress\" id=\"progress-surface-indeterminado\">Carregando</progress>\n</div>",
+      "previewFragment": "catalog/fragments/progress/exemplo-sobre-surface.html"
+    },
+    {
+      "id": "marca-explicita",
+      "title": "Marca explícita",
+      "html": "<div class=\"ds-progress-group\">\n  <div class=\"ds-progress-header\">\n    <label class=\"ds-label\" for=\"progress-marca\">Sincronização</label>\n    <span class=\"ds-progress-value\">55%</span>\n  </div>\n  <progress class=\"ds-progress ds-progress--primary\" id=\"progress-marca\" max=\"100\" value=\"55\">55%</progress>\n</div>",
+      "previewFragment": "catalog/fragments/progress/exemplo-marca-explicita.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/progress/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/progress/como-usar-texto.html",
+    "composicao": "catalog/fragments/progress/composicao.html",
+    "variantes": "catalog/fragments/progress/variantes.html",
+    "estados": "catalog/fragments/progress/estados.html",
+    "acessibilidade": "catalog/fragments/progress/acessibilidade.html",
+    "app": "catalog/fragments/progress/app.html"
+  },
+  "classes": [
+    { "name": "ds-progress", "role": "base", "description": "Barra de progresso." },
+    { "name": "ds-progress--primary", "role": "variant", "description": "Preenchimento da marca." },
+    { "name": "ds-progress--success", "role": "variant", "description": "Sucesso." },
+    { "name": "ds-progress--warning", "role": "variant", "description": "Aviso." },
+    { "name": "ds-progress--error", "role": "variant", "description": "Erro." },
+    { "name": "ds-progress--sm", "role": "size", "description": "Barra fina." },
+    { "name": "ds-progress--lg", "role": "size", "description": "Barra grossa." },
+    { "name": "ds-progress-group", "role": "part", "description": "Grupo." },
+    { "name": "ds-progress-header", "role": "part", "description": "Rótulo e valor." },
+    { "name": "ds-progress-value", "role": "part", "description": "Percentual ou estado." }
+  ],
+  "attributes": [
+    { "name": "value", "values": ["número"], "required": false, "setBy": "app", "description": "Valor atual. Sem ele, a barra é indeterminada." },
+    { "name": "max", "values": ["número"], "required": false, "setBy": "html", "description": "Valor máximo. Usar junto com value." },
+    { "name": "id", "values": ["id"], "required": false, "setBy": "html", "description": "Identificador único da barra, ligado ao rótulo." },
+    { "name": "for", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o rótulo ao id da barra." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Dá nome à barra quando não há um label ligado a ela." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Preenchimento da marca, sem modificador." },
+    { "id": "primary", "className": "ds-progress--primary", "description": "Preenchimento da marca." },
+    { "id": "success", "className": "ds-progress--success", "description": "Sucesso." },
+    { "id": "warning", "className": "ds-progress--warning", "description": "Aviso." },
+    { "id": "error", "className": "ds-progress--error", "description": "Erro." }
+  ],
+  "sizes": [
+    { "id": "sm", "className": "ds-progress--sm", "description": "Barra fina, de 0,25rem." },
+    { "id": "lg", "className": "ds-progress--lg", "description": "Barra grossa, de 0,75rem." }
+  ],
+  "states": [
+    { "id": "determinate", "how": "atributo value, junto com max" },
+    { "id": "indeterminate", "how": "sem atributo value; CSS :indeterminate" },
+    { "id": "reduced-motion", "how": "prefers-reduced-motion: reduce para a animação da barra indeterminada" }
+  ],
+  "accessibility": "O nome vem de um label com for e id, ou de aria-label no progress. O texto diz o estado, além da cor.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Atualizar value conforme a tarefa avança e definir max.",
+      "Remover value quando o andamento ainda não for conhecido.",
+      "Atualizar o texto visível com o percentual ou o estado.",
+      "Dar um nome acessível à barra com label ou aria-label."
+    ]
+  },
+  "related": ["spinner", "placeholder", "slider", "file", "stepper"],
+  "dependsOn": ["input"]
+}

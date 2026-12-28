@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/alert.json, catalog/fragments/alerta/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="alerta">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Alerta</h1>
     <p class="preview-doc__lead">Aviso neutro, da marca, de informação, sucesso, cuidado ou erro. Só o ícone usa a cor viva.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=accordion">Anterior: Accordion</a>
   <a class="ds-link preview-keep" href="componente.html?c=alternar">Próximo: Alternar</a>
 </nav>
@@ -59,6 +60,29 @@
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar uma mensagem que continua visível na página, como o prazo de uma análise.</li>
+      <li>Para listar os erros que a pessoa precisa corrigir antes de continuar.</li>
+      <li>Para oferecer uma ação depois de uma falha, como tentar de novo.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para uma confirmação curta que some sozinha: use Toast.</li>
+      <li>Para mostrar o erro de um único campo: use a mensagem de erro de Campos.</li>
+      <li>Para pedir a confirmação de uma ação destrutiva: use Modal.</li>
+      <li>Para marcar o estado de um item com uma palavra: use Badge.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=toast">Toast</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=modal">Modal</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=badge">Badge</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -214,7 +238,7 @@
                 <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r="0.8" fill="currentColor"/></svg></span>
                 <div class="ds-alert__content">
                   <p class="ds-alert__title">Erro</p>
-                  <p class="ds-alert__text">O envio falhou. Veja o <a class="ds-link" id="alerta-link" href="#alerta">detalhe do erro</a> ou tente de novo.</p>
+                  <p class="ds-alert__text">O envio falhou. Veja o <a class="ds-link" id="alerta-link" href="/ajuda">detalhe do erro</a> ou tente de novo.</p>
                   <div class="ds-alert__actions">
                     <button class="ds-button" id="alerta-acao-primaria" type="button">Tentar de novo</button>
                     <button class="ds-button ds-button--outline" id="alerta-acao-contorno" type="button">Ver detalhes</button>
@@ -229,7 +253,7 @@
   <div class="preview-example__demo">
 <p class="preview__note">Os papéis de região viva entram só no conteúdo inserido pelo app.</p>
             <div class="alert-stack">
-              <div class="ds-alert ds-alert--success" id="alerta-status">
+              <div class="ds-alert ds-alert--success" id="alerta-status" role="status">
                 <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6.2 10.2 8.8 12.8 13.8 7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <div class="ds-alert__content">
                   <p class="ds-alert__title">Sucesso</p>
@@ -263,7 +287,7 @@
                 <span class="ds-alert__icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r="0.8" fill="currentColor"/></svg></span>
                 <div class="ds-alert__content">
                   <p class="ds-alert__title">Erro</p>
-                  <p class="ds-alert__text">Não foi possível salvar. Há um <a id="alerta-link-auto" href="#alerta">link sem a classe ds-link</a> no texto.</p>
+                  <p class="ds-alert__text">Não foi possível salvar. Há um <a id="alerta-link-auto" href="/ajuda">link sem a classe ds-link</a> no texto.</p>
                   <ul class="ds-alert__list">
                     <li>O CEP está incompleto.</li>
                     <li>Falta o número do endereço.</li>
@@ -358,7 +382,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -388,5 +412,4 @@
       </table>
     </div>
   </section>
-  
 </article>

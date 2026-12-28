@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/avatar.json, catalog/fragments/avatar/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="avatar">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Avatar</h1>
     <p class="preview-doc__lead">Foto, iniciais ou ícone de uma pessoa. O ponto de estado leva texto para o leitor de tela.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=alternar">Anterior: Alternar</a>
   <a class="ds-link preview-keep" href="componente.html?c=badge">Próximo: Badge</a>
 </nav>
@@ -17,22 +18,46 @@
             <span class="ds-avatar" role="img" aria-label="Ana Souza">
               <img class="ds-avatar__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect fill='%23c5d3e8' width='80' height='80'/%3E%3Ccircle fill='%235a5a7a' cx='40' cy='30' r='14'/%3E%3Cellipse fill='%235a5a7a' cx='40' cy='68' rx='22' ry='16'/%3E%3C/svg%3E" alt="" />
             </span>
-            <span class="ds-avatar" aria-hidden="true">AS</span>
+            <span class="ds-avatar" aria-hidden="true">AS</span> <span>Ana Souza</span>
             <span class="ds-avatar" role="img" aria-label="Pessoa sem foto">
-              <span class="ds-avatar__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 13c.6-2.4 2.3-3.5 4.5-3.5s3.9 1.1 4.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <span class="ds-avatar__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 13c.6-2.4 2.3-3.5 4.5-3.5s3.9 1.1 4.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
             </span>
             </div>
   </div>
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para identificar uma pessoa ao lado de um comentário, de uma mensagem ou no topo da conta.</li>
+      <li>Para mostrar se uma pessoa está online, ausente, ocupada ou offline.</li>
+      <li>Para mostrar algumas pessoas de um grupo, como os participantes de um pedido.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para mostrar a contagem de notificações ou o estado de um pedido: use Badge.</li>
+      <li>Para mostrar um filtro que a pessoa pode remover: use Tag removível.</li>
+      <li>Para mostrar o lugar de um conteúdo enquanto ele carrega: use Placeholder.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=badge">Badge</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=placeholder">Placeholder</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=card">Card</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=lista">Lista</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=link">Link</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;span class="ds-avatar"&gt;
-  &lt;img class="ds-avatar__img" src="foto.jpg" alt="" /&gt;
+  &lt;img class="ds-avatar__img" src="foto.jpg" alt="Ana Souza" /&gt;
 &lt;/span&gt;
-&lt;span class="ds-avatar" aria-hidden="true"&gt;AS&lt;/span&gt;</code></pre></div>
-    <p>O avatar é <code>ds-avatar</code>. A foto usa <code>ds-avatar__img</code> com <code>object-fit: cover</code>. As iniciais ficam no próprio avatar, sobre o fundo soft. O ícone usa <code>ds-avatar__icon</code>.</p>
+&lt;span class="ds-avatar" aria-hidden="true"&gt;AS&lt;/span&gt; &lt;span&gt;Ana Souza&lt;/span&gt;</code></pre></div>
+<p>O avatar é <code>ds-avatar</code>. A foto usa <code>ds-avatar__img</code> com <code>object-fit: cover</code>. As iniciais ficam no próprio avatar, sobre o fundo soft. O ícone usa <code>ds-avatar__icon</code>.</p>
     <p><code>ds-avatar--sm</code> e <code>ds-avatar--lg</code> mudam o lado. Sem modificador, o lado é 40px.</p>
     <p>O ponto é <code>ds-avatar__status</code>, com o texto em <code>ds-sr-only</code>. O grupo é <code>ds-avatar-group</code>. O restante usa <code>ds-avatar--more</code>, como <code>+3</code>.</p>
   </section>
@@ -55,9 +80,9 @@
   <h3 class="preview-example__title">Tamanhos</h3>
   <div class="preview-example__demo">
 <div class="avatar-row">
-            <span class="ds-avatar ds-avatar--sm" aria-hidden="true">AS</span>
-            <span class="ds-avatar" aria-hidden="true">AS</span>
-            <span class="ds-avatar ds-avatar--lg" aria-hidden="true">AS</span>
+            <span class="ds-avatar ds-avatar--sm" role="img" aria-label="Ana Souza">AS</span>
+            <span class="ds-avatar" role="img" aria-label="Ana Souza">AS</span>
+            <span class="ds-avatar ds-avatar--lg" role="img" aria-label="Ana Souza">AS</span>
             </div>
   </div>
 </section>
@@ -76,11 +101,11 @@
   <h3 class="preview-example__title">Grupo</h3>
   <div class="preview-example__demo">
 <div class="avatar-stack">
-            <div class="ds-avatar-group" aria-label="Pessoas do pedido">
-              <span class="ds-avatar" aria-hidden="true">AS</span>
-              <span class="ds-avatar" aria-hidden="true">BL</span>
-              <span class="ds-avatar" aria-hidden="true">CM</span>
-              <span class="ds-avatar ds-avatar--more" aria-label="Mais 3 pessoas">+3</span>
+            <div class="ds-avatar-group" role="group" aria-label="Pessoas do pedido">
+              <span class="ds-avatar" role="img" aria-label="Ana Souza">AS</span>
+              <span class="ds-avatar" role="img" aria-label="Bruno Lima">BL</span>
+              <span class="ds-avatar" role="img" aria-label="Carla Mendes">CM</span>
+              <span class="ds-avatar ds-avatar--more" role="img" aria-label="Mais 3 pessoas">+3</span>
             </div>
             </div>
   </div>
@@ -89,7 +114,7 @@
   <h3 class="preview-example__title">Link e desabilitado</h3>
   <div class="preview-example__demo">
 <div class="avatar-row">
-            <a class="ds-avatar" href="#avatar" aria-label="Ana Souza">AS</a>
+            <a class="ds-avatar" href="/perfil/ana-souza" aria-label="Ana Souza">AS</a>
             <button class="ds-avatar" type="button" disabled aria-label="Bruno Lima, indisponível">BL</button>
             </div>
   </div>
@@ -98,7 +123,7 @@
   <h3 class="preview-example__title">Sobre surface</h3>
   <div class="preview-example__demo">
 <div class="avatar-stack avatar-stack--surface">
-            <span class="ds-avatar" aria-hidden="true">AS</span>
+            <span class="ds-avatar" aria-hidden="true">AS</span> <span>Ana Souza</span>
             </div>
   </div>
 </section>
@@ -123,7 +148,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

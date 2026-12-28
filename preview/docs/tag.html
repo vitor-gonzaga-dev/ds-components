@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/tag.json, catalog/fragments/tag/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="tag">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Tag removível</h1>
     <p class="preview-doc__lead">Etiqueta com botão para tirar. O badge informa estado; a tag entra num grupo e pode sair.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=tabela">Anterior: Tabela</a>
   <a class="ds-link preview-keep" href="componente.html?c=toast">Próximo: Toast</a>
 </nav>
@@ -30,13 +31,36 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar os filtros aplicados e permitir que a pessoa remova cada um.</li>
+      <li>Para listar categorias ou interesses que a pessoa pode tirar.</li>
+      <li>Para criar filtros que a pessoa liga e desliga com um clique.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para apenas informar um estado ou uma contagem: use Badge.</li>
+      <li>Para escolher várias opções dentro de um formulário: use o checkbox de Checkbox e radio.</li>
+      <li>Para trocar entre seções de conteúdo: use Tab.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=badge">Badge</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=combobox">Combobox</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=checkbox">Checkbox e radio</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=alternar">Alternar</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;span class="ds-tag"&gt;
   &lt;span class="ds-tag__text"&gt;Curitiba&lt;/span&gt;
-  &lt;button class="ds-tag__remove" type="button" aria-label="Remover Curitiba"&gt;&lt;/button&gt;
+  &lt;button class="ds-tag__remove" type="button" aria-label="Remover Curitiba"&gt;&lt;svg viewBox="0 0 16 16" fill="none" aria-hidden="true"&gt;&lt;path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/&gt;&lt;/svg&gt;&lt;/button&gt;
 &lt;/span&gt;</code></pre></div>
-    <p>A tag é <code>ds-tag</code>. O texto é <code>ds-tag__text</code>. O ícone opcional é <code>ds-tag__icon</code>. O botão de remover é <code>ds-tag__remove</code>, com alvo de pelo menos 24px e nome próprio, como “Remover Curitiba”.</p>
+<p>A tag é <code>ds-tag</code>. O texto é <code>ds-tag__text</code>. O ícone opcional é <code>ds-tag__icon</code>. O botão de remover é <code>ds-tag__remove</code>, com alvo de pelo menos 24px e nome próprio, como “Remover Curitiba”.</p>
     <p>A tag selecionável é <code>button.ds-tag</code> com <code>aria-pressed</code>. A selecionada ganha um check e a borda da marca, para não depender só da cor. O grupo é <code>ds-tag-group</code> e quebra linha.</p>
     <p>O badge informa um estado e não sai da tela. A tag entra num filtro ou numa lista e o app a remove.</p>
   </section>
@@ -117,7 +141,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

@@ -1,0 +1,144 @@
+{
+  "id": "input-group",
+  "cssFile": "src/components/input-group.css",
+  "name": "Grupo de campo",
+  "shortDescription": "Junta prefixo, sufixo, ícone ou botão ao campo, com uma borda só em volta.",
+  "description": "Campo ou select com prefixo, sufixo, ícone ou botão dentro da mesma borda. O foco e o erro aparecem no conjunto.",
+  "category": "formulario",
+  "previewPages": [
+    "grupo-de-campo"
+  ],
+  "synonyms": {
+    "pt": [
+      "campo com prefixo",
+      "campo com sufixo",
+      "campo com ícone",
+      "campo composto"
+    ],
+    "en": [
+      "input group",
+      "input addon",
+      "prefixed input"
+    ]
+  },
+  "whenToUse": [
+    "Para mostrar uma unidade ou um complemento fixo, como R$ antes do valor ou .com.br depois do site.",
+    "Para colocar ao lado do campo uma ação sobre ele, como mostrar a senha ou copiar o valor."
+  ],
+  "whenNotToUse": [
+    "Para um campo simples, sem complementos: use Campos.",
+    "Para procurar algo com uma lupa e limpar o termo: use Busca.",
+    "Para digitar um código com um dígito em cada casa: use Código de verificação."
+  ],
+  "examples": [
+    {
+      "id": "prefixo",
+      "title": "Prefixo",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-valor\">Valor</label>\n  <div class=\"ds-input-group\">\n    <span class=\"ds-input-group__addon\">R$</span>\n    <input class=\"ds-input\" id=\"grupo-valor\" name=\"grupo-valor\" type=\"text\" inputmode=\"decimal\" placeholder=\"0,00\" aria-describedby=\"grupo-valor-ajuda\" />\n  </div>\n  <p class=\"ds-help\" id=\"grupo-valor-ajuda\">Informe o valor em reais.</p>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-prefixo.html"
+    },
+    {
+      "id": "sufixo",
+      "title": "Sufixo",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-site\">Site</label>\n  <div class=\"ds-input-group\">\n    <input class=\"ds-input\" id=\"grupo-site\" name=\"grupo-site\" type=\"text\" placeholder=\"empresa\" />\n    <span class=\"ds-input-group__addon\">.com.br</span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-sufixo.html"
+    },
+    {
+      "id": "icone",
+      "title": "Ícone",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-email\">E-mail</label>\n  <div class=\"ds-input-group\">\n    <span class=\"ds-input-group__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"3.5\" width=\"12\" height=\"9\" rx=\"1.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.6 4.2 8 8.4l5.4-4.2\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n    <input class=\"ds-input\" id=\"grupo-email\" name=\"grupo-email\" type=\"email\" placeholder=\"nome@exemplo.com\" autocomplete=\"email\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-icone.html"
+    },
+    {
+      "id": "mostrar-senha",
+      "title": "Mostrar senha",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-senha\">Senha</label>\n  <div class=\"ds-input-group\">\n    <input class=\"ds-input\" id=\"grupo-senha\" name=\"grupo-senha\" type=\"password\" autocomplete=\"current-password\" aria-describedby=\"grupo-senha-ajuda\" />\n    <button class=\"ds-button ds-button--outline\" id=\"grupo-senha-mostrar\" type=\"button\">Mostrar</button>\n  </div>\n  <p class=\"ds-help\" id=\"grupo-senha-ajuda\">Trocar o tipo do campo fica com o app.</p>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-mostrar-senha.html"
+    },
+    {
+      "id": "copiar",
+      "title": "Copiar",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-chave\">Chave</label>\n  <div class=\"ds-input-group\">\n    <input class=\"ds-input\" id=\"grupo-chave\" name=\"grupo-chave\" type=\"text\" value=\"CONTA-2048\" readonly />\n    <button class=\"ds-button ds-button--outline\" id=\"grupo-chave-copiar\" type=\"button\">Copiar</button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-copiar.html"
+    },
+    {
+      "id": "select",
+      "title": "Select",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-pais\">País</label>\n  <div class=\"ds-input-group\">\n    <span class=\"ds-input-group__addon\">País</span>\n    <select class=\"ds-select\" id=\"grupo-pais\" name=\"grupo-pais\">\n      <option value=\"\">Selecione</option>\n      <option value=\"br\">Brasil</option>\n      <option value=\"pt\">Portugal</option>\n    </select>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-select.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-off\">Valor bloqueado</label>\n  <div class=\"ds-input-group\">\n    <span class=\"ds-input-group__addon\">R$</span>\n    <input class=\"ds-input\" id=\"grupo-off\" name=\"grupo-off\" type=\"text\" value=\"120,00\" disabled />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-erro\">Valor</label>\n  <div class=\"ds-input-group\">\n    <span class=\"ds-input-group__addon\">R$</span>\n    <input class=\"ds-input\" id=\"grupo-erro\" name=\"grupo-erro\" type=\"text\" value=\"abc\" aria-invalid=\"true\" aria-describedby=\"grupo-erro-msg\" />\n  </div>\n  <p class=\"ds-error\" id=\"grupo-erro-msg\">Informe um valor em reais.</p>\n</div>\n<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-erro-longo\">Site</label>\n  <div class=\"ds-input-group\">\n    <input class=\"ds-input\" id=\"grupo-erro-longo\" name=\"grupo-erro-longo\" type=\"text\" value=\"x\" aria-invalid=\"true\" aria-describedby=\"grupo-erro-longo-msg\" />\n    <span class=\"ds-input-group__addon\">.com.br</span>\n  </div>\n  <p class=\"ds-error\" id=\"grupo-erro-longo-msg\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoGrupo</p>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"grupo-surface\">Valor sobre surface</label>\n  <div class=\"ds-input-group\">\n    <span class=\"ds-input-group__addon\">R$</span>\n    <input class=\"ds-input\" id=\"grupo-surface\" name=\"grupo-surface\" type=\"text\" placeholder=\"0,00\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-campo/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/grupo-de-campo/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/grupo-de-campo/como-usar-texto.html",
+    "composicao": "catalog/fragments/grupo-de-campo/composicao.html",
+    "variantes": "catalog/fragments/grupo-de-campo/variantes.html",
+    "estados": "catalog/fragments/grupo-de-campo/estados.html",
+    "acessibilidade": "catalog/fragments/grupo-de-campo/acessibilidade.html",
+    "app": "catalog/fragments/grupo-de-campo/app.html",
+    "referencia": "catalog/fragments/grupo-de-campo/referencia.html"
+  },
+  "classes": [
+    { "name": "ds-input-group", "role": "base", "description": "Conjunto com uma borda." },
+    { "name": "ds-input-group__addon", "role": "part", "description": "Prefixo ou sufixo de texto." },
+    { "name": "ds-input-group__icon", "role": "part", "description": "Ícone decorativo." }
+  ],
+  "attributes": [
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Campo inválido; a borda do conjunto acompanha." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueia o controle e reduz a opacidade do conjunto." },
+    { "name": "readonly", "values": ["presença"], "required": false, "setBy": "html", "description": "Campo somente leitura, como no exemplo de copiar." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do controle, ligado ao rótulo." },
+    { "name": "for", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o rótulo ao id do controle." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o controle ao texto de ajuda ou de erro." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o ícone decorativo dos leitores de tela." },
+    { "name": "type", "values": ["text", "email", "password", "button"], "required": false, "setBy": "html", "description": "Tipo do campo ou do botão ao lado." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover:not(:focus-within) no conjunto" },
+    { "id": "focus", "how": "CSS :focus-within no conjunto; o botão interno tem anel para dentro" },
+    { "id": "disabled", "how": "qualquer controle interno com disabled" },
+    { "id": "readonly", "how": "atributo readonly no campo" },
+    { "id": "invalid", "how": "aria-invalid=\"true\" em um controle interno" }
+  ],
+  "accessibility": "O rótulo se liga ao campo, com for e id. O ícone é decorativo e leva aria-hidden=\"true\". O botão ao lado precisa de nome visível ou de aria-label.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o texto do prefixo ou sufixo, o ícone e o valor.",
+      "Trocar o tipo do campo para mostrar ou ocultar a senha.",
+      "Copiar o valor para a área de transferência.",
+      "Ligar rótulo, ajuda e erro ao campo e validar o valor."
+    ]
+  },
+  "related": [
+    "search",
+    "calendar",
+    "otp"
+  ],
+  "dependsOn": [
+    "input",
+    "button"
+  ]
+}

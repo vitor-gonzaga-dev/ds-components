@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/chart.json, catalog/fragments/graficos/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="graficos">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Gráficos</h1>
     <p class="preview-doc__lead">Cores, classes e o visual. O app gera o SVG ou usa só CSS. A biblioteca não desenha com JavaScript.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=grafico-de-pizza">Anterior: Gráfico de pizza</a>
   <a class="ds-link preview-keep" href="componente.html?c=medidor">Próximo: Medidor</a>
 </nav>
@@ -65,6 +66,30 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para comparar valores entre categorias com o gráfico de barras.</li>
+      <li>Para mostrar a mudança de valores ao longo do tempo com o gráfico de linha ou de área.</li>
+      <li>Para mostrar como um total se divide em até seis partes com o gráfico de pizza.</li>
+      <li>Para mostrar uma tendência pequena dentro de um indicador, tabela ou card com o minigráfico.</li>
+      <li>Para mostrar quanto de uma meta foi atingido com o medidor.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para destacar apenas um número e sua variação: use Indicador.</li>
+      <li>Para permitir a leitura e a ordenação de muitos valores exatos: use Tabela.</li>
+      <li>Para mostrar o andamento de um envio ou de uma tarefa: use Progress.</li>
+      <li>Para mostrar eventos com datas e descrições: use Linha do tempo.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;figure class="ds-chart"&gt;
@@ -75,7 +100,7 @@
     &lt;svg viewBox="0 0 460 200" role="img" aria-label="Receita do semestre"&gt;&lt;/svg&gt;
   &lt;/div&gt;
 &lt;/figure&gt;</code></pre></div>
-    <p>O bloco é <code>figure.ds-chart</code>. O SVG tem <code>role="img"</code> e um nome que resume o gráfico. O texto usa as cores de texto, nunca a cor da série. O plot não cresce além do viewBox, para o texto ficar perto de 12px. A grade termina no fim do desenho; o rótulo do fim fica depois do ponto.</p>
+<p>O bloco é <code>figure.ds-chart</code>. O SVG tem <code>role="img"</code> e um nome que resume o gráfico. O texto usa as cores de texto, nunca a cor da série. O plot não cresce além do viewBox, para o texto ficar perto de 12px. A grade termina no fim do desenho; o rótulo do fim fica depois do ponto.</p>
     <p>As séries usam <code>--ds-chart-1</code> a <code>--ds-chart-6</code>, nesta ordem. Mais de seis: junte em Outros. Nunca repita cor. Algumas cores ficam abaixo de 3:1; por isso todo gráfico tem legenda ou rótulo direto e uma tabela com os mesmos dados.</p>
     <p>Numa biblioteca de gráficos, leia os tokens com <code>getComputedStyle(document.documentElement).getPropertyValue("--ds-chart-1")</code> e passe a cor para a série. A marca muda no <code>html</code>.</p>
   </section>
@@ -129,6 +154,18 @@
                   <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Receita 18 mil</text>
                 </svg>
               </div>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita do gráfico com balão">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Ponto</th><th class="ds-table__num" scope="col">Receita</th></tr></thead>
+                    <tbody>
+                      <tr><td>Início</td><td class="ds-table__num">7 mil</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </figure>
             </div>
   </div>
@@ -182,7 +219,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/chart.json, catalog/fragments/medidor/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="medidor">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Medidor</h1>
     <p class="preview-doc__lead">Arco radial com o valor no meio. O percentual vai em <code>--ds-chart-value</code>.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=graficos">Anterior: Gráficos</a>
   <a class="ds-link preview-keep" href="componente.html?c=minigrafico">Próximo: Minigráfico</a>
 </nav>
@@ -17,9 +18,34 @@
             <div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Meta atingida: 72%" style="--ds-chart-value: 72">
               <span class="ds-gauge__value">72%</span>
             </div>
+            <p class="ds-chart__subtitle">Meta atingida: 72% de 100%.</p>
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para comparar valores entre categorias com o gráfico de barras.</li>
+      <li>Para mostrar a mudança de valores ao longo do tempo com o gráfico de linha ou de área.</li>
+      <li>Para mostrar como um total se divide em até seis partes com o gráfico de pizza.</li>
+      <li>Para mostrar uma tendência pequena dentro de um indicador, tabela ou card com o minigráfico.</li>
+      <li>Para mostrar quanto de uma meta foi atingido com o medidor.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para destacar apenas um número e sua variação: use Indicador.</li>
+      <li>Para permitir a leitura e a ordenação de muitos valores exatos: use Tabela.</li>
+      <li>Para mostrar o andamento de um envio ou de uma tarefa: use Progress.</li>
+      <li>Para mostrar eventos com datas e descrições: use Linha do tempo.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -27,7 +53,7 @@
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Meta atingida: 72%" style="--ds-chart-value: 72"&gt;
   &lt;span class="ds-gauge__value"&gt;72%&lt;/span&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O medidor é <code>ds-gauge</code>, com <code>role="meter"</code>. O trilho é o tom claro da mesma cor. O valor no meio usa a cor de texto.</p>
+<p>O medidor é <code>ds-gauge</code>, com <code>role="meter"</code>. O trilho é o tom claro da mesma cor. O valor no meio usa a cor de texto.</p>
     <p><code>ds-gauge--success</code>, <code>--warning</code> e <code>--error</code> mudam a cor. Sem classe de estado, usa <code>--ds-chart-1</code>. Em alto contraste, o anel usa <code>CanvasText</code> no arco e <code>GrayText</code> no trilho; o número distingue as variantes.</p>
     <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
   </section>
@@ -50,6 +76,7 @@
             <div class="ds-gauge ds-gauge--success" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Meta concluída: 100%" style="--ds-chart-value: 100">
               <span class="ds-gauge__value">100%</span>
             </div>
+            <p class="ds-chart__subtitle">Meta concluída: 100% de 100%.</p>
             </div>
   </div>
 </section>
@@ -60,6 +87,7 @@
             <div class="ds-gauge ds-gauge--warning" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-label="Atenção: 45%" style="--ds-chart-value: 45">
               <span class="ds-gauge__value">45%</span>
             </div>
+            <p class="ds-chart__subtitle">Atenção: 45% de 100%.</p>
             </div>
   </div>
 </section>
@@ -70,6 +98,7 @@
             <div class="ds-gauge ds-gauge--error" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-label="Abaixo da meta: 18%" style="--ds-chart-value: 18">
               <span class="ds-gauge__value">18%</span>
             </div>
+            <p class="ds-chart__subtitle">Abaixo da meta: 18% de 100%.</p>
             </div>
   </div>
 </section>
@@ -80,6 +109,7 @@
             <div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Ainda sem avanço: 0%" style="--ds-chart-value: 0">
               <span class="ds-gauge__value">0%</span>
             </div>
+            <p class="ds-chart__subtitle">Ainda sem avanço: 0% de 100%.</p>
             </div>
   </div>
 </section>
@@ -90,6 +120,7 @@
             <div class="ds-gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-label="Meta atingida: 72%" style="--ds-chart-value: 72">
               <span class="ds-gauge__value">72%</span>
             </div>
+            <p class="ds-chart__subtitle">Meta atingida: 72% de 100%.</p>
             </div>
   </div>
 </section>
@@ -112,7 +143,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

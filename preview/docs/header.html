@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/header.json, catalog/fragments/header/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="header">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Header</h1>
     <p class="preview-doc__lead">Moldura do topo da página. A navegação de links continua sendo a navbar, quando ela for o componente certo.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=grupo-de-campo">Anterior: Grupo de campo</a>
   <a class="ds-link preview-keep" href="componente.html?c=indicador">Próximo: Indicador</a>
 </nav>
@@ -50,6 +51,29 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para montar o topo de uma página com marca, busca e ações em uma área centralizada.</li>
+      <li>Para esconder os links em telas estreitas e abrir uma gaveta com a navegação.</li>
+      <li>Para colocar um topo transparente sobre uma área de destaque.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para recolher os links dentro da própria barra: use Navbar.</li>
+      <li>Para uma navegação fixa ao lado do conteúdo: use Menu lateral.</li>
+      <li>Para mostrar o fim da página com links institucionais: use Footer.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=navbar">Navbar</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=gaveta">Gaveta</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=busca">Busca</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=footer">Footer</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;header class=&quot;ds-header&quot;&gt;
@@ -68,10 +92,10 @@
     &lt;div class=&quot;ds-header__actions&quot;&gt;
       &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Entrar&lt;/button&gt;
     &lt;/div&gt;
-    &lt;button class=&quot;ds-header__toggle&quot; type=&quot;button&quot; popovertarget=&quot;menu-gaveta&quot; aria-label=&quot;Menu&quot;&gt;...&lt;/button&gt;
+    &lt;button class=&quot;ds-header__toggle&quot; type=&quot;button&quot; popovertarget=&quot;menu-gaveta&quot; aria-label=&quot;Menu&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2.5 4h11M2.5 8h11M2.5 12h11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/header&gt;</code></pre></div>
-    <p>A barra é <code>header.ds-header</code>. O conteúdo fica em <code>ds-header__inner</code>. A largura máxima segue <code>--ds-header-max</code>, com padrão 72rem.</p>
+<p>A barra é <code>header.ds-header</code>. O conteúdo fica em <code>ds-header__inner</code>. A largura máxima segue <code>--ds-header-max</code>, com padrão 72rem.</p>
     <p>A marca é <code>a.ds-header__brand</code>. Os links ficam em <code>nav.ds-header__nav</code>. O texto do link fica em <code>ds-header__link-text</code>. O atual leva <code>aria-current="page"</code>.</p>
     <p><code>ds-header--sticky</code> gruda no topo. <code>ds-header--transparent</code> tira o fundo. No estreito, a barra fica em uma linha e o botão de menu abre a gaveta, que fica fora do header.</p>
   </section>
@@ -190,7 +214,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -213,5 +237,4 @@
       </table>
     </div>
   </section>
-  
 </article>

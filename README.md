@@ -25,23 +25,31 @@ Depois acesse `http://127.0.0.1:3000/preview/`. A raiz `http://127.0.0.1:3000/` 
 
 ## Instalação
 
-O pacote se chama `ds-components`, versão `0.1.0`. O `package.json` não tem dependências nem script de build. `private` está `true`, então um `npm publish` por engano é recusado. Instalar pelo GitHub continua funcionando. `files` leva `ds.css` e `src`. O ponto de estilo é `ds.css`. Os exports são `.`, `./ds.css`, `./src/*` e `./package.json`. `sideEffects` marca os arquivos CSS.
+O pacote se chama `ds-components`, versão `0.2.0`. O `package.json` não tem dependências nem script de build. `private` está `true`, então um `npm publish` por engano é recusado. Instalar pelo GitHub continua funcionando. `files` leva `ds.css`, `src`, o catálogo em `catalog` e `preview/logo/logo-clara.svg`. O ponto de estilo é `ds.css`. Os exports são `.`, `./ds.css`, `./src/*`, `./catalog/*`, `./preview/logo/logo-clara.svg` e `./package.json`. `sideEffects` marca os arquivos CSS.
 
-Instalação pelo GitHub, na tag `v0.1.0`:
+Instalação pelo GitHub, na tag `v0.2.0`:
 
 ```bash
-npm install github:vitor-gonzaga-dev/ds-components#v0.1.0
+npm install --allow-git=root github:vitor-gonzaga-dev/ds-components#v0.2.0
+```
+
+O npm 12 bloqueia por padrão pacotes vindos do GitHub (`allow-git=none`); em versões antigas do npm, a opção `--allow-git=root` pode ser omitida.
+
+O pacote leva o catálogo da biblioteca, com a documentação dos componentes, os exemplos de HTML, os temas e as fundações.
+
+```bash
+pnpm add github:vitor-gonzaga-dev/ds-components#v0.2.0
 ```
 
 ```bash
-pnpm add github:vitor-gonzaga-dev/ds-components#v0.1.0
-```
-
-```bash
-yarn add github:vitor-gonzaga-dev/ds-components#v0.1.0
+yarn add github:vitor-gonzaga-dev/ds-components#v0.2.0
 ```
 
 Também dá para copiar a pasta da biblioteca, sem npm. `ds.css` importa `src`, então os dois precisam ficar juntos.
+
+## Servidor MCP
+
+O servidor MCP liga assistentes de IA, como o Cursor e o Claude Code, à biblioteca. Com ele, o assistente pode consultar os componentes, os exemplos de HTML, os temas e as regras de cores e tipografia. Veja como [instalar, configurar e testar o servidor MCP](https://vitor-gonzaga-dev.github.io/ds-components/preview/componente.html?c=mcp).
 
 ## Uso
 
@@ -62,6 +70,7 @@ Marcas disponíveis:
 - `nubank`
 - `b3`
 - `mercadopago`
+- `ds`
 
 Sem `data-brand`, vale o fallback neutro de `:root`. Sem `data-color-scheme`, o modo é light. `prefers-color-scheme` não altera o tema.
 
@@ -106,7 +115,7 @@ Em `angular.json`, no projeto, em `architect.build.options.styles`:
 
 O que fica com o app: o caminho do arquivo, a marca no `html`, o conteúdo e o comportamento que o HTML e o CSS não cobrem.
 
-Para usar só um componente, importe os tokens, os temas, a base e o arquivo dele, nesta ordem. Pelo pacote, os caminhos são `ds-components/src/tokens/primitives.css` e os demais em `./src/*`. Os quatro temas entram juntos, para `data-brand` poder trocar a marca.
+Para usar só um componente, importe os tokens, os temas, a base e o arquivo dele, nesta ordem. Pelo pacote, os caminhos são `ds-components/src/tokens/primitives.css` e os demais em `./src/*`. Os cinco temas entram juntos, para `data-brand` poder trocar a marca.
 
 ## Tokens
 

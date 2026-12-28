@@ -1,0 +1,37 @@
+{
+  "id": "foco",
+  "name": "Foco",
+  "shortDescription": "Anel visível no teclado, o mesmo padrão dos componentes.",
+  "synonyms": {
+    "pt": ["foco", "anel", "teclado"],
+    "en": ["focus", "focus ring"]
+  },
+  "previewPage": "foco",
+  "guidelines": [
+    "O anel aparece em :focus-visible. O clique com o mouse não o mostra.",
+    "A largura é --ds-focus-width e o afastamento é --ds-focus-offset. A cor é --ds-color-focus.",
+    "ds-focus-ring aplica o mesmo anel em um controle que ainda não o herda.",
+    "ds-sr-only esconde o texto na tela e o mantém para o leitor. ds-sr-only-focusable volta a aparecer no foco.",
+    "Não remova o outline sem repor um indicador visível."
+  ],
+  "tokenGroups": [
+    {
+      "id": "anel",
+      "name": "Anel",
+      "description": "Largura, afastamento e cor do foco.",
+      "tokens": ["--ds-focus-width", "--ds-focus-offset", "--ds-color-focus"]
+    }
+  ],
+  "classes": [
+    { "name": "ds-focus-ring", "description": "Anel visível no foco por teclado." },
+    { "name": "ds-sr-only", "description": "Texto só para leitor de tela." },
+    { "name": "ds-sr-only-focusable", "description": "Texto só para leitor, visível no foco." }
+  ],
+  "examples": [
+    {
+      "id": "anel",
+      "title": "Anel",
+      "html": "<button class=\"ds-button ds-focus-ring\" type=\"button\">Foco visível</button>\n<a class=\"ds-sr-only ds-sr-only-focusable\" href=\"#conteudo\">Ir para o conteúdo</a>"
+    }
+  ]
+}

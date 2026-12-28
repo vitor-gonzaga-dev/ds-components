@@ -1,0 +1,127 @@
+{
+  "id": "slider",
+  "cssFile": "src/components/slider.css",
+  "name": "Slider",
+  "shortDescription": "Escolhe um número numa faixa. O valor visível fica à direita do rótulo.",
+  "description": "Controle nativo de faixa para escolher um número entre um mínimo e um máximo. Mostra o valor atual e os limites.",
+  "category": "formulario",
+  "previewPages": [
+    "slider"
+  ],
+  "synonyms": {
+    "pt": [
+      "controle deslizante",
+      "barra deslizante",
+      "controle de faixa"
+    ],
+    "en": [
+      "range slider",
+      "range input",
+      "range"
+    ]
+  },
+  "whenToUse": [
+    "Para ajustar um valor aproximado dentro de uma faixa, como volume ou brilho.",
+    "Para escolher um número em passos definidos, como o limite de um cartão."
+  ],
+  "whenNotToUse": [
+    "Para digitar um valor exato: use Campos.",
+    "Para mostrar o andamento de uma tarefa: use Progress."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-slider-group\">\n  <div class=\"ds-slider-header\">\n    <label class=\"ds-label\" for=\"slider-limite\">Limite do cartão</label>\n    <span class=\"ds-slider-value\" id=\"slider-limite-valor\">R$ 4.000</span>\n  </div>\n  <input class=\"ds-slider\" id=\"slider-limite\" name=\"slider-limite\" type=\"range\" min=\"0\" max=\"10000\" step=\"100\" value=\"4000\" style=\"--ds-slider-value: 40%\" aria-describedby=\"slider-limite-valor slider-limite-ajuda\" />\n  <div class=\"ds-slider-bounds\">\n    <span class=\"ds-slider-bound\">R$ 0</span>\n    <span class=\"ds-slider-bound\">R$ 10.000</span>\n  </div>\n  <p class=\"ds-help\" id=\"slider-limite-ajuda\">O valor muda de cem em cem reais.</p>\n</div>",
+      "previewFragment": "catalog/fragments/slider/exemplo-padrao.html"
+    },
+    {
+      "id": "extremos",
+      "title": "Extremos",
+      "html": "<div class=\"ds-slider-group\">\n  <div class=\"ds-slider-header\">\n    <label class=\"ds-label\" for=\"slider-zero\">Volume</label>\n    <span class=\"ds-slider-value\">0</span>\n  </div>\n  <input class=\"ds-slider\" id=\"slider-zero\" name=\"slider-zero\" type=\"range\" min=\"0\" max=\"10\" value=\"0\" style=\"--ds-slider-value: 0%\" />\n  <div class=\"ds-slider-bounds\">\n    <span class=\"ds-slider-bound\">0</span>\n    <span class=\"ds-slider-bound\">10</span>\n  </div>\n</div>\n<div class=\"ds-slider-group\">\n  <div class=\"ds-slider-header\">\n    <label class=\"ds-label\" for=\"slider-cheio\">Brilho</label>\n    <span class=\"ds-slider-value\">100%</span>\n  </div>\n  <input class=\"ds-slider\" id=\"slider-cheio\" name=\"slider-cheio\" type=\"range\" min=\"0\" max=\"100\" value=\"100\" style=\"--ds-slider-value: 100%\" />\n  <div class=\"ds-slider-bounds\">\n    <span class=\"ds-slider-bound\">0%</span>\n    <span class=\"ds-slider-bound\">100%</span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/slider/exemplo-extremos.html"
+    },
+    {
+      "id": "rotulo-longo",
+      "title": "Rótulo longo",
+      "html": "<div class=\"ds-slider-group\">\n  <div class=\"ds-slider-header\">\n    <label class=\"ds-label\" for=\"slider-longo\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoSlider</label>\n    <span class=\"ds-slider-value\">35%</span>\n  </div>\n  <input class=\"ds-slider\" id=\"slider-longo\" name=\"slider-longo\" type=\"range\" min=\"0\" max=\"100\" value=\"35\" style=\"--ds-slider-value: 35%\" />\n  <div class=\"ds-slider-bounds\">\n    <span class=\"ds-slider-bound\">Mínimo</span>\n    <span class=\"ds-slider-bound\">Máximo</span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/slider/exemplo-rotulo-longo.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-slider-group\">\n  <div class=\"ds-slider-header\">\n    <label class=\"ds-label\" for=\"slider-off\">Limite bloqueado</label>\n    <span class=\"ds-slider-value\">R$ 2.000</span>\n  </div>\n  <input class=\"ds-slider\" id=\"slider-off\" name=\"slider-off\" type=\"range\" min=\"0\" max=\"10000\" value=\"2000\" style=\"--ds-slider-value: 20%\" disabled />\n  <div class=\"ds-slider-bounds\">\n    <span class=\"ds-slider-bound\">R$ 0</span>\n    <span class=\"ds-slider-bound\">R$ 10.000</span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/slider/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-slider-group\">\n  <div class=\"ds-slider-header\">\n    <label class=\"ds-label\" for=\"slider-erro\">Parcela</label>\n    <span class=\"ds-slider-value\">12</span>\n  </div>\n  <input class=\"ds-slider\" id=\"slider-erro\" name=\"slider-erro\" type=\"range\" min=\"1\" max=\"24\" value=\"12\" style=\"--ds-slider-value: 48%\" aria-invalid=\"true\" aria-describedby=\"slider-erro-msg\" />\n  <div class=\"ds-slider-bounds\">\n    <span class=\"ds-slider-bound\">1</span>\n    <span class=\"ds-slider-bound\">24</span>\n  </div>\n  <p class=\"ds-error\" id=\"slider-erro-msg\">Escolha no máximo 10 parcelas.</p>\n</div>",
+      "previewFragment": "catalog/fragments/slider/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-slider-group\">\n  <div class=\"ds-slider-header\">\n    <label class=\"ds-label\" for=\"slider-surface\">Limite sobre surface</label>\n    <span class=\"ds-slider-value\">R$ 4.000</span>\n  </div>\n  <input class=\"ds-slider\" id=\"slider-surface\" name=\"slider-surface\" type=\"range\" min=\"0\" max=\"10000\" value=\"4000\" style=\"--ds-slider-value: 40%\" />\n  <div class=\"ds-slider-bounds\">\n    <span class=\"ds-slider-bound\">R$ 0</span>\n    <span class=\"ds-slider-bound\">R$ 10.000</span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/slider/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/slider/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/slider/como-usar-texto.html",
+    "composicao": "catalog/fragments/slider/composicao.html",
+    "variantes": "catalog/fragments/slider/variantes.html",
+    "estados": "catalog/fragments/slider/estados.html",
+    "acessibilidade": "catalog/fragments/slider/acessibilidade.html",
+    "app": "catalog/fragments/slider/app.html"
+  },
+  "classes": [
+    { "name": "ds-slider", "role": "base", "description": "Controle." },
+    { "name": "ds-slider-group", "role": "part", "description": "Grupo." },
+    { "name": "ds-slider-header", "role": "part", "description": "Rótulo e valor." },
+    { "name": "ds-slider-value", "role": "part", "description": "Valor visível." },
+    { "name": "ds-slider-bounds", "role": "part", "description": "Linha do mínimo e do máximo." },
+    { "name": "ds-slider-bound", "role": "part", "description": "Mínimo ou máximo." }
+  ],
+  "attributes": [
+    { "name": "min", "values": ["número"], "required": false, "setBy": "html", "description": "Valor mínimo." },
+    { "name": "max", "values": ["número"], "required": false, "setBy": "html", "description": "Valor máximo." },
+    { "name": "value", "values": ["número"], "required": false, "setBy": "html", "description": "Valor atual." },
+    { "name": "step", "values": ["número"], "required": false, "setBy": "html", "description": "Intervalo entre os valores." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueado." },
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Inválido." },
+    { "name": "type", "values": ["range"], "required": true, "setBy": "html", "description": "Tipo nativo do controle." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do controle, ligado ao rótulo." },
+    { "name": "for", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o rótulo ao id do controle." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o controle ao texto de ajuda ou de erro." },
+    { "name": "style", "values": ["--ds-slider-value: porcentagem"], "required": false, "setBy": "app", "description": "Define no controle a porcentagem do preenchimento." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-slider-value", "values": ["0%", "100%", "porcentagem entre 0% e 100%"], "required": false, "setBy": "app", "description": "Porcentagem do preenchimento no Safari e no Chrome. Padrão 0%. O app atualiza junto com o value." }
+  ],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover:not(:disabled) muda a borda da bolinha" },
+    { "id": "focus", "how": "Anel :focus-visible na bolinha" },
+    { "id": "disabled", "how": "atributo disabled" },
+    { "id": "invalid", "how": "aria-invalid=\"true\"" }
+  ],
+  "accessibility": "O rótulo se liga com for e id. O valor visível não substitui o valor nativo do controle. O foco aparece na bolinha.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o valor inicial, o mínimo, o máximo e o passo.",
+      "Atualizar o texto do valor quando a pessoa mover o controle.",
+      "Atualizar --ds-slider-value em porcentagem junto com o value, para o Safari e o Chrome.",
+      "Validar o valor e marcar aria-invalid."
+    ]
+  },
+  "related": [
+    "progress"
+  ],
+  "dependsOn": [
+    "input"
+  ]
+}

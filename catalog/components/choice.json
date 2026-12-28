@@ -1,0 +1,135 @@
+{
+  "id": "choice",
+  "cssFile": "src/components/choice.css",
+  "name": "Checkbox e radio",
+  "shortDescription": "Escolha múltipla ou única, com rótulo clicável.",
+  "description": "Caixas de seleção para marcar várias opções e botões de opção para escolher uma só. Cada controle tem um rótulo clicável. Os grupos usam fieldset e legend.",
+  "category": "formulario",
+  "previewPages": [
+    "checkbox"
+  ],
+  "synonyms": {
+    "pt": ["escolha", "opções de formulário", "selecionar opções"],
+    "en": ["choice", "choices", "choice controls"]
+  },
+  "whenToUse": [
+    "Para aceitar termos ou marcar várias opções independentes: use checkbox.",
+    "Para escolher uma opção entre poucas, todas visíveis ao mesmo tempo: use radio."
+  ],
+  "whenNotToUse": [
+    "Para ligar ou desligar uma configuração com efeito imediato: use Switch.",
+    "Para escolher entre muitas opções ocupando pouco espaço: use o Select de Campos.",
+    "Para buscar uma opção digitando: use Combobox.",
+    "Para alternar um botão ou um controle segmentado: use Alternar."
+  ],
+  "parts": [
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "synonyms": {
+        "pt": ["caixa de seleção", "caixa de marcação", "marcar opção", "múltipla escolha"],
+        "en": ["check box", "tick box", "multiple choice"]
+      },
+      "shortDescription": "Caixa de seleção para marcar ou desmarcar uma opção independente.",
+      "exampleId": "checkbox"
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "synonyms": {
+        "pt": ["botão de opção", "botão de rádio", "escolha única", "opção única"],
+        "en": ["radio button", "single choice", "option button"]
+      },
+      "shortDescription": "Grupo em que a pessoa escolhe apenas uma opção.",
+      "exampleId": "radio"
+    }
+  ],
+  "examples": [
+    {
+      "id": "checkbox",
+      "title": "Checkbox",
+      "part": "checkbox",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-choice\">\n    <input class=\"ds-checkbox\" id=\"termos\" name=\"termos\" type=\"checkbox\" aria-describedby=\"termos-ajuda\" />\n    <label class=\"ds-label\" for=\"termos\">Aceito os termos</label>\n  </div>\n  <p class=\"ds-help\" id=\"termos-ajuda\">Você pode alterar depois.</p>\n</div>\n<div class=\"ds-field\">\n  <div class=\"ds-choice\">\n    <input class=\"ds-checkbox\" id=\"novidades\" name=\"novidades\" type=\"checkbox\" checked aria-describedby=\"novidades-ajuda\" />\n    <label class=\"ds-label\" for=\"novidades\">Quero receber novidades</label>\n  </div>\n  <p class=\"ds-help\" id=\"novidades-ajuda\">Enviamos no máximo um e-mail por semana.</p>\n</div>\n<div class=\"ds-field\">\n  <div class=\"ds-choice\">\n    <input class=\"ds-checkbox\" id=\"longo\" name=\"longo\" type=\"checkbox\" aria-describedby=\"longo-ajuda\" />\n    <label class=\"ds-label\" for=\"longo\">Autorizo o compartilhamento dos dados cadastrais com parceiros para ofertas relacionadas a este produto e a serviços complementares.</label>\n  </div>\n  <p class=\"ds-help\" id=\"longo-ajuda\">O rótulo longo quebra alinhado ao texto.</p>\n</div>",
+      "previewFragment": "catalog/fragments/checkbox/exemplo-checkbox.html"
+    },
+    {
+      "id": "radio",
+      "title": "Radio",
+      "part": "radio",
+      "html": "<fieldset class=\"ds-choice-group\" aria-describedby=\"plano-ajuda\">\n  <legend class=\"ds-label\">Plano</legend>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"plano-basico\" name=\"plano\" type=\"radio\" value=\"basico\" checked aria-describedby=\"plano-ajuda\" />\n    <label class=\"ds-label\" for=\"plano-basico\">Básico</label>\n  </div>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"plano-completo\" name=\"plano\" type=\"radio\" value=\"completo\" aria-describedby=\"plano-ajuda\" />\n    <label class=\"ds-label\" for=\"plano-completo\">Completo</label>\n  </div>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"plano-longo\" name=\"plano\" type=\"radio\" value=\"longo\" aria-describedby=\"plano-ajuda\" />\n    <label class=\"ds-label\" for=\"plano-longo\">Plano com atendimento estendido, cobertura internacional e serviços adicionais para quem viaja com frequência.</label>\n  </div>\n  <p class=\"ds-help\" id=\"plano-ajuda\">Escolha um plano.</p>\n</fieldset>",
+      "previewFragment": "catalog/fragments/checkbox/exemplo-radio.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-choice\">\n    <input class=\"ds-checkbox\" id=\"check-off\" name=\"check-off\" type=\"checkbox\" disabled aria-describedby=\"check-off-ajuda\" />\n    <label class=\"ds-label\" for=\"check-off\">Checkbox desabilitado</label>\n  </div>\n  <p class=\"ds-help\" id=\"check-off-ajuda\">Não pode ser alterado.</p>\n</div>\n<div class=\"ds-field\">\n  <div class=\"ds-choice\">\n    <input class=\"ds-checkbox\" id=\"check-off-on\" name=\"check-off-on\" type=\"checkbox\" checked disabled aria-describedby=\"check-off-on-ajuda\" />\n    <label class=\"ds-label\" for=\"check-off-on\">Checkbox marcado e desabilitado</label>\n  </div>\n  <p class=\"ds-help\" id=\"check-off-on-ajuda\">Permanece marcado, sem alteração.</p>\n</div>\n<fieldset class=\"ds-choice-group\" aria-describedby=\"radio-off-ajuda\">\n  <legend class=\"ds-label\">Canal desabilitado</legend>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"radio-off\" name=\"canal-off\" type=\"radio\" value=\"email\" disabled aria-describedby=\"radio-off-ajuda\" />\n    <label class=\"ds-label\" for=\"radio-off\">E-mail desabilitado</label>\n  </div>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"radio-off-on\" name=\"canal-off\" type=\"radio\" value=\"sms\" checked disabled aria-describedby=\"radio-off-ajuda\" />\n    <label class=\"ds-label\" for=\"radio-off-on\">SMS marcado e desabilitado</label>\n  </div>\n  <p class=\"ds-help\" id=\"radio-off-ajuda\">Este grupo não pode ser alterado.</p>\n</fieldset>",
+      "previewFragment": "catalog/fragments/checkbox/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-choice\">\n    <input class=\"ds-checkbox\" id=\"check-erro\" name=\"check-erro\" type=\"checkbox\" aria-invalid=\"true\" aria-describedby=\"check-erro-msg\" />\n    <label class=\"ds-label\" for=\"check-erro\">Confirmo que li o regulamento</label>\n  </div>\n  <p class=\"ds-error\" id=\"check-erro-msg\">Marque esta opção para continuar.</p>\n</div>\n<fieldset class=\"ds-choice-group\" aria-describedby=\"periodo-erro\">\n  <legend class=\"ds-label\">Período</legend>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"periodo-mes\" name=\"periodo\" type=\"radio\" value=\"mes\" aria-invalid=\"true\" aria-describedby=\"periodo-erro\" />\n    <label class=\"ds-label\" for=\"periodo-mes\">Mensal</label>\n  </div>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"periodo-ano\" name=\"periodo\" type=\"radio\" value=\"ano\" aria-invalid=\"true\" aria-describedby=\"periodo-erro\" />\n    <label class=\"ds-label\" for=\"periodo-ano\">Anual</label>\n  </div>\n  <p class=\"ds-error\" id=\"periodo-erro\">Escolha um período.</p>\n</fieldset>",
+      "previewFragment": "catalog/fragments/checkbox/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-choice\">\n    <input class=\"ds-checkbox\" id=\"surface-check\" name=\"surface-check\" type=\"checkbox\" aria-describedby=\"surface-check-ajuda\" />\n    <label class=\"ds-label\" for=\"surface-check\">Checkbox sobre surface</label>\n  </div>\n  <p class=\"ds-help\" id=\"surface-check-ajuda\">A borda precisa continuar visível.</p>\n</div>\n<fieldset class=\"ds-choice-group\" aria-describedby=\"surface-radio-ajuda\">\n  <legend class=\"ds-label\">Radio sobre surface</legend>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"surface-radio-a\" name=\"surface-radio\" type=\"radio\" value=\"a\" checked aria-describedby=\"surface-radio-ajuda\" />\n    <label class=\"ds-label\" for=\"surface-radio-a\">Opção A</label>\n  </div>\n  <div class=\"ds-choice\">\n    <input class=\"ds-radio\" id=\"surface-radio-b\" name=\"surface-radio\" type=\"radio\" value=\"b\" aria-describedby=\"surface-radio-ajuda\" />\n    <label class=\"ds-label\" for=\"surface-radio-b\">Opção B</label>\n  </div>\n  <p class=\"ds-help\" id=\"surface-radio-ajuda\">A marca precisa contrastar com o fundo do controle.</p>\n</fieldset>",
+      "previewFragment": "catalog/fragments/checkbox/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/checkbox/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/checkbox/como-usar-texto.html",
+    "composicao": "catalog/fragments/checkbox/composicao.html",
+    "variantes": "catalog/fragments/checkbox/variantes.html",
+    "estados": "catalog/fragments/checkbox/estados.html",
+    "acessibilidade": "catalog/fragments/checkbox/acessibilidade.html",
+    "app": "catalog/fragments/checkbox/app.html"
+  },
+  "classes": [
+    { "name": "ds-choice", "role": "base", "description": "Linha com controle e rótulo." },
+    { "name": "ds-checkbox", "role": "base", "description": "Caixa de seleção." },
+    { "name": "ds-radio", "role": "base", "description": "Botão de opção." },
+    { "name": "ds-choice-group", "role": "part", "description": "Grupo de opções." }
+  ],
+  "attributes": [
+    { "name": "type", "values": ["checkbox", "radio"], "required": true, "setBy": "html", "description": "checkbox em ds-checkbox; radio em ds-radio." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do controle, ligado ao rótulo." },
+    { "name": "for", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o rótulo ao id do controle." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário. Radios do mesmo grupo usam o mesmo name." },
+    { "name": "value", "values": ["texto"], "required": false, "setBy": "html", "description": "Valor de cada opção de radio." },
+    { "name": "checked", "values": ["presença"], "required": false, "setBy": "html", "description": "Marcado." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Controle bloqueado." },
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Controle inválido." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o controle ou o grupo ao texto de ajuda ou de erro." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-button-primary-bg", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do marcado." },
+    { "name": "--ds-color-border-strong", "values": ["cor"], "required": false, "setBy": "theme", "description": "Borda desmarcada." }
+  ],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "checked", "how": "atributo checked; CSS :checked" },
+    { "id": "indeterminate", "how": "propriedade JavaScript indeterminate no checkbox; CSS :indeterminate" },
+    { "id": "hover", "how": "CSS :hover no controle ou em .ds-choice, quando o controle não está desabilitado" },
+    { "id": "focus", "how": "Anel :focus-visible do padrão de foco" },
+    { "id": "disabled", "how": "atributo disabled" },
+    { "id": "invalid", "how": "aria-invalid=\"true\"" }
+  ],
+  "accessibility": "O rótulo se liga com for e id. O grupo usa fieldset e legend. Radios do mesmo grupo usam o mesmo name. Ajuda e erro entram em aria-describedby.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o tipo de cada controle e ligar o rótulo com for e id.",
+      "Usar o mesmo name nos radios do mesmo grupo.",
+      "Definir e ler as opções marcadas.",
+      "Validar a escolha e atualizar aria-invalid e a mensagem de erro.",
+      "Desabilitar os controles com disabled quando necessário.",
+      "Definir a propriedade JavaScript indeterminate do checkbox para mostrar o estado parcial."
+    ]
+  },
+  "related": ["switch", "toggle", "combobox"],
+  "dependsOn": ["input"]
+}

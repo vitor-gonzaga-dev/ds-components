@@ -1,0 +1,119 @@
+{
+  "id": "header",
+  "cssFile": "src/components/header.css",
+  "name": "Header",
+  "shortDescription": "Moldura do topo da página. A navegação de links continua sendo a navbar, quando ela for o componente certo.",
+  "description": "Topo da página com conteúdo de largura máxima centralizado. Reúne marca, links, busca e ações. No estreito, esconde os links e a busca e mostra um botão que abre uma gaveta fora do header.",
+  "category": "layout",
+  "previewPages": ["header"],
+  "synonyms": {
+    "pt": ["cabeçalho", "cabeçalho da página", "cabeçalho do site", "topo da página", "topo do site"],
+    "en": ["page header", "site header", "app bar", "top bar", "masthead"]
+  },
+  "whenToUse": [
+    "Para montar o topo de uma página com marca, busca e ações em uma área centralizada.",
+    "Para esconder os links em telas estreitas e abrir uma gaveta com a navegação.",
+    "Para colocar um topo transparente sobre uma área de destaque."
+  ],
+  "whenNotToUse": [
+    "Para recolher os links dentro da própria barra: use Navbar.",
+    "Para uma navegação fixa ao lado do conteúdo: use Menu lateral.",
+    "Para mostrar o fim da página com links institucionais: use Footer."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<header class=\"ds-header\">\n  <div class=\"ds-header__inner\">\n    <a class=\"ds-header__brand\" href=\"/\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.8Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>\n      <span class=\"ds-header__brand-name\">Documentação</span>\n    </a>\n    <nav class=\"ds-header__nav\" aria-label=\"Seções do site\">\n      <a class=\"ds-header__link\" href=\"/\" aria-current=\"page\"><span class=\"ds-header__link-text\">Início</span></a>\n      <a class=\"ds-header__link\" href=\"/guias\"><span class=\"ds-header__link-text\">Guias</span></a>\n      <a class=\"ds-header__link\" role=\"link\" aria-disabled=\"true\"><span class=\"ds-header__link-text\">Arquivo</span></a>\n    </nav>\n    <div class=\"ds-header__search\">\n      <label class=\"ds-sr-only\" for=\"header-busca\">Buscar</label>\n      <input class=\"ds-input\" id=\"header-busca\" name=\"header-busca\" type=\"search\" placeholder=\"Buscar\" />\n    </div>\n    <div class=\"ds-header__actions\">\n      <button class=\"ds-button\" type=\"button\">Entrar</button>\n    </div>\n    <button class=\"ds-header__toggle\" type=\"button\" popovertarget=\"header-gaveta-padrao\" aria-label=\"Menu\">\n      <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>\n    </button>\n  </div>\n</header>\n<nav class=\"ds-sidebar ds-sidebar--drawer\" popover id=\"header-gaveta-padrao\" aria-label=\"Menu do header\">\n  <div class=\"ds-sidebar__body\">\n    <ul class=\"ds-sidebar__list\">\n      <li><a class=\"ds-sidebar__link\" href=\"/\" aria-current=\"page\"><span class=\"ds-sidebar__label\">Início</span></a></li>\n      <li><a class=\"ds-sidebar__link\" href=\"/guias\"><span class=\"ds-sidebar__label\">Guias</span></a></li>\n    </ul>\n  </div>\n</nav>",
+      "previewFragment": "catalog/fragments/header/exemplo-padrao.html"
+    },
+    {
+      "id": "transparente",
+      "title": "Transparente",
+      "html": "<header class=\"ds-header ds-header--transparent\">\n  <div class=\"ds-header__inner\">\n    <a class=\"ds-header__brand\" href=\"/\">\n      <span class=\"ds-header__brand-name\">Documentação</span>\n    </a>\n    <nav class=\"ds-header__nav\" aria-label=\"Seções do site\">\n      <a class=\"ds-header__link\" href=\"/\" aria-current=\"page\"><span class=\"ds-header__link-text\">Início</span></a>\n      <a class=\"ds-header__link\" href=\"/guias\"><span class=\"ds-header__link-text\">Guias</span></a>\n    </nav>\n    <div class=\"ds-header__actions\">\n      <button class=\"ds-button ds-button--outline\" type=\"button\">Entrar</button>\n    </div>\n    <button class=\"ds-header__toggle\" type=\"button\" popovertarget=\"header-gaveta-hero\" aria-label=\"Menu\">\n      <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>\n    </button>\n  </div>\n</header>\n<nav class=\"ds-sidebar ds-sidebar--drawer\" popover id=\"header-gaveta-hero\" aria-label=\"Menu do header\">\n  <div class=\"ds-sidebar__body\">\n    <ul class=\"ds-sidebar__list\">\n      <li><a class=\"ds-sidebar__link\" href=\"/\"><span class=\"ds-sidebar__label\">Início</span></a></li>\n    </ul>\n  </div>\n</nav>",
+      "previewFragment": "catalog/fragments/header/exemplo-transparente.html"
+    },
+    {
+      "id": "estreito",
+      "title": "Estreito",
+      "html": "<header class=\"ds-header\">\n  <div class=\"ds-header__inner\">\n    <a class=\"ds-header__brand\" href=\"/\">\n      <span class=\"ds-header__brand-name\">Docs</span>\n    </a>\n    <nav class=\"ds-header__nav\" aria-label=\"Seções do site\">\n      <a class=\"ds-header__link\" href=\"/\" aria-current=\"page\"><span class=\"ds-header__link-text\">Início</span></a>\n    </nav>\n    <div class=\"ds-header__actions\">\n      <button class=\"ds-button\" type=\"button\">Entrar</button>\n    </div>\n    <button class=\"ds-header__toggle\" type=\"button\" popovertarget=\"header-gaveta-estreito\" aria-label=\"Menu\">\n      <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>\n    </button>\n  </div>\n</header>\n<nav class=\"ds-sidebar ds-sidebar--drawer\" popover id=\"header-gaveta-estreito\" aria-label=\"Menu do header\">\n  <div class=\"ds-sidebar__body\">\n    <ul class=\"ds-sidebar__list\">\n      <li><a class=\"ds-sidebar__link\" href=\"/\" aria-current=\"page\"><span class=\"ds-sidebar__label\">Início</span></a></li>\n      <li><a class=\"ds-sidebar__link\" href=\"/guias\"><span class=\"ds-sidebar__label\">Guias</span></a></li>\n    </ul>\n  </div>\n</nav>",
+      "previewFragment": "catalog/fragments/header/exemplo-estreito.html"
+    },
+    {
+      "id": "fixo-no-topo",
+      "title": "Fixo no topo",
+      "html": "<header class=\"ds-header ds-header--sticky\">\n  <div class=\"ds-header__inner\">\n    <a class=\"ds-header__brand\" href=\"/\"><span class=\"ds-header__brand-name\">Documentação</span></a>\n    <nav class=\"ds-header__nav\" aria-label=\"Seções do site\">\n      <a class=\"ds-header__link\" href=\"/\" aria-current=\"page\"><span class=\"ds-header__link-text\">Início</span></a>\n      <a class=\"ds-header__link\" href=\"/guias\"><span class=\"ds-header__link-text\">Guias</span></a>\n    </nav>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/header/exemplo-fixo-no-topo.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/header/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/header/como-usar-texto.html",
+    "composicao": "catalog/fragments/header/composicao.html",
+    "variantes": "catalog/fragments/header/variantes.html",
+    "estados": "catalog/fragments/header/estados.html",
+    "acessibilidade": "catalog/fragments/header/acessibilidade.html",
+    "app": "catalog/fragments/header/app.html"
+  },
+  "classes": [
+    { "name": "ds-header", "role": "base", "description": "Barra do topo." },
+    { "name": "ds-header--sticky", "role": "variant", "description": "Fixa no topo." },
+    { "name": "ds-header--transparent", "role": "variant", "description": "Sem fundo." },
+    { "name": "ds-header__inner", "role": "part", "description": "Conteúdo." },
+    { "name": "ds-header__brand", "role": "part", "description": "Marca." },
+    { "name": "ds-header__brand-name", "role": "part", "description": "Nome da marca." },
+    { "name": "ds-header__nav", "role": "part", "description": "Links." },
+    { "name": "ds-header__link", "role": "part", "description": "Link." },
+    { "name": "ds-header__link-text", "role": "part", "description": "Texto do link." },
+    { "name": "ds-header__search", "role": "part", "description": "Busca." },
+    { "name": "ds-header__actions", "role": "part", "description": "Ações." },
+    { "name": "ds-header__toggle", "role": "part", "description": "Botão de menu." }
+  ],
+  "attributes": [
+    { "name": "aria-current", "values": ["page"], "required": false, "setBy": "app", "description": "Marca o link da página atual." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Link ou botão de menu indisponível." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueia o botão de menu." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino da marca ou do link. Fica de fora no link indisponível." },
+    { "name": "role", "values": ["link"], "required": false, "setBy": "html", "description": "Mantém o papel de link no link indisponível sem href." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Dá nome à navegação, ao botão de menu e à gaveta." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde ícones decorativos dos leitores de tela." },
+    { "name": "popovertarget", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o botão de menu à gaveta que ele abre." },
+    { "name": "popover", "values": ["presença"], "required": false, "setBy": "html", "description": "Faz da gaveta fora do header um popover nativo." },
+    { "name": "id", "values": ["id"], "required": false, "setBy": "html", "description": "Identificador único da busca e da gaveta." },
+    { "name": "for", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o rótulo ao campo de busca." },
+    { "name": "type", "values": ["button", "search"], "required": false, "setBy": "html", "description": "button nos botões; search no campo de busca." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo de busca." },
+    { "name": "placeholder", "values": ["texto"], "required": false, "setBy": "html", "description": "Texto exibido no campo de busca vazio." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-header-max", "values": ["comprimento"], "required": false, "setBy": "app", "description": "Largura máxima. O app pode definir no ancestral. Padrão 72rem." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Topo com fundo e borda de baixo." },
+    { "id": "sticky", "className": "ds-header--sticky", "description": "Fica no topo durante a rolagem." },
+    { "id": "transparent", "className": "ds-header--transparent", "description": "Fundo e borda transparentes." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "current", "how": "aria-current=\"page\" no link" },
+    { "id": "hover", "how": "CSS :hover na marca, nos links e no botão de menu" },
+    { "id": "focus", "how": "Anel :focus-visible da base" },
+    { "id": "disabled", "how": "atributo disabled no botão de menu" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" no link ou no botão de menu" },
+    { "id": "narrow", "how": "Tela ou header abaixo de 48rem: esconde links e busca e mostra o botão de menu" }
+  ],
+  "accessibility": "O nav precisa de nome. O botão de menu precisa de aria-label. O atual não depende só da cor: o fundo suave e o peso marcam o link. O campo de busca se liga ao rótulo com for e id.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir os textos e os destinos da marca e dos links.",
+      "Marcar a página atual com aria-current=\"page\".",
+      "Executar a busca e mostrar os resultados.",
+      "Colocar a gaveta fora do header e ligar o botão de menu a ela com popovertarget.",
+      "Repetir na gaveta os links que ficam escondidos quando o header está estreito.",
+      "Executar as ações dos botões e impedir a navegação dos links indisponíveis."
+    ]
+  },
+  "related": ["navbar", "drawer", "search", "footer"],
+  "dependsOn": ["button", "input", "sidebar"]
+}

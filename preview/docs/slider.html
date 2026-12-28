@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/slider.json, catalog/fragments/slider/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="slider">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Slider</h1>
     <p class="preview-doc__lead">Escolhe um número numa faixa. O valor visível fica à direita do rótulo.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=progress">Anterior: Progress</a>
   <a class="ds-link preview-keep" href="componente.html?c=spinner">Próximo: Spinner</a>
 </nav>
@@ -19,16 +20,34 @@
                 <label class="ds-label" for="slider-limite">Limite do cartão</label>
                 <span class="ds-slider-value" id="slider-limite-valor">R$ 4.000</span>
               </div>
-              <input class="ds-slider" id="slider-limite" name="slider-limite" type="range" min="0" max="10000" step="100" value="4000" style="--ds-slider-value: 40%" aria-describedby="slider-limite-ajuda" />
+              <input class="ds-slider" id="slider-limite" name="slider-limite" type="range" min="0" max="10000" step="100" value="4000" style="--ds-slider-value: 40%" aria-describedby="slider-limite-valor slider-limite-ajuda" />
               <div class="ds-slider-bounds">
                 <span class="ds-slider-bound">R$ 0</span>
                 <span class="ds-slider-bound">R$ 10.000</span>
               </div>
-              <p class="ds-help" id="slider-limite-ajuda">O valor muda de mil em mil reais no passo de 100.</p>
+              <p class="ds-help" id="slider-limite-ajuda">O valor muda de cem em cem reais.</p>
             </div>
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para ajustar um valor aproximado dentro de uma faixa, como volume ou brilho.</li>
+      <li>Para escolher um número em passos definidos, como o limite de um cartão.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para digitar um valor exato: use Campos.</li>
+      <li>Para mostrar o andamento de uma tarefa: use Progress.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -44,7 +63,7 @@
     &lt;span class=&quot;ds-slider-bound&quot;&gt;R$ 10.000&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O controle é <code>input.ds-slider</code> com <code>type="range"</code>. O grupo é <code>ds-slider-group</code>. O valor visível é <code>ds-slider-value</code>. O mínimo e o máximo ficam em <code>ds-slider-bounds</code>.</p>
+<p>O controle é <code>input.ds-slider</code> com <code>type="range"</code>. O grupo é <code>ds-slider-group</code>. O valor visível é <code>ds-slider-value</code>. O mínimo e o máximo ficam em <code>ds-slider-bounds</code>.</p>
     <p>O trilho mede 0,5rem. A bolinha mede 1,25rem, com borda da marca e fundo <code>--ds-color-bg</code>. O alvo tem 2,5rem de altura.</p>
     <p>No Firefox, o preenchimento usa <code>::-moz-range-progress</code>. No Safari e no Chrome, o preenchimento é um degradê lido de <code>--ds-slider-value</code>. O app atualiza essa propriedade junto com o <code>value</code>, em porcentagem, por exemplo <code>40%</code>. Sem a propriedade, o degradê fica em 0%.</p>
   </section>
@@ -187,7 +206,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -207,5 +226,4 @@
       </table>
     </div>
   </section>
-  
 </article>

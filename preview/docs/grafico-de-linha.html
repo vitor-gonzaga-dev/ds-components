@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/chart.json, catalog/fragments/grafico-de-linha/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="grafico-de-linha">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Gráfico de linha</h1>
     <p class="preview-doc__lead">Mostra a mudança ao longo do tempo. A linha tem 2px, pontas redondas e o ponto final com anel.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=grafico-de-barras">Anterior: Gráfico de barras</a>
   <a class="ds-link preview-keep" href="componente.html?c=grafico-de-pizza">Próximo: Gráfico de pizza</a>
 </nav>
@@ -65,11 +66,35 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para comparar valores entre categorias com o gráfico de barras.</li>
+      <li>Para mostrar a mudança de valores ao longo do tempo com o gráfico de linha ou de área.</li>
+      <li>Para mostrar como um total se divide em até seis partes com o gráfico de pizza.</li>
+      <li>Para mostrar uma tendência pequena dentro de um indicador, tabela ou card com o minigráfico.</li>
+      <li>Para mostrar quanto de uma meta foi atingido com o medidor.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para destacar apenas um número e sua variação: use Indicador.</li>
+      <li>Para permitir a leitura e a ordenação de muitos valores exatos: use Tabela.</li>
+      <li>Para mostrar o andamento de um envio ou de uma tarefa: use Progress.</li>
+      <li>Para mostrar eventos com datas e descrições: use Linha do tempo.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,72"&gt;&lt;/polyline&gt;
 &lt;circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="30" r="4"&gt;&lt;/circle&gt;</code></pre></div>
-    <p>A linha é <code>ds-chart__line</code>. O ponto final é <code>ds-chart__dot</code>, com 8px e anel de 2px na cor do fundo. A meta é <code>ds-chart__goal</code>, tracejada, com nome e número. Na legenda, <code>ds-chart__swatch--goal</code> mostra o tracinho. O rótulo do fim fica depois do ponto, na altura dele, com o nome da série.</p>
+<p>A linha é <code>ds-chart__line</code>. O ponto final é <code>ds-chart__dot</code>, com 8px e anel de 2px na cor do fundo. A meta é <code>ds-chart__goal</code>, tracejada, com nome e número. Na legenda, <code>ds-chart__swatch--goal</code> mostra o tracinho. O rótulo do fim fica depois do ponto, na altura dele, com o nome da série.</p>
     <p>Não suavize demais: os pontos batem com a tabela. Nunca use dois eixos y.</p>
     <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
   </section>
@@ -131,7 +156,7 @@
                 <summary>Tabela dos dados</summary>
                 <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Três séries">
                   <table class="ds-table">
-                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th><th class="ds-table__num" scope="col">Site</th><th class="ds-table__num" scope="col">App</th></tr></thead>
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja (mil)</th><th class="ds-table__num" scope="col">Site (mil)</th><th class="ds-table__num" scope="col">App (mil)</th></tr></thead>
                     <tbody>
                       <tr><td>Jan</td><td class="ds-table__num">8</td><td class="ds-table__num">6</td><td class="ds-table__num">4</td></tr>
                       <tr><td>Fev</td><td class="ds-table__num">12</td><td class="ds-table__num">9</td><td class="ds-table__num">5</td></tr>
@@ -159,6 +184,18 @@
                   <text class="ds-chart__label" x="344" y="30" dominant-baseline="middle">Loja 18 mil</text>
                 </svg>
               </div>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita da loja sobre surface">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Ponto</th><th class="ds-table__num" scope="col">Loja</th></tr></thead>
+                    <tbody>
+                      <tr><td>Início</td><td class="ds-table__num">8 mil</td></tr>
+                      <tr><td>Fim</td><td class="ds-table__num">18 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </figure>
             </div>
   </div>
@@ -182,7 +219,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

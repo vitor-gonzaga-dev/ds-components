@@ -1,0 +1,94 @@
+{
+  "id": "empty",
+  "cssFile": "src/components/empty.css",
+  "name": "Estado vazio",
+  "shortDescription": "Recado quando não há dados. Ícone num círculo soft, título, texto e até duas ações.",
+  "description": "Bloco centralizado que explica por que não há dados e oferece até duas ações. Pode ficar sozinho, dentro de um card ou em uma tabela.",
+  "category": "feedback",
+  "previewPages": ["estado-vazio"],
+  "synonyms": {
+    "pt": ["sem resultados", "nenhum resultado", "lista vazia", "sem dados", "nenhum item", "nada encontrado"],
+    "en": ["empty state", "no results", "no data", "empty list", "nothing found", "zero state"]
+  },
+  "whenToUse": [
+    "Quando a pessoa ainda não criou nenhum item, como uma lista de pedidos vazia.",
+    "Quando uma busca ou um filtro não encontra resultados."
+  ],
+  "whenNotToUse": [
+    "Enquanto os dados ainda estão carregando: use Placeholder ou Spinner.",
+    "Quando os dados não aparecem por causa de um erro: use Alerta.",
+    "Para mostrar o conteúdo normal de um bloco: use Card."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-empty\">\n  <span class=\"ds-empty__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 5.2 8 2.5l5.5 2.7v5.6L8 13.5 2.5 10.8V5.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M2.5 5.2 8 8l5.5-2.8M8 8v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span>\n  <p class=\"ds-empty__title\">Nenhum pedido</p>\n  <p class=\"ds-empty__text\">Quando houver pedidos, eles aparecem aqui.</p>\n  <div class=\"ds-empty__actions\">\n    <button class=\"ds-button\" type=\"button\">Criar pedido</button>\n    <button class=\"ds-button ds-button--outline\" type=\"button\">Ver ajuda</button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/estado-vazio/exemplo-padrao.html"
+    },
+    {
+      "id": "em-card",
+      "title": "Em card",
+      "html": "<article class=\"ds-card\">\n  <div class=\"ds-card__body\">\n    <div class=\"ds-empty\">\n      <span class=\"ds-empty__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 5.2 8 2.5l5.5 2.7v5.6L8 13.5 2.5 10.8V5.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M2.5 5.2 8 8l5.5-2.8M8 8v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span>\n      <p class=\"ds-empty__title\">Nada por aqui</p>\n      <p class=\"ds-empty__text\">O card ainda não tem conteúdo.</p>\n    </div>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/estado-vazio/exemplo-em-card.html"
+    },
+    {
+      "id": "em-tabela",
+      "title": "Em tabela",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos vazios\">\n  <table class=\"ds-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td colspan=\"2\">\n          <div class=\"ds-empty\">\n            <span class=\"ds-empty__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n            <p class=\"ds-empty__title\">Nenhum pedido neste filtro</p>\n            <p class=\"ds-empty__text\">Troque o filtro ou crie um pedido.</p>\n            <div class=\"ds-empty__actions\">\n              <button class=\"ds-button\" type=\"button\">Criar pedido</button>\n            </div>\n          </div>\n        </td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/estado-vazio/exemplo-em-tabela.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<div class=\"ds-empty\">\n  <span class=\"ds-empty__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 5.2 8 2.5l5.5 2.7v5.6L8 13.5 2.5 10.8V5.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M2.5 5.2 8 8l5.5-2.8M8 8v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span>\n  <p class=\"ds-empty__title\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoVazio</p>\n  <p class=\"ds-empty__text\">O título e o texto quebram dentro do bloco.</p>\n</div>",
+      "previewFragment": "catalog/fragments/estado-vazio/exemplo-texto-longo.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-empty\">\n  <span class=\"ds-empty__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n  <p class=\"ds-empty__title\">Sem resultados</p>\n  <p class=\"ds-empty__text\">O fundo surface não altera o contraste.</p>\n</div>",
+      "previewFragment": "catalog/fragments/estado-vazio/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/estado-vazio/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/estado-vazio/como-usar-texto.html",
+    "composicao": "catalog/fragments/estado-vazio/composicao.html",
+    "variantes": "catalog/fragments/estado-vazio/variantes.html",
+    "estados": "catalog/fragments/estado-vazio/estados.html",
+    "acessibilidade": "catalog/fragments/estado-vazio/acessibilidade.html",
+    "app": "catalog/fragments/estado-vazio/app.html"
+  },
+  "classes": [
+    { "name": "ds-empty", "role": "base", "description": "Bloco vazio." },
+    { "name": "ds-empty__icon", "role": "part", "description": "Ícone no círculo soft." },
+    { "name": "ds-empty__title", "role": "part", "description": "Título." },
+    { "name": "ds-empty__text", "role": "part", "description": "Texto." },
+    { "name": "ds-empty__actions", "role": "part", "description": "Até duas ações." }
+  ],
+  "attributes": [
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o ícone decorativo dos leitores de tela." },
+    { "name": "colspan", "values": ["número"], "required": false, "setBy": "html", "description": "Faz a célula vazia ocupar todas as colunas da tabela." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-status-primary-soft", "values": ["cor"], "required": false, "setBy": "theme", "description": "Fundo do círculo do ícone." },
+    { "name": "--ds-status-primary-solid", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ícone." }
+  ],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "default", "how": "bloco sem hover, desabilitado nem inválido próprios; os botões seguem os estados deles" }
+  ],
+  "accessibility": "O ícone é decorativo e usa aria-hidden=\"true\". O título diz o recado.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Mostrar o estado vazio quando não houver dados e retirá-lo quando os dados aparecerem.",
+      "Definir o título, o texto e o ícone.",
+      "Executar as ações dos botões."
+    ]
+  },
+  "related": ["button", "card", "table", "placeholder", "spinner", "search", "alert"],
+  "dependsOn": []
+}

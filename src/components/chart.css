@@ -584,6 +584,20 @@
     stroke-width: 8;
   }
 
+  /* A legenda da rosca acompanha as cores dos seus traços. */
+  .ds-chart:has(.ds-chart__donut) .ds-chart__series--2.ds-chart__swatch,
+  .ds-chart:has(.ds-chart__donut) .ds-chart__series--4.ds-chart__swatch,
+  .ds-chart:has(.ds-chart__donut) .ds-chart__series--6.ds-chart__swatch {
+    background-color: GrayText;
+    outline: 1px solid Canvas;
+  }
+
+  .ds-chart:has(.ds-chart__donut) .ds-chart__series--3.ds-chart__swatch,
+  .ds-chart:has(.ds-chart__donut) .ds-chart__series--5.ds-chart__swatch {
+    background-color: CanvasText;
+    outline: 1px solid Canvas;
+  }
+
   /* O anel some se o sistema apagar o conic-gradient. Só o medidor desliga o ajuste. */
   .ds-gauge {
     forced-color-adjust: none;

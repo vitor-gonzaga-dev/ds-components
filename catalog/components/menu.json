@@ -1,0 +1,150 @@
+{
+  "id": "menu",
+  "cssFile": "src/components/menu.css",
+  "name": "Menu",
+  "shortDescription": "Lista de ações aberta a partir de um gatilho.",
+  "description": "Lista flutuante de ações, aberta por um botão. Aceita ícones, atalhos, grupos, separadores e itens que podem ser marcados. Abre abaixo ou acima do botão.",
+  "category": "sobreposicao",
+  "previewPages": ["menu"],
+  "synonyms": {
+    "pt": ["menu suspenso", "menu de ações", "menu de contexto", "menu flutuante", "lista de ações"],
+    "en": ["dropdown", "dropdown menu", "action menu", "context menu", "popup menu"]
+  },
+  "whenToUse": [
+    "Para reunir ações de um item, como editar, duplicar e excluir um pedido.",
+    "Para oferecer poucas preferências que a pessoa marca ou desmarca em uma lista flutuante."
+  ],
+  "whenNotToUse": [
+    "Para escolher um valor em um formulário: use Campos, na parte Select.",
+    "Para navegar entre as páginas do site: use Navbar ou Menu lateral.",
+    "Para mostrar um painel com texto ou campos preso a um botão: use Popover."
+  ],
+  "examples": [
+    {
+      "id": "fechado",
+      "title": "Fechado",
+      "html": "<div class=\"ds-menu\" id=\"menu-fechado\">\n  <button class=\"ds-button\" type=\"button\" id=\"menu-fechado-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"menu-fechado-lista\">Ações</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-fechado-lista\" aria-labelledby=\"menu-fechado-gatilho\" hidden>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Editar</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Duplicar</span></button>\n  </div>\n</div>\n<div class=\"ds-menu\" id=\"menu-gatilho\">\n  <button class=\"ds-menu__trigger\" type=\"button\" id=\"menu-gatilho-botao\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"menu-gatilho-lista\">Mais opções</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-gatilho-lista\" aria-labelledby=\"menu-gatilho-botao\" hidden>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Renomear</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Mover</span></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-fechado.html"
+    },
+    {
+      "id": "aberto",
+      "title": "Aberto",
+      "html": "<div class=\"ds-menu\" id=\"menu-aberto\">\n  <button class=\"ds-button\" type=\"button\" id=\"menu-aberto-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-aberto-lista\">Pedido</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-aberto-lista\" aria-labelledby=\"menu-aberto-gatilho\">\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Ver detalhes</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__icon\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M11.2 2.8 13.2 4.8 6 12H4v-2z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M9.8 4.2 11.8 6.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span><span class=\"ds-menu__text\">Editar</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__icon\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"5.5\" y=\"5.5\" width=\"7\" height=\"7\" rx=\"1\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.5 5.5V4.5A1 1 0 0 0 9.5 3.5h-5A1 1 0 0 0 3.5 4.5v5A1 1 0 0 0 4.5 10.5h1\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span><span class=\"ds-menu__text\">Duplicar</span><span class=\"ds-menu__meta\">Ctrl D</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Compartilhar</span><span class=\"ds-menu__meta\">Somente leitura</span></button>\n    <a class=\"ds-menu__item\" role=\"menuitem\" tabindex=\"-1\" href=\"/pedido\"><span class=\"ds-menu__text\">Abrir em nova página</span></a>\n    <div class=\"ds-menu__separator\" role=\"separator\"></div>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\" aria-disabled=\"true\"><span class=\"ds-menu__text\">Arquivar</span></button>\n    <button class=\"ds-menu__item ds-menu__item--danger\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__icon\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 4.5h9M6 4.5V3.5h4v1M5 4.5l.5 8h5l.5-8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-menu__text\">Excluir pedido</span></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-aberto.html"
+    },
+    {
+      "id": "preferencias",
+      "title": "Preferências",
+      "html": "<div class=\"ds-menu\" id=\"menu-marcado\">\n  <button class=\"ds-button\" type=\"button\" id=\"menu-marcado-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-marcado-lista\">Preferências</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-marcado-lista\" aria-labelledby=\"menu-marcado-gatilho\">\n    <div class=\"ds-menu__group\" role=\"group\" aria-labelledby=\"menu-marcado-exibicao\">\n      <div class=\"ds-menu__label\" id=\"menu-marcado-exibicao\">Exibição</div>\n      <button class=\"ds-menu__item\" type=\"button\" role=\"menuitemradio\" tabindex=\"-1\" aria-checked=\"true\"><span class=\"ds-menu__check\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-menu__text\">Lista</span></button>\n      <button class=\"ds-menu__item\" type=\"button\" role=\"menuitemradio\" tabindex=\"-1\" aria-checked=\"false\"><span class=\"ds-menu__check\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-menu__text\">Grade</span></button>\n    </div>\n    <div class=\"ds-menu__group\" role=\"group\" aria-labelledby=\"menu-marcado-avisos\">\n      <div class=\"ds-menu__label\" id=\"menu-marcado-avisos\">Avisos</div>\n      <button class=\"ds-menu__item\" type=\"button\" role=\"menuitemcheckbox\" tabindex=\"-1\" aria-checked=\"true\"><span class=\"ds-menu__check\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-menu__text\">Receber e-mail</span></button>\n      <button class=\"ds-menu__item\" type=\"button\" role=\"menuitemcheckbox\" tabindex=\"-1\" aria-checked=\"false\"><span class=\"ds-menu__check\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.6 11.2 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-menu__text\">Receber SMS</span></button>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-preferencias.html"
+    },
+    {
+      "id": "alinhar-ao-fim",
+      "title": "Alinhar ao fim",
+      "html": "<div class=\"ds-menu ds-menu--align-end\" id=\"menu-fim\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\" id=\"menu-fim-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-fim-lista\">Mais ações</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-fim-lista\" aria-labelledby=\"menu-fim-gatilho\">\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Exportar</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Imprimir</span><span class=\"ds-menu__meta\">Ctrl P</span></button>\n    <button class=\"ds-menu__item ds-menu__item--danger\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Cancelar pedido</span></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-alinhar-ao-fim.html"
+    },
+    {
+      "id": "acima",
+      "title": "Acima",
+      "html": "<div class=\"ds-menu ds-menu--top\" id=\"menu-cima\">\n  <button class=\"ds-button ds-button--secondary\" type=\"button\" id=\"menu-cima-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-cima-lista\">Ações</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-cima-lista\" aria-labelledby=\"menu-cima-gatilho\">\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Voltar</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Atualizar</span></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-acima.html"
+    },
+    {
+      "id": "nome-longo",
+      "title": "Nome longo",
+      "html": "<div class=\"ds-menu\" id=\"menu-longo\">\n  <button class=\"ds-button\" type=\"button\" id=\"menu-longo-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-longo-lista\">Ações</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-longo-lista\" aria-labelledby=\"menu-longo-gatilho\">\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Documentação complementar do atendimento</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">SupercalifragilisticexpialidociousNaoPodeVazarDoMenu</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Atalho longo</span><span class=\"ds-menu__meta\">Supercalifragilisticexpialidocious</span></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-nome-longo.html"
+    },
+    {
+      "id": "lista-comprida",
+      "title": "Lista comprida",
+      "html": "<div class=\"ds-menu\" id=\"menu-rolagem\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\" id=\"menu-rolagem-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-rolagem-lista\">Configurações</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-rolagem-lista\" aria-labelledby=\"menu-rolagem-gatilho\">\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Identificação</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Documentação complementar do atendimento</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Contato</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Endereço</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Documentos</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Preferências</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Permissões</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Notificações</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Segurança</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Sessões</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Histórico</span></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-lista-comprida.html"
+    },
+    {
+      "id": "sobre-o-card",
+      "title": "Sobre o card",
+      "html": "<div class=\"ds-menu\" id=\"menu-camada\">\n  <button class=\"ds-button\" type=\"button\" id=\"menu-camada-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-camada-lista\">Ações</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-camada-lista\" aria-labelledby=\"menu-camada-gatilho\">\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Editar pedido</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Fechar</span></button>\n  </div>\n</div>\n<article class=\"ds-card ds-card--link\" id=\"menu-card-camada\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">\n      <a class=\"ds-card__link\" id=\"menu-card-camada-titulo\" href=\"/pedido\">Pedido 2048</a>\n    </h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>Seu pedido está em transporte.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/menu/exemplo-sobre-o-card.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-menu\" id=\"menu-surface-fechado\">\n  <button class=\"ds-button\" type=\"button\" id=\"menu-surface-fechado-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"menu-surface-fechado-lista\">Editar</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-surface-fechado-lista\" aria-labelledby=\"menu-surface-fechado-gatilho\" hidden>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Editar</span></button>\n  </div>\n</div>\n<div class=\"ds-menu\" id=\"menu-surface\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\" id=\"menu-surface-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"menu-surface-lista\">Mais ações</button>\n  <div class=\"ds-menu__list\" role=\"menu\" id=\"menu-surface-lista\" aria-labelledby=\"menu-surface-gatilho\">\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__icon\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M11.2 2.8 13.2 4.8 6 12H4v-2z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M9.8 4.2 11.8 6.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span><span class=\"ds-menu__text\">Editar</span></button>\n    <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\" aria-disabled=\"true\"><span class=\"ds-menu__text\">Arquivar</span></button>\n    <button class=\"ds-menu__item ds-menu__item--danger\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Excluir pedido</span></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/menu/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/menu/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/menu/como-usar-texto.html",
+    "composicao": "catalog/fragments/menu/composicao.html",
+    "variantes": "catalog/fragments/menu/variantes.html",
+    "estados": "catalog/fragments/menu/estados.html",
+    "acessibilidade": "catalog/fragments/menu/acessibilidade.html",
+    "app": "catalog/fragments/menu/app.html"
+  },
+  "classes": [
+    { "name": "ds-menu", "role": "base", "description": "Contêiner." },
+    { "name": "ds-menu--align-end", "role": "variant", "description": "Lista alinhada ao fim." },
+    { "name": "ds-menu--top", "role": "variant", "description": "Lista acima do gatilho." },
+    { "name": "ds-menu__trigger", "role": "part", "description": "Gatilho." },
+    { "name": "ds-menu__list", "role": "part", "description": "Lista." },
+    { "name": "ds-menu__item", "role": "part", "description": "Item." },
+    { "name": "ds-menu__item--danger", "role": "variant", "description": "Ação destrutiva." },
+    { "name": "ds-menu__text", "role": "part", "description": "Texto do item." },
+    { "name": "ds-menu__icon", "role": "part", "description": "Ícone." },
+    { "name": "ds-menu__check", "role": "part", "description": "Marca do item escolhido." },
+    { "name": "ds-menu__meta", "role": "part", "description": "Atalho ou texto secundário." },
+    { "name": "ds-menu__group", "role": "part", "description": "Grupo." },
+    { "name": "ds-menu__label", "role": "part", "description": "Título do grupo." },
+    { "name": "ds-menu__separator", "role": "part", "description": "Separador." }
+  ],
+  "attributes": [
+    { "name": "hidden", "values": ["presença"], "required": false, "setBy": "app", "description": "Lista fechada." },
+    { "name": "aria-expanded", "values": ["true", "false"], "required": true, "setBy": "app", "description": "Estado do gatilho." },
+    { "name": "aria-checked", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Item marcado." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Gatilho ou item indisponível. É o modo indicado para os itens." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueia o gatilho. Nos itens, prefira aria-disabled=\"true\"." },
+    { "name": "aria-haspopup", "values": ["menu"], "required": true, "setBy": "html", "description": "Indica que o gatilho abre um menu." },
+    { "name": "aria-controls", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o gatilho ao id da lista." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do gatilho, da lista e dos títulos dos grupos." },
+    { "name": "aria-labelledby", "values": ["id"], "required": true, "setBy": "html", "description": "Liga a lista ao gatilho e cada grupo ao seu título." },
+    { "name": "role", "values": ["menu", "menuitem", "menuitemradio", "menuitemcheckbox", "group", "separator"], "required": true, "setBy": "html", "description": "Papel da lista, dos itens, dos grupos e dos separadores." },
+    { "name": "tabindex", "values": ["-1"], "required": false, "setBy": "app", "description": "Permite que o app mova o foco entre os itens." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo dos botões do menu." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino do item que é um link." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde ícones decorativos dos leitores de tela." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Lista abaixo do gatilho, alinhada ao início." },
+    { "id": "align-end", "className": "ds-menu--align-end", "description": "Lista alinhada ao fim." },
+    { "id": "top", "className": "ds-menu--top", "description": "Lista acima do gatilho." },
+    { "id": "danger", "className": "ds-menu__item--danger", "description": "Item de ação destrutiva." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "closed", "how": "hidden na lista e aria-expanded=\"false\" no gatilho" },
+    { "id": "open", "how": "lista sem hidden e aria-expanded=\"true\" no gatilho" },
+    { "id": "hover", "how": "CSS :hover no gatilho e no item disponível" },
+    { "id": "focus", "how": "Anel :focus-visible; no item, o anel fica para dentro" },
+    { "id": "disabled", "how": "atributo disabled no gatilho ou no item" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" no gatilho ou no item" },
+    { "id": "checked", "how": "aria-checked=\"true\" no item mostra ds-menu__check" }
+  ],
+  "accessibility": "A lista aponta para o gatilho. Os itens usam role=\"menuitem\" e tabindex=\"-1\" enquanto o app controla o foco. Lista de links de página não é menu: use nav, sem role=\"menu\".",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Abrir e fechar a lista, atualizando hidden e aria-expanded.",
+      "Mover o foco entre os itens com as setas, Home, End e a letra inicial.",
+      "Fechar o menu com Esc ou com um clique fora dele e devolver o foco ao gatilho.",
+      "Abrir o menu para o outro lado quando não houver espaço.",
+      "Executar a ação do item e impedir a ação dos itens indisponíveis.",
+      "Atualizar aria-checked nos itens de marcação e salvar a preferência."
+    ]
+  },
+  "related": ["popover", "input", "button-group", "navbar", "breadcrumb", "search"],
+  "dependsOn": ["button", "card"]
+}

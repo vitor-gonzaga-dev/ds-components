@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/accordion.json, catalog/fragments/accordion/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="accordion">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Accordion</h1>
     <p class="preview-doc__lead">Seções que abrem e fecham com <code>details</code> nativo. A seta gira. O triângulo nativo some, também no Safari.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=tipografia">Anterior: Tipografia</a>
   <a class="ds-link preview-keep" href="componente.html?c=alerta">Próximo: Alerta</a>
 </nav>
@@ -29,15 +30,37 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para organizar perguntas frequentes, mostrando uma resposta quando a pessoa abre a pergunta.</li>
+      <li>Para economizar espaço com detalhes que a pessoa só consulta às vezes, como endereço e pagamento.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para alternar entre grupos de conteúdo do mesmo nível, como Visão geral e Histórico: use Tab.</li>
+      <li>Para mostrar um conteúdo curto que precisa ficar sempre visível: use Card.</li>
+      <li>Para criar submenus de navegação: use Menu lateral.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tab">Tab</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=card">Card</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=divisor">Divisor</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=menu-lateral">Menu lateral</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-accordion ds-accordion--boxed"&gt;
   &lt;details class="ds-accordion__item" name="ajuda"&gt;
-    &lt;summary class="ds-accordion__summary"&gt;&lt;span class="ds-accordion__label"&gt;Pergunta&lt;/span&gt;&lt;span class="ds-accordion__arrow" aria-hidden="true"&gt;&lt;/span&gt;&lt;/summary&gt;
+    &lt;summary class="ds-accordion__summary"&gt;&lt;span class="ds-accordion__label"&gt;Pergunta&lt;/span&gt;&lt;span class="ds-accordion__arrow" aria-hidden="true"&gt;&lt;svg viewBox="0 0 16 16" fill="none"&gt;&lt;path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/summary&gt;
     &lt;div class="ds-accordion__body"&gt;Resposta.&lt;/div&gt;
   &lt;/details&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O conjunto é <code>ds-accordion</code>. Cada seção é <code>details.ds-accordion__item</code>. O mesmo <code>name</code> fecha as outras. Sem <code>name</code>, várias podem ficar abertas.</p>
+<p>O conjunto é <code>ds-accordion</code>. Cada seção é <code>details.ds-accordion__item</code>. O mesmo <code>name</code> fecha as outras. Sem <code>name</code>, várias podem ficar abertas.</p>
     <p><code>ds-accordion--boxed</code> fecha numa caixa. Sem ela, fica só o divisor. Onde o navegador tiver <code>::details-content</code> e <code>interpolate-size</code>, a abertura é suave. Onde não tiver, abre na hora.</p>
   </section>
 
@@ -143,12 +166,12 @@
 
   <section class="preview-doc__section" id="app">
     <h2>O que fica com o app</h2>
-    <p>O HTML nativo abre sem JavaScript. O estado inicial, o <code>name</code> e o conteúdo ficam com o app. Na seção desabilitada, o app põe <code>tabindex="-1"</code> no resumo, para o teclado não abrir o <code>details</code>.</p>
+    <p>O HTML nativo abre sem JavaScript. O estado inicial, o <code>name</code> e o conteúdo ficam com o app. Na seção desabilitada, o app põe <code>tabindex="-1"</code> no resumo, para tirá-lo da navegação com Tab. Isso não impede a abertura: o app também precisa cancelar o evento <code>click</code> do resumo desabilitado, que ocorre tanto com o mouse quanto com o teclado.</p>
   </section>
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

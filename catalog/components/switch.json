@@ -1,0 +1,124 @@
+{
+  "id": "switch",
+  "cssFile": "src/components/switch.css",
+  "name": "Switch",
+  "shortDescription": "Liga e desliga uma opção. O trilho mostra o estado; o rótulo diz o que muda.",
+  "description": "Controle nativo de ligar e desligar, com role=\"switch\". O trilho e a bolinha mostram o estado, e o rótulo diz o que muda.",
+  "category": "formulario",
+  "previewPages": [
+    "switch"
+  ],
+  "synonyms": {
+    "pt": [
+      "interruptor",
+      "chave liga e desliga"
+    ],
+    "en": [
+      "on/off switch",
+      "toggle switch"
+    ]
+  },
+  "whenToUse": [
+    "Para ligar ou desligar uma configuração, como receber avisos.",
+    "Para mostrar com clareza se uma opção está ligada ou desligada."
+  ],
+  "whenNotToUse": [
+    "Para aceitar termos em um formulário ou marcar várias opções: use Checkbox e radio.",
+    "Para ativar uma ferramenta, como negrito: use Alternar."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-avisos\" name=\"switch-avisos\" type=\"checkbox\" role=\"switch\" aria-describedby=\"switch-avisos-ajuda\" />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-avisos\">Receber avisos</label>\n  </div>\n  <p class=\"ds-help\" id=\"switch-avisos-ajuda\">Enviamos no máximo um aviso por dia.</p>\n</div>\n<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-ligado\" name=\"switch-ligado\" type=\"checkbox\" role=\"switch\" checked aria-describedby=\"switch-ligado-ajuda\" />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-ligado\">Manter a sessão</label>\n  </div>\n  <p class=\"ds-help\" id=\"switch-ligado-ajuda\">A bolinha fica à direita quando está ligado.</p>\n</div>",
+      "previewFragment": "catalog/fragments/switch/exemplo-padrao.html"
+    },
+    {
+      "id": "pequeno",
+      "title": "Pequeno",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch ds-switch--sm\" id=\"switch-sm\" name=\"switch-sm\" type=\"checkbox\" role=\"switch\" />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-sm\">Tamanho pequeno</label>\n  </div>\n</div>\n<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch ds-switch--sm\" id=\"switch-sm-on\" name=\"switch-sm-on\" type=\"checkbox\" role=\"switch\" checked />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-sm-on\">Pequeno e ligado</label>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/switch/exemplo-pequeno.html"
+    },
+    {
+      "id": "rotulo-longo",
+      "title": "Rótulo longo",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-longo\" name=\"switch-longo\" type=\"checkbox\" role=\"switch\" aria-describedby=\"switch-longo-ajuda\" />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-longo\">Autorizo o envio de comunicados sobre este produto e sobre serviços complementares, inclusive PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoSwitch.</label>\n  </div>\n  <p class=\"ds-help\" id=\"switch-longo-ajuda\">O rótulo longo quebra alinhado ao texto.</p>\n</div>",
+      "previewFragment": "catalog/fragments/switch/exemplo-rotulo-longo.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-off\" name=\"switch-off\" type=\"checkbox\" role=\"switch\" disabled />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-off\">Desligado e desabilitado</label>\n  </div>\n</div>\n<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-off-on\" name=\"switch-off-on\" type=\"checkbox\" role=\"switch\" checked disabled />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-off-on\">Ligado e desabilitado</label>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/switch/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-erro\" name=\"switch-erro\" type=\"checkbox\" role=\"switch\" aria-invalid=\"true\" aria-describedby=\"switch-erro-msg\" />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-erro\">Aceito as regras do programa</label>\n  </div>\n  <p class=\"ds-error\" id=\"switch-erro-msg\">Ligue esta opção para continuar.</p>\n</div>",
+      "previewFragment": "catalog/fragments/switch/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-surface\" name=\"switch-surface\" type=\"checkbox\" role=\"switch\" />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-surface\">Switch sobre surface</label>\n  </div>\n</div>\n<div class=\"ds-field\">\n  <div class=\"ds-switch-row\">\n    <input class=\"ds-switch\" id=\"switch-surface-on\" name=\"switch-surface-on\" type=\"checkbox\" role=\"switch\" checked />\n    <span class=\"ds-switch__track\" aria-hidden=\"true\"><span class=\"ds-switch__thumb\"></span></span>\n    <label class=\"ds-label\" for=\"switch-surface-on\">Ligado sobre surface</label>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/switch/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/switch/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/switch/como-usar-texto.html",
+    "composicao": "catalog/fragments/switch/composicao.html",
+    "variantes": "catalog/fragments/switch/variantes.html",
+    "estados": "catalog/fragments/switch/estados.html",
+    "acessibilidade": "catalog/fragments/switch/acessibilidade.html",
+    "app": "catalog/fragments/switch/app.html"
+  },
+  "classes": [
+    { "name": "ds-switch", "role": "base", "description": "Controle." },
+    { "name": "ds-switch--sm", "role": "size", "description": "Trilho menor." },
+    { "name": "ds-switch-row", "role": "part", "description": "Controle e rótulo." },
+    { "name": "ds-switch__track", "role": "part", "description": "Trilho." },
+    { "name": "ds-switch__thumb", "role": "part", "description": "Bolinha." }
+  ],
+  "attributes": [
+    { "name": "role", "values": ["switch"], "required": true, "setBy": "html", "description": "Papel do controle." },
+    { "name": "checked", "values": ["presença"], "required": false, "setBy": "html", "description": "Ligado." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueado." },
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Inválido." },
+    { "name": "type", "values": ["checkbox"], "required": true, "setBy": "html", "description": "Tipo nativo do controle." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do controle, ligado ao rótulo." },
+    { "name": "for", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o rótulo ao id do controle." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o controle ao texto de ajuda ou de erro." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o desenho do trilho dos leitores de tela." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [
+    { "id": "sm", "className": "ds-switch--sm", "description": "Trilho menor, de 2rem por 1,25rem." }
+  ],
+  "states": [
+    { "id": "checked", "how": "atributo checked; CSS :checked" },
+    { "id": "hover", "how": "CSS :hover:not(:disabled), ligado ou desligado" },
+    { "id": "focus", "how": "Anel :focus-visible no trilho" },
+    { "id": "disabled", "how": "atributo disabled" },
+    { "id": "invalid", "how": "aria-invalid=\"true\"" }
+  ],
+  "accessibility": "O rótulo se liga com for e id. O role=\"switch\" anuncia ligado ou desligado. Ajuda e erro entram em aria-describedby.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o estado inicial, o nome e o valor.",
+      "Ligar o controle à ajuda e ao erro.",
+      "Atualizar checked, disabled e aria-invalid.",
+      "Salvar a mudança ou enviar o formulário."
+    ]
+  },
+  "related": [
+    "toggle",
+    "choice"
+  ],
+  "dependsOn": [
+    "input"
+  ]
+}

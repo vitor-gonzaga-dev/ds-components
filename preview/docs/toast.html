@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/toast.json, catalog/fragments/toast/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="toast">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Toast</h1>
     <p class="preview-doc__lead">Aviso curto no canto. Some sozinho; o tempo fica com o app.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=tag">Anterior: Tag removível</a>
   <a class="ds-link preview-keep" href="componente.html?c=tooltip">Próximo: Tooltip</a>
 </nav>
@@ -31,6 +32,26 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para confirmar uma ação sem interromper a pessoa, como um pedido salvo.</li>
+      <li>Para oferecer uma ação rápida, como desfazer a remoção de um item.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para uma mensagem que precisa continuar visível na página: use Alerta.</li>
+      <li>Para pedir uma decisão antes de continuar: use Modal.</li>
+      <li>Para mostrar uma dica sobre um controle: use Tooltip.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=alerta">Alerta</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=modal">Modal</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-toast-region&quot;&gt;
@@ -43,7 +64,7 @@
     &lt;button class=&quot;ds-toast__close&quot; type=&quot;button&quot; aria-label=&quot;Fechar&quot;&gt;&lt;!-- x --&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>A região é <code>ds-toast-region</code>, fixa no canto, com <code>--ds-z-toast</code>. Os avisos empilham com vão. No preview, a região fica dentro da moldura.</p>
+<p>A região é <code>ds-toast-region</code>, fixa no canto, com <code>--ds-z-toast</code>. Os avisos empilham com vão. No preview, a região fica dentro da moldura.</p>
     <p>O aviso é <code>ds-toast</code>, com fundo <code>bg</code> e sombra lg. As variantes seguem o alerta: primary, info, success, warning e error. Só o ícone usa a cor viva.</p>
     <p>Use <code>role="status"</code> no aviso comum e <code>role="alert"</code> no erro. O tempo mínimo fica com o app: pelo menos 5 segundos, e mais quando houver ação. A barra <code>ds-toast__time</code> é opcional.</p>
   </section>
@@ -169,7 +190,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -198,5 +219,4 @@
       </table>
     </div>
   </section>
-  
 </article>

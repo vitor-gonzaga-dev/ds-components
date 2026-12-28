@@ -29,6 +29,16 @@
 
 .ds-search--sm .ds-search__control {
   min-height: 2.5rem;
+  padding-inline: var(--ds-space-1);
+}
+
+.ds-search--sm .ds-search__input {
+  font-size: var(--ds-font-size-sm);
+}
+
+.ds-search--sm .ds-search__icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 .ds-search__control:hover:not(:focus-within) {

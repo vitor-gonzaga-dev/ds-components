@@ -1,0 +1,51 @@
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Badge e menu</h3>
+  <div class="preview-example__demo">
+<div class="table-stack">
+            <div class="table-slot--aberto">
+            <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pedidos com ação">
+              <table class="ds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1042</td>
+                    <td><span class="ds-badge ds-badge--success">Pago</span></td>
+                    <td>
+                      <div class="ds-table__actions">
+                        <div class="ds-menu ds-menu--align-end" id="tabela-menu-fechado">
+                          <button class="ds-button ds-button--outline ds-button--icon" type="button" id="tabela-menu-fechado-gatilho" aria-haspopup="menu" aria-expanded="false" aria-controls="tabela-menu-fechado-lista" aria-label="Ações do pedido 1042"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.5" cy="8" r="1.25"/></svg></button>
+                          <div class="ds-menu__list" role="menu" id="tabela-menu-fechado-lista" aria-labelledby="tabela-menu-fechado-gatilho" hidden>
+                            <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Ver</span></button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>1043</td>
+                    <td><span class="ds-badge ds-badge--warning">Pendente</span></td>
+                    <td>
+                      <div class="ds-table__actions">
+                        <div class="ds-menu ds-menu--align-end" id="tabela-menu-aberto">
+                          <button class="ds-button ds-button--outline ds-button--icon" type="button" id="tabela-menu-aberto-gatilho" aria-haspopup="menu" aria-expanded="true" aria-controls="tabela-menu-aberto-lista" aria-label="Ações do pedido 1043"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.5" cy="8" r="1.25"/></svg></button>
+                          <div class="ds-menu__list" role="menu" id="tabela-menu-aberto-lista" aria-labelledby="tabela-menu-aberto-gatilho">
+                            <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Ver</span></button>
+                            <button class="ds-menu__item" type="button" role="menuitem" tabindex="-1"><span class="ds-menu__text">Cancelar</span></button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>
+            </div>
+  </div>
+</section>

@@ -116,7 +116,7 @@
   color: var(--ds-color-text);
 }
 
-.ds-table th[aria-sort="descending"] .ds-table__sort-icon {
+.ds-table th[aria-sort="ascending"] .ds-table__sort-icon {
   scale: 1 -1;
 }
 

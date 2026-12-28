@@ -1,0 +1,23 @@
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Desabilitado</h3>
+  <div class="preview-example__demo">
+<div class="tabs-stack">
+            <div class="ds-tabs" id="tabs-desabilitada">
+                            <div class="ds-tabs__list" role="tablist" aria-label="Seções com aba desabilitada">
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-dados" aria-selected="true" aria-controls="painel-dados" tabindex="0">Dados</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-historico" aria-selected="false" aria-controls="painel-historico" tabindex="-1">Histórico</button>
+                              <button class="ds-tabs__tab" type="button" role="tab" id="tab-bloqueada" aria-selected="false" aria-controls="painel-bloqueada" tabindex="-1" disabled>Bloqueada</button>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-dados" aria-labelledby="tab-dados" tabindex="0">
+                              <p>A aba desabilitada usa <code>disabled</code> no botão.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-historico" aria-labelledby="tab-historico" tabindex="0" hidden>
+                              <p>O histórico ainda não tem lançamentos.</p>
+                            </div>
+                            <div class="ds-tabs__panel" role="tabpanel" id="painel-bloqueada" aria-labelledby="tab-bloqueada" tabindex="0" hidden>
+                              <p>Este painel fica fechado enquanto a aba estiver desabilitada.</p>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>

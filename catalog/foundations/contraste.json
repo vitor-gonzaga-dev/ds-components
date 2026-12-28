@@ -1,0 +1,107 @@
+{
+  "id": "contraste",
+  "name": "Contraste",
+  "shortDescription": "Limites de contraste da marca ativa. A cor sozinha não basta.",
+  "synonyms": {
+    "pt": ["contraste", "acessibilidade", "wcag"],
+    "en": ["contrast", "a11y"]
+  },
+  "previewPage": "contraste",
+  "guidelines": [
+    "Texto pequeno pede 4,5:1. Texto grande (24px, ou 18,66px em negrito) e controle pedem 3:1.",
+    "O texto usa --ds-color-text sobre --ds-color-bg e --ds-color-surface. O secundário usa --ds-color-text-muted.",
+    "O link usa --ds-color-link. Quando a primária não passa 4,5:1, o botão primário usa --ds-button-primary-bg no tom acessível.",
+    "A borda de controle usa --ds-color-border-strong, acima de 3:1 sobre bg e surface. --ds-color-border é decorativa.",
+    "Campo inválido usa --ds-color-error-text. A ajuda usa --ds-color-text-muted.",
+    "Badge e alerta usam os pares de status, não as cores cruas de sucesso, aviso e erro.",
+    "O anel de foco usa --ds-color-focus, acima de 3:1.",
+    "O esqueleto usa --ds-color-placeholder. Não é texto nem controle.",
+    "Algumas séries de gráfico ficam abaixo de 3:1. Todo gráfico tem legenda ou rótulo e uma tabela com os mesmos dados. O texto nunca usa a cor da série.",
+    "No tema DS, o texto #18181B passa 17,72:1 no branco e o muted #52525B passa 7,73:1. O link #7C3AED passa 5,70:1 no branco. O secundário do botão, texto #5B21B6 sobre #EDE9FE, passa 7,57:1."
+  ],
+  "tokenGroups": [
+    {
+      "id": "texto",
+      "name": "Texto",
+      "description": "Texto, muted, link e fundos.",
+      "tokens": [
+        "--ds-color-text",
+        "--ds-color-text-muted",
+        "--ds-color-bg",
+        "--ds-color-surface",
+        "--ds-color-link",
+        "--ds-color-link-hover"
+      ]
+    },
+    {
+      "id": "controle",
+      "name": "Controle",
+      "description": "Borda de controle, erro de campo e foco.",
+      "tokens": [
+        "--ds-color-border-strong",
+        "--ds-color-border-strong-hover",
+        "--ds-color-error-text",
+        "--ds-color-focus"
+      ]
+    },
+    {
+      "id": "botao",
+      "name": "Botão",
+      "description": "Pares de fundo e texto do botão.",
+      "tokens": [
+        "--ds-button-primary-bg",
+        "--ds-button-primary-fg",
+        "--ds-button-secondary-bg",
+        "--ds-button-secondary-fg"
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "description": "Pares usados em badge e alerta.",
+      "tokens": [
+        "--ds-status-neutral-bg",
+        "--ds-status-neutral-text",
+        "--ds-status-primary-bg",
+        "--ds-status-primary-text",
+        "--ds-status-primary-soft",
+        "--ds-status-primary-solid"
+      ]
+    },
+    {
+      "id": "grafico",
+      "name": "Gráfico",
+      "description": "Séries, grade e eixo.",
+      "tokens": [
+        "--ds-chart-1",
+        "--ds-chart-2",
+        "--ds-chart-3",
+        "--ds-chart-4",
+        "--ds-chart-5",
+        "--ds-chart-6",
+        "--ds-chart-grid",
+        "--ds-chart-axis"
+      ]
+    },
+    {
+      "id": "esqueleto",
+      "name": "Esqueleto",
+      "description": "Placeholder de carregamento.",
+      "tokens": ["--ds-color-placeholder"]
+    }
+  ],
+  "classes": [
+    { "name": "ds-button", "description": "Texto sobre o fundo do botão." },
+    { "name": "ds-link", "description": "Link com contraste de texto." },
+    { "name": "ds-input", "description": "Borda de controle." },
+    { "name": "ds-help", "description": "Texto de ajuda em muted." },
+    { "name": "ds-error", "description": "Mensagem de erro." }
+  ],
+  "examples": [
+    {
+      "id": "campo",
+      "title": "Campo",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"nome\">Nome</label>\n  <input class=\"ds-input\" id=\"nome\" name=\"nome\" type=\"text\" aria-describedby=\"nome-ajuda\" />\n  <p class=\"ds-help\" id=\"nome-ajuda\">Como aparece no documento.</p>\n</div>"
+    }
+  ]
+}

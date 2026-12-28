@@ -1,0 +1,104 @@
+{
+  "id": "drawer",
+  "cssFile": "src/components/drawer.css",
+  "name": "Gaveta",
+  "shortDescription": "Painel de conteúdo que entra pela lateral ou por baixo. Não é a gaveta de navegação do menu lateral.",
+  "description": "Dialog de conteúdo que entra pela direita, pela esquerda ou por baixo, com fundo escurecido. Tem cabeçalho, corpo que rola e rodapé.",
+  "category": "sobreposicao",
+  "previewPages": ["gaveta"],
+  "synonyms": {
+    "pt": ["painel lateral", "painel deslizante", "painel inferior", "gaveta lateral", "painel que entra pela lateral"],
+    "en": ["side panel", "side drawer", "slide-over", "offcanvas", "bottom sheet"]
+  },
+  "whenToUse": [
+    "Para abrir filtros ou detalhes de um pedido sem sair da página.",
+    "Para mostrar ações ou conteúdo em um painel que entra por baixo, como no celular."
+  ],
+  "whenNotToUse": [
+    "Para abrir a navegação do app em telas pequenas: use Menu lateral.",
+    "Para confirmar uma ação curta no centro da tela: use Modal.",
+    "Para mostrar poucos detalhes junto de um botão: use Popover."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<button class=\"ds-button\" type=\"button\" command=\"show-modal\" commandfor=\"gaveta-padrao\">Abrir gaveta</button>\n<dialog class=\"ds-drawer\" id=\"gaveta-padrao\" aria-labelledby=\"gaveta-padrao-titulo\">\n  <div class=\"ds-drawer__header\">\n    <h2 class=\"ds-drawer__title\" id=\"gaveta-padrao-titulo\">Filtros</h2>\n    <button class=\"ds-drawer__close\" type=\"button\" command=\"close\" commandfor=\"gaveta-padrao\" aria-label=\"Fechar\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n  <div class=\"ds-drawer__body\">\n    <p>Escolha o período e o estado do pedido.</p>\n  </div>\n  <div class=\"ds-drawer__footer\">\n    <button class=\"ds-button ds-button--outline\" type=\"button\" command=\"close\" commandfor=\"gaveta-padrao\">Limpar</button>\n    <button class=\"ds-button\" type=\"button\" command=\"close\" commandfor=\"gaveta-padrao\">Aplicar</button>\n  </div>\n</dialog>",
+      "previewFragment": "catalog/fragments/gaveta/exemplo-padrao.html"
+    },
+    {
+      "id": "estatico-a-direita",
+      "title": "Estático à direita",
+      "html": "<dialog class=\"ds-drawer\" id=\"gaveta-estatico\" open aria-labelledby=\"gaveta-estatico-titulo\">\n  <div class=\"ds-drawer__header\">\n    <h2 class=\"ds-drawer__title\" id=\"gaveta-estatico-titulo\">Filtros</h2>\n    <button class=\"ds-drawer__close\" type=\"button\" command=\"close\" commandfor=\"gaveta-estatico\" aria-label=\"Fechar\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n  <div class=\"ds-drawer__body\"><p>Exemplo aberto dentro da moldura.</p></div>\n  <div class=\"ds-drawer__footer\">\n    <button class=\"ds-button\" type=\"button\">Aplicar</button>\n  </div>\n</dialog>",
+      "previewFragment": "catalog/fragments/gaveta/exemplo-estatico-a-direita.html"
+    },
+    {
+      "id": "esquerda",
+      "title": "Esquerda",
+      "html": "<button class=\"ds-button ds-button--outline\" type=\"button\" command=\"show-modal\" commandfor=\"gaveta-esquerda\">Abrir à esquerda</button>\n<dialog class=\"ds-drawer ds-drawer--start\" id=\"gaveta-esquerda\" aria-labelledby=\"gaveta-esquerda-titulo\">\n  <div class=\"ds-drawer__header\">\n    <h2 class=\"ds-drawer__title\" id=\"gaveta-esquerda-titulo\">Conta</h2>\n    <button class=\"ds-drawer__close\" type=\"button\" command=\"close\" commandfor=\"gaveta-esquerda\" aria-label=\"Fechar\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n  <div class=\"ds-drawer__body\"><p>A gaveta entra pela esquerda.</p></div>\n  <div class=\"ds-drawer__footer\">\n    <button class=\"ds-button\" type=\"button\" command=\"close\" commandfor=\"gaveta-esquerda\">Fechar</button>\n  </div>\n</dialog>",
+      "previewFragment": "catalog/fragments/gaveta/exemplo-esquerda.html"
+    },
+    {
+      "id": "embaixo",
+      "title": "Embaixo",
+      "html": "<button class=\"ds-button ds-button--outline\" type=\"button\" command=\"show-modal\" commandfor=\"gaveta-baixo\">Abrir embaixo</button>\n<dialog class=\"ds-drawer ds-drawer--bottom\" id=\"gaveta-baixo\" aria-labelledby=\"gaveta-baixo-titulo\">\n  <span class=\"ds-drawer__handle\" aria-hidden=\"true\"></span>\n  <div class=\"ds-drawer__header\">\n    <h2 class=\"ds-drawer__title\" id=\"gaveta-baixo-titulo\">Ações</h2>\n    <button class=\"ds-drawer__close\" type=\"button\" command=\"close\" commandfor=\"gaveta-baixo\" aria-label=\"Fechar\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n  <div class=\"ds-drawer__body\"><p>A alça marca a gaveta de baixo.</p></div>\n  <div class=\"ds-drawer__footer\">\n    <button class=\"ds-button\" type=\"button\" command=\"close\" commandfor=\"gaveta-baixo\">Fechar</button>\n  </div>\n</dialog>",
+      "previewFragment": "catalog/fragments/gaveta/exemplo-embaixo.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/gaveta/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/gaveta/como-usar-texto.html",
+    "composicao": "catalog/fragments/gaveta/composicao.html",
+    "variantes": "catalog/fragments/gaveta/variantes.html",
+    "estados": "catalog/fragments/gaveta/estados.html",
+    "acessibilidade": "catalog/fragments/gaveta/acessibilidade.html",
+    "app": "catalog/fragments/gaveta/app.html"
+  },
+  "classes": [
+    { "name": "ds-drawer", "role": "base", "description": "Gaveta à direita." },
+    { "name": "ds-drawer--start", "role": "variant", "description": "À esquerda." },
+    { "name": "ds-drawer--bottom", "role": "variant", "description": "Por baixo." },
+    { "name": "ds-drawer__handle", "role": "part", "description": "Alça." },
+    { "name": "ds-drawer__header", "role": "part", "description": "Cabeçalho." },
+    { "name": "ds-drawer__title", "role": "part", "description": "Título." },
+    { "name": "ds-drawer__close", "role": "part", "description": "Fechar." },
+    { "name": "ds-drawer__body", "role": "part", "description": "Corpo que rola." },
+    { "name": "ds-drawer__footer", "role": "part", "description": "Ações." }
+  ],
+  "attributes": [
+    { "name": "open", "values": ["presença"], "required": false, "setBy": "html", "description": "Dialog aberto. O CSS só define display com [open]." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único da gaveta e do título." },
+    { "name": "command", "values": ["show-modal", "close"], "required": false, "setBy": "html", "description": "Abre ou fecha a gaveta." },
+    { "name": "commandfor", "values": ["id"], "required": false, "setBy": "html", "description": "Id da gaveta." },
+    { "name": "aria-labelledby", "values": ["id"], "required": true, "setBy": "html", "description": "Liga a gaveta ao título." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do botão de fechar." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde a alça e o ícone de fechar dos leitores de tela." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo dos botões da gaveta." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-drawer-size", "values": ["medida"], "required": false, "setBy": "app", "description": "Largura. Padrão 20rem no var()." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Entra pela direita." },
+    { "id": "start", "className": "ds-drawer--start", "description": "Entra pela esquerda." },
+    { "id": "bottom", "className": "ds-drawer--bottom", "description": "Entra por baixo, com até 70vh de altura." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "closed", "how": "dialog sem o atributo open" },
+    { "id": "open", "how": "atributo open no dialog" },
+    { "id": "hover", "how": "CSS :hover no fechar disponível e nos botões" },
+    { "id": "focus", "how": "Anel :focus-visible no fechar e nos botões" }
+  ],
+  "accessibility": "O título se liga com aria-labelledby. O fechar precisa de nome. Esc fecha o dialog nativo. A alça usa aria-hidden=\"true\".",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Abrir a gaveta com showModal() quando o navegador não tiver command.",
+      "Fechar a gaveta pelos botões e controlar o foco.",
+      "Executar as ações do rodapé, como limpar ou aplicar os filtros."
+    ]
+  },
+  "related": ["modal", "sidebar", "popover"],
+  "dependsOn": ["button"]
+}

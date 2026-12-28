@@ -1,0 +1,274 @@
+<article class="preview-doc" data-doc="mcp">
+  <header class="preview-doc__intro">
+    <h1 id="preview-titulo" tabindex="-1">Servidor MCP</h1>
+    <p class="preview-doc__lead">Ligue um assistente de IA à biblioteca para que ele consulte os componentes, os exemplos e os temas.</p>
+    <nav class="preview-pager" aria-label="Página anterior e próxima">
+  <a class="ds-link preview-keep" href="componente.html?c=instalacao">Anterior: Instalação</a>
+  <a class="ds-link preview-keep" href="componente.html?c=contraste">Próximo: Contraste</a>
+</nav>
+  </header>
+
+  <section class="preview-doc__section" id="o-que-e">
+    <h2>O que é e para que serve</h2>
+    <p>MCP (Model Context Protocol) é um padrão que permite a um assistente de inteligência artificial (IA) consultar informações de outros programas. O <code>ds-mcp</code> é um servidor MCP que liga assistentes como o Cursor e o Claude Code à biblioteca <code>ds-components</code>.</p>
+    <p>Com o servidor ligado, você pode fazer perguntas normais ao assistente, como “Como faço um botão com o ds-components?”. Ele consulta o catálogo da biblioteca e responde com a documentação, os exemplos de HTML, os temas e as regras de cores e tipografia.</p>
+    <p>O servidor roda no seu computador e só lê essas informações: ele não altera a biblioteca nem o seu projeto.</p>
+  </section>
+
+  <section class="preview-doc__section" id="requisitos">
+    <h2>Requisitos</h2>
+    <ul>
+      <li>Node.js 20 ou maior, que já vem com o npm.</li>
+      <li>Git.</li>
+      <li>Conexão com a internet durante a instalação, para baixar o projeto e suas dependências.</li>
+    </ul>
+    <p>Para conferir as versões instaladas, abra o terminal e rode:</p>
+    <div class="preview-code" tabindex="0"><pre><code>node --version
+git --version</code></pre></div>
+  </section>
+
+  <section class="preview-doc__section" id="instalar">
+    <h2>Instalar passo a passo</h2>
+    <ol>
+      <li>No terminal, baixe o projeto do GitHub. Isso cria uma pasta chamada <code>ds-mcp</code>:
+        <div class="preview-code" tabindex="0"><pre><code>git clone https://github.com/vitor-gonzaga-dev/ds-mcp.git</code></pre></div>
+      </li>
+      <li>Entre na pasta criada:
+        <div class="preview-code" tabindex="0"><pre><code>cd ds-mcp</code></pre></div>
+      </li>
+      <li>Instale as dependências. Esse comando também baixa a biblioteca <code>ds-components</code>, na versão compatível:
+        <div class="preview-code" tabindex="0"><pre><code>npm install</code></pre></div>
+      </li>
+      <li>Compile o projeto. Esse comando cria o arquivo <code>dist/index.js</code>, que é o servidor:
+        <div class="preview-code" tabindex="0"><pre><code>npm run build</code></pre></div>
+      </li>
+      <li>Ainda dentro da pasta, descubra o caminho completo dela. Rode <code>pwd</code> no macOS ou Linux, ou <code>cd</code> no Prompt de Comando do Windows. Guarde esse caminho para a configuração.</li>
+    </ol>
+    <p>O arquivo <code>.npmrc</code> do projeto contém <code>allow-git=root</code>, que permite ao npm 12 instalar do GitHub as dependências diretas deste projeto, como a <code>ds-components</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="ligar">
+    <h2>Ligar no seu assistente</h2>
+    <p>Em todos os exemplos, troque <code>/caminho/para/ds-mcp</code> pelo caminho completo da pasta <code>ds-mcp</code> no seu computador. No Windows, use barras <code>/</code> nos caminhos dos arquivos JSON, por exemplo <code>C:/projetos/ds-mcp/dist/index.js</code>.</p>
+    <div class="ds-tabs">
+      <div class="ds-tabs__list" role="tablist" aria-label="Assistentes">
+        <button class="ds-tabs__tab" type="button" role="tab" id="mcp-tab-cursor" aria-selected="true" aria-controls="mcp-painel-cursor" tabindex="0">Cursor</button>
+        <button class="ds-tabs__tab" type="button" role="tab" id="mcp-tab-claude" aria-selected="false" aria-controls="mcp-painel-claude" tabindex="-1">Claude Code</button>
+        <button class="ds-tabs__tab" type="button" role="tab" id="mcp-tab-outro" aria-selected="false" aria-controls="mcp-painel-outro" tabindex="-1">Outro cliente</button>
+      </div>
+
+      <div class="ds-tabs__panel" role="tabpanel" id="mcp-painel-cursor" aria-labelledby="mcp-tab-cursor" tabindex="0">
+        <h3>Em todos os projetos</h3>
+        <p>Crie ou edite o arquivo <code>~/.cursor/mcp.json</code>. O <code>~</code> representa a sua pasta pessoal:</p>
+        <div class="preview-code" tabindex="0"><pre><code>{
+  "mcpServers": {
+    "ds-components": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/caminho/para/ds-mcp/dist/index.js"]
+    }
+  }
+}</code></pre></div>
+        <p>Se o arquivo já tiver outros servidores, acrescente <code>ds-components</code> dentro de <code>mcpServers</code>. Essa configuração usa a biblioteca instalada junto com o <code>ds-mcp</code>.</p>
+
+        <h3>Em um projeto só</h3>
+        <p>Crie ou edite o arquivo <code>.cursor/mcp.json</code> na pasta desse projeto:</p>
+        <div class="preview-code" tabindex="0"><pre><code>{
+  "mcpServers": {
+    "ds-components": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/caminho/para/ds-mcp/dist/index.js"],
+      "env": {
+        "DS_COMPONENTS_PATH": "${workspaceFolder}/node_modules/ds-components"
+      }
+    }
+  }
+}</code></pre></div>
+        <p>Esse exemplo consulta a cópia da biblioteca instalada no seu projeto. <code>${workspaceFolder}</code> é a pasta aberta no Cursor. Se o seu projeto ainda não tiver a biblioteca instalada, remova o bloco <code>env</code> para usar a biblioteca instalada junto com o <code>ds-mcp</code>.</p>
+        <p>Depois de salvar, confira nas configurações de MCP do Cursor se o servidor <code>ds-components</code> está ativo.</p>
+      </div>
+
+      <div class="ds-tabs__panel" role="tabpanel" id="mcp-painel-claude" aria-labelledby="mcp-tab-claude" tabindex="0" hidden>
+        <h3>Em todos os projetos</h3>
+        <div class="preview-code" tabindex="0"><pre><code>claude mcp add --scope user ds-components -- node "/caminho/para/ds-mcp/dist/index.js"</code></pre></div>
+        <h3>Só no projeto atual</h3>
+        <div class="preview-code" tabindex="0"><pre><code>claude mcp add ds-components -- node "/caminho/para/ds-mcp/dist/index.js"</code></pre></div>
+        <h3>Conferir a conexão</h3>
+        <div class="preview-code" tabindex="0"><pre><code>claude mcp list</code></pre></div>
+      </div>
+
+      <div class="ds-tabs__panel" role="tabpanel" id="mcp-painel-outro" aria-labelledby="mcp-tab-outro" tabindex="0" hidden>
+        <p>Em qualquer cliente MCP que aceite o transporte stdio, informe:</p>
+        <ul>
+          <li>Transporte: <code>stdio</code></li>
+          <li>Comando: <code>node</code></li>
+          <li>Argumento: <code>/caminho/para/ds-mcp/dist/index.js</code></li>
+          <li>Variável de ambiente opcional: <code>DS_COMPONENTS_PATH</code></li>
+        </ul>
+        <p>O próprio cliente inicia o servidor e se comunica com ele pela entrada e saída padrão.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview-doc__section" id="testar">
+    <h2>Como testar</h2>
+    <h3>Página de teste local</h3>
+    <p>Na pasta <code>ds-mcp</code>, rode:</p>
+    <div class="preview-code" tabindex="0"><pre><code>npm run teste</code></pre></div>
+    <ol>
+      <li>Abra <a class="ds-link" href="http://127.0.0.1:7700">http://127.0.0.1:7700</a> no navegador.</li>
+      <li>Ative <strong>Ligar o MCP</strong>.</li>
+      <li>Escolha uma ferramenta e preencha os campos quando houver.</li>
+      <li>Clique em <strong>Chamar ferramenta</strong>.</li>
+    </ol>
+    <p>A página só aceita conexões do próprio computador e usa sempre a porta 7700. Para encerrar, volte ao terminal e aperte <code>Ctrl+C</code>.</p>
+
+    <h3>MCP Inspector</h3>
+    <p>Na pasta <code>ds-mcp</code>, depois de compilar o projeto, rode:</p>
+    <div class="preview-code" tabindex="0"><pre><code>npx @modelcontextprotocol/inspector node /caminho/para/ds-mcp/dist/index.js</code></pre></div>
+    <p>O Inspector é a ferramenta oficial de testes do MCP. Na primeira vez, o <code>npx</code> baixa essa ferramenta. Abra o endereço mostrado no terminal, conecte ao servidor e abra a lista de ferramentas (<strong>Tools</strong>) para experimentar cada uma.</p>
+
+    <h3>Testes automáticos</h3>
+    <p>Na pasta <code>ds-mcp</code>, rode:</p>
+    <div class="preview-code" tabindex="0"><pre><code>npm test</code></pre></div>
+  </section>
+
+  <section class="preview-doc__section" id="ferramentas">
+    <h2>Ferramentas</h2>
+    <p>O servidor oferece cinco ferramentas. O assistente escolhe qual usar conforme a sua pergunta, então você não precisa chamar nenhuma delas pelo nome.</p>
+    <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Ferramentas do servidor MCP">
+      <table class="ds-table ds-table--stack">
+        <thead>
+          <tr><th scope="col">Ferramenta</th><th scope="col">O que responde</th><th scope="col">Exemplo de pergunta</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Ferramenta"><code>listar_componentes</code></td>
+            <td data-label="O que responde"><span>Lista os componentes disponíveis. Pode filtrar por categoria: <code>acao</code>, <code>formulario</code>, <code>feedback</code>, <code>navegacao</code>, <code>sobreposicao</code>, <code>dados</code>, <code>grafico</code> ou <code>layout</code>.</span></td>
+            <td data-label="Exemplo de pergunta">“Quais componentes do ds-components posso usar em um formulário?”</td>
+          </tr>
+          <tr>
+            <td data-label="Ferramenta"><code>obter_componente</code></td>
+            <td data-label="O que responde">Mostra a documentação, a instalação e exemplos de HTML de um componente.</td>
+            <td data-label="Exemplo de pergunta">“Como faço um botão com o ds-components? Mostre o HTML.”</td>
+          </tr>
+          <tr>
+            <td data-label="Ferramenta"><code>listar_temas</code></td>
+            <td data-label="O que responde">Lista os temas de cores e explica como aplicar cada um.</td>
+            <td data-label="Exemplo de pergunta">“Quais temas o ds-components tem e como uso o tema do Nubank?”</td>
+          </tr>
+          <tr>
+            <td data-label="Ferramenta"><code>obter_fundacao</code></td>
+            <td data-label="O que responde">Mostra as regras e os valores de cores, tipografia, espaço, foco, animações e contraste.</td>
+            <td data-label="Exemplo de pergunta">“Quais são as regras de tipografia do ds-components?”</td>
+          </tr>
+          <tr>
+            <td data-label="Ferramenta"><code>sugerir_componente</code></td>
+            <td data-label="O que responde">Sugere até três componentes quando você não sabe o nome ou escreve o nome errado.</td>
+            <td data-label="Exemplo de pergunta">“Qual componente do ds-components mostra um aviso que some sozinho?”</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="preview-doc__section" id="pedidos">
+    <h2>Exemplos de pedidos para a IA</h2>
+    <ul>
+      <li>“Consulte o ds-components e crie um formulário de cadastro com nome, e-mail e senha.”</li>
+      <li>“Mostre o HTML de uma tabela do ds-components com três pedidos.”</li>
+      <li>“Qual componente do ds-components devo usar para confirmar a exclusão de um item?”</li>
+      <li>“Aplique o tema do Nubank nesta página usando o ds-components.”</li>
+      <li>“Confira se este botão segue a documentação do ds-components e corrija o que for preciso.”</li>
+      <li>“Crie um gráfico de barras com as vendas dos últimos seis meses usando o ds-components.”</li>
+    </ul>
+  </section>
+
+  <section class="preview-doc__section" id="outra-copia">
+    <h2>Usar outra cópia da biblioteca</h2>
+    <p>Por padrão, o servidor usa a biblioteca instalada junto com o <code>ds-mcp</code>. Para consultar outra cópia, defina <code>DS_COMPONENTS_PATH</code> com o caminho completo da pasta principal dessa cópia, onde ficam <code>package.json</code> e a pasta <code>catalog</code>. A biblioteca precisa estar na versão <code>0.2.0</code> ou maior e ter o catálogo.</p>
+    <p>No Cursor ou em outro cliente, acrescente <code>env</code> à configuração do servidor:</p>
+    <div class="preview-code" tabindex="0"><pre><code>{
+  "mcpServers": {
+    "ds-components": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/caminho/para/ds-mcp/dist/index.js"],
+      "env": {
+        "DS_COMPONENTS_PATH": "/caminho/para/ds-components"
+      }
+    }
+  }
+}</code></pre></div>
+    <p>No Claude Code:</p>
+    <div class="preview-code" tabindex="0"><pre><code>claude mcp add --scope user ds-components -e DS_COMPONENTS_PATH="/caminho/para/ds-components" -- node "/caminho/para/ds-mcp/dist/index.js"</code></pre></div>
+    <p>Se você já adicionou o servidor ao Claude Code, remova a configuração anterior com <code>claude mcp remove --scope user ds-components</code> antes de adicioná-lo de novo.</p>
+    <p>Para testar outra cópia na página de teste, no macOS ou Linux:</p>
+    <div class="preview-code" tabindex="0"><pre><code>DS_COMPONENTS_PATH="/caminho/para/ds-components" npm run teste</code></pre></div>
+    <p>No PowerShell do Windows:</p>
+    <div class="preview-code" tabindex="0"><pre><code>$env:DS_COMPONENTS_PATH = "C:/caminho/para/ds-components"
+npm run teste</code></pre></div>
+    <p>Para voltar à biblioteca padrão, remova <code>DS_COMPONENTS_PATH</code> da configuração e reinicie o assistente. No PowerShell, remova a variável do terminal com <code>Remove-Item Env:DS_COMPONENTS_PATH</code>.</p>
+  </section>
+
+  <section class="preview-doc__section" id="atualizar">
+    <h2>Atualizar</h2>
+    <p>Para atualizar, rode dentro da pasta <code>ds-mcp</code>:</p>
+    <div class="preview-code" tabindex="0"><pre><code>git pull
+npm install
+npm run build</code></pre></div>
+    <p>Depois, reinicie o assistente para usar a nova versão.</p>
+  </section>
+
+  <section class="preview-doc__section" id="problemas">
+    <h2>Problemas comuns</h2>
+    <div class="ds-accordion ds-accordion--boxed">
+      <details class="ds-accordion__item">
+        <summary class="ds-accordion__summary"><span class="ds-accordion__label">A porta 7700 está ocupada</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+        <div class="ds-accordion__body">
+          <p>A página de teste usa sempre a porta 7700. Feche a outra aplicação de teste com <code>Ctrl+C</code> no terminal em que ela está rodando, ou encerre o programa que usa essa porta.</p>
+          <p>Para ver qual programa está usando a porta, no macOS ou Linux:</p>
+          <div class="preview-code" tabindex="0"><pre><code>lsof -i :7700</code></pre></div>
+          <p>No Windows:</p>
+          <div class="preview-code" tabindex="0"><pre><code>netstat -ano | findstr :7700</code></pre></div>
+          <p>Depois de liberar a porta, rode <code>npm run teste</code> de novo.</p>
+        </div>
+      </details>
+
+      <details class="ds-accordion__item">
+        <summary class="ds-accordion__summary"><span class="ds-accordion__label">A biblioteca está em uma versão antiga</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+        <div class="ds-accordion__body">
+          <p>O servidor precisa da <code>ds-components</code> <code>0.2.0</code> ou maior, com a pasta <code>catalog</code>. A versão <code>0.1.0</code> não tem esse catálogo.</p>
+          <p>Se você usa a biblioteca instalada com o <code>ds-mcp</code>, atualize o projeto com <code>git pull</code>, <code>npm install</code> e <code>npm run build</code>. Se você definiu <code>DS_COMPONENTS_PATH</code>, atualize essa cópia da biblioteca ou remova a variável para usar a biblioteca padrão. No seu próprio projeto, você pode instalar a versão compatível com:</p>
+          <div class="preview-code" tabindex="0"><pre><code>npm install --allow-git=root github:vitor-gonzaga-dev/ds-components#v0.2.0</code></pre></div>
+          <p>Em versões antigas do npm, a opção <code>--allow-git=root</code> pode ser omitida.</p>
+        </div>
+      </details>
+
+      <details class="ds-accordion__item">
+        <summary class="ds-accordion__summary"><span class="ds-accordion__label">O caminho está errado</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+        <div class="ds-accordion__body">
+          <p>Troque os caminhos de exemplo pelos caminhos completos do seu computador. Confira se o arquivo <code>/caminho/para/ds-mcp/dist/index.js</code> existe. Se não existir, rode <code>npm run build</code> dentro da pasta <code>ds-mcp</code>.</p>
+          <p><code>DS_COMPONENTS_PATH</code> deve apontar para a pasta principal da biblioteca, e não para um arquivo ou para a pasta <code>src</code>. Se a biblioteca não for encontrada, rode <code>npm install</code> na pasta <code>ds-mcp</code> e confira essa variável.</p>
+          <p>Se o assistente disser que não encontrou o comando <code>node</code>, use o caminho completo do Node.js no campo <code>command</code>. Para descobri-lo, rode <code>which node</code> no macOS ou Linux, ou <code>where node</code> no Windows.</p>
+        </div>
+      </details>
+
+      <details class="ds-accordion__item">
+        <summary class="ds-accordion__summary"><span class="ds-accordion__label">O npm 12 bloqueia a instalação do GitHub</span><span class="ds-accordion__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+        <div class="ds-accordion__body">
+          <p>O npm 12 bloqueia, por padrão, dependências baixadas do GitHub (<code>allow-git=none</code>). O arquivo <code>.npmrc</code> do <code>ds-mcp</code> permite instalar as dependências diretas com <code>allow-git=root</code>.</p>
+          <p>Se a instalação for bloqueada, confira se você está na pasta <code>ds-mcp</code> e se o <code>.npmrc</code> existe e contém essa configuração. Depois, rode <code>npm install</code> de novo. Uma configuração global do npm ou uma opção passada no terminal pode se sobrepor ao arquivo do projeto; nesse caso, rode na pasta <code>ds-mcp</code>:</p>
+          <div class="preview-code" tabindex="0"><pre><code>npm install --allow-git=root</code></pre></div>
+          <p>Para instalar a biblioteca diretamente em outro projeto com o npm 12, use <code>npm install github:vitor-gonzaga-dev/ds-components#v0.2.0 --allow-git=root</code> na pasta desse projeto.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="preview-doc__section" id="repositorio">
+    <h2>Código do servidor</h2>
+    <p>O código e as instruções do servidor estão no repositório <a class="ds-link" href="https://github.com/vitor-gonzaga-dev/ds-mcp">https://github.com/vitor-gonzaga-dev/ds-mcp</a>.</p>
+  </section>
+</article>

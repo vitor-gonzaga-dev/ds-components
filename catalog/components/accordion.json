@@ -1,0 +1,111 @@
+{
+  "id": "accordion",
+  "cssFile": "src/components/accordion.css",
+  "name": "Accordion",
+  "shortDescription": "Seções que abrem e fecham com details nativo. A seta gira. O triângulo nativo some, também no Safari.",
+  "previewLeadCode": ["details"],
+  "description": "Conjunto de seções empilhadas que a pessoa abre e fecha. O HTML nativo funciona sem JavaScript e pode permitir uma ou várias seções abertas.",
+  "category": "layout",
+  "previewPages": ["accordion"],
+  "synonyms": {
+    "pt": ["acordeão", "sanfona", "seção retrátil", "seção expansível", "painel recolhível", "perguntas frequentes", "expandir e recolher"],
+    "en": ["collapsible", "collapsible section", "expandable panel", "disclosure", "faq", "expand collapse"]
+  },
+  "whenToUse": [
+    "Para organizar perguntas frequentes, mostrando uma resposta quando a pessoa abre a pergunta.",
+    "Para economizar espaço com detalhes que a pessoa só consulta às vezes, como endereço e pagamento."
+  ],
+  "whenNotToUse": [
+    "Para alternar entre grupos de conteúdo do mesmo nível, como Visão geral e Histórico: use Tab.",
+    "Para mostrar um conteúdo curto que precisa ficar sempre visível: use Card.",
+    "Para criar submenus de navegação: use Menu lateral."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-accordion ds-accordion--boxed\">\n  <details class=\"ds-accordion__item\" name=\"accordion-padrao\" open>\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">Como acompanho o pedido?</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>O andamento aparece na linha do tempo do pedido.</p></div>\n  </details>\n  <details class=\"ds-accordion__item\" name=\"accordion-padrao\">\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">Qual o prazo de entrega?</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>O prazo é de dois dias úteis.</p></div>\n  </details>\n</div>",
+      "previewFragment": "catalog/fragments/accordion/exemplo-padrao.html"
+    },
+    {
+      "id": "so-divisor",
+      "title": "Só divisor",
+      "html": "<div class=\"ds-accordion\">\n  <details class=\"ds-accordion__item\">\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">Endereço</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>Rua das Flores, 120.</p></div>\n  </details>\n  <details class=\"ds-accordion__item\" open>\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">Pagamento</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>Cartão final 2048.</p></div>\n  </details>\n</div>",
+      "previewFragment": "catalog/fragments/accordion/exemplo-so-divisor.html"
+    },
+    {
+      "id": "varios-abertos",
+      "title": "Vários abertos",
+      "html": "<div class=\"ds-accordion ds-accordion--boxed\">\n  <details class=\"ds-accordion__item\" open>\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">Primeira</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>Esta seção começa aberta.</p></div>\n  </details>\n  <details class=\"ds-accordion__item\" open>\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">Segunda</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>Esta também começa aberta.</p></div>\n  </details>\n</div>",
+      "previewFragment": "catalog/fragments/accordion/exemplo-varios-abertos.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-accordion ds-accordion--boxed\">\n  <details class=\"ds-accordion__item ds-accordion__item--disabled\">\n    <summary class=\"ds-accordion__summary\" aria-disabled=\"true\" tabindex=\"-1\"><span class=\"ds-accordion__label\">Indisponível</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>Esta seção não abre.</p></div>\n  </details>\n</div>",
+      "previewFragment": "catalog/fragments/accordion/exemplo-desabilitado.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<div class=\"ds-accordion\">\n  <details class=\"ds-accordion__item\" open>\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoAccordion</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>O resumo quebra dentro da linha.</p></div>\n  </details>\n</div>",
+      "previewFragment": "catalog/fragments/accordion/exemplo-texto-longo.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-accordion ds-accordion--boxed\">\n  <details class=\"ds-accordion__item\" open>\n    <summary class=\"ds-accordion__summary\"><span class=\"ds-accordion__label\">Sobre surface</span><span class=\"ds-accordion__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></summary>\n    <div class=\"ds-accordion__body\"><p>O texto continua legível.</p></div>\n  </details>\n</div>",
+      "previewFragment": "catalog/fragments/accordion/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/accordion/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/accordion/como-usar-texto.html",
+    "composicao": "catalog/fragments/accordion/composicao.html",
+    "variantes": "catalog/fragments/accordion/variantes.html",
+    "estados": "catalog/fragments/accordion/estados.html",
+    "acessibilidade": "catalog/fragments/accordion/acessibilidade.html",
+    "app": "catalog/fragments/accordion/app.html"
+  },
+  "classes": [
+    { "name": "ds-accordion", "role": "base", "description": "Conjunto. Sem caixa, só o divisor." },
+    { "name": "ds-accordion--boxed", "role": "variant", "description": "Caixa." },
+    { "name": "ds-accordion__item", "role": "part", "description": "Seção." },
+    { "name": "ds-accordion__item--disabled", "role": "variant", "description": "Seção bloqueada." },
+    { "name": "ds-accordion__summary", "role": "part", "description": "Resumo clicável." },
+    { "name": "ds-accordion__label", "role": "part", "description": "Texto do resumo." },
+    { "name": "ds-accordion__arrow", "role": "part", "description": "Seta que gira." },
+    { "name": "ds-accordion__body", "role": "part", "description": "Conteúdo." }
+  ],
+  "attributes": [
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Grupo exclusivo do details." },
+    { "name": "open", "values": ["presença"], "required": false, "setBy": "html", "description": "Seção aberta." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Resumo da seção desabilitada." },
+    { "name": "tabindex", "values": ["-1"], "required": false, "setBy": "app", "description": "Tira o resumo desabilitado da navegação pelo teclado." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde a seta decorativa dos leitores de tela." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Só o divisor entre as seções." },
+    { "id": "boxed", "className": "ds-accordion--boxed", "description": "Seções dentro de uma caixa com borda." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "closed", "how": "details sem o atributo open" },
+    { "id": "open", "how": "atributo open no details; a seta gira 180 graus" },
+    { "id": "hover", "how": "CSS :hover no resumo" },
+    { "id": "focus", "how": "Anel :focus-visible fora do resumo" },
+    { "id": "disabled", "how": "ds-accordion__item--disabled na seção, com aria-disabled=\"true\" e tabindex=\"-1\" no resumo" }
+  ],
+  "accessibility": "O summary já informa se a seção está aberta. A seta é decorativa e usa aria-hidden=\"true\". Na seção desabilitada, o resumo recebe aria-disabled=\"true\" e tabindex=\"-1\".",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o conteúdo e quais seções começam abertas.",
+      "Usar o mesmo name nas seções que devem abrir uma de cada vez.",
+      "Na seção desabilitada, colocar aria-disabled=\"true\" e tabindex=\"-1\" no resumo e cancelar o evento click para impedir a abertura."
+    ]
+  },
+  "related": ["tabs", "card", "divider", "sidebar"],
+  "dependsOn": []
+}

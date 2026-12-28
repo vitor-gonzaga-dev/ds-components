@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/navbar.json, catalog/fragments/navbar/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="navbar">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Navbar</h1>
     <p class="preview-doc__lead">Barra de navegação com marca, links e ações.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=modal">Anterior: Modal</a>
   <a class="ds-link preview-keep" href="componente.html?c=pagination">Próximo: Pagination</a>
 </nav>
@@ -42,9 +43,31 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar as principais páginas de um site em uma barra horizontal.</li>
+      <li>Para recolher os links na própria barra quando ela tiver menos de 32rem.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para montar o topo da página com busca e uma gaveta no celular: use Header.</li>
+      <li>Para muitos links agrupados ao lado do conteúdo: use Menu lateral.</li>
+      <li>Para alternar conteúdos na mesma página: use Tab.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=header">Header</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=menu-lateral">Menu lateral</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tab">Tab</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=footer">Footer</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
-    <div class="preview-code" tabindex="0"><pre><code>&lt;header class=&quot;ds-navbar&quot;&gt;
+    <div class="preview-code" tabindex="0"><pre><code>&lt;header class=&quot;ds-navbar&quot; data-collapse&gt;
   &lt;button class=&quot;ds-navbar__toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nav-principal&quot; aria-label=&quot;Menu&quot;&gt;
     &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
       &lt;path d=&quot;M2.5 4h11M2.5 8h11M2.5 12h11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
@@ -63,7 +86,7 @@
   &lt;/div&gt;
 &lt;/header&gt;
 
-&lt;header class=&quot;ds-navbar ds-navbar--sticky ds-navbar--overlay&quot;&gt;
+&lt;header class=&quot;ds-navbar ds-navbar--sticky ds-navbar--overlay&quot; data-collapse&gt;
   &lt;button class=&quot;ds-navbar__toggle&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nav-fixa&quot; aria-label=&quot;Menu&quot;&gt;
     &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
       &lt;path d=&quot;M2.5 4h11M2.5 8h11M2.5 12h11&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; /&gt;
@@ -81,7 +104,7 @@
     &lt;/ul&gt;
   &lt;/nav&gt;
 &lt;/header&gt;</code></pre></div>
-    <p>A barra é <code>header.ds-navbar</code>. O botão de menu vem primeiro, depois a marca, a navegação e as ações.</p>
+<p>A barra é <code>header.ds-navbar</code>. O botão de menu vem primeiro, depois a marca, a navegação e as ações.</p>
     <p>A marca é <code>a.ds-navbar__brand</code>. Os links são <code>a.ds-navbar__link</code>. A página atual leva <code>aria-current="page"</code>.</p>
     <p><code>ds-navbar--surface</code> usa o fundo surface. <code>ds-navbar--sticky</code> gruda no topo. <code>ds-navbar--overlay</code> faz o menu estreito flutuar.</p>
     <p>No estreito, sem <code>data-collapse</code>, os links continuam visíveis. Com <code>data-collapse</code>, eles fecham até o app colocar <code>data-open</code>.</p>
@@ -317,7 +340,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -340,5 +363,4 @@
       </table>
     </div>
   </section>
-  
 </article>

@@ -1,0 +1,165 @@
+{
+  "id": "table",
+  "cssFile": "src/components/table.css",
+  "name": "Tabela",
+  "shortDescription": "Linhas e colunas de dados. O invólucro rola de lado quando a tabela não cabe.",
+  "description": "Tabela nativa dentro de um invólucro com rolagem. Tem variantes com cabeçalho fixo, linhas alternadas, espaço menor e linhas empilhadas na tela estreita. O app controla a ordenação, a seleção e as ações.",
+  "category": "dados",
+  "previewPages": ["tabela"],
+  "synonyms": {
+    "pt": ["tabelas", "tabela de dados", "planilha", "grade de dados", "linhas e colunas", "tabela ordenável", "relatório em tabela"],
+    "en": ["table", "data table", "datatable", "data grid", "spreadsheet", "rows and columns", "sortable table"]
+  },
+  "whenToUse": [
+    "Para comparar vários registros com os mesmos campos, como pedidos com cliente, valor e estado.",
+    "Para mostrar os valores exatos dos dados de um gráfico.",
+    "Para permitir que a pessoa ordene, selecione ou execute ações em vários registros."
+  ],
+  "whenNotToUse": [
+    "Para mostrar os detalhes de um único registro: use Lista de descrição.",
+    "Para mostrar itens simples, com um título e uma descrição: use Lista.",
+    "Para organizar o layout da página: use Card.",
+    "Para mostrar tendências de forma visual: use Gráficos."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos\">\n  <table class=\"ds-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n        <th class=\"ds-table__num\" scope=\"col\">Valor</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>1042</td>\n        <td>Ana Souza</td>\n        <td class=\"ds-table__num\">1.280,00</td>\n      </tr>\n      <tr>\n        <td>1043</td>\n        <td>Bruno Lima</td>\n        <td class=\"ds-table__num\">96,50</td>\n      </tr>\n      <tr>\n        <td>1044</td>\n        <td>Carla Mendes</td>\n        <td class=\"ds-table__num\">430,00</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-padrao.html"
+    },
+    {
+      "id": "selecionada",
+      "title": "Selecionada",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos selecionáveis\">\n  <table class=\"ds-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Escolher</th>\n        <th scope=\"col\">Pedido</th>\n        <th class=\"ds-table__num\" scope=\"col\">Valor</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td><input class=\"ds-checkbox\" id=\"tabela-sel-1\" type=\"checkbox\" aria-label=\"Selecionar pedido 1042\" checked /></td>\n        <td>1042</td>\n        <td class=\"ds-table__num\">1.280,00</td>\n      </tr>\n      <tr>\n        <td><input class=\"ds-checkbox\" id=\"tabela-sel-2\" type=\"checkbox\" aria-label=\"Selecionar pedido 1043\" /></td>\n        <td>1043</td>\n        <td class=\"ds-table__num\">96,50</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-selecionada.html"
+    },
+    {
+      "id": "ordenacao",
+      "title": "Ordenação",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos ordenáveis\">\n  <table class=\"ds-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\" aria-sort=\"ascending\">\n          <button class=\"ds-table__sort\" type=\"button\"><span class=\"ds-table__sort-text\">Pedido</span><span class=\"ds-table__sort-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3.5v9M4.5 9 8 12.5 11.5 9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></button>\n        </th>\n        <th scope=\"col\" aria-sort=\"none\">\n          <button class=\"ds-table__sort\" type=\"button\"><span class=\"ds-table__sort-text\">Cliente</span><span class=\"ds-table__sort-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3.5v9M4.5 9 8 12.5 11.5 9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></button>\n        </th>\n        <th class=\"ds-table__num\" scope=\"col\" aria-sort=\"none\">\n          <button class=\"ds-table__sort\" type=\"button\"><span class=\"ds-table__sort-text\">Valor</span><span class=\"ds-table__sort-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3.5v9M4.5 9 8 12.5 11.5 9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></button>\n        </th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>1042</td>\n        <td>Ana Souza</td>\n        <td class=\"ds-table__num\">1.280,00</td>\n      </tr>\n      <tr>\n        <td>1043</td>\n        <td>Bruno Lima</td>\n        <td class=\"ds-table__num\">96,50</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-ordenacao.html"
+    },
+    {
+      "id": "cabecalho-fixo",
+      "title": "Cabeçalho fixo",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos com cabeçalho fixo\">\n  <table class=\"ds-table ds-table--sticky\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n        <th class=\"ds-table__num\" scope=\"col\">Valor</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td>1042</td><td>Ana Souza</td><td class=\"ds-table__num\">1.280,00</td></tr>\n      <tr><td>1043</td><td>Bruno Lima</td><td class=\"ds-table__num\">96,50</td></tr>\n      <tr><td>1044</td><td>Carla Mendes</td><td class=\"ds-table__num\">430,00</td></tr>\n      <tr><td>1045</td><td>Diego Alves</td><td class=\"ds-table__num\">210,00</td></tr>\n      <tr><td>1046</td><td>Elena Rocha</td><td class=\"ds-table__num\">75,00</td></tr>\n      <tr><td>1047</td><td>Fábio Nunes</td><td class=\"ds-table__num\">540,00</td></tr>\n      <tr><td>1048</td><td>Gina Costa</td><td class=\"ds-table__num\">18,90</td></tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-cabecalho-fixo.html"
+    },
+    {
+      "id": "zebra",
+      "title": "Zebra",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos em zebra\">\n  <table class=\"ds-table ds-table--zebra\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td>1042</td><td>Ana Souza</td></tr>\n      <tr><td>1043</td><td>Bruno Lima</td></tr>\n      <tr><td>1044</td><td>Carla Mendes</td></tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-zebra.html"
+    },
+    {
+      "id": "densa",
+      "title": "Densa",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos densos\">\n  <table class=\"ds-table ds-table--dense\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n        <th class=\"ds-table__num\" scope=\"col\">Valor</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr><td>1042</td><td>Ana Souza</td><td class=\"ds-table__num\">1.280,00</td></tr>\n      <tr><td>1043</td><td>Bruno Lima</td><td class=\"ds-table__num\">96,50</td></tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-densa.html"
+    },
+    {
+      "id": "vazia",
+      "title": "Vazia",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos vazios\">\n  <table class=\"ds-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td class=\"ds-table__empty\" colspan=\"2\">Nenhum pedido neste filtro.</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-vazia.html"
+    },
+    {
+      "id": "carregando",
+      "title": "Carregando",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos carregando\" aria-busy=\"true\">\n  <p class=\"ds-sr-only\">Carregando pedidos</p>\n  <table class=\"ds-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n        <th class=\"ds-table__num\" scope=\"col\">Valor</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td class=\"ds-table__loading\"><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></td>\n        <td class=\"ds-table__loading\"><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></td>\n        <td class=\"ds-table__num ds-table__loading\"><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></td>\n      </tr>\n      <tr>\n        <td class=\"ds-table__loading\"><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></td>\n        <td class=\"ds-table__loading\"><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></td>\n        <td class=\"ds-table__num ds-table__loading\"><span class=\"ds-placeholder\" aria-hidden=\"true\"></span></td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-carregando.html"
+    },
+    {
+      "id": "badge-e-menu",
+      "title": "Badge e menu",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos com ação\">\n  <table class=\"ds-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Estado</th>\n        <th scope=\"col\">Ação</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>1042</td>\n        <td><span class=\"ds-badge ds-badge--success\">Pago</span></td>\n        <td>\n          <div class=\"ds-table__actions\">\n            <div class=\"ds-menu ds-menu--align-end\" id=\"tabela-menu-fechado\">\n              <button class=\"ds-button ds-button--outline ds-button--icon\" type=\"button\" id=\"tabela-menu-fechado-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"tabela-menu-fechado-lista\" aria-label=\"Ações do pedido 1042\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3.5\" cy=\"8\" r=\"1.25\"/><circle cx=\"8\" cy=\"8\" r=\"1.25\"/><circle cx=\"12.5\" cy=\"8\" r=\"1.25\"/></svg></button>\n              <div class=\"ds-menu__list\" role=\"menu\" id=\"tabela-menu-fechado-lista\" aria-labelledby=\"tabela-menu-fechado-gatilho\" hidden>\n                <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Ver</span></button>\n              </div>\n            </div>\n          </div>\n        </td>\n      </tr>\n      <tr>\n        <td>1043</td>\n        <td><span class=\"ds-badge ds-badge--warning\">Pendente</span></td>\n        <td>\n          <div class=\"ds-table__actions\">\n            <div class=\"ds-menu ds-menu--align-end\" id=\"tabela-menu-aberto\">\n              <button class=\"ds-button ds-button--outline ds-button--icon\" type=\"button\" id=\"tabela-menu-aberto-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"tabela-menu-aberto-lista\" aria-label=\"Ações do pedido 1043\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3.5\" cy=\"8\" r=\"1.25\"/><circle cx=\"8\" cy=\"8\" r=\"1.25\"/><circle cx=\"12.5\" cy=\"8\" r=\"1.25\"/></svg></button>\n              <div class=\"ds-menu__list\" role=\"menu\" id=\"tabela-menu-aberto-lista\" aria-labelledby=\"tabela-menu-aberto-gatilho\">\n                <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Ver</span></button>\n                <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Cancelar</span></button>\n              </div>\n            </div>\n          </div>\n        </td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-badge-e-menu.html"
+    },
+    {
+      "id": "empilhada",
+      "title": "Empilhada",
+      "html": "<div class=\"ds-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pedidos empilhados\">\n  <table class=\"ds-table ds-table--stack\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Pedido</th>\n        <th scope=\"col\">Cliente</th>\n        <th class=\"ds-table__num\" scope=\"col\">Valor</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td data-label=\"Pedido\">1042</td>\n        <td data-label=\"Cliente\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaTabela</td>\n        <td class=\"ds-table__num\" data-label=\"Valor\">1.280,00</td>\n      </tr>\n      <tr>\n        <td data-label=\"Pedido\">1043</td>\n        <td data-label=\"Cliente\">Bruno Lima</td>\n        <td class=\"ds-table__num\" data-label=\"Valor\">96,50</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+      "previewFragment": "catalog/fragments/tabela/exemplo-empilhada.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/tabela/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/tabela/como-usar-texto.html",
+    "composicao": "catalog/fragments/tabela/composicao.html",
+    "variantes": "catalog/fragments/tabela/variantes.html",
+    "estados": "catalog/fragments/tabela/estados.html",
+    "acessibilidade": "catalog/fragments/tabela/acessibilidade.html",
+    "app": "catalog/fragments/tabela/app.html"
+  },
+  "classes": [
+    { "name": "ds-table-wrap", "role": "part", "description": "Invólucro que rola." },
+    { "name": "ds-table", "role": "base", "description": "Tabela." },
+    { "name": "ds-table__num", "role": "variant", "description": "Número à direita." },
+    { "name": "ds-table__sort", "role": "part", "description": "Botão de ordenar." },
+    { "name": "ds-table__sort-text", "role": "part", "description": "Texto que pode quebrar." },
+    { "name": "ds-table__sort-icon", "role": "part", "description": "Seta." },
+    { "name": "ds-table--sticky", "role": "variant", "description": "Cabeçalho fixo." },
+    { "name": "ds-table--zebra", "role": "variant", "description": "Linhas alternadas." },
+    { "name": "ds-table--dense", "role": "size", "description": "Espaço menor." },
+    { "name": "ds-table--stack", "role": "variant", "description": "Bloco na tela estreita." },
+    { "name": "ds-table__empty", "role": "part", "description": "Sem dados." },
+    { "name": "ds-table__loading", "role": "part", "description": "Célula de carga." },
+    { "name": "ds-table__actions", "role": "part", "description": "Ação da linha." }
+  ],
+  "attributes": [
+    { "name": "tabindex", "values": ["0", "-1"], "required": false, "setBy": "html", "description": "0 permite focar o invólucro para rolar pelo teclado. -1 é usado nos itens do menu da linha." },
+    { "name": "role", "values": ["region", "menu", "menuitem"], "required": false, "setBy": "html", "description": "region no invólucro da tabela; menu e menuitem no menu da linha." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do invólucro, do checkbox da linha ou do botão do menu." },
+    { "name": "scope", "values": ["col"], "required": false, "setBy": "html", "description": "Indica que th é o cabeçalho de uma coluna." },
+    { "name": "aria-sort", "values": ["ascending", "descending", "none"], "required": false, "setBy": "app", "description": "Ordem da coluna." },
+    { "name": "aria-selected", "values": ["true"], "required": false, "setBy": "app", "description": "Linha selecionada." },
+    { "name": "data-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Rótulo da célula empilhada. Use em cada td de ds-table--stack." },
+    { "name": "checked", "values": ["presença"], "required": false, "setBy": "user", "description": "Checkbox marcado. Destaca a linha que contém o ds-checkbox." },
+    { "name": "type", "values": ["button", "checkbox"], "required": false, "setBy": "html", "description": "button nos botões de ordenação e do menu; checkbox na seleção da linha." },
+    { "name": "colspan", "values": ["número"], "required": false, "setBy": "html", "description": "Faz a célula de tabela vazia ocupar todas as colunas." },
+    { "name": "aria-busy", "values": ["true"], "required": false, "setBy": "app", "description": "Indica que os dados da tabela estão carregando." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde ícones e placeholders decorativos dos leitores de tela." },
+    { "name": "hidden", "values": ["presença"], "required": false, "setBy": "app", "description": "Esconde o menu da linha. Sem hidden, o invólucro deixa de recortar o conteúdo para mostrar o menu." },
+    { "name": "id", "values": ["id"], "required": false, "setBy": "html", "description": "Identificador único dos checkboxes e dos elementos do menu." },
+    { "name": "aria-haspopup", "values": ["menu"], "required": false, "setBy": "html", "description": "Indica que o botão da linha abre um menu." },
+    { "name": "aria-expanded", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Indica se o menu da linha está aberto." },
+    { "name": "aria-controls", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o botão da linha à lista do menu." },
+    { "name": "aria-labelledby", "values": ["id"], "required": false, "setBy": "html", "description": "Dá nome ao menu pelo botão que o abre." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-table-max-height", "values": ["medida"], "required": false, "setBy": "app", "description": "Altura com cabeçalho fixo. Padrão 16rem no var()." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Tabela padrão, com rolagem horizontal." },
+    { "id": "sticky", "className": "ds-table--sticky", "description": "Cabeçalho fixo e rolagem vertical." },
+    { "id": "zebra", "className": "ds-table--zebra", "description": "Linhas alternadas." },
+    { "id": "stack", "className": "ds-table--stack", "description": "Até 40rem de largura da tela, cada linha vira um bloco e cada célula mostra seu data-label." }
+  ],
+  "sizes": [
+    { "id": "dense", "className": "ds-table--dense", "description": "Espaço menor dentro das células." }
+  ],
+  "states": [
+    { "id": "hover", "how": "CSS tbody tr:hover." },
+    { "id": "focus", "how": "Anel :focus-visible no invólucro; o foco da ordenação segue o estilo de foco da base." },
+    { "id": "selected", "how": "ds-checkbox com checked na linha, ou aria-selected=\"true\" na linha." },
+    { "id": "sorted", "how": "aria-sort=\"ascending\" ou aria-sort=\"descending\" no th; ascending inverte a seta para cima." },
+    { "id": "empty", "how": "Célula com ds-table__empty." },
+    { "id": "loading", "how": "Células com ds-table__loading e aria-busy=\"true\" no invólucro." },
+    { "id": "menu-open", "how": "ds-menu__list sem hidden dentro do invólucro; o invólucro passa a overflow: visible." }
+  ],
+  "accessibility": "O invólucro precisa de tabindex=\"0\", role=\"region\" e um nome, para a rolagem pelo teclado. Use scope=\"col\" nos cabeçalhos e aria-sort na coluna ordenada. Cada checkbox de linha precisa de nome. Durante a carga, use aria-busy e um texto para leitores de tela.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Preencher as linhas e as colunas com os dados.",
+      "Ordenar as linhas quando a pessoa acionar um botão de ordenação e atualizar aria-sort.",
+      "Dividir os dados em páginas e atualizar a tabela quando a página mudar.",
+      "Guardar as linhas selecionadas pelos checkboxes ou por aria-selected.",
+      "Abrir e fechar o menu de cada linha, tratar o teclado e executar as ações.",
+      "Mostrar a carga ou a mensagem de tabela vazia e atualizar aria-busy."
+    ]
+  },
+  "related": ["list", "description-list", "chart", "pagination", "empty"],
+  "dependsOn": ["choice", "menu", "button", "badge", "placeholder"]
+}

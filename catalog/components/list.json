@@ -1,0 +1,106 @@
+{
+  "id": "list",
+  "cssFile": "src/components/list.css",
+  "name": "Lista",
+  "shortDescription": "Itens em sequência, com texto, mídia e ação no fim.",
+  "description": "Lista vertical de itens com mídia, título, texto de apoio e conteúdo no fim da linha. Cada item pode ser estático, um link ou um botão.",
+  "category": "dados",
+  "previewPages": ["lista"],
+  "synonyms": {
+    "pt": ["listagem", "lista de itens", "lista de contatos", "lista de pedidos", "lista de mensagens", "relação de itens", "itens clicáveis"],
+    "en": ["list", "item list", "list view", "contact list", "list items", "vertical list"]
+  },
+  "whenToUse": [
+    "Para mostrar contatos, mensagens ou pedidos, cada um com título e uma descrição curta.",
+    "Para permitir que a pessoa abra ou escolha um item clicando na linha inteira."
+  ],
+  "whenNotToUse": [
+    "Para comparar vários valores nas mesmas colunas: use Tabela.",
+    "Para mostrar pares de nome e valor de um registro: use Lista de descrição.",
+    "Para mostrar eventos em ordem de data: use Linha do tempo.",
+    "Para oferecer ações num painel suspenso: use Menu."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<ul class=\"ds-list\">\n  <li class=\"ds-list__item\">\n    <span class=\"ds-list__media\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span>\n    <span class=\"ds-list__content\">\n      <span class=\"ds-list__title\">Pedido 1042</span>\n      <span class=\"ds-list__text\">Ana Souza · enviado hoje</span>\n    </span>\n    <span class=\"ds-list__end\"><span class=\"ds-badge ds-badge--success\">Pago</span></span>\n  </li>\n  <li class=\"ds-list__item\">\n    <span class=\"ds-list__media\" aria-hidden=\"true\">BL</span>\n    <span class=\"ds-list__content\">\n      <span class=\"ds-list__title\">Pedido 1043</span>\n      <span class=\"ds-list__text\">Bruno Lima · aguardando</span>\n    </span>\n    <span class=\"ds-list__end\"><span class=\"ds-badge ds-badge--warning\">Pendente</span></span>\n  </li>\n</ul>",
+      "previewFragment": "catalog/fragments/lista/exemplo-padrao.html"
+    },
+    {
+      "id": "link",
+      "title": "Link",
+      "html": "<ul class=\"ds-list ds-list--divided ds-list--boxed\">\n  <li>\n    <a class=\"ds-list__item\" href=\"/pedidos/1042\">\n      <span class=\"ds-list__media\" aria-hidden=\"true\">AS</span>\n      <span class=\"ds-list__content\">\n        <span class=\"ds-list__title\">Ana Souza</span>\n        <span class=\"ds-list__text\">Abrir o pedido</span>\n      </span>\n      <span class=\"ds-list__end\"><span class=\"ds-badge\">1042</span></span>\n    </a>\n  </li>\n  <li>\n    <a class=\"ds-list__item\" href=\"/pedidos/1043\" aria-current=\"true\">\n      <span class=\"ds-list__media\" aria-hidden=\"true\">BL</span>\n      <span class=\"ds-list__content\">\n        <span class=\"ds-list__title\">Bruno Lima</span>\n        <span class=\"ds-list__text\">Pedido atual</span>\n      </span>\n    </a>\n  </li>\n</ul>",
+      "previewFragment": "catalog/fragments/lista/exemplo-link.html"
+    },
+    {
+      "id": "botao",
+      "title": "Botão",
+      "html": "<ul class=\"ds-list ds-list--boxed\">\n  <li>\n    <button class=\"ds-list__item\" type=\"button\" aria-current=\"true\">\n      <span class=\"ds-list__media\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n      <span class=\"ds-list__content\">\n        <span class=\"ds-list__title\">Conta principal</span>\n        <span class=\"ds-list__text\">Selecionada</span>\n      </span>\n    </button>\n  </li>\n  <li>\n    <button class=\"ds-list__item\" type=\"button\">\n      <span class=\"ds-list__media\" aria-hidden=\"true\">CM</span>\n      <span class=\"ds-list__content\">\n        <span class=\"ds-list__title\">Conta reserva</span>\n        <span class=\"ds-list__text\">Toque para escolher</span>\n      </span>\n    </button>\n  </li>\n  <li>\n    <button class=\"ds-list__item\" type=\"button\" disabled>\n      <span class=\"ds-list__media\" aria-hidden=\"true\">DR</span>\n      <span class=\"ds-list__content\">\n        <span class=\"ds-list__title\">Conta bloqueada</span>\n        <span class=\"ds-list__text\">Indisponível</span>\n      </span>\n    </button>\n  </li>\n</ul>",
+      "previewFragment": "catalog/fragments/lista/exemplo-botao.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<ul class=\"ds-list ds-list--divided\">\n  <li class=\"ds-list__item\">\n    <span class=\"ds-list__media\" aria-hidden=\"true\">TX</span>\n    <span class=\"ds-list__content\">\n      <span class=\"ds-list__title\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaLista</span>\n      <span class=\"ds-list__text\">O título e o texto quebram dentro do conteúdo.</span>\n    </span>\n  </li>\n  <li>\n    <a class=\"ds-list__item\" role=\"link\" aria-disabled=\"true\">\n      <span class=\"ds-list__content\">\n        <span class=\"ds-list__title\">Link desabilitado</span>\n        <span class=\"ds-list__text\">Sem clique</span>\n      </span>\n    </a>\n  </li>\n</ul>",
+      "previewFragment": "catalog/fragments/lista/exemplo-texto-longo.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/lista/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/lista/como-usar-texto.html",
+    "composicao": "catalog/fragments/lista/composicao.html",
+    "variantes": "catalog/fragments/lista/variantes.html",
+    "estados": "catalog/fragments/lista/estados.html",
+    "acessibilidade": "catalog/fragments/lista/acessibilidade.html",
+    "app": "catalog/fragments/lista/app.html"
+  },
+  "classes": [
+    { "name": "ds-list", "role": "base", "description": "Lista." },
+    { "name": "ds-list--divided", "role": "variant", "description": "Divisor entre itens." },
+    { "name": "ds-list--boxed", "role": "variant", "description": "Caixa." },
+    { "name": "ds-list__item", "role": "part", "description": "Item." },
+    { "name": "ds-list__media", "role": "part", "description": "Ícone, iniciais ou imagem." },
+    { "name": "ds-list__content", "role": "part", "description": "Texto." },
+    { "name": "ds-list__title", "role": "part", "description": "Título." },
+    { "name": "ds-list__text", "role": "part", "description": "Texto de apoio." },
+    { "name": "ds-list__end", "role": "part", "description": "Fim da linha." }
+  ],
+  "attributes": [
+    { "name": "aria-selected", "values": ["true"], "required": false, "setBy": "app", "description": "Item selecionado." },
+    { "name": "aria-current", "values": ["true"], "required": false, "setBy": "app", "description": "Item atual." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Botão bloqueado." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Link bloqueado. O CSS impede o clique do mouse." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino do item que é link." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo do item que é botão." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde a mídia decorativa dos leitores de tela." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Lista simples." },
+    { "id": "divided", "className": "ds-list--divided", "description": "Divisor entre os itens." },
+    { "id": "boxed", "className": "ds-list--boxed", "description": "Lista com borda e fundo. Pode ser combinada com ds-list--divided." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover em a.ds-list__item com href e em button.ds-list__item sem disabled." },
+    { "id": "focus", "how": "Foco visível no link ou no botão, pelo estilo de foco da base." },
+    { "id": "selected", "how": "aria-selected=\"true\" no item." },
+    { "id": "current", "how": "aria-current=\"true\" no item." },
+    { "id": "disabled", "how": "atributo disabled no botão." },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\"; o CSS desativa os eventos de ponteiro, e o app impede a ação pelo teclado." }
+  ],
+  "accessibility": "A lista usa ul e li. O item clicável é um link ou um botão, com nome no título. O botão ou link selecionado usa aria-current=\"true\", e a mídia decorativa usa aria-hidden.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Preencher o conteúdo de cada item da lista.",
+      "Definir o destino de cada link.",
+      "Executar a ação do clique nos itens que são botões.",
+      "Atualizar aria-selected e aria-current quando a seleção mudar.",
+      "Impedir a ativação pelo teclado dos itens com aria-disabled=\"true\"."
+    ]
+  },
+  "related": ["table", "description-list", "timeline", "card", "avatar", "menu", "empty"],
+  "dependsOn": ["badge"]
+}

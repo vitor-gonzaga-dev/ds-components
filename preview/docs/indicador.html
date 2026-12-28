@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/stat.json, catalog/fragments/indicador/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="indicador">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Indicador</h1>
     <p class="preview-doc__lead">Número grande com a variação. A seta acompanha o texto: subiu, caiu ou sem mudança.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=header">Anterior: Header</a>
   <a class="ds-link preview-keep" href="componente.html?c=linha-do-tempo">Próximo: Linha do tempo</a>
 </nav>
@@ -25,6 +26,28 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para destacar um número num painel, como a receita do mês ou o total de pedidos.</li>
+      <li>Para mostrar se um valor subiu, caiu ou ficou igual em relação a um período anterior.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para mostrar vários valores ao longo do tempo: use Gráficos.</li>
+      <li>Para mostrar quanto de um total foi atingido: use o medidor de Gráficos ou Progress.</li>
+      <li>Para listar vários dados de um registro com o mesmo destaque: use Lista de descrição.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=graficos">Gráficos</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Lista de descrição</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tabela">Tabela</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-stat"&gt;
@@ -33,7 +56,7 @@
   &lt;p class="ds-stat__change ds-stat__change--good"&gt;Subiu 8%&lt;/p&gt;
   &lt;p class="ds-stat__help"&gt;Em relação ao mês anterior.&lt;/p&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O bloco é <code>ds-stat</code>. O número usa <code>tabular-nums</code>. A direção vem da seta e do texto. O sentido usa <code>--good</code>, <code>--bad</code> ou <code>--neutral</code>: cair pode ser boa notícia.</p>
+<p>O bloco é <code>ds-stat</code>. O número usa <code>tabular-nums</code>. A direção vem da seta e do texto. O sentido usa <code>--good</code>, <code>--bad</code> ou <code>--neutral</code>: cair pode ser boa notícia.</p>
     <p><code>ds-stat__spark</code> reserva o espaço do minigráfico. O desenho fica com o app. <code>ds-stat-grid</code> organiza vários indicadores. O card pode envolver o bloco.</p>
   </section>
 
@@ -146,7 +169,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

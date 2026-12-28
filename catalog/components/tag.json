@@ -1,0 +1,103 @@
+{
+  "id": "tag",
+  "cssFile": "src/components/tag.css",
+  "name": "Tag removível",
+  "shortDescription": "Etiqueta com botão para tirar. O badge informa estado; a tag entra num grupo e pode sair.",
+  "description": "Etiqueta usada em filtros ou listas, com um botão opcional para remover. Pode ter um ícone ou ser um botão selecionável. O grupo organiza várias tags e quebra linha.",
+  "category": "acao",
+  "previewPages": [
+    "tag"
+  ],
+  "synonyms": {
+    "pt": ["etiqueta", "marcador", "filtro removível", "chip de filtro", "palavra-chave"],
+    "en": ["chip", "removable tag", "filter chip", "removable chip", "keyword"]
+  },
+  "whenToUse": [
+    "Para mostrar os filtros aplicados e permitir que a pessoa remova cada um.",
+    "Para listar categorias ou interesses que a pessoa pode tirar.",
+    "Para criar filtros que a pessoa liga e desliga com um clique."
+  ],
+  "whenNotToUse": [
+    "Para apenas informar um estado ou uma contagem: use Badge.",
+    "Para escolher várias opções dentro de um formulário: use o checkbox de Checkbox e radio.",
+    "Para trocar entre seções de conteúdo: use Tab."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-tag-group\">\n  <span class=\"ds-tag\"><span class=\"ds-tag__text\">Curitiba</span><button class=\"ds-tag__remove\" type=\"button\" aria-label=\"Remover Curitiba\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span>\n  <span class=\"ds-tag\"><span class=\"ds-tag__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 13.5s4.5-3.6 4.5-6.5a4.5 4.5 0 1 0-9 0c0 2.9 4.5 6.5 4.5 6.5Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"7\" r=\"1.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span>\n    <span class=\"ds-tag__text\">São Paulo</span>\n    <button class=\"ds-tag__remove\" type=\"button\" aria-label=\"Remover São Paulo\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </span>\n</div>",
+      "previewFragment": "catalog/fragments/tag/exemplo-padrao.html"
+    },
+    {
+      "id": "selecionavel",
+      "title": "Selecionável",
+      "html": "<div class=\"ds-tag-group\">\n  <button class=\"ds-tag\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-tag__text\">Pago</span></button>\n  <button class=\"ds-tag\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-tag__text\">Pendente</span></button>\n</div>",
+      "previewFragment": "catalog/fragments/tag/exemplo-selecionavel.html"
+    },
+    {
+      "id": "desabilitada",
+      "title": "Desabilitada",
+      "html": "<span class=\"ds-tag\" aria-disabled=\"true\"><span class=\"ds-tag__text\">Bloqueada</span><button class=\"ds-tag__remove\" type=\"button\" disabled aria-label=\"Remover Bloqueada\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span>",
+      "previewFragment": "catalog/fragments/tag/exemplo-desabilitada.html"
+    },
+    {
+      "id": "grupo",
+      "title": "Grupo",
+      "html": "<div class=\"ds-tag-group\">\n  <span class=\"ds-tag\"><span class=\"ds-tag__text\">Curitiba</span><button class=\"ds-tag__remove\" type=\"button\" aria-label=\"Remover Curitiba no grupo\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span>\n  <span class=\"ds-tag\"><span class=\"ds-tag__text\">Florianópolis</span><button class=\"ds-tag__remove\" type=\"button\" aria-label=\"Remover Florianópolis\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span>\n  <span class=\"ds-tag\"><span class=\"ds-tag__text\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaTag</span><button class=\"ds-tag__remove\" type=\"button\" aria-label=\"Remover texto longo\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span>\n</div>",
+      "previewFragment": "catalog/fragments/tag/exemplo-grupo.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<span class=\"ds-tag\"><span class=\"ds-tag__text\">Curitiba</span><button class=\"ds-tag__remove\" type=\"button\" aria-label=\"Remover Curitiba no surface\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span>",
+      "previewFragment": "catalog/fragments/tag/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/tag/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/tag/como-usar-texto.html",
+    "composicao": "catalog/fragments/tag/composicao.html",
+    "variantes": "catalog/fragments/tag/variantes.html",
+    "estados": "catalog/fragments/tag/estados.html",
+    "acessibilidade": "catalog/fragments/tag/acessibilidade.html",
+    "app": "catalog/fragments/tag/app.html"
+  },
+  "classes": [
+    { "name": "ds-tag", "role": "base", "description": "Etiqueta." },
+    { "name": "ds-tag__text", "role": "part", "description": "Texto." },
+    { "name": "ds-tag__icon", "role": "part", "description": "Ícone opcional." },
+    { "name": "ds-tag__remove", "role": "part", "description": "Botão de remover, alvo de 24px." },
+    { "name": "ds-tag-group", "role": "part", "description": "Grupo que quebra linha." }
+  ],
+  "attributes": [
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo do botão de remover e da tag selecionável." },
+    { "name": "aria-pressed", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Tag selecionável. Com true, mostra um check e a borda da marca." },
+    { "name": "aria-selected", "values": ["true"], "required": false, "setBy": "app", "description": "Também dá à tag o visual de selecionada." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Tag bloqueada. O CSS impede o uso do mouse." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueia a tag em forma de botão ou o botão de remover." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do botão de remover, como Remover Curitiba. Obrigatório quando há esse botão." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde os ícones decorativos dos leitores de tela." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover no botão de remover, na tag em forma de botão e na tag em forma de link" },
+    { "id": "focus", "how": "Anel :focus-visible do padrão de foco" },
+    { "id": "selected", "how": "aria-pressed=\"true\" ou aria-selected=\"true\"" },
+    { "id": "disabled", "how": "atributo disabled ou aria-disabled=\"true\"" }
+  ],
+  "accessibility": "Cada botão de remover precisa de um nome próprio, com o texto da tag. A tag selecionável usa aria-pressed e mostra um check quando está selecionada.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Remover a tag quando a pessoa acionar o botão de remover.",
+      "Atualizar a lista ou os filtros depois da remoção.",
+      "Alternar aria-pressed nas tags selecionáveis.",
+      "Impedir a ativação pelo teclado de uma tag com aria-disabled=\"true\"."
+    ]
+  },
+  "related": ["badge", "combobox", "choice", "toggle"],
+  "dependsOn": []
+}

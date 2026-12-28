@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/tooltip.json, catalog/fragments/tooltip/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="tooltip">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Tooltip</h1>
     <p class="preview-doc__lead">Dica curta no hover e no foco, sem conteúdo clicável. A seta faz parte do balão.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=toast">Anterior: Toast</a>
   <a class="ds-link preview-keep" href="componente.html?c=grafico-de-area">Próximo: Gráfico de área</a>
 </nav>
@@ -23,6 +24,27 @@
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para dar uma explicação curta sobre um botão ou link, como o destino de um link de ajuda.</li>
+      <li>Para explicar por que um botão com aria-disabled="true" está indisponível.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para mostrar links, botões ou campos: use Popover.</li>
+      <li>Para dar uma orientação permanente sobre um campo: use a ajuda de Campos.</li>
+      <li>Para mostrar uma informação essencial que precisa ficar sempre visível: use Alerta.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=popover">Popover</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=card">Card</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=campos">Campos</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -46,7 +68,7 @@
   &lt;button class=&quot;ds-button&quot; type=&quot;button&quot; aria-describedby=&quot;revisao-dica&quot;&gt;Sempre aberto&lt;/button&gt;
   &lt;span class=&quot;ds-tooltip__content&quot; role=&quot;tooltip&quot; id=&quot;revisao-dica&quot;&gt;O atributo data-open deixa o balão visível.&lt;/span&gt;
 &lt;/span&gt;</code></pre></div>
-    <p>O contêiner é <code>span.ds-tooltip</code>. Dentro dele vêm o gatilho e <code>span.ds-tooltip__content</code>, com <code>role="tooltip"</code>. O gatilho aponta para o balão com <code>aria-describedby</code>.</p>
+<p>O contêiner é <code>span.ds-tooltip</code>. Dentro dele vêm o gatilho e <code>span.ds-tooltip__content</code>, com <code>role="tooltip"</code>. O gatilho aponta para o balão com <code>aria-describedby</code>.</p>
     <p>Sem modificador, o balão fica em cima. As posições são <code>ds-tooltip--bottom</code>, <code>ds-tooltip--start</code> e <code>ds-tooltip--end</code>. <code>ds-tooltip--align-start</code> e <code>ds-tooltip--align-end</code> alinham o balão.</p>
     <p>O balão abre no hover e no foco. <code>data-open</code> deixa o balão sempre visível. A largura máxima é <code>min(16rem, calc(100vw - 8rem))</code>.</p>
     <p>Com <code>disabled</code>, o gatilho sai do foco. Com <code>aria-disabled="true"</code>, o foco continua e a dica ainda abre.</p>
@@ -260,7 +282,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -280,5 +302,4 @@
       </table>
     </div>
   </section>
-  
 </article>

@@ -1,0 +1,33 @@
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">No hover e no foco</h3>
+  <div class="preview-example__demo">
+<div class="tooltip-stack">
+            <div class="tooltip-slot tooltip-slot--top tooltip-slot--center">
+                            <span class="ds-tooltip" id="tooltip-padrao">
+                              <button class="ds-button" type="button" aria-describedby="tooltip-padrao-balao">Padrão</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-padrao-balao">O prazo aparece depois do envio.</span>
+                            </span>
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-link">
+                              <a class="ds-link" href="#tooltip" aria-describedby="tooltip-link-balao">Link com dica</a>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-link-balao">Abre a seção de ajuda.</span>
+                            </span>
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-desabilitado">
+                              <button class="ds-button" type="button" disabled aria-describedby="tooltip-desabilitado-balao">Desabilitado</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-desabilitado-balao">O botão com disabled não recebe foco.</span>
+                            </span>
+                            <span class="ds-tooltip ds-tooltip--align-start" id="tooltip-aria">
+                              <button class="ds-button" type="button" aria-disabled="true" aria-describedby="tooltip-aria-balao">Indisponível</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-aria-balao">Com aria-disabled, o gatilho ainda recebe foco e a dica abre.</span>
+                            </span>
+                          </div>
+            <div class="tooltip-stack tooltip-stack--surface">
+            <div class="tooltip-slot tooltip-slot--bottom">
+                            <span class="ds-tooltip ds-tooltip--bottom ds-tooltip--align-start" id="tooltip-surface-hover">
+                              <button class="ds-button ds-button--outline" type="button" aria-describedby="tooltip-surface-hover-balao">Hover sobre surface</button>
+                              <span class="ds-tooltip__content" role="tooltip" id="tooltip-surface-hover-balao">A dica abre no hover e no foco.</span>
+                            </span>
+                          </div>
+            </div>
+            </div>
+  </div>
+</section>

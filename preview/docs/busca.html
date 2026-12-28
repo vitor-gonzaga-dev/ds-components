@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/search.json, catalog/fragments/busca/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="busca">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Busca</h1>
     <p class="preview-doc__lead">Campo para procurar, com lupa, limpar e espera. A lista de resultados usa o visual do menu.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Anterior: Breadcrumb</a>
   <a class="ds-link preview-keep" href="componente.html?c=calendario">Próximo: Calendário</a>
 </nav>
@@ -26,6 +27,26 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para procurar pedidos, pessoas ou outros itens por um termo livre.</li>
+      <li>Para filtrar uma lista e mostrar os resultados abaixo do campo.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para escolher uma opção de uma lista em um formulário: use Combobox.</li>
+      <li>Para receber um texto que não serve para busca: use Campos.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=combobox">Combobox</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=grupo-de-campo">Grupo de campo</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-search&quot;&gt;
@@ -36,8 +57,8 @@
     &lt;button class=&quot;ds-search__action&quot; type=&quot;button&quot; aria-label=&quot;Limpar busca&quot;&gt;&lt;!-- x --&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O conjunto é <code>div.ds-search</code>. O campo é <code>input.ds-search__input</code> com <code>type="search"</code>. O X nativo some, para não duplicar o botão de limpar.</p>
-    <p><code>ds-search--sm</code> serve no header. A altura continua 40px, alinhada ao botão da barra.</p>
+<p>O conjunto é <code>div.ds-search</code>. O campo é <code>input.ds-search__input</code> com <code>type="search"</code>. O X nativo some, para não duplicar o botão de limpar.</p>
+    <p><code>ds-search--sm</code> serve no header, com texto, lupa e espaço interno menores. A altura continua 40px, alinhada ao botão da barra.</p>
     <p>A lista de resultados reutiliza <code>ds-menu</code> e <code>ds-menu__list</code>. Abrir, filtrar e escolher ficam com o app.</p>
   </section>
 
@@ -124,13 +145,13 @@
                 <label class="ds-label" for="busca-lista">Buscar</label>
                 <div class="ds-search__control">
                   <span class="ds-search__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-                  <input class="ds-search__input" id="busca-lista" name="busca-lista" type="search" value="pedido" autocomplete="off" aria-expanded="true" aria-controls="busca-lista-menu" />
+                  <input class="ds-search__input" id="busca-lista" name="busca-lista" type="search" value="pedido" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="busca-lista-menu" />
                 </div>
                 <div class="ds-menu">
                   <div class="ds-menu__list" id="busca-lista-menu" role="listbox" aria-label="Resultados">
-                    <button class="ds-menu__item" type="button" role="option"><span class="ds-menu__text">Pedido 1842</span></button>
-                    <button class="ds-menu__item" type="button" role="option"><span class="ds-menu__text">Pedido 1843</span></button>
-                    <button class="ds-menu__item" type="button" role="option"><span class="ds-menu__text">Pedido 1844</span></button>
+                    <button class="ds-menu__item" type="button" role="option" aria-selected="false"><span class="ds-menu__text">Pedido 1842</span></button>
+                    <button class="ds-menu__item" type="button" role="option" aria-selected="false"><span class="ds-menu__text">Pedido 1843</span></button>
+                    <button class="ds-menu__item" type="button" role="option" aria-selected="false"><span class="ds-menu__text">Pedido 1844</span></button>
                   </div>
                 </div>
               </div>
@@ -220,7 +241,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -239,5 +260,4 @@
       </table>
     </div>
   </section>
-  
 </article>

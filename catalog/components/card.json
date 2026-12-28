@@ -1,0 +1,142 @@
+{
+  "id": "card",
+  "cssFile": "src/components/card.css",
+  "name": "Card",
+  "shortDescription": "Bloco de conteúdo com mídia, título, texto e ações opcionais.",
+  "description": "Agrupa informações sobre um mesmo assunto. Pode ter sombra ou fundo surface, e pode ficar inteiro clicável pelo link do título.",
+  "category": "layout",
+  "previewPages": ["card"],
+  "synonyms": {
+    "pt": ["cartão", "cartão de conteúdo", "bloco de conteúdo", "cartão clicável", "cartão de produto"],
+    "en": ["content card", "tile", "clickable card", "product card", "content box"]
+  },
+  "whenToUse": [
+    "Para reunir a imagem, o resumo e as ações de um produto ou pedido.",
+    "Para levar a pessoa aos detalhes de um item quando ela clica em qualquer ponto do bloco."
+  ],
+  "whenNotToUse": [
+    "Para mostrar muitos itens simples em sequência: use Lista.",
+    "Para comparar dados em linhas e colunas: use Tabela.",
+    "Para destacar um único número: use Indicador.",
+    "Para mostrar uma mensagem de erro, sucesso ou atenção: use Alerta."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<article class=\"ds-card\" id=\"card-padrao\">\n  <div class=\"ds-card__media\">\n    <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E\" alt=\"Ilustração do produto\" width=\"800\" height=\"280\" />\n  </div>\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">Card padrão com borda</h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>Mídia, cabeçalho, corpo e rodapé são opcionais. Este exemplo mostra as quatro partes.</p>\n  </div>\n  <div class=\"ds-card__footer\">\n    <button class=\"ds-button\" type=\"button\">Ação</button>\n    <button class=\"ds-button ds-button--outline\" type=\"button\">Detalhes</button>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-padrao.html"
+    },
+    {
+      "id": "elevado",
+      "title": "Elevado",
+      "html": "<article class=\"ds-card ds-card--elevated\" id=\"card-elevado\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">Card elevado</h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>A variante elevada usa sombra no lugar da borda visível.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-elevado.html"
+    },
+    {
+      "id": "variante-surface",
+      "title": "Variante surface",
+      "html": "<article class=\"ds-card ds-card--surface\" id=\"card-surface\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">Card sobre surface</h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>O fundo do card passa a ser o token surface.</p>\n  </div>\n  <div class=\"ds-card__footer\">\n    <a class=\"ds-link\" href=\"/destino\">Saiba mais</a>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-variante-surface.html"
+    },
+    {
+      "id": "so-corpo",
+      "title": "Só corpo",
+      "html": "<article class=\"ds-card\" id=\"card-simples\">\n  <div class=\"ds-card__body\">\n    <p>Card só com corpo, sem mídia, cabeçalho nem rodapé.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-so-corpo.html"
+    },
+    {
+      "id": "so-midia",
+      "title": "Só mídia",
+      "html": "<article class=\"ds-card\" id=\"card-so-midia\">\n  <div class=\"ds-card__media\">\n    <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E\" alt=\"Card só com mídia\" width=\"800\" height=\"280\" />\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-so-midia.html"
+    },
+    {
+      "id": "clicavel",
+      "title": "Clicável",
+      "html": "<article class=\"ds-card ds-card--link\" id=\"card-clicavel\">\n  <div class=\"ds-card__media\">\n    <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280' viewBox='0 0 800 280'%3E%3Crect width='800' height='280' fill='%23c5d0dc'/%3E%3Crect x='48' y='48' width='280' height='184' rx='16' fill='%23ffffff' fill-opacity='0.55'/%3E%3Ccircle cx='620' cy='140' r='72' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E\" alt=\"Ilustração da oferta\" width=\"800\" height=\"280\" />\n  </div>\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">\n      <a class=\"ds-card__link\" id=\"card-clicavel-titulo\" href=\"/destino\">Card clicável</a>\n    </h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>O único link real está no título. A área do link cobre o card, e o botão do rodapé continua clicável.</p>\n  </div>\n  <div class=\"ds-card__footer\">\n    <button class=\"ds-button\" id=\"card-clicavel-acao\" type=\"button\">Ação própria</button>\n    <div class=\"ds-choice\">\n      <input class=\"ds-checkbox\" id=\"card-clicavel-check\" name=\"card-clicavel-check\" type=\"checkbox\" />\n      <label class=\"ds-label\" for=\"card-clicavel-check\">Marcar neste card</label>\n    </div>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-clicavel.html"
+    },
+    {
+      "id": "clicavel-e-elevado",
+      "title": "Clicável e elevado",
+      "html": "<article class=\"ds-card ds-card--link ds-card--elevated\" id=\"card-clicavel-elevado\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">\n      <a class=\"ds-card__link\" id=\"card-clicavel-elevado-titulo\" href=\"/destino\">Clicável e elevado</a>\n    </h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>Hover e foco aparecem no card. O nível do título fica com quem usa.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-clicavel-e-elevado.html"
+    },
+    {
+      "id": "clicavel-sobre-surface",
+      "title": "Clicável sobre surface",
+      "html": "<article class=\"ds-card ds-card--link ds-card--surface\" id=\"card-clicavel-surface\">\n  <div class=\"ds-card__header\">\n    <h4 class=\"ds-card__title\">\n      <a class=\"ds-card__link\" id=\"card-clicavel-surface-titulo\" href=\"/destino\">Clicável sobre surface</a>\n    </h4>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>A borda do card clicável usa o tom forte, para passar 3:1.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-clicavel-sobre-surface.html"
+    },
+    {
+      "id": "titulo-longo",
+      "title": "Título longo",
+      "html": "<article class=\"ds-card\" id=\"card-titulo-longo\">\n  <div class=\"ds-card__header\">\n    <h2 class=\"ds-card__title\">Título longo que precisa quebrar em várias linhas sem vazar do card quando o espaço aperta, mesmo em uma tela estreita.</h2>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>O nível deste título é h2. Quem usa escolhe o nível.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-titulo-longo.html"
+    },
+    {
+      "id": "palavra-longa",
+      "title": "Palavra longa",
+      "html": "<article class=\"ds-card\" id=\"card-palavra\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">PalavraLongaSemEspacoPneumonoultramicroscopicsilicovolcanoconiosisExtragrande</h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarEm320px</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-palavra-longa.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<article class=\"ds-card\" id=\"card-em-surface\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">Card padrão em fundo surface</h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>O texto precisa continuar legível sobre o card e sobre o fundo.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/card/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/card/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/card/como-usar-texto.html",
+    "composicao": "catalog/fragments/card/composicao.html",
+    "variantes": "catalog/fragments/card/variantes.html",
+    "estados": "catalog/fragments/card/estados.html",
+    "acessibilidade": "catalog/fragments/card/acessibilidade.html",
+    "app": "catalog/fragments/card/app.html"
+  },
+  "classes": [
+    { "name": "ds-card", "role": "base", "description": "Card com borda." },
+    { "name": "ds-card--elevated", "role": "variant", "description": "Card com sombra." },
+    { "name": "ds-card--surface", "role": "variant", "description": "Fundo surface." },
+    { "name": "ds-card--link", "role": "variant", "description": "Card clicável." },
+    { "name": "ds-card__media", "role": "part", "description": "Mídia." },
+    { "name": "ds-card__header", "role": "part", "description": "Cabeçalho." },
+    { "name": "ds-card__title", "role": "part", "description": "Título." },
+    { "name": "ds-card__body", "role": "part", "description": "Corpo." },
+    { "name": "ds-card__footer", "role": "part", "description": "Rodapé." },
+    { "name": "ds-card__link", "role": "part", "description": "Link do título no card clicável." }
+  ],
+  "attributes": [
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino do link do card. Obrigatório no card clicável." },
+    { "name": "src", "values": ["url"], "required": false, "setBy": "html", "description": "Endereço da imagem." },
+    { "name": "alt", "values": ["texto"], "required": false, "setBy": "html", "description": "Texto alternativo. Obrigatório quando o card tem imagem." },
+    { "name": "width", "values": ["número"], "required": false, "setBy": "html", "description": "Largura da imagem." },
+    { "name": "height", "values": ["número"], "required": false, "setBy": "html", "description": "Altura da imagem." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Card com borda." },
+    { "id": "elevated", "className": "ds-card--elevated", "description": "Card com sombra." },
+    { "id": "surface", "className": "ds-card--surface", "description": "Fundo surface. Pode se combinar com a sombra." },
+    { "id": "link", "className": "ds-card--link", "description": "Card inteiro clicável pelo único link do título." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover no card clicável; o card estático não tem hover próprio" },
+    { "id": "focus", "how": "Anel no card clicável quando ds-card__link está em :focus-visible" }
+  ],
+  "accessibility": "O título usa o nível que o app escolher. A imagem precisa de alt. O card clicável tem um único link no título, e o próprio card não vira um link.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Escolher o nível do título conforme a estrutura da página.",
+      "Definir o destino do link e o texto alternativo da imagem.",
+      "Executar as ações dos botões e dos campos dentro do card."
+    ]
+  },
+  "related": ["button", "link", "choice", "carousel", "list", "table", "stat", "badge", "empty"],
+  "dependsOn": []
+}

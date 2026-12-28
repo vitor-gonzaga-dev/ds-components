@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/link.json, catalog/fragments/link/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="link">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Link</h1>
     <p class="preview-doc__lead">Texto clicável no meio da frase ou sozinho.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=linha-do-tempo">Anterior: Linha do tempo</a>
   <a class="ds-link preview-keep" href="componente.html?c=lista">Próximo: Lista</a>
 </nav>
@@ -18,12 +19,33 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para levar a pessoa a outra página, como os detalhes de um pedido.</li>
+      <li>Para colocar uma navegação no meio de uma frase.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para executar uma ação, como salvar ou excluir: use Botão.</li>
+      <li>Para uma navegação que precisa se destacar como botão: use Botão com a.ds-button.</li>
+      <li>Para mostrar o caminho entre páginas: use Breadcrumb.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=botao">Botão</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Breadcrumb</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=pagination">Pagination</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;a class=&quot;ds-link&quot; href=&quot;/destino&quot;&gt;Link&lt;/a&gt;
 &lt;p&gt;Texto com &lt;a class=&quot;ds-link&quot; href=&quot;/destino&quot;&gt;link no meio&lt;/a&gt; da frase.&lt;/p&gt;
 &lt;a class=&quot;ds-link&quot; role=&quot;link&quot; aria-disabled=&quot;true&quot;&gt;Link desabilitado&lt;/a&gt;</code></pre></div>
-    <p>Use <code>a.ds-link</code>. O link fica sublinhado e usa <code>--ds-color-link</code>. No hover, usa <code>--ds-color-link-hover</code>.</p>
+<p>Use <code>a.ds-link</code>. O link fica sublinhado e usa <code>--ds-color-link</code>. No hover, usa <code>--ds-color-link-hover</code>.</p>
     <p>Links com <code>href</code> e sem a classe também recebem o estilo, desde que não sejam <code>ds-button</code>. Esse estilo automático usa <code>:where()</code>, então uma classe simples vence.</p>
     <p>No desabilitado, tire o <code>href</code>, use <code>role="link"</code> e <code>aria-disabled="true"</code>. Com <code>href</code>, o CSS não impede a navegação.</p>
   </section>
@@ -78,7 +100,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -94,5 +116,4 @@
       </table>
     </div>
   </section>
-  
 </article>

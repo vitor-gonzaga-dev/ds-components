@@ -1,0 +1,82 @@
+{
+  "id": "espaco",
+  "name": "Espaço e raio",
+  "shortDescription": "Escala de espaço, raio, sombra e camadas, igual em todas as marcas.",
+  "synonyms": {
+    "pt": ["espaco", "espaço", "raio", "sombra", "camada"],
+    "en": ["space", "spacing", "radius", "shadow"]
+  },
+  "previewPage": "espaco",
+  "guidelines": [
+    "Use --ds-space-0 a --ds-space-7 para afastamento. A escala vai de 0 a 4rem.",
+    "Use --ds-radius-none, sm, md, lg ou pill. O botão e o card usam o raio médio.",
+    "Sombras --ds-shadow-sm, md e lg separam superfície. --ds-shadow-none tira a sombra.",
+    "As camadas --ds-z-* ordenam dropdown, sticky, overlay, modal e toast.",
+    "Espaço, raio, sombra e camadas não mudam com a marca."
+  ],
+  "tokenGroups": [
+    {
+      "id": "espaco",
+      "name": "Espaço",
+      "description": "Escala de 0 a 4rem.",
+      "tokens": [
+        "--ds-space-0",
+        "--ds-space-1",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-space-4",
+        "--ds-space-5",
+        "--ds-space-6",
+        "--ds-space-7"
+      ]
+    },
+    {
+      "id": "raio",
+      "name": "Raio",
+      "description": "Cantos de 0, 4, 8, 16 e pill.",
+      "tokens": [
+        "--ds-radius-none",
+        "--ds-radius-sm",
+        "--ds-radius-md",
+        "--ds-radius-lg",
+        "--ds-radius-pill"
+      ]
+    },
+    {
+      "id": "sombra",
+      "name": "Sombra",
+      "description": "Nenhuma, pequena, média e grande.",
+      "tokens": [
+        "--ds-shadow-none",
+        "--ds-shadow-sm",
+        "--ds-shadow-md",
+        "--ds-shadow-lg"
+      ]
+    },
+    {
+      "id": "camada",
+      "name": "Camadas",
+      "description": "Ordem de empilhamento.",
+      "tokens": [
+        "--ds-z-base",
+        "--ds-z-dropdown",
+        "--ds-z-sticky",
+        "--ds-z-overlay",
+        "--ds-z-modal",
+        "--ds-z-toast"
+      ]
+    }
+  ],
+  "classes": [
+    { "name": "ds-card", "description": "Usa o raio médio e o espaço interno do corpo." },
+    { "name": "ds-card--elevated", "description": "Usa --ds-shadow-md." },
+    { "name": "ds-button", "description": "Usa o raio médio e o espaço horizontal do token space-3." }
+  ],
+  "examples": [
+    {
+      "id": "card",
+      "title": "Card",
+      "html": "<article class=\"ds-card ds-card--elevated\">\n  <div class=\"ds-card__body\">\n    <h2 class=\"ds-card__title\">Pedido</h2>\n    <p>O card usa o raio médio, o espaço interno e a sombra média.</p>\n  </div>\n</article>"
+    }
+  ]
+}

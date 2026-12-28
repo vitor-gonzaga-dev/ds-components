@@ -1,0 +1,143 @@
+{
+  "id": "otp",
+  "cssFile": "src/components/otp.css",
+  "name": "Código de verificação",
+  "shortDescription": "Campos curtos para um código de um dígito em cada casa. Seis casas cabem em 320px.",
+  "description": "Grupo de quatro ou seis campos, com um dígito em cada um. Pode separar o código ao meio.",
+  "category": "formulario",
+  "previewPages": [
+    "codigo-de-verificacao"
+  ],
+  "synonyms": {
+    "pt": [
+      "código de segurança",
+      "código por SMS",
+      "senha de uso único",
+      "código de autenticação"
+    ],
+    "en": [
+      "verification code",
+      "one-time password",
+      "one-time code",
+      "pin input"
+    ]
+  },
+  "whenToUse": [
+    "Para digitar um código de 4 ou 6 dígitos recebido por SMS ou e-mail.",
+    "Para confirmar a identidade com um código curto de uso único."
+  ],
+  "whenNotToUse": [
+    "Para uma senha comum: use Campos.",
+    "Para um código de tamanho variável ou com mais de seis caracteres: use Campos.",
+    "Para mostrar ou ocultar uma senha: use Grupo de campo."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-field\">\n  <p class=\"ds-label\" id=\"otp-padrao-rotulo\">Código de 6 dígitos</p>\n  <div class=\"ds-otp ds-otp--6\" role=\"group\" aria-labelledby=\"otp-padrao-rotulo\" aria-describedby=\"otp-padrao-ajuda\">\n    <input class=\"ds-otp__input\" id=\"otp-padrao-1\" name=\"otp-padrao-1\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 1\" />\n    <input class=\"ds-otp__input\" id=\"otp-padrao-2\" name=\"otp-padrao-2\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 2\" />\n    <input class=\"ds-otp__input\" id=\"otp-padrao-3\" name=\"otp-padrao-3\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 3\" />\n    <input class=\"ds-otp__input\" id=\"otp-padrao-4\" name=\"otp-padrao-4\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 4\" />\n    <input class=\"ds-otp__input\" id=\"otp-padrao-5\" name=\"otp-padrao-5\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 5\" />\n    <input class=\"ds-otp__input\" id=\"otp-padrao-6\" name=\"otp-padrao-6\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 6\" />\n  </div>\n  <p class=\"ds-help\" id=\"otp-padrao-ajuda\">Enviamos o código por SMS.</p>\n</div>",
+      "previewFragment": "catalog/fragments/codigo-de-verificacao/exemplo-padrao.html"
+    },
+    {
+      "id": "quatro-digitos",
+      "title": "Quatro dígitos",
+      "html": "<div class=\"ds-field\">\n  <p class=\"ds-label\" id=\"otp-quatro-rotulo\">PIN</p>\n  <div class=\"ds-otp\" role=\"group\" aria-labelledby=\"otp-quatro-rotulo\">\n    <input class=\"ds-otp__input\" id=\"otp-quatro-1\" name=\"otp-quatro-1\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 1\" />\n    <input class=\"ds-otp__input\" id=\"otp-quatro-2\" name=\"otp-quatro-2\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 2\" />\n    <input class=\"ds-otp__input\" id=\"otp-quatro-3\" name=\"otp-quatro-3\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 3\" />\n    <input class=\"ds-otp__input\" id=\"otp-quatro-4\" name=\"otp-quatro-4\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 4\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/codigo-de-verificacao/exemplo-quatro-digitos.html"
+    },
+    {
+      "id": "com-separador",
+      "title": "Com separador",
+      "html": "<div class=\"ds-field\">\n  <p class=\"ds-label\" id=\"otp-sep-rotulo\">Código com separador</p>\n  <div class=\"ds-otp ds-otp--6 ds-otp--sep\" role=\"group\" aria-labelledby=\"otp-sep-rotulo\">\n    <input class=\"ds-otp__input\" id=\"otp-sep-1\" name=\"otp-sep-1\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 1\" />\n    <input class=\"ds-otp__input\" id=\"otp-sep-2\" name=\"otp-sep-2\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 2\" />\n    <input class=\"ds-otp__input\" id=\"otp-sep-3\" name=\"otp-sep-3\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 3\" />\n    <span class=\"ds-otp__sep\" aria-hidden=\"true\"></span>\n    <input class=\"ds-otp__input\" id=\"otp-sep-4\" name=\"otp-sep-4\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 4\" />\n    <input class=\"ds-otp__input\" id=\"otp-sep-5\" name=\"otp-sep-5\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 5\" />\n    <input class=\"ds-otp__input\" id=\"otp-sep-6\" name=\"otp-sep-6\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 6\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/codigo-de-verificacao/exemplo-com-separador.html"
+    },
+    {
+      "id": "preenchido",
+      "title": "Preenchido",
+      "html": "<div class=\"ds-field\">\n  <p class=\"ds-label\" id=\"otp-cheio-rotulo\">Código preenchido</p>\n  <div class=\"ds-otp ds-otp--6\" role=\"group\" aria-labelledby=\"otp-cheio-rotulo\">\n    <input class=\"ds-otp__input\" id=\"otp-cheio-1\" name=\"otp-cheio-1\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"1\" placeholder=\" \" value=\"4\" aria-label=\"Dígito 1\" />\n    <input class=\"ds-otp__input\" id=\"otp-cheio-2\" name=\"otp-cheio-2\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"8\" aria-label=\"Dígito 2\" />\n    <input class=\"ds-otp__input\" id=\"otp-cheio-3\" name=\"otp-cheio-3\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"1\" aria-label=\"Dígito 3\" />\n    <input class=\"ds-otp__input\" id=\"otp-cheio-4\" name=\"otp-cheio-4\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"2\" aria-label=\"Dígito 4\" />\n    <input class=\"ds-otp__input\" id=\"otp-cheio-5\" name=\"otp-cheio-5\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"0\" aria-label=\"Dígito 5\" />\n    <input class=\"ds-otp__input\" id=\"otp-cheio-6\" name=\"otp-cheio-6\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"6\" aria-label=\"Dígito 6\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/codigo-de-verificacao/exemplo-preenchido.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-field\">\n  <p class=\"ds-label\" id=\"otp-off-rotulo\">Código bloqueado</p>\n  <div class=\"ds-otp ds-otp--6\" role=\"group\" aria-labelledby=\"otp-off-rotulo\">\n    <input class=\"ds-otp__input\" id=\"otp-off-1\" name=\"otp-off-1\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"1\" disabled aria-label=\"Dígito 1\" />\n    <input class=\"ds-otp__input\" id=\"otp-off-2\" name=\"otp-off-2\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"2\" disabled aria-label=\"Dígito 2\" />\n    <input class=\"ds-otp__input\" id=\"otp-off-3\" name=\"otp-off-3\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"3\" disabled aria-label=\"Dígito 3\" />\n    <input class=\"ds-otp__input\" id=\"otp-off-4\" name=\"otp-off-4\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"4\" disabled aria-label=\"Dígito 4\" />\n    <input class=\"ds-otp__input\" id=\"otp-off-5\" name=\"otp-off-5\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"5\" disabled aria-label=\"Dígito 5\" />\n    <input class=\"ds-otp__input\" id=\"otp-off-6\" name=\"otp-off-6\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"6\" disabled aria-label=\"Dígito 6\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/codigo-de-verificacao/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-field\">\n  <p class=\"ds-label\" id=\"otp-erro-rotulo\">Código inválido</p>\n  <div class=\"ds-otp ds-otp--6\" role=\"group\" aria-labelledby=\"otp-erro-rotulo\" aria-describedby=\"otp-erro-msg\">\n    <input class=\"ds-otp__input\" id=\"otp-erro-1\" name=\"otp-erro-1\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"1\" placeholder=\" \" value=\"0\" aria-invalid=\"true\" aria-label=\"Dígito 1\" />\n    <input class=\"ds-otp__input\" id=\"otp-erro-2\" name=\"otp-erro-2\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"0\" aria-invalid=\"true\" aria-label=\"Dígito 2\" />\n    <input class=\"ds-otp__input\" id=\"otp-erro-3\" name=\"otp-erro-3\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"0\" aria-invalid=\"true\" aria-label=\"Dígito 3\" />\n    <input class=\"ds-otp__input\" id=\"otp-erro-4\" name=\"otp-erro-4\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"0\" aria-invalid=\"true\" aria-label=\"Dígito 4\" />\n    <input class=\"ds-otp__input\" id=\"otp-erro-5\" name=\"otp-erro-5\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"0\" aria-invalid=\"true\" aria-label=\"Dígito 5\" />\n    <input class=\"ds-otp__input\" id=\"otp-erro-6\" name=\"otp-erro-6\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" value=\"0\" aria-invalid=\"true\" aria-label=\"Dígito 6\" />\n  </div>\n  <p class=\"ds-error\" id=\"otp-erro-msg\">O código não confere. Peça outro.</p>\n</div>",
+      "previewFragment": "catalog/fragments/codigo-de-verificacao/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-field\">\n  <p class=\"ds-label\" id=\"otp-surface-rotulo\">Código sobre surface</p>\n  <div class=\"ds-otp ds-otp--6\" role=\"group\" aria-labelledby=\"otp-surface-rotulo\">\n    <input class=\"ds-otp__input\" id=\"otp-surface-1\" name=\"otp-surface-1\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 1\" />\n    <input class=\"ds-otp__input\" id=\"otp-surface-2\" name=\"otp-surface-2\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 2\" />\n    <input class=\"ds-otp__input\" id=\"otp-surface-3\" name=\"otp-surface-3\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 3\" />\n    <input class=\"ds-otp__input\" id=\"otp-surface-4\" name=\"otp-surface-4\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 4\" />\n    <input class=\"ds-otp__input\" id=\"otp-surface-5\" name=\"otp-surface-5\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 5\" />\n    <input class=\"ds-otp__input\" id=\"otp-surface-6\" name=\"otp-surface-6\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" placeholder=\" \" aria-label=\"Dígito 6\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/codigo-de-verificacao/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/codigo-de-verificacao/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/codigo-de-verificacao/como-usar-texto.html",
+    "composicao": "catalog/fragments/codigo-de-verificacao/composicao.html",
+    "variantes": "catalog/fragments/codigo-de-verificacao/variantes.html",
+    "estados": "catalog/fragments/codigo-de-verificacao/estados.html",
+    "acessibilidade": "catalog/fragments/codigo-de-verificacao/acessibilidade.html",
+    "app": "catalog/fragments/codigo-de-verificacao/app.html"
+  },
+  "classes": [
+    { "name": "ds-otp", "role": "base", "description": "Conjunto de quatro casas." },
+    { "name": "ds-otp--6", "role": "variant", "description": "Seis casas." },
+    { "name": "ds-otp--sep", "role": "variant", "description": "Separador no meio." },
+    { "name": "ds-otp__input", "role": "part", "description": "Casa de um dígito." },
+    { "name": "ds-otp__sep", "role": "part", "description": "Traço do meio." }
+  ],
+  "attributes": [
+    { "name": "inputmode", "values": ["numeric"], "required": false, "setBy": "html", "description": "Teclado numérico." },
+    { "name": "autocomplete", "values": ["one-time-code"], "required": false, "setBy": "html", "description": "Só no primeiro campo." },
+    { "name": "maxlength", "values": ["1"], "required": false, "setBy": "html", "description": "Um dígito por casa." },
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Casa inválida." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Casa bloqueada." },
+    { "name": "readonly", "values": ["presença"], "required": false, "setBy": "html", "description": "Casa somente leitura; o hover não muda a borda." },
+    { "name": "placeholder", "values": [" "], "required": false, "setBy": "html", "description": "Espaço que marca a casa vazia, para o fundo mudar quando ela for preenchida." },
+    { "name": "type", "values": ["text"], "required": true, "setBy": "html", "description": "Tipo de cada campo." },
+    { "name": "value", "values": ["dígito"], "required": false, "setBy": "html", "description": "Dígito da casa." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único de cada casa." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário." },
+    { "name": "role", "values": ["group"], "required": true, "setBy": "html", "description": "Papel do conjunto." },
+    { "name": "aria-labelledby", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o conjunto ao seu rótulo." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Dá nome a cada casa, como Dígito 1." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o conjunto à ajuda ou ao erro." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o separador dos leitores de tela." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "4", "className": null, "description": "Quatro casas, sem modificador." },
+    { "id": "6", "className": "ds-otp--6", "description": "Seis casas." },
+    { "id": "sep", "className": "ds-otp--sep", "description": "Separador no meio, com ds-otp__sep." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover:not(:disabled):not([readonly])" },
+    { "id": "focus", "how": "Anel :focus-visible em cada casa" },
+    { "id": "filled", "how": "CSS :not(:placeholder-shown), quando a casa tem placeholder" },
+    { "id": "readonly", "how": "atributo readonly" },
+    { "id": "disabled", "how": "atributo disabled" },
+    { "id": "invalid", "how": "aria-invalid=\"true\"" }
+  ],
+  "accessibility": "O grupo leva o nome do rótulo com aria-labelledby. Cada casa tem aria-label com o número do dígito. Ajuda e erro entram em aria-describedby.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Avançar o foco ao digitar e tratar a troca de campo.",
+      "Distribuir o código inteiro entre as casas quando a pessoa colar.",
+      "Juntar os dígitos, enviar o formulário e conferir o código.",
+      "Atualizar value, disabled e aria-invalid."
+    ]
+  },
+  "related": [
+    "input-group"
+  ],
+  "dependsOn": [
+    "input"
+  ]
+}

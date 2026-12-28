@@ -1,0 +1,108 @@
+{
+  "id": "timeline",
+  "cssFile": "src/components/timeline.css",
+  "name": "Linha do tempo",
+  "shortDescription": "Eventos em ordem, com marcador, linha, título, hora e texto.",
+  "description": "Lista ordenada de eventos ligados por uma linha vertical. Cada evento pode ter um marcador, um título, uma data e um texto, com cores que indicam o estado.",
+  "category": "dados",
+  "previewPages": ["linha-do-tempo"],
+  "synonyms": {
+    "pt": ["cronologia", "histórico de eventos", "histórico de atividades", "histórico do pedido", "rastreamento do pedido", "sequência de eventos", "registro de atividades"],
+    "en": ["timeline", "activity feed", "activity log", "event history", "order tracking", "chronology"]
+  },
+  "whenToUse": [
+    "Para mostrar o histórico de um pedido, do pagamento até a entrega.",
+    "Para registrar atividades com data e hora, incluindo o evento atual e os eventos futuros."
+  ],
+  "whenNotToUse": [
+    "Para guiar a pessoa pelas etapas de um formulário: use Stepper.",
+    "Para mostrar itens sem relação com o tempo: use Lista.",
+    "Para mostrar a evolução de números ao longo do tempo: use Gráficos."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<ol class=\"ds-timeline\">\n  <li class=\"ds-timeline__item ds-timeline__item--success\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">Pedido criado</p>\n      <time class=\"ds-timeline__time\" datetime=\"2026-12-26T18:05\">Ontem, 18:05</time>\n      <p class=\"ds-timeline__text\">O pedido 1042 entrou na fila.</p>\n    </div>\n  </li>\n  <li class=\"ds-timeline__item ds-timeline__item--current\" aria-current=\"step\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">Em análise</p>\n      <time class=\"ds-timeline__time\" datetime=\"2026-12-27T09:10\">Hoje, 9:10</time>\n      <p class=\"ds-timeline__text\">A equipe confere o pagamento.</p>\n    </div>\n  </li>\n  <li class=\"ds-timeline__item ds-timeline__item--future\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">Envio</p>\n      <time class=\"ds-timeline__time\" datetime=\"2026-12-28\">Amanhã</time>\n      <p class=\"ds-timeline__text\">Sai para entrega.</p>\n    </div>\n  </li>\n</ol>",
+      "previewFragment": "catalog/fragments/linha-do-tempo/exemplo-padrao.html"
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "html": "<ol class=\"ds-timeline\">\n  <li class=\"ds-timeline__item ds-timeline__item--info\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">Informação</p>\n      <p class=\"ds-timeline__text\">O prazo é de dois dias úteis.</p>\n    </div>\n  </li>\n  <li class=\"ds-timeline__item ds-timeline__item--warning\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">Aviso</p>\n      <p class=\"ds-timeline__text\">Confira o endereço.</p>\n    </div>\n  </li>\n  <li class=\"ds-timeline__item ds-timeline__item--error\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">Erro</p>\n      <p class=\"ds-timeline__text\">O pagamento foi recusado.</p>\n    </div>\n  </li>\n</ol>",
+      "previewFragment": "catalog/fragments/linha-do-tempo/exemplo-estados.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<ol class=\"ds-timeline\">\n  <li class=\"ds-timeline__item\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaLinha</p>\n      <p class=\"ds-timeline__text\">O título e o texto quebram dentro do conteúdo.</p>\n    </div>\n  </li>\n</ol>",
+      "previewFragment": "catalog/fragments/linha-do-tempo/exemplo-texto-longo.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<ol class=\"ds-timeline\">\n  <li class=\"ds-timeline__item ds-timeline__item--primary\">\n    <span class=\"ds-timeline__marker\" aria-hidden=\"true\"></span>\n    <div class=\"ds-timeline__content\">\n      <p class=\"ds-timeline__title\">Marca</p>\n      <p class=\"ds-timeline__text\">O fundo surface não altera o texto.</p>\n    </div>\n  </li>\n</ol>",
+      "previewFragment": "catalog/fragments/linha-do-tempo/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/linha-do-tempo/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/linha-do-tempo/como-usar-texto.html",
+    "composicao": "catalog/fragments/linha-do-tempo/composicao.html",
+    "variantes": "catalog/fragments/linha-do-tempo/variantes.html",
+    "estados": "catalog/fragments/linha-do-tempo/estados.html",
+    "acessibilidade": "catalog/fragments/linha-do-tempo/acessibilidade.html",
+    "app": "catalog/fragments/linha-do-tempo/app.html"
+  },
+  "classes": [
+    { "name": "ds-timeline", "role": "base", "description": "Lista." },
+    { "name": "ds-timeline__item", "role": "part", "description": "Evento." },
+    { "name": "ds-timeline__marker", "role": "part", "description": "Ponto ou ícone." },
+    { "name": "ds-timeline__content", "role": "part", "description": "Texto do evento." },
+    { "name": "ds-timeline__title", "role": "part", "description": "Título." },
+    { "name": "ds-timeline__time", "role": "part", "description": "Hora." },
+    { "name": "ds-timeline__text", "role": "part", "description": "Texto." },
+    { "name": "ds-timeline__item--primary", "role": "variant", "description": "Marca." },
+    { "name": "ds-timeline__item--info", "role": "variant", "description": "Informação." },
+    { "name": "ds-timeline__item--success", "role": "variant", "description": "Sucesso." },
+    { "name": "ds-timeline__item--warning", "role": "variant", "description": "Aviso." },
+    { "name": "ds-timeline__item--error", "role": "variant", "description": "Erro." },
+    { "name": "ds-timeline__item--current", "role": "variant", "description": "Atual." },
+    { "name": "ds-timeline__item--future", "role": "variant", "description": "Futuro." }
+  ],
+  "attributes": [
+    { "name": "aria-current", "values": ["step"], "required": false, "setBy": "app", "description": "Evento atual." },
+    { "name": "datetime", "values": ["data ou data e hora ISO 8601"], "required": false, "setBy": "html", "description": "Data legível por máquina no elemento time." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o marcador decorativo dos leitores de tela." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-color-text", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor padrão do título." },
+    { "name": "--ds-color-text-muted", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor da hora e dos eventos futuros." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Evento padrão." },
+    { "id": "primary", "className": "ds-timeline__item--primary", "description": "Marcador na cor da marca." },
+    { "id": "info", "className": "ds-timeline__item--info", "description": "Evento informativo." },
+    { "id": "success", "className": "ds-timeline__item--success", "description": "Evento concluído com sucesso." },
+    { "id": "warning", "className": "ds-timeline__item--warning", "description": "Evento de aviso." },
+    { "id": "error", "className": "ds-timeline__item--error", "description": "Evento de erro, com o título na cor de erro." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "current", "how": "ds-timeline__item--current no item; aria-current=\"step\" informa o evento atual aos leitores de tela." },
+    { "id": "future", "how": "ds-timeline__item--future no item." },
+    { "id": "forced-colors", "how": "CSS @media (forced-colors: active): marcadores, linhas e textos usam cores do sistema." }
+  ],
+  "accessibility": "Use ol e li. O marcador é decorativo. O evento atual pode levar aria-current=\"step\". A hora usa time com datetime.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Montar os eventos na ordem em que acontecem.",
+      "Preencher as datas e as horas, incluindo o atributo datetime.",
+      "Definir a classe de estado de cada evento.",
+      "Atualizar o evento atual e o atributo aria-current quando o processo avançar."
+    ]
+  },
+  "related": ["stepper", "list", "calendar", "alert"],
+  "dependsOn": []
+}

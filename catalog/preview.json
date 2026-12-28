@@ -1,0 +1,244 @@
+{
+  "pages": [
+    {
+      "id": "instalacao",
+      "title": "Instalação"
+    },
+    {
+      "id": "mcp",
+      "title": "Servidor MCP"
+    },
+    {
+      "id": "contraste",
+      "title": "Contraste"
+    },
+    {
+      "id": "cores",
+      "title": "Cores"
+    },
+    {
+      "id": "espaco",
+      "title": "Espaço e raio"
+    },
+    {
+      "id": "foco",
+      "title": "Foco"
+    },
+    {
+      "id": "motion",
+      "title": "Motion"
+    },
+    {
+      "id": "tipografia",
+      "title": "Tipografia"
+    },
+    {
+      "id": "accordion",
+      "title": "Accordion"
+    },
+    {
+      "id": "alerta",
+      "title": "Alerta"
+    },
+    {
+      "id": "alternar",
+      "title": "Alternar"
+    },
+    {
+      "id": "avatar",
+      "title": "Avatar"
+    },
+    {
+      "id": "badge",
+      "title": "Badge"
+    },
+    {
+      "id": "botao",
+      "title": "Botão"
+    },
+    {
+      "id": "breadcrumb",
+      "title": "Breadcrumb"
+    },
+    {
+      "id": "busca",
+      "title": "Busca"
+    },
+    {
+      "id": "calendario",
+      "title": "Calendário"
+    },
+    {
+      "id": "campos",
+      "title": "Campos"
+    },
+    {
+      "id": "card",
+      "title": "Card"
+    },
+    {
+      "id": "carrossel",
+      "title": "Carrossel"
+    },
+    {
+      "id": "checkbox",
+      "title": "Checkbox e radio"
+    },
+    {
+      "id": "codigo-de-verificacao",
+      "title": "Código de verificação"
+    },
+    {
+      "id": "combobox",
+      "title": "Combobox"
+    },
+    {
+      "id": "divisor",
+      "title": "Divisor"
+    },
+    {
+      "id": "arquivo",
+      "title": "Envio de arquivo"
+    },
+    {
+      "id": "estado-vazio",
+      "title": "Estado vazio"
+    },
+    {
+      "id": "footer",
+      "title": "Footer"
+    },
+    {
+      "id": "gaveta",
+      "title": "Gaveta"
+    },
+    {
+      "id": "grupo-de-botoes",
+      "title": "Grupo de botões"
+    },
+    {
+      "id": "grupo-de-campo",
+      "title": "Grupo de campo"
+    },
+    {
+      "id": "header",
+      "title": "Header"
+    },
+    {
+      "id": "indicador",
+      "title": "Indicador"
+    },
+    {
+      "id": "linha-do-tempo",
+      "title": "Linha do tempo"
+    },
+    {
+      "id": "link",
+      "title": "Link"
+    },
+    {
+      "id": "lista",
+      "title": "Lista"
+    },
+    {
+      "id": "lista-de-descricao",
+      "title": "Lista de descrição"
+    },
+    {
+      "id": "menu",
+      "title": "Menu"
+    },
+    {
+      "id": "menu-lateral",
+      "title": "Menu lateral"
+    },
+    {
+      "id": "modal",
+      "title": "Modal"
+    },
+    {
+      "id": "navbar",
+      "title": "Navbar"
+    },
+    {
+      "id": "pagination",
+      "title": "Pagination"
+    },
+    {
+      "id": "placeholder",
+      "title": "Placeholder"
+    },
+    {
+      "id": "popover",
+      "title": "Popover"
+    },
+    {
+      "id": "progress",
+      "title": "Progress"
+    },
+    {
+      "id": "slider",
+      "title": "Slider"
+    },
+    {
+      "id": "spinner",
+      "title": "Spinner"
+    },
+    {
+      "id": "stepper",
+      "title": "Stepper"
+    },
+    {
+      "id": "switch",
+      "title": "Switch"
+    },
+    {
+      "id": "tab",
+      "title": "Tab"
+    },
+    {
+      "id": "tabela",
+      "title": "Tabela"
+    },
+    {
+      "id": "tag",
+      "title": "Tag removível"
+    },
+    {
+      "id": "toast",
+      "title": "Toast"
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip"
+    },
+    {
+      "id": "grafico-de-area",
+      "title": "Gráfico de área"
+    },
+    {
+      "id": "grafico-de-barras",
+      "title": "Gráfico de barras"
+    },
+    {
+      "id": "grafico-de-linha",
+      "title": "Gráfico de linha"
+    },
+    {
+      "id": "grafico-de-pizza",
+      "title": "Gráfico de pizza"
+    },
+    {
+      "id": "graficos",
+      "title": "Gráficos"
+    },
+    {
+      "id": "medidor",
+      "title": "Medidor"
+    },
+    {
+      "id": "minigrafico",
+      "title": "Minigráfico"
+    }
+  ]
+}

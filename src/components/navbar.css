@@ -214,7 +214,7 @@
     order: 1;
   }
 
-  .ds-navbar__toggle {
+  .ds-navbar[data-collapse] .ds-navbar__toggle {
     display: inline-flex;
     order: 0;
   }

@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/combobox.json, catalog/fragments/combobox/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="combobox">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Combobox</h1>
     <p class="preview-doc__lead">Campo com lista de opções filtráveis. O check marca a escolhida.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=codigo-de-verificacao">Anterior: Código de verificação</a>
   <a class="ds-link preview-keep" href="componente.html?c=divisor">Próximo: Divisor</a>
 </nav>
@@ -22,14 +23,38 @@
                   <button class="ds-combobox__toggle" type="button" aria-label="Abrir lista" aria-expanded="false" aria-controls="combo-padrao-lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 </div>
                 <div class="ds-combobox__list" id="combo-padrao-lista" role="listbox" hidden>
-                  <div class="ds-combobox__option" id="combo-padrao-sp" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
-                  <div class="ds-combobox__option" id="combo-padrao-rj" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Rio de Janeiro</span></div>
+                  <div class="ds-combobox__option" id="combo-padrao-sp" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
+                  <div class="ds-combobox__option" id="combo-padrao-rj" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Rio de Janeiro</span></div>
                 </div>
               </div>
             </div>
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Quando a lista é longa e a pessoa precisa digitar para achar uma opção, como uma cidade.</li>
+      <li>Quando a pessoa pode escolher vários itens e ver os escolhidos no próprio campo.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para uma lista curta sem busca: use o Select de Campos.</li>
+      <li>Para poucas opções visíveis ao mesmo tempo: use o radio de Checkbox e radio.</li>
+      <li>Para uma busca livre, sem escolher um item de uma lista: use Busca.</li>
+      <li>Para abrir uma lista de ações: use Menu.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=busca">Busca</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=checkbox">Checkbox e radio</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tag">Tag removível</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=menu">Menu</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -49,7 +74,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O conjunto é <code>div.ds-combobox</code>. O campo reutiliza <code>ds-input</code>. O botão de abrir é <code>ds-combobox__toggle</code>. A lista é <code>ds-combobox__list</code> com <code>role="listbox"</code>.</p>
+<p>O conjunto é <code>div.ds-combobox</code>. O campo reutiliza <code>ds-input</code>. O botão de abrir é <code>ds-combobox__toggle</code>. A lista é <code>ds-combobox__list</code> com <code>role="listbox"</code>.</p>
     <p>A opção usa <code>role="option"</code> e <code>aria-selected</code>. A opção ativa leva <code>data-active</code>, ou o campo aponta para ela com <code>aria-activedescendant</code>.</p>
     <p>A lista usa <code>--ds-z-dropdown</code>, sombra e altura máxima. O vão abaixo do campo reserva o anel de foco. Sem <code>isolation</code>, o conteúdo seguinte não cobre a lista.</p>
   </section>
@@ -84,9 +109,9 @@
                   <button class="ds-combobox__toggle" type="button" aria-label="Fechar lista" aria-expanded="true" aria-controls="combo-aberto-lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 </div>
                 <div class="ds-combobox__list" id="combo-aberto-lista" role="listbox">
-                  <div class="ds-combobox__option" id="combo-aberto-sp" role="option" aria-selected="true" data-active><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
-                  <div class="ds-combobox__option" id="combo-aberto-rj" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Rio de Janeiro</span></div>
-                  <div class="ds-combobox__option" id="combo-aberto-bh" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Belo Horizonte</span></div>
+                  <div class="ds-combobox__option" id="combo-aberto-sp" role="option" aria-selected="true" data-active><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
+                  <div class="ds-combobox__option" id="combo-aberto-rj" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Rio de Janeiro</span></div>
+                  <div class="ds-combobox__option" id="combo-aberto-bh" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Belo Horizonte</span></div>
                 </div>
               </div>
             </div>
@@ -109,12 +134,12 @@
                 <div class="ds-combobox__list" id="combo-grupo-lista" role="listbox">
                   <div class="ds-combobox__group" role="group" aria-labelledby="combo-grupo-sul">
                     <p class="ds-combobox__label" id="combo-grupo-sul">Sul</p>
-                    <div class="ds-combobox__option" id="combo-grupo-cwb" role="option" aria-selected="true" data-active><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Curitiba</span></div>
-                    <div class="ds-combobox__option" id="combo-grupo-poa" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Porto Alegre</span></div>
+                    <div class="ds-combobox__option" id="combo-grupo-cwb" role="option" aria-selected="true" data-active><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Curitiba</span></div>
+                    <div class="ds-combobox__option" id="combo-grupo-poa" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Porto Alegre</span></div>
                   </div>
                   <div class="ds-combobox__group" role="group" aria-labelledby="combo-grupo-sudeste">
                     <p class="ds-combobox__label" id="combo-grupo-sudeste">Sudeste</p>
-                    <div class="ds-combobox__option" id="combo-grupo-sp" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
+                    <div class="ds-combobox__option" id="combo-grupo-sp" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
                   </div>
                 </div>
               </div>
@@ -181,9 +206,9 @@
                   <button class="ds-combobox__toggle" type="button" aria-label="Abrir lista" aria-expanded="false" aria-controls="combo-multi-lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 </div>
                 <div class="ds-combobox__list" id="combo-multi-lista" role="listbox" aria-multiselectable="true" hidden>
-                  <div class="ds-combobox__option" id="combo-multi-sp" role="option" aria-selected="true"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
-                  <div class="ds-combobox__option" id="combo-multi-cwb" role="option" aria-selected="true"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Curitiba</span></div>
-                  <div class="ds-combobox__option" id="combo-multi-rj" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Rio de Janeiro</span></div>
+                  <div class="ds-combobox__option" id="combo-multi-sp" role="option" aria-selected="true"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">São Paulo</span></div>
+                  <div class="ds-combobox__option" id="combo-multi-cwb" role="option" aria-selected="true"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Curitiba</span></div>
+                  <div class="ds-combobox__option" id="combo-multi-rj" role="option" aria-selected="false"><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">Rio de Janeiro</span></div>
                 </div>
               </div>
             </div>
@@ -203,7 +228,7 @@
                   <button class="ds-combobox__toggle" type="button" aria-label="Fechar lista" aria-expanded="true" aria-controls="combo-longo-lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 </div>
                 <div class="ds-combobox__list" id="combo-longo-lista" role="listbox">
-                  <div class="ds-combobox__option" id="combo-longo-1" role="option" aria-selected="true" data-active><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCombobox</span></div>
+                  <div class="ds-combobox__option" id="combo-longo-1" role="option" aria-selected="true" data-active><span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-combobox__text">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCombobox</span></div>
                 </div>
               </div>
             </div>
@@ -219,8 +244,18 @@
               <label class="ds-label" for="combo-off">Cidade</label>
               <div class="ds-combobox">
                 <div class="ds-combobox__control">
-                  <input class="ds-input" id="combo-off" name="combo-off" type="text" role="combobox" aria-expanded="false" value="São Paulo" disabled />
-                  <button class="ds-combobox__toggle" type="button" aria-label="Abrir lista" disabled><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <input class="ds-input" id="combo-off" name="combo-off" type="text" role="combobox" aria-controls="combo-off-lista" aria-expanded="false" value="São Paulo" disabled />
+                  <button class="ds-combobox__toggle" type="button" aria-expanded="false" aria-controls="combo-off-lista" aria-label="Abrir lista" disabled><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+                <div class="ds-combobox__list" id="combo-off-lista" role="listbox" hidden>
+                  <div class="ds-combobox__option" id="combo-off-sp" role="option" aria-selected="true">
+                    <span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="ds-combobox__text">São Paulo</span>
+                  </div>
+                  <div class="ds-combobox__option" id="combo-off-rj" role="option" aria-selected="false">
+                    <span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="ds-combobox__text">Rio de Janeiro</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -235,8 +270,18 @@
               <label class="ds-label" for="combo-erro">Cidade</label>
               <div class="ds-combobox">
                 <div class="ds-combobox__control">
-                  <input class="ds-input" id="combo-erro" name="combo-erro" type="text" role="combobox" aria-expanded="false" aria-invalid="true" aria-describedby="combo-erro-msg" placeholder="Digite a cidade" />
-                  <button class="ds-combobox__toggle" type="button" aria-label="Abrir lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <input class="ds-input" id="combo-erro" name="combo-erro" type="text" role="combobox" aria-controls="combo-erro-lista" aria-expanded="false" aria-invalid="true" aria-describedby="combo-erro-msg" placeholder="Digite a cidade" />
+                  <button class="ds-combobox__toggle" type="button" aria-expanded="false" aria-controls="combo-erro-lista" aria-label="Abrir lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+                <div class="ds-combobox__list" id="combo-erro-lista" role="listbox" hidden>
+                  <div class="ds-combobox__option" id="combo-erro-sp" role="option" aria-selected="false">
+                    <span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="ds-combobox__text">São Paulo</span>
+                  </div>
+                  <div class="ds-combobox__option" id="combo-erro-rj" role="option" aria-selected="false">
+                    <span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="ds-combobox__text">Rio de Janeiro</span>
+                  </div>
                 </div>
               </div>
               <p class="ds-error" id="combo-erro-msg">Escolha uma cidade da lista.</p>
@@ -252,8 +297,18 @@
               <label class="ds-label" for="combo-surface">Cidade sobre surface</label>
               <div class="ds-combobox">
                 <div class="ds-combobox__control">
-                  <input class="ds-input" id="combo-surface" name="combo-surface" type="text" role="combobox" aria-expanded="false" placeholder="Digite a cidade" />
-                  <button class="ds-combobox__toggle" type="button" aria-label="Abrir lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <input class="ds-input" id="combo-surface" name="combo-surface" type="text" role="combobox" aria-controls="combo-surface-lista" aria-expanded="false" placeholder="Digite a cidade" />
+                  <button class="ds-combobox__toggle" type="button" aria-expanded="false" aria-controls="combo-surface-lista" aria-label="Abrir lista"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+                <div class="ds-combobox__list" id="combo-surface-lista" role="listbox" hidden>
+                  <div class="ds-combobox__option" id="combo-surface-sp" role="option" aria-selected="false">
+                    <span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="ds-combobox__text">São Paulo</span>
+                  </div>
+                  <div class="ds-combobox__option" id="combo-surface-rj" role="option" aria-selected="false">
+                    <span class="ds-combobox__check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="ds-combobox__text">Rio de Janeiro</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -266,7 +321,7 @@
   <section class="preview-doc__section" id="estados">
     <h2>Estados</h2>
     <p>O padrão, o hover e o foco aparecem no campo. A lista aberta, o desabilitado e o inválido têm exemplo.</p>
-    <p>O anel de foco fica para fora do conjunto. A lista aberta reserva o próprio espaço e não cobre o texto seguinte.</p>
+    <p>O anel de foco fica para fora do conjunto. A lista aberta fica sobre o conteúdo seguinte, sem ocupar espaço no fluxo da página.</p>
   </section>
 
   <section class="preview-doc__section" id="acessibilidade">
@@ -283,7 +338,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -313,5 +368,4 @@
       </table>
     </div>
   </section>
-  
 </article>

@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/table.json, catalog/fragments/tabela/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="tabela">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Tabela</h1>
     <p class="preview-doc__lead">Linhas e colunas de dados. O invólucro rola de lado quando a tabela não cabe.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=tab">Anterior: Tab</a>
   <a class="ds-link preview-keep" href="componente.html?c=tag">Próximo: Tag removível</a>
 </nav>
@@ -47,6 +48,31 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para comparar vários registros com os mesmos campos, como pedidos com cliente, valor e estado.</li>
+      <li>Para mostrar os valores exatos dos dados de um gráfico.</li>
+      <li>Para permitir que a pessoa ordene, selecione ou execute ações em vários registros.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para mostrar os detalhes de um único registro: use Lista de descrição.</li>
+      <li>Para mostrar itens simples, com um título e uma descrição: use Lista.</li>
+      <li>Para organizar o layout da página: use Card.</li>
+      <li>Para mostrar tendências de forma visual: use Gráficos.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=lista">Lista</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Lista de descrição</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=graficos">Gráficos</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=pagination">Pagination</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-table-wrap&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Pedidos&quot;&gt;
@@ -65,7 +91,7 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>A tabela é <code>table.ds-table</code> dentro de <code>ds-table-wrap</code>. O invólucro rola de lado, com <code>tabindex="0"</code> e um nome.</p>
+<p>A tabela é <code>table.ds-table</code> dentro de <code>ds-table-wrap</code>. O invólucro rola de lado, com <code>tabindex="0"</code> e um nome.</p>
     <p>O cabeçalho é discreto. As linhas têm divisor fino e hover. O número usa <code>ds-table__num</code>, à direita, com <code>tabular-nums</code>.</p>
     <p>A linha selecionada usa o checkbox marcado ou <code>aria-selected="true"</code>. A ordenação usa <code>aria-sort</code>, um botão <code>ds-table__sort</code> e a seta <code>ds-table__sort-icon</code>.</p>
     <p><code>ds-table--sticky</code> prende o cabeçalho. <code>ds-table--zebra</code> e <code>ds-table--dense</code> mudam o ritmo. <code>ds-table--stack</code> vira bloco na tela estreita, com <code>data-label</code> em cada célula.</p>
@@ -129,7 +155,7 @@
                     <th scope="col" aria-sort="none">
                       <button class="ds-table__sort" type="button"><span class="ds-table__sort-text">Cliente</span><span class="ds-table__sort-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
                     </th>
-                    <th class="ds-table__num" scope="col" aria-sort="descending">
+                    <th class="ds-table__num" scope="col" aria-sort="none">
                       <button class="ds-table__sort" type="button"><span class="ds-table__sort-text">Valor</span><span class="ds-table__sort-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
                     </th>
                   </tr>
@@ -378,7 +404,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -407,5 +433,4 @@
       </table>
     </div>
   </section>
-  
 </article>

@@ -1,0 +1,40 @@
+{
+  "id": "motion",
+  "name": "Motion",
+  "shortDescription": "Durações e curvas iguais em todas as marcas. Com movimento reduzido, as durações zeram.",
+  "synonyms": {
+    "pt": ["motion", "movimento", "transicao", "transição", "animacao", "animação"],
+    "en": ["motion", "animation", "transition"]
+  },
+  "previewPage": "motion",
+  "guidelines": [
+    "Use --ds-duration-fast, --ds-duration-base ou --ds-duration-slow nas transições dos componentes.",
+    "As curvas são --ds-ease-standard, --ds-ease-emphasized e --ds-ease-exit.",
+    "Com prefers-reduced-motion: reduce, as três durações passam a 0ms e a base zera animações e transições.",
+    "Motion é o mesmo em todas as marcas. Só as cores mudam com data-brand."
+  ],
+  "tokenGroups": [
+    {
+      "id": "duracao",
+      "name": "Durações",
+      "description": "Rápida, base e lenta. Zeram com movimento reduzido.",
+      "tokens": ["--ds-duration-fast", "--ds-duration-base", "--ds-duration-slow"]
+    },
+    {
+      "id": "curva",
+      "name": "Curvas",
+      "description": "Padrão, enfatizada e de saída.",
+      "tokens": ["--ds-ease-standard", "--ds-ease-emphasized", "--ds-ease-exit"]
+    }
+  ],
+  "classes": [
+    { "name": "ds-button", "description": "Transição de fundo, borda e texto com duration-fast e ease-standard." }
+  ],
+  "examples": [
+    {
+      "id": "transicao",
+      "title": "Transição",
+      "html": "<button class=\"ds-button\" type=\"button\">Ação com transição</button>"
+    }
+  ]
+}

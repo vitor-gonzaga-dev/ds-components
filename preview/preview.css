@@ -6,7 +6,28 @@ html {
 
 body {
   background-color: var(--ds-color-bg);
-  padding-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > .preview-home,
+body > .preview-docs {
+  flex: 1 0 auto;
+  align-content: start;
+}
+
+body > .preview-header,
+body > .ds-footer {
+  flex-shrink: 0;
+}
+
+body > #preview-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
 }
 
 .preview-skip:focus,
@@ -64,6 +85,7 @@ body {
 .preview-brand-dot[data-preview-brand-dot="nubank"] { background: #8d0de3; }
 .preview-brand-dot[data-preview-brand-dot="b3"] { background: #1818b7; }
 .preview-brand-dot[data-preview-brand-dot="mercadopago"] { background: #009ee3; }
+.preview-brand-dot[data-preview-brand-dot="ds"] { background: #18181b; }
 
 .preview-docs-toggle {
   display: none;
@@ -223,6 +245,10 @@ body {
   margin: 0 0 var(--ds-space-3);
 }
 
+#servidor-mcp p + p {
+  margin-top: var(--ds-space-3);
+}
+
 .preview-catalog__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -269,6 +295,92 @@ body {
 .preview-doc__lead {
   margin: 0;
   color: var(--ds-color-text-muted);
+}
+
+/* Listas de texto da documentação. Exemplos e componentes mantêm o próprio estilo. */
+.preview-doc__section ol:where(:not(.preview-example *, [class^="ds-"], [class*=" ds-"])),
+.preview-doc__section ul:where(:not(.preview-example *, [class^="ds-"], [class*=" ds-"])) {
+  min-width: 0;
+  padding-inline-start: var(--ds-space-4);
+  list-style-position: outside;
+}
+
+.preview-doc__section ol:where(:not(.preview-example *, [class^="ds-"], [class*=" ds-"])) {
+  list-style-type: decimal;
+}
+
+.preview-doc__section ul:where(:not(.preview-example *, [class^="ds-"], [class*=" ds-"])) {
+  list-style-type: disc;
+}
+
+.preview-doc__section ul:where(:not(.preview-example *, [class^="ds-"], [class*=" ds-"])) > li::marker {
+  color: var(--ds-color-text-muted);
+}
+
+.preview-doc__section :is(ol, ul):where(:not(.preview-example *, [class^="ds-"], [class*=" ds-"])) > li + li {
+  margin-top: var(--ds-space-2);
+}
+
+/* Ritmo da documentação do servidor MCP. */
+.preview-doc[data-doc="mcp"] .preview-doc__section ol:where(:not(.preview-example *)) > li > .preview-code {
+  margin-top: var(--ds-space-2);
+}
+
+.preview-doc[data-doc="mcp"] #instalar > ol > li + li {
+  margin-top: var(--ds-space-3);
+}
+
+.preview-doc[data-doc="mcp"] .ds-tabs__panel > * + * {
+  margin-top: var(--ds-space-3);
+}
+
+.preview-doc[data-doc="mcp"] .ds-tabs__panel > h3 + * {
+  margin-top: var(--ds-space-2);
+}
+
+.preview-doc[data-doc="mcp"] .ds-tabs__panel > * + h3 {
+  margin-top: var(--ds-space-5);
+}
+
+.preview-doc[data-doc="mcp"] .preview-doc__section > * + h3 {
+  margin-top: var(--ds-space-3);
+}
+
+.preview-doc[data-doc="mcp"] .preview-doc__section > h3 + * {
+  margin-top: calc(var(--ds-space-2) - var(--ds-space-3));
+}
+
+@media (min-width: 40.001rem) {
+  .preview-doc[data-doc="mcp"] #ferramentas .ds-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+
+  .preview-doc[data-doc="mcp"] #ferramentas .ds-table th:nth-child(1) {
+    width: 26%;
+  }
+
+  .preview-doc[data-doc="mcp"] #ferramentas .ds-table th:nth-child(2) {
+    width: 36%;
+  }
+
+  .preview-doc[data-doc="mcp"] #ferramentas .ds-table th:nth-child(3) {
+    width: 38%;
+  }
+
+  .preview-doc[data-doc="mcp"] #ferramentas .ds-table th,
+  .preview-doc[data-doc="mcp"] #ferramentas .ds-table td {
+    vertical-align: top;
+  }
+}
+
+.preview-doc[data-doc="mcp"] #ferramentas .ds-table th,
+.preview-doc[data-doc="mcp"] #ferramentas .ds-table td,
+.preview-doc[data-doc="mcp"] #ferramentas .ds-table code {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .preview-pager {

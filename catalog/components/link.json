@@ -1,0 +1,100 @@
+{
+  "id": "link",
+  "cssFile": "src/components/link.css",
+  "name": "Link",
+  "shortDescription": "Texto clicável no meio da frase ou sozinho.",
+  "description": "Link sublinhado para levar a outra página ou a outro ponto da página. Pode ficar no meio de uma frase ou sozinho.",
+  "category": "navegacao",
+  "previewPages": [
+    "link"
+  ],
+  "synonyms": {
+    "pt": [
+      "hiperlink",
+      "ligação para outra página",
+      "link de navegação"
+    ],
+    "en": [
+      "hyperlink",
+      "anchor"
+    ]
+  },
+  "whenToUse": [
+    "Para levar a pessoa a outra página, como os detalhes de um pedido.",
+    "Para colocar uma navegação no meio de uma frase."
+  ],
+  "whenNotToUse": [
+    "Para executar uma ação, como salvar ou excluir: use Botão.",
+    "Para uma navegação que precisa se destacar como botão: use Botão com a.ds-button.",
+    "Para mostrar o caminho entre páginas: use Breadcrumb."
+  ],
+  "examples": [
+    {
+      "id": "no-texto",
+      "title": "No texto",
+      "html": "<p>Texto com <a class=\"ds-link\" href=\"/destino\">link no meio</a> da frase.</p>",
+      "previewFragment": "catalog/fragments/link/exemplo-no-texto.html"
+    },
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<a class=\"ds-link\" href=\"/destino\">Link</a>",
+      "previewFragment": "catalog/fragments/link/exemplo-padrao.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<a class=\"ds-link\" role=\"link\" aria-disabled=\"true\">Link desabilitado</a>",
+      "previewFragment": "catalog/fragments/link/exemplo-desabilitado.html"
+    },
+    {
+      "id": "palavra-longa",
+      "title": "Palavra longa",
+      "html": "<p><a class=\"ds-link\" href=\"/destino\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoLink</a></p>",
+      "previewFragment": "catalog/fragments/link/exemplo-palavra-longa.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/link/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/link/como-usar-texto.html",
+    "composicao": "catalog/fragments/link/composicao.html",
+    "variantes": "catalog/fragments/link/variantes.html",
+    "estados": "catalog/fragments/link/estados.html",
+    "acessibilidade": "catalog/fragments/link/acessibilidade.html",
+    "app": "catalog/fragments/link/app.html"
+  },
+  "classes": [
+    { "name": "ds-link", "role": "base", "description": "Estilo do link." }
+  ],
+  "attributes": [
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino. No desabilitado, o atributo sai." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Link indisponível." },
+    { "name": "role", "values": ["link"], "required": false, "setBy": "html", "description": "Mantém o papel quando não há href." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-color-link", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do link." },
+    { "name": "--ds-color-link-hover", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor no hover." }
+  ],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover troca a cor" },
+    { "id": "focus", "how": "Anel :focus-visible do padrão de foco" },
+    { "id": "disabled", "how": "aria-disabled=\"true\", role=\"link\" e sem href" }
+  ],
+  "accessibility": "O texto do link precisa dizer o destino. O sublinhado também marca o link.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o href e o texto do link.",
+      "No link desabilitado, remover o href e usar role=\"link\" e aria-disabled=\"true\".",
+      "Se um link desabilitado mantiver o href, impedir a navegação, pois o CSS não a impede."
+    ]
+  },
+  "related": [
+    "button",
+    "breadcrumb",
+    "pagination"
+  ],
+  "dependsOn": []
+}

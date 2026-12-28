@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/chart.json, catalog/fragments/grafico-de-pizza/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="grafico-de-pizza">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Gráfico de pizza</h1>
     <p class="preview-doc__lead">Mostra a parte de um total. Até seis fatias, com vão de 2px e a tabela dos mesmos números.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=grafico-de-linha">Anterior: Gráfico de linha</a>
   <a class="ds-link preview-keep" href="componente.html?c=graficos">Próximo: Gráficos</a>
 </nav>
@@ -57,10 +58,34 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para comparar valores entre categorias com o gráfico de barras.</li>
+      <li>Para mostrar a mudança de valores ao longo do tempo com o gráfico de linha ou de área.</li>
+      <li>Para mostrar como um total se divide em até seis partes com o gráfico de pizza.</li>
+      <li>Para mostrar uma tendência pequena dentro de um indicador, tabela ou card com o minigráfico.</li>
+      <li>Para mostrar quanto de uma meta foi atingido com o medidor.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para destacar apenas um número e sua variação: use Indicador.</li>
+      <li>Para permitir a leitura e a ordenação de muitos valores exatos: use Tabela.</li>
+      <li>Para mostrar o andamento de um envio ou de uma tarefa: use Progress.</li>
+      <li>Para mostrar eventos com datas e descrições: use Linha do tempo.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;path class="ds-chart__slice ds-chart__series--1" d="M100 100 L100 20 A80 80 0 0 1 124.72 176.08 Z"&gt;&lt;/path&gt;</code></pre></div>
-    <p>A fatia é <code>ds-chart__slice</code> na pizza cheia, ou <code>ds-chart__donut</code> na rosca. O vão de 2px vem do contorno na cor do fundo. Sobre surface, o app pode trocar <code>--ds-chart-gap</code>. A rosca mostra o total no meio: <code>ds-chart__total</code> no número e <code>ds-chart__total-label</code> no rótulo pequeno.</p>
+<p>A fatia é <code>ds-chart__slice</code> na pizza cheia, ou <code>ds-chart__donut</code> na rosca. O vão de 2px vem do contorno na cor do fundo. Sobre surface, o app pode trocar <code>--ds-chart-gap</code>. A rosca mostra o total no meio: <code>ds-chart__total</code> no número e <code>ds-chart__total-label</code> no rótulo pequeno.</p>
     <p>A legenda traz o valor e o percentual. Até seis fatias. Mais que isso: junte o resto em “Outros”. Em alto contraste, pizza e legenda usam o mesmo padrão da série. O número ao lado de cada fatia também identifica o desenho.</p>
     <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
   </section>
@@ -190,6 +215,18 @@
                 <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja · 45 · 45%</span></li>
                 <li><span class="ds-chart__swatch ds-chart__series--2" aria-hidden="true"></span><span class="ds-chart__legend-text">Restante · 55 · 55%</span></li>
               </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Pizza sobre surface">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Canal</th><th class="ds-table__num" scope="col">Vendas</th></tr></thead>
+                    <tbody>
+                      <tr><td>Loja</td><td class="ds-table__num">45</td></tr>
+                      <tr><td>Restante</td><td class="ds-table__num">55</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </figure>
             </div>
   </div>
@@ -213,7 +250,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

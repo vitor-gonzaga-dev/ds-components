@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/otp.json, catalog/fragments/codigo-de-verificacao/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="codigo-de-verificacao">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Código de verificação</h1>
     <p class="preview-doc__lead">Campos curtos para um código de um dígito em cada casa. Seis casas cabem em 320px.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=checkbox">Anterior: Checkbox e radio</a>
   <a class="ds-link preview-keep" href="componente.html?c=combobox">Próximo: Combobox</a>
 </nav>
@@ -31,6 +32,25 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para digitar um código de 4 ou 6 dígitos recebido por SMS ou e-mail.</li>
+      <li>Para confirmar a identidade com um código curto de uso único.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para uma senha comum: use Campos.</li>
+      <li>Para um código de tamanho variável ou com mais de seis caracteres: use Campos.</li>
+      <li>Para mostrar ou ocultar uma senha: use Grupo de campo.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=grupo-de-campo">Grupo de campo</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
@@ -41,7 +61,7 @@
     &lt;!-- dígitos 3 a 6 --&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O conjunto é <code>div.ds-otp</code>. Cada casa é <code>input.ds-otp__input</code> com um dígito. <code>ds-otp--6</code> usa seis colunas. Sem essa classe, o conjunto usa quatro.</p>
+<p>O conjunto é <code>div.ds-otp</code>. Cada casa é <code>input.ds-otp__input</code> com um dígito. <code>ds-otp--6</code> usa seis colunas. Sem essa classe, o conjunto usa quatro.</p>
     <p>O primeiro campo leva <code>inputmode="numeric"</code> e <code>autocomplete="one-time-code"</code>. O espaço no <code>placeholder</code> marca a casa vazia, para o preenchido mudar o fundo.</p>
     <p><code>ds-otp--sep</code> coloca o separador no meio. A fonte é maior e usa <code>tabular-nums</code>.</p>
   </section>
@@ -190,7 +210,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -210,5 +230,4 @@
       </table>
     </div>
   </section>
-  
 </article>

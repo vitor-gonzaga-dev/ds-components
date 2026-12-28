@@ -1,0 +1,145 @@
+{
+  "id": "badge",
+  "cssFile": "src/components/badge.css",
+  "name": "Badge",
+  "shortDescription": "Etiqueta curta para estado ou contagem. O texto diz o estado.",
+  "description": "Etiqueta curta que informa um estado ou uma contagem. Tem cores, fundo sólido e contorno. Pode ter um ponto ou um ícone e ficar no canto de um botão.",
+  "category": "dados",
+  "previewPages": [
+    "badge"
+  ],
+  "synonyms": {
+    "pt": ["selo", "indicador de status", "contador de notificações", "bolinha de notificação", "rótulo de estado"],
+    "en": ["status badge", "pill", "count badge", "notification badge", "status label"]
+  },
+  "whenToUse": [
+    "Para mostrar o estado de um item em poucas palavras, como um pedido enviado.",
+    "Para mostrar quantas mensagens ainda não foram lidas.",
+    "Para indicar que há novidade no canto de um botão só com ícone."
+  ],
+  "whenNotToUse": [
+    "Para um filtro ou item que a pessoa pode selecionar ou remover: use Tag removível.",
+    "Para explicar um estado com uma ou mais frases: use Alerta.",
+    "Para mostrar um número grande com a variação: use Indicador."
+  ],
+  "examples": [
+    {
+      "id": "suave",
+      "title": "Suave",
+      "html": "<span class=\"ds-badge\">Neutro</span>\n<span class=\"ds-badge ds-badge--primary\">Marca</span>\n<span class=\"ds-badge ds-badge--info\">Info</span>\n<span class=\"ds-badge ds-badge--success\">Sucesso</span>\n<span class=\"ds-badge ds-badge--warning\">Aviso</span>\n<span class=\"ds-badge ds-badge--error\">Erro</span>",
+      "previewFragment": "catalog/fragments/badge/exemplo-suave.html"
+    },
+    {
+      "id": "solido-e-contorno",
+      "title": "Sólido e contorno",
+      "html": "<span class=\"ds-badge ds-badge--solid\">Neutro</span>\n<span class=\"ds-badge ds-badge--primary ds-badge--solid\">Marca</span>\n<span class=\"ds-badge ds-badge--info ds-badge--solid\">Info</span>\n<span class=\"ds-badge ds-badge--success ds-badge--solid\">Sucesso</span>\n<span class=\"ds-badge ds-badge--warning ds-badge--solid\">Aviso</span>\n<span class=\"ds-badge ds-badge--error ds-badge--solid\">Erro</span>\n<span class=\"ds-badge ds-badge--outline\">Contorno</span>\n<span class=\"ds-badge ds-badge--primary ds-badge--outline\">Marca</span>\n<span class=\"ds-badge ds-badge--success ds-badge--outline\">Sucesso</span>",
+      "previewFragment": "catalog/fragments/badge/exemplo-solido-e-contorno.html"
+    },
+    {
+      "id": "ponto-e-icone",
+      "title": "Ponto e ícone",
+      "html": "<span class=\"ds-badge ds-badge--success\"><span class=\"ds-badge__dot\" aria-hidden=\"true\"></span>Enviado</span>\n<span class=\"ds-badge ds-badge--warning\"><span class=\"ds-badge__dot\" aria-hidden=\"true\"></span>Pendente</span>\n<span class=\"ds-badge ds-badge--error\"><span class=\"ds-badge__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 12 12\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"5\" stroke=\"currentColor\" stroke-width=\"1.25\"/><path d=\"M6 3.6v3\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\"/><circle cx=\"6\" cy=\"8.4\" r=\"0.6\" fill=\"currentColor\"/></svg></span>\n  Falhou\n</span>",
+      "previewFragment": "catalog/fragments/badge/exemplo-ponto-e-icone.html"
+    },
+    {
+      "id": "pedidos",
+      "title": "Pedidos",
+      "html": "<ul>\n  <li><span>Pedido 1042</span><span class=\"ds-badge ds-badge--success\"><span class=\"ds-badge__dot\" aria-hidden=\"true\"></span>Enviado</span></li>\n  <li><span>Pedido 1043</span><span class=\"ds-badge ds-badge--warning\"><span class=\"ds-badge__dot\" aria-hidden=\"true\"></span>Em análise</span></li>\n  <li><span>Pedido 1044</span><span class=\"ds-badge ds-badge--error\"><span class=\"ds-badge__dot\" aria-hidden=\"true\"></span>Pagamento recusado</span></li>\n  <li><span>Pedido 1045</span> <span class=\"ds-badge ds-badge--info\">Aguardando retirada</span></li>\n</ul>",
+      "previewFragment": "catalog/fragments/badge/exemplo-pedidos.html"
+    },
+    {
+      "id": "contagem",
+      "title": "Contagem",
+      "html": "<span class=\"ds-badge ds-badge--count ds-badge--primary\">3<span class=\"ds-sr-only\"> notificações não lidas</span></span>\n<span class=\"ds-badge ds-badge--count ds-badge--error\">12<span class=\"ds-sr-only\"> alertas</span></span>\n<span class=\"ds-badge ds-badge--count\">99+<span class=\"ds-sr-only\"> mensagens não lidas</span></span>",
+      "previewFragment": "catalog/fragments/badge/exemplo-contagem.html"
+    },
+    {
+      "id": "no-botao",
+      "title": "No botão",
+      "html": "<button class=\"ds-button\" type=\"button\">Mensagens <span class=\"ds-badge ds-badge--count\">99+<span class=\"ds-sr-only\"> mensagens não lidas</span></span></button>\n<button class=\"ds-button ds-button--secondary\" type=\"button\">Caixa <span class=\"ds-badge ds-badge--count\">4<span class=\"ds-sr-only\"> mensagens novas</span></span></button>\n<button class=\"ds-button ds-button--outline\" type=\"button\">Filtros <span class=\"ds-badge ds-badge--count\">2<span class=\"ds-sr-only\"> filtros ativos</span></span></button>",
+      "previewFragment": "catalog/fragments/badge/exemplo-no-botao.html"
+    },
+    {
+      "id": "sino",
+      "title": "Sino",
+      "html": "<span class=\"ds-badge-anchor\">\n  <button class=\"ds-button ds-button--outline ds-button--icon\" type=\"button\" aria-label=\"Notificações, 3 não lidas\">\n    <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M6.4 12.2a1.6 1.6 0 0 0 3.2 0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>\n  </button>\n  <span class=\"ds-badge ds-badge--count ds-badge--solid ds-badge--error\">\n    3\n    <span class=\"ds-sr-only\"> notificações não lidas</span>\n  </span>\n</span>\n<span class=\"ds-badge-anchor\">\n  <button class=\"ds-button ds-button--outline ds-button--icon\" type=\"button\" aria-label=\"Avisos novos\">\n    <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M6.4 12.2a1.6 1.6 0 0 0 3.2 0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>\n  </button>\n  <span class=\"ds-badge ds-badge--pip ds-badge--solid ds-badge--error\">\n    <span class=\"ds-sr-only\">Há avisos novos</span>\n  </span>\n</span>",
+      "previewFragment": "catalog/fragments/badge/exemplo-sino.html"
+    },
+    {
+      "id": "no-card",
+      "title": "No card",
+      "html": "<article class=\"ds-card\">\n  <div class=\"ds-card__header\">\n    <h3 class=\"ds-card__title\">Pedido em análise <span class=\"ds-badge ds-badge--warning\">Aviso</span></h3>\n  </div>\n  <div class=\"ds-card__body\">\n    <p>O badge fica no título e o texto diz o estado.</p>\n  </div>\n</article>",
+      "previewFragment": "catalog/fragments/badge/exemplo-no-card.html"
+    },
+    {
+      "id": "palavra-longa",
+      "title": "Palavra longa",
+      "html": "<p><span class=\"ds-badge\">EtiquetaComPalavraMuitoLongaSemEspacoParaConferirQuebraEm320px</span></p>",
+      "previewFragment": "catalog/fragments/badge/exemplo-palavra-longa.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<span class=\"ds-badge\">Neutro</span>\n<span class=\"ds-badge ds-badge--info\">Info</span>\n<span class=\"ds-badge ds-badge--success\">Sucesso</span>\n<span class=\"ds-badge ds-badge--warning\">Aviso</span>\n<span class=\"ds-badge ds-badge--error\">Erro</span>",
+      "previewFragment": "catalog/fragments/badge/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/badge/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/badge/como-usar-texto.html",
+    "composicao": "catalog/fragments/badge/composicao.html",
+    "variantes": "catalog/fragments/badge/variantes.html",
+    "estados": "catalog/fragments/badge/estados.html",
+    "acessibilidade": "catalog/fragments/badge/acessibilidade.html",
+    "app": "catalog/fragments/badge/app.html"
+  },
+  "classes": [
+    { "name": "ds-badge", "role": "base", "description": "Etiqueta. Sem modificador, neutro suave." },
+    { "name": "ds-badge--primary", "role": "variant", "description": "Marca." },
+    { "name": "ds-badge--info", "role": "variant", "description": "Informação." },
+    { "name": "ds-badge--success", "role": "variant", "description": "Sucesso." },
+    { "name": "ds-badge--warning", "role": "variant", "description": "Aviso." },
+    { "name": "ds-badge--error", "role": "variant", "description": "Erro." },
+    { "name": "ds-badge--solid", "role": "variant", "description": "Fundo sólido." },
+    { "name": "ds-badge--outline", "role": "variant", "description": "Só contorno." },
+    { "name": "ds-badge--count", "role": "variant", "description": "Contagem." },
+    { "name": "ds-badge--pip", "role": "variant", "description": "Ponto de presença." },
+    { "name": "ds-badge__dot", "role": "part", "description": "Ponto antes do texto." },
+    { "name": "ds-badge__icon", "role": "part", "description": "Ícone." },
+    { "name": "ds-badge-anchor", "role": "part", "description": "Âncora no botão." }
+  ],
+  "attributes": [
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o ponto e o ícone decorativos dos leitores de tela." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Dá nome ao botão só com ícone que recebe o badge." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-badge-ring", "values": ["cor"], "required": false, "setBy": "app", "description": "Anel da contagem. O app pode trocar no ancestral. Padrão --ds-color-bg." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Neutro suave, sem modificador." },
+    { "id": "primary", "className": "ds-badge--primary", "description": "Marca." },
+    { "id": "info", "className": "ds-badge--info", "description": "Informação." },
+    { "id": "success", "className": "ds-badge--success", "description": "Sucesso." },
+    { "id": "warning", "className": "ds-badge--warning", "description": "Aviso." },
+    { "id": "error", "className": "ds-badge--error", "description": "Erro." },
+    { "id": "solid", "className": "ds-badge--solid", "description": "Fundo sólido." },
+    { "id": "outline", "className": "ds-badge--outline", "description": "Só contorno." },
+    { "id": "count", "className": "ds-badge--count", "description": "Contagem." },
+    { "id": "pip", "className": "ds-badge--pip", "description": "Ponto de presença." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "default", "how": "Texto e classe de cor informam o estado; o badge não tem hover, foco, desabilitado nem inválido." }
+  ],
+  "accessibility": "O texto diz o estado, além da cor. Na contagem, o número vem com um texto em ds-sr-only. O botão só com ícone precisa de nome acessível.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o texto do badge e a cor que corresponde ao estado.",
+      "Atualizar a contagem e o texto complementar para leitores de tela.",
+      "Dar um nome acessível ao botão só com ícone que recebe o badge."
+    ]
+  },
+  "related": ["tag", "avatar", "combobox"],
+  "dependsOn": ["button", "card"]
+}

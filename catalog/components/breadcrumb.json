@@ -1,0 +1,103 @@
+{
+  "id": "breadcrumb",
+  "cssFile": "src/components/breadcrumb.css",
+  "name": "Breadcrumb",
+  "shortDescription": "Caminho até a página atual. O separador é desenhado e o leitor de tela não o lê.",
+  "description": "Lista ordenada que mostra o caminho até a página atual. Os itens anteriores são links. Em caminhos longos, os itens do meio podem ficar em um menu.",
+  "category": "navegacao",
+  "previewPages": ["breadcrumb"],
+  "synonyms": {
+    "pt": ["migalhas de pão", "trilha de navegação", "caminho de navegação", "você está aqui", "migalhas"],
+    "en": ["breadcrumbs", "breadcrumb navigation", "breadcrumb trail", "navigation path"]
+  },
+  "whenToUse": [
+    "Para mostrar onde a pessoa está em uma hierarquia, como Início, Pedidos e Pedido 1042.",
+    "Para permitir voltar a qualquer nível anterior desse caminho."
+  ],
+  "whenNotToUse": [
+    "Para mostrar o avanço em um processo, como um cadastro: use Stepper.",
+    "Para dividir uma lista de resultados em páginas: use Pagination.",
+    "Para a navegação principal do site: use Navbar."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<nav class=\"ds-breadcrumb\" aria-label=\"Você está em\">\n  <ol class=\"ds-breadcrumb__list\">\n    <li class=\"ds-breadcrumb__item\"><a class=\"ds-breadcrumb__link\" href=\"/\">Início</a></li>\n    <li class=\"ds-breadcrumb__item\"><a class=\"ds-breadcrumb__link\" href=\"/pedidos\">Pedidos</a></li>\n    <li class=\"ds-breadcrumb__item\"><span class=\"ds-breadcrumb__current\" aria-current=\"page\">Pedido 1042</span></li>\n  </ol>\n</nav>",
+      "previewFragment": "catalog/fragments/breadcrumb/exemplo-padrao.html"
+    },
+    {
+      "id": "meio-recolhido",
+      "title": "Meio recolhido",
+      "html": "<nav class=\"ds-breadcrumb\" aria-label=\"Você está em\">\n  <ol class=\"ds-breadcrumb__list\">\n    <li class=\"ds-breadcrumb__item\"><a class=\"ds-breadcrumb__link\" href=\"/\">Início</a></li>\n    <li class=\"ds-breadcrumb__item\">\n      <div class=\"ds-menu\" id=\"breadcrumb-meio\">\n        <button class=\"ds-menu__trigger\" type=\"button\" id=\"breadcrumb-meio-gatilho\" aria-expanded=\"true\" aria-controls=\"breadcrumb-meio-lista\" aria-label=\"Mais páginas\">…</button>\n        <div class=\"ds-menu__list\" role=\"group\" id=\"breadcrumb-meio-lista\" aria-labelledby=\"breadcrumb-meio-gatilho\">\n          <a class=\"ds-menu__item\" href=\"/pedidos\"><span class=\"ds-menu__text\">Pedidos</span></a>\n          <a class=\"ds-menu__item\" href=\"/pedidos/1042\"><span class=\"ds-menu__text\">Pedido 1042</span></a>\n        </div>\n      </div>\n    </li>\n    <li class=\"ds-breadcrumb__item\"><span class=\"ds-breadcrumb__current\" aria-current=\"page\">Entrega</span></li>\n  </ol>\n</nav>",
+      "previewFragment": "catalog/fragments/breadcrumb/exemplo-meio-recolhido.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<nav class=\"ds-breadcrumb\" aria-label=\"Você está em\">\n  <ol class=\"ds-breadcrumb__list\">\n    <li class=\"ds-breadcrumb__item\"><a class=\"ds-breadcrumb__link\" href=\"/\">Início</a></li>\n    <li class=\"ds-breadcrumb__item\"><span class=\"ds-breadcrumb__current\" aria-current=\"page\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCaminho</span></li>\n  </ol>\n</nav>",
+      "previewFragment": "catalog/fragments/breadcrumb/exemplo-texto-longo.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<nav class=\"ds-breadcrumb\" aria-label=\"Você está em\">\n  <ol class=\"ds-breadcrumb__list\">\n    <li class=\"ds-breadcrumb__item\"><a class=\"ds-breadcrumb__link\" role=\"link\" aria-disabled=\"true\">Pedidos</a></li>\n    <li class=\"ds-breadcrumb__item\"><span class=\"ds-breadcrumb__current\" aria-current=\"page\">Pedido 1042</span></li>\n  </ol>\n</nav>",
+      "previewFragment": "catalog/fragments/breadcrumb/exemplo-desabilitado.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<nav class=\"ds-breadcrumb\" aria-label=\"Você está em\">\n  <ol class=\"ds-breadcrumb__list\">\n    <li class=\"ds-breadcrumb__item\"><a class=\"ds-breadcrumb__link\" href=\"/\">Início</a></li>\n    <li class=\"ds-breadcrumb__item\"><span class=\"ds-breadcrumb__current\" aria-current=\"page\">Conta</span></li>\n  </ol>\n</nav>",
+      "previewFragment": "catalog/fragments/breadcrumb/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/breadcrumb/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/breadcrumb/como-usar-texto.html",
+    "composicao": "catalog/fragments/breadcrumb/composicao.html",
+    "variantes": "catalog/fragments/breadcrumb/variantes.html",
+    "estados": "catalog/fragments/breadcrumb/estados.html",
+    "acessibilidade": "catalog/fragments/breadcrumb/acessibilidade.html",
+    "app": "catalog/fragments/breadcrumb/app.html"
+  },
+  "classes": [
+    { "name": "ds-breadcrumb", "role": "base", "description": "Navegação." },
+    { "name": "ds-breadcrumb__list", "role": "part", "description": "Lista." },
+    { "name": "ds-breadcrumb__item", "role": "part", "description": "Item, com separador." },
+    { "name": "ds-breadcrumb__link", "role": "part", "description": "Link." },
+    { "name": "ds-breadcrumb__current", "role": "part", "description": "Página atual." }
+  ],
+  "attributes": [
+    { "name": "aria-current", "values": ["page"], "required": false, "setBy": "app", "description": "Página atual." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Nome da navegação." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Link indisponível." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino de um nível anterior do caminho." },
+    { "name": "role", "values": ["link", "group"], "required": false, "setBy": "html", "description": "Papel do link indisponível e do grupo com os links recolhidos." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo do botão que abre a lista de links recolhidos." },
+    { "name": "id", "values": ["id"], "required": false, "setBy": "html", "description": "Identificador único do botão e da lista de links recolhidos." },
+    { "name": "aria-expanded", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Informa se a lista de links recolhidos está aberta." },
+    { "name": "aria-controls", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o botão ao id da lista de links recolhidos." },
+    { "name": "aria-labelledby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga a lista de links recolhidos ao seu botão." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "current", "how": "ds-breadcrumb__current com aria-current=\"page\"" },
+    { "id": "hover", "how": "CSS :hover no link" },
+    { "id": "focus", "how": "Anel :focus-visible da base" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" no link" }
+  ],
+  "accessibility": "O nav precisa de nome. A página atual leva aria-current=\"page\". O separador não entra na leitura.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Montar os links do caminho e marcar a página atual com aria-current=\"page\".",
+      "Decidir quais itens do meio ficam recolhidos em um menu.",
+      "Abrir e fechar esse menu, inclusive com Esc, e controlar o foco.",
+      "Impedir a navegação dos links indisponíveis."
+    ]
+  },
+  "related": ["navbar", "sidebar", "stepper", "pagination"],
+  "dependsOn": ["menu"]
+}

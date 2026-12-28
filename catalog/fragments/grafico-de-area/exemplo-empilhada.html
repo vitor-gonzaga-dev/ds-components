@@ -1,0 +1,57 @@
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Empilhada</h3>
+  <div class="preview-example__demo">
+<div class="chart-stack">
+            <figure class="ds-chart">
+              <figcaption class="ds-chart__header">
+                <p class="ds-chart__title">Loja e site</p>
+                <p class="ds-chart__subtitle">A faixa de cima começa onde a de baixo termina.</p>
+              </figcaption>
+              <div class="ds-chart__plot">
+                <svg viewBox="0 0 460 200" role="img" aria-label="Loja e site empilhados, totais de 12 a 20 mil">
+                  <line class="ds-chart__grid" x1="48" y1="16" x2="336" y2="16"/>
+                  <line class="ds-chart__grid" x1="48" y1="86" x2="336" y2="86"/>
+                  <line class="ds-chart__axis" x1="48" y1="156" x2="336" y2="156"/>
+                  <text class="ds-chart__label" x="4" y="20">20 mil</text>
+                  <text class="ds-chart__label" x="4" y="90">10 mil</text>
+                  <text class="ds-chart__label" x="28" y="160">0</text>
+                  <polygon class="ds-chart__area ds-chart__series--1" points="48,156 48,100 105.6,86 163.2,93 220.8,72 278.4,79 336,58 336,156"/>
+                  <polygon class="ds-chart__area ds-chart__series--2" points="48,100 105.6,86 163.2,93 220.8,72 278.4,79 336,58 336,16 278.4,30 220.8,37 163.2,51 105.6,51 48,72"/>
+                  <polyline class="ds-chart__line ds-chart__series--1" points="48,100 105.6,86 163.2,93 220.8,72 278.4,79 336,58"/>
+                  <polyline class="ds-chart__line ds-chart__series--2" points="48,72 105.6,51 163.2,51 220.8,37 278.4,30 336,16"/>
+                  <circle class="ds-chart__dot ds-chart__series--1" cx="336" cy="58" r="4"/>
+                  <circle class="ds-chart__dot ds-chart__series--2" cx="336" cy="16" r="4"/>
+                  <text class="ds-chart__label" x="344" y="16" dominant-baseline="middle">Total 20 mil</text>
+                  <text class="ds-chart__label" x="344" y="58" dominant-baseline="middle">Loja 14 mil</text>
+                  <text class="ds-chart__label" x="48" y="180" text-anchor="middle">Jan</text>
+                  <text class="ds-chart__label" x="105.6" y="180" text-anchor="middle">Fev</text>
+                  <text class="ds-chart__label" x="163.2" y="180" text-anchor="middle">Mar</text>
+                  <text class="ds-chart__label" x="220.8" y="180" text-anchor="middle">Abr</text>
+                  <text class="ds-chart__label" x="278.4" y="180" text-anchor="middle">Mai</text>
+                  <text class="ds-chart__label" x="336" y="180" text-anchor="middle">Jun</text>
+                </svg>
+              </div>
+              <ul class="ds-chart__legend">
+                <li><span class="ds-chart__swatch ds-chart__series--1" aria-hidden="true"></span><span class="ds-chart__legend-text">Loja</span></li>
+                <li><span class="ds-chart__swatch ds-chart__series--2" aria-hidden="true"></span><span class="ds-chart__legend-text">Site</span></li>
+              </ul>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Área empilhada">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Loja</th><th class="ds-table__num" scope="col">Site</th><th class="ds-table__num" scope="col">Total</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8</td><td class="ds-table__num">4</td><td class="ds-table__num">12</td></tr>
+                      <tr><td>Fev</td><td class="ds-table__num">10</td><td class="ds-table__num">5</td><td class="ds-table__num">15</td></tr>
+                      <tr><td>Mar</td><td class="ds-table__num">9</td><td class="ds-table__num">6</td><td class="ds-table__num">15</td></tr>
+                      <tr><td>Abr</td><td class="ds-table__num">12</td><td class="ds-table__num">5</td><td class="ds-table__num">17</td></tr>
+                      <tr><td>Mai</td><td class="ds-table__num">11</td><td class="ds-table__num">7</td><td class="ds-table__num">18</td></tr>
+                      <tr><td>Jun</td><td class="ds-table__num">14</td><td class="ds-table__num">6</td><td class="ds-table__num">20</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+            </div>
+  </div>
+</section>

@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/file.json, catalog/fragments/arquivo/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="arquivo">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Envio de arquivo</h1>
     <p class="preview-doc__lead">Escolhe um arquivo pelo controle nativo ou pela área de soltar. A lista mostra o nome, o tamanho e o andamento.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=divisor">Anterior: Divisor</a>
   <a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Próximo: Estado vazio</a>
 </nav>
@@ -26,6 +27,26 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para anexar um documento ou uma imagem a um formulário.</li>
+      <li>Para permitir que a pessoa arraste um arquivo até uma área da página.</li>
+      <li>Para mostrar os arquivos escolhidos e o andamento do envio.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para digitar o endereço de um arquivo na internet: use Campos.</li>
+      <li>Para mostrar somente o andamento de uma tarefa: use Progress.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=alerta">Alerta</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
@@ -44,9 +65,9 @@
     &lt;span class=&quot;ds-button ds-button--outline&quot;&gt;Escolher arquivo&lt;/span&gt;
   &lt;/label&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O controle nativo é <code>input.ds-file__input</code> com <code>type="file"</code>. O botão do arquivo usa <code>::file-selector-button</code>.</p>
+<p>O controle nativo é <code>input.ds-file__input</code> com <code>type="file"</code>. O botão do arquivo usa <code>::file-selector-button</code>.</p>
     <p><code>ds-file--drop</code> é a área tracejada. O <code>label</code> aponta para o input. O input continua acessível por teclado. O estado de arrasto entra em <code>data-dragover</code>, colocado pelo app.</p>
-    <p>A lista é <code>ds-file__list</code>. Cada item tem nome, tamanho, <code>ds-progress</code>, erro e o botão de remover.</p>
+    <p>A lista é <code>ds-file__list</code>. Cada item tem nome, tamanho, <code>ds-progress</code>, erro e o botão de remover. O elemento <code>ds-file__meta</code> agrupa o conteúdo do item ao lado do botão de remover.</p>
   </section>
 
   <section class="preview-doc__section" id="composicao">
@@ -57,6 +78,7 @@
       <li><code>ds-file--drop</code> e <code>ds-file__drop</code>: a área de soltar.</li>
       <li><code>ds-file__icon</code>, <code>ds-file__text</code> e <code>ds-file__hint</code>: o recado da área.</li>
       <li><code>ds-file__list</code> e <code>ds-file__item</code>: a lista.</li>
+      <li><code>ds-file__meta</code>: agrupa o nome, o tamanho, o andamento e o erro de um arquivo.</li>
       <li><code>ds-file__name</code>, <code>ds-file__size</code>, <code>ds-file__error</code> e <code>ds-file__remove</code>: o item.</li>
     </ul>
   </section>
@@ -215,7 +237,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -230,6 +252,7 @@
           <tr><td><code>ds-file__hint</code></td><td>classe</td><td>Texto de apoio.</td></tr>
           <tr><td><code>ds-file__list</code></td><td>classe</td><td>Lista de arquivos.</td></tr>
           <tr><td><code>ds-file__item</code></td><td>classe</td><td>Item da lista.</td></tr>
+          <tr><td><code>ds-file__meta</code></td><td>classe</td><td>Agrupa o nome, o tamanho, o andamento e o erro de um arquivo.</td></tr>
           <tr><td><code>ds-file__name</code></td><td>classe</td><td>Nome do arquivo.</td></tr>
           <tr><td><code>ds-file__size</code></td><td>classe</td><td>Tamanho.</td></tr>
           <tr><td><code>ds-file__error</code></td><td>classe</td><td>Erro do item.</td></tr>
@@ -241,5 +264,4 @@
       </table>
     </div>
   </section>
-  
 </article>

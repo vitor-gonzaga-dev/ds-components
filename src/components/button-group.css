@@ -46,13 +46,13 @@
   z-index: 1;
 }
 
-/* No primário a borda é transparente. A divisão entre botões usa um fio da cor do texto. */
+/* No primário a borda é transparente. A divisão entre botões usa um fio derivado do texto do próprio botão. */
 .ds-button-group .ds-button:not(.ds-button--outline) + .ds-button:not(.ds-button--outline) {
-  box-shadow: inset 1px 0 0 color-mix(in srgb, var(--ds-button-primary-fg) 35%, transparent);
+  box-shadow: inset 1px 0 0 color-mix(in srgb, currentColor 35%, transparent);
 }
 
 .ds-button-group--vertical .ds-button:not(.ds-button--outline) + .ds-button:not(.ds-button--outline) {
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ds-button-primary-fg) 35%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 35%, transparent);
 }
 
 .ds-button-group--vertical {
@@ -60,7 +60,9 @@
   align-items: stretch;
 }
 
-.ds-button-group--vertical .ds-button + .ds-button {
+.ds-button-group--vertical .ds-button + .ds-button,
+.ds-button-group--vertical .ds-button + .ds-menu,
+.ds-button-group--vertical .ds-menu + .ds-button {
   margin-inline-start: 0;
   margin-block-start: -1px;
 }

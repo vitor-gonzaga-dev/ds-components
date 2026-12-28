@@ -1,0 +1,130 @@
+{
+  "id": "toast",
+  "cssFile": "src/components/toast.css",
+  "name": "Toast",
+  "shortDescription": "Aviso curto no canto. Some sozinho; o tempo fica com o app.",
+  "description": "Mensagem curta e temporária, empilhada em um canto da tela. Pode ter ícone, ação, botão de fechar e barra de tempo. O app controla quando ela aparece e quando some.",
+  "category": "feedback",
+  "previewPages": [
+    "toast"
+  ],
+  "synonyms": {
+    "pt": ["aviso", "notificação", "mensagem temporária", "aviso que some sozinho", "notificação rápida"],
+    "en": ["snackbar", "notification", "flash message", "temporary message"]
+  },
+  "whenToUse": [
+    "Para confirmar uma ação sem interromper a pessoa, como um pedido salvo.",
+    "Para oferecer uma ação rápida, como desfazer a remoção de um item."
+  ],
+  "whenNotToUse": [
+    "Para uma mensagem que precisa continuar visível na página: use Alerta.",
+    "Para pedir uma decisão antes de continuar: use Modal.",
+    "Para mostrar uma dica sobre um controle: use Tooltip."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-toast-region\" aria-live=\"polite\">\n  <div class=\"ds-toast ds-toast--success\" role=\"status\">\n    <span class=\"ds-toast__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Pedido salvo</p>\n      <p class=\"ds-toast__text\">As alterações já estão no sistema.</p>\n    </div>\n    <button class=\"ds-toast__close\" type=\"button\" aria-label=\"Fechar\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/toast/exemplo-padrao.html"
+    },
+    {
+      "id": "estados",
+      "title": "Estados",
+      "html": "<div class=\"ds-toast-region\">\n  <div class=\"ds-toast ds-toast--primary\" role=\"status\">\n    <span class=\"ds-toast__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span>\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Marca</p>\n      <p class=\"ds-toast__text\">Aviso da marca.</p>\n    </div>\n  </div>\n  <div class=\"ds-toast ds-toast--info\" role=\"status\">\n    <span class=\"ds-toast__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 7.2V11M8 5.2h.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Informação</p>\n      <p class=\"ds-toast__text\">Há uma atualização disponível.</p>\n    </div>\n  </div>\n  <div class=\"ds-toast ds-toast--warning\" role=\"status\">\n    <span class=\"ds-toast__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3.2 13.5 13H2.5L8 3.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span>\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Cuidado</p>\n      <p class=\"ds-toast__text\">O prazo termina hoje.</p>\n    </div>\n  </div>\n  <div class=\"ds-toast ds-toast--error\" role=\"alert\">\n    <span class=\"ds-toast__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 5.2v3.4M8 10.8h.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Erro</p>\n      <p class=\"ds-toast__text\">Não foi possível salvar.</p>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/toast/exemplo-estados.html"
+    },
+    {
+      "id": "com-acao-e-tempo",
+      "title": "Com ação e tempo",
+      "html": "<div class=\"ds-toast-region\">\n  <div class=\"ds-toast\" role=\"status\">\n    <span class=\"ds-toast__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.25\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></span>\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Item removido</p>\n      <p class=\"ds-toast__text\">Você pode desfazer nos próximos segundos.</p>\n      <button class=\"ds-button ds-button--outline ds-toast__action\" type=\"button\">Desfazer</button>\n    </div>\n    <button class=\"ds-toast__close\" type=\"button\" aria-label=\"Fechar\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n    <span class=\"ds-toast__time\" aria-hidden=\"true\"></span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/toast/exemplo-com-acao-e-tempo.html"
+    },
+    {
+      "id": "canto-inicial",
+      "title": "Canto inicial",
+      "html": "<div class=\"ds-toast-region ds-toast-region--start\">\n  <div class=\"ds-toast\" role=\"status\">\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Canto inicial</p>\n      <p class=\"ds-toast__text\">A região fica no início e embaixo.</p>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/toast/exemplo-canto-inicial.html"
+    },
+    {
+      "id": "canto-de-cima",
+      "title": "Canto de cima",
+      "html": "<div class=\"ds-toast-region ds-toast-region--top\">\n  <div class=\"ds-toast ds-toast--info\" role=\"status\">\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Canto de cima</p>\n      <p class=\"ds-toast__text\">A região fica no fim e em cima.</p>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/toast/exemplo-canto-de-cima.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<div class=\"ds-toast-region\">\n  <div class=\"ds-toast\" role=\"status\">\n    <div class=\"ds-toast__content\">\n      <p class=\"ds-toast__title\">Aviso longo</p>\n      <p class=\"ds-toast__text\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoToast.</p>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/toast/exemplo-texto-longo.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/toast/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/toast/como-usar-texto.html",
+    "composicao": "catalog/fragments/toast/composicao.html",
+    "variantes": "catalog/fragments/toast/variantes.html",
+    "estados": "catalog/fragments/toast/estados.html",
+    "acessibilidade": "catalog/fragments/toast/acessibilidade.html",
+    "app": "catalog/fragments/toast/app.html"
+  },
+  "classes": [
+    { "name": "ds-toast-region", "role": "part", "description": "Pilha fixa no canto." },
+    { "name": "ds-toast-region--start", "role": "variant", "description": "Canto inicial." },
+    { "name": "ds-toast-region--top", "role": "variant", "description": "Canto de cima." },
+    { "name": "ds-toast", "role": "base", "description": "Aviso." },
+    { "name": "ds-toast--primary", "role": "variant", "description": "Marca." },
+    { "name": "ds-toast--info", "role": "variant", "description": "Informação." },
+    { "name": "ds-toast--success", "role": "variant", "description": "Sucesso." },
+    { "name": "ds-toast--warning", "role": "variant", "description": "Cuidado." },
+    { "name": "ds-toast--error", "role": "variant", "description": "Erro." },
+    { "name": "ds-toast__icon", "role": "part", "description": "Ícone." },
+    { "name": "ds-toast__content", "role": "part", "description": "Texto e ação." },
+    { "name": "ds-toast__title", "role": "part", "description": "Título." },
+    { "name": "ds-toast__text", "role": "part", "description": "Texto." },
+    { "name": "ds-toast__action", "role": "part", "description": "Ação." },
+    { "name": "ds-toast__close", "role": "part", "description": "Fechar." },
+    { "name": "ds-toast__time", "role": "part", "description": "Barra de tempo." }
+  ],
+  "attributes": [
+    { "name": "role", "values": ["status", "alert"], "required": true, "setBy": "html", "description": "status para aviso comum; alert para erro." },
+    { "name": "aria-live", "values": ["polite"], "required": false, "setBy": "html", "description": "Anuncia sem interromper as mensagens da região." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do botão de fechar. Obrigatório quando há esse botão." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o ícone e a barra de tempo dos leitores de tela." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo dos botões de ação e de fechar." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-toast-duration", "values": ["tempo"], "required": false, "setBy": "app", "description": "Duração da barra. Padrão 5s no var(). O fechamento continua com o app." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Neutro, sem modificador." },
+    { "id": "primary", "className": "ds-toast--primary", "description": "Marca." },
+    { "id": "info", "className": "ds-toast--info", "description": "Informação." },
+    { "id": "success", "className": "ds-toast--success", "description": "Sucesso." },
+    { "id": "warning", "className": "ds-toast--warning", "description": "Cuidado." },
+    { "id": "error", "className": "ds-toast--error", "description": "Erro." },
+    { "id": "start", "className": "ds-toast-region--start", "description": "Canto inicial." },
+    { "id": "top", "className": "ds-toast-region--top", "description": "Canto de cima." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "default", "how": "Aviso visível dentro de ds-toast-region" },
+    { "id": "hover", "how": "CSS :hover no botão de fechar" },
+    { "id": "focus", "how": "Anel :focus-visible do padrão de foco" },
+    { "id": "reduced-motion", "how": "prefers-reduced-motion: reduce para a animação da barra de tempo" }
+  ],
+  "accessibility": "role=\"status\" anuncia sem interromper, e role=\"alert\" serve para erros. O botão de fechar precisa de nome. O aviso fica visível por pelo menos 5 segundos, e mais tempo quando há uma ação.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Inserir o aviso na região no momento certo e controlar a pilha de avisos.",
+      "Remover o aviso depois de pelo menos 5 segundos, ou mais quando houver uma ação.",
+      "Definir --ds-toast-duration de acordo com o tempo de exibição.",
+      "Remover o aviso quando a pessoa acionar o botão de fechar.",
+      "Executar a ação oferecida pelo aviso.",
+      "Usar role=\"status\" no aviso comum e role=\"alert\" no erro."
+    ]
+  },
+  "related": ["alert", "modal"],
+  "dependsOn": ["button"]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "combobox",
+  "cssFile": "src/components/combobox.css",
+  "name": "Combobox",
+  "shortDescription": "Campo com lista de opções filtráveis. O check marca a escolhida.",
+  "description": "Campo de texto com uma lista de opções que o app filtra conforme a pessoa digita. Permite uma ou várias escolhas, grupos, mensagem sem resultado e estado de carregamento.",
+  "category": "formulario",
+  "previewPages": [
+    "combobox"
+  ],
+  "synonyms": {
+    "pt": ["autocompletar", "seleção com busca", "caixa de combinação", "lista com pesquisa", "seleção múltipla"],
+    "en": ["autocomplete", "searchable select", "typeahead", "multi select", "multiselect"]
+  },
+  "whenToUse": [
+    "Quando a lista é longa e a pessoa precisa digitar para achar uma opção, como uma cidade.",
+    "Quando a pessoa pode escolher vários itens e ver os escolhidos no próprio campo."
+  ],
+  "whenNotToUse": [
+    "Para uma lista curta sem busca: use o Select de Campos.",
+    "Para poucas opções visíveis ao mesmo tempo: use o radio de Checkbox e radio.",
+    "Para uma busca livre, sem escolher um item de uma lista: use Busca.",
+    "Para abrir uma lista de ações: use Menu."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-padrao\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-padrao\" name=\"combo-padrao\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"combo-padrao-lista\" aria-autocomplete=\"list\" placeholder=\"Digite a cidade\" autocomplete=\"off\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-label=\"Abrir lista\" aria-expanded=\"false\" aria-controls=\"combo-padrao-lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-padrao-lista\" role=\"listbox\" hidden>\n      <div class=\"ds-combobox__option\" id=\"combo-padrao-sp\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">São Paulo</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-padrao-rj\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Rio de Janeiro</span>\n      </div>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-padrao.html"
+    },
+    {
+      "id": "lista-aberta",
+      "title": "Lista aberta",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-aberto\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-aberto\" name=\"combo-aberto\" type=\"text\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"combo-aberto-lista\" aria-autocomplete=\"list\" aria-activedescendant=\"combo-aberto-sp\" value=\"São\" autocomplete=\"off\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-label=\"Fechar lista\" aria-expanded=\"true\" aria-controls=\"combo-aberto-lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-aberto-lista\" role=\"listbox\">\n      <div class=\"ds-combobox__option\" id=\"combo-aberto-sp\" role=\"option\" aria-selected=\"true\" data-active>\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">São Paulo</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-aberto-rj\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Rio de Janeiro</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-aberto-bh\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Belo Horizonte</span>\n      </div>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-lista-aberta.html"
+    },
+    {
+      "id": "grupos",
+      "title": "Grupos",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-grupo\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-grupo\" name=\"combo-grupo\" type=\"text\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"combo-grupo-lista\" aria-autocomplete=\"list\" value=\"Curitiba\" autocomplete=\"off\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-label=\"Fechar lista\" aria-expanded=\"true\" aria-controls=\"combo-grupo-lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-grupo-lista\" role=\"listbox\">\n      <div class=\"ds-combobox__group\" role=\"group\" aria-labelledby=\"combo-grupo-sul\">\n        <p class=\"ds-combobox__label\" id=\"combo-grupo-sul\">Sul</p>\n        <div class=\"ds-combobox__option\" id=\"combo-grupo-cwb\" role=\"option\" aria-selected=\"true\" data-active>\n          <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          <span class=\"ds-combobox__text\">Curitiba</span>\n        </div>\n        <div class=\"ds-combobox__option\" id=\"combo-grupo-poa\" role=\"option\" aria-selected=\"false\">\n          <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          <span class=\"ds-combobox__text\">Porto Alegre</span>\n        </div>\n      </div>\n      <div class=\"ds-combobox__group\" role=\"group\" aria-labelledby=\"combo-grupo-sudeste\">\n        <p class=\"ds-combobox__label\" id=\"combo-grupo-sudeste\">Sudeste</p>\n        <div class=\"ds-combobox__option\" id=\"combo-grupo-sp\" role=\"option\" aria-selected=\"false\">\n          <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          <span class=\"ds-combobox__text\">São Paulo</span>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-grupos.html"
+    },
+    {
+      "id": "nenhum-resultado",
+      "title": "Nenhum resultado",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-vazio\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-vazio\" name=\"combo-vazio\" type=\"text\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"combo-vazio-lista\" aria-autocomplete=\"list\" value=\"Xyzzy\" autocomplete=\"off\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-label=\"Fechar lista\" aria-expanded=\"true\" aria-controls=\"combo-vazio-lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-vazio-lista\" role=\"listbox\">\n      <p class=\"ds-combobox__empty\">Nenhum resultado</p>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-nenhum-resultado.html"
+    },
+    {
+      "id": "carregando",
+      "title": "Carregando",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-carga\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-carga\" name=\"combo-carga\" type=\"text\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"combo-carga-lista\" aria-autocomplete=\"list\" aria-busy=\"true\" value=\"Sa\" autocomplete=\"off\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-label=\"Fechar lista\" aria-expanded=\"true\" aria-controls=\"combo-carga-lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-carga-lista\" role=\"listbox\">\n      <p class=\"ds-combobox__status\" role=\"status\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Carregando opções</p>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-carregando.html"
+    },
+    {
+      "id": "varias-escolhas",
+      "title": "Várias escolhas",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-multi\">Cidades</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <div class=\"ds-combobox__badges\">\n        <span class=\"ds-badge ds-badge--primary\">São Paulo</span>\n        <span class=\"ds-badge ds-badge--primary\">Curitiba</span>\n      </div>\n      <input class=\"ds-input\" id=\"combo-multi\" name=\"combo-multi\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"combo-multi-lista\" aria-autocomplete=\"list\" placeholder=\"Adicionar cidade\" autocomplete=\"off\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-label=\"Abrir lista\" aria-expanded=\"false\" aria-controls=\"combo-multi-lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-multi-lista\" role=\"listbox\" aria-multiselectable=\"true\" hidden>\n      <div class=\"ds-combobox__option\" id=\"combo-multi-sp\" role=\"option\" aria-selected=\"true\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">São Paulo</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-multi-cwb\" role=\"option\" aria-selected=\"true\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Curitiba</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-multi-rj\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Rio de Janeiro</span>\n      </div>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-varias-escolhas.html"
+    },
+    {
+      "id": "opcao-longa",
+      "title": "Opção longa",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-longo\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-longo\" name=\"combo-longo\" type=\"text\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"combo-longo-lista\" aria-autocomplete=\"list\" value=\"PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCombobox\" autocomplete=\"off\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-label=\"Fechar lista\" aria-expanded=\"true\" aria-controls=\"combo-longo-lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-longo-lista\" role=\"listbox\">\n      <div class=\"ds-combobox__option\" id=\"combo-longo-1\" role=\"option\" aria-selected=\"true\" data-active>\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoCombobox</span>\n      </div>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-opcao-longa.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-off\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-off\" name=\"combo-off\" type=\"text\" role=\"combobox\" aria-controls=\"combo-off-lista\" aria-expanded=\"false\" value=\"São Paulo\" disabled />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"combo-off-lista\" aria-label=\"Abrir lista\" disabled><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-off-lista\" role=\"listbox\" hidden>\n      <div class=\"ds-combobox__option\" id=\"combo-off-sp\" role=\"option\" aria-selected=\"true\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">São Paulo</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-off-rj\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Rio de Janeiro</span>\n      </div>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-erro\">Cidade</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-erro\" name=\"combo-erro\" type=\"text\" role=\"combobox\" aria-controls=\"combo-erro-lista\" aria-expanded=\"false\" aria-invalid=\"true\" aria-describedby=\"combo-erro-msg\" placeholder=\"Digite a cidade\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"combo-erro-lista\" aria-label=\"Abrir lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-erro-lista\" role=\"listbox\" hidden>\n      <div class=\"ds-combobox__option\" id=\"combo-erro-sp\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">São Paulo</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-erro-rj\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Rio de Janeiro</span>\n      </div>\n    </div>\n  </div>\n  <p class=\"ds-error\" id=\"combo-erro-msg\">Escolha uma cidade da lista.</p>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"combo-surface\">Cidade sobre surface</label>\n  <div class=\"ds-combobox\">\n    <div class=\"ds-combobox__control\">\n      <input class=\"ds-input\" id=\"combo-surface\" name=\"combo-surface\" type=\"text\" role=\"combobox\" aria-controls=\"combo-surface-lista\" aria-expanded=\"false\" placeholder=\"Digite a cidade\" />\n      <button class=\"ds-combobox__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"combo-surface-lista\" aria-label=\"Abrir lista\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    </div>\n    <div class=\"ds-combobox__list\" id=\"combo-surface-lista\" role=\"listbox\" hidden>\n      <div class=\"ds-combobox__option\" id=\"combo-surface-sp\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">São Paulo</span>\n      </div>\n      <div class=\"ds-combobox__option\" id=\"combo-surface-rj\" role=\"option\" aria-selected=\"false\">\n        <span class=\"ds-combobox__check\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3.5 8.2 6.4 11 12.5 4.8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n        <span class=\"ds-combobox__text\">Rio de Janeiro</span>\n      </div>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/combobox/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/combobox/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/combobox/como-usar-texto.html",
+    "composicao": "catalog/fragments/combobox/composicao.html",
+    "variantes": "catalog/fragments/combobox/variantes.html",
+    "estados": "catalog/fragments/combobox/estados.html",
+    "acessibilidade": "catalog/fragments/combobox/acessibilidade.html",
+    "app": "catalog/fragments/combobox/app.html"
+  },
+  "classes": [
+    { "name": "ds-combobox", "role": "base", "description": "Conjunto." },
+    { "name": "ds-combobox__control", "role": "part", "description": "Campo, badges e botão." },
+    { "name": "ds-combobox__toggle", "role": "part", "description": "Botão de abrir." },
+    { "name": "ds-combobox__list", "role": "part", "description": "Lista de opções." },
+    { "name": "ds-combobox__option", "role": "part", "description": "Opção." },
+    { "name": "ds-combobox__check", "role": "part", "description": "Marca da escolhida." },
+    { "name": "ds-combobox__text", "role": "part", "description": "Texto da opção." },
+    { "name": "ds-combobox__group", "role": "part", "description": "Grupo de opções." },
+    { "name": "ds-combobox__label", "role": "part", "description": "Título do grupo." },
+    { "name": "ds-combobox__empty", "role": "part", "description": "Nenhum resultado." },
+    { "name": "ds-combobox__status", "role": "part", "description": "Carregando." },
+    { "name": "ds-combobox__badges", "role": "part", "description": "Várias escolhas." }
+  ],
+  "attributes": [
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do campo, da lista, das opções ou do título do grupo." },
+    { "name": "for", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o rótulo ao id do campo." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário." },
+    { "name": "type", "values": ["text", "button"], "required": false, "setBy": "html", "description": "text no campo; button no botão que abre a lista." },
+    { "name": "value", "values": ["texto"], "required": false, "setBy": "app", "description": "Texto digitado ou valor escolhido." },
+    { "name": "placeholder", "values": ["texto"], "required": false, "setBy": "html", "description": "Texto mostrado quando o campo está vazio." },
+    { "name": "autocomplete", "values": ["off"], "required": false, "setBy": "html", "description": "Desliga o preenchimento automático do navegador." },
+    { "name": "role", "values": ["combobox", "listbox", "option", "group", "status"], "required": true, "setBy": "html", "description": "combobox no campo, listbox na lista, option em cada opção, group no grupo e status na mensagem de carregamento." },
+    { "name": "aria-expanded", "values": ["true", "false"], "required": true, "setBy": "app", "description": "Lista aberta ou fechada, no campo e no botão." },
+    { "name": "aria-controls", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o campo e o botão à lista." },
+    { "name": "aria-autocomplete", "values": ["list"], "required": false, "setBy": "html", "description": "Indica que o campo sugere opções de uma lista." },
+    { "name": "aria-selected", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Opção escolhida. Mostra a marca da opção." },
+    { "name": "data-active", "values": ["presença"], "required": false, "setBy": "app", "description": "Opção ativa, destacada na lista." },
+    { "name": "aria-activedescendant", "values": ["id"], "required": false, "setBy": "app", "description": "Id da opção ativa, no campo." },
+    { "name": "aria-multiselectable", "values": ["true"], "required": false, "setBy": "html", "description": "Permite várias escolhas na lista." },
+    { "name": "aria-labelledby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o grupo ao seu título." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Nome do botão de abrir ou fechar a lista." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o campo à mensagem de erro." },
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Campo inválido. Muda a borda do controle." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Opção indisponível." },
+    { "name": "aria-busy", "values": ["true"], "required": false, "setBy": "app", "description": "Indica que as opções estão carregando." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde ícones e marcas decorativas dos leitores de tela." },
+    { "name": "hidden", "values": ["presença"], "required": false, "setBy": "app", "description": "Lista fechada. O app remove o atributo para abrir." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueia o campo e o botão." },
+    { "name": "readonly", "values": ["presença"], "required": false, "setBy": "html", "description": "Campo somente leitura. A regra de hover do campo dentro do Combobox exclui esse estado." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "closed", "how": "hidden na lista e aria-expanded=\"false\"" },
+    { "id": "open", "how": "lista sem hidden e aria-expanded=\"true\"" },
+    { "id": "hover", "how": "CSS :hover no controle, no botão e nas opções disponíveis" },
+    { "id": "focus", "how": "Anel em .ds-combobox__control:focus-within; :focus-visible no botão" },
+    { "id": "active", "how": "data-active na opção; o campo aponta para ela com aria-activedescendant" },
+    { "id": "selected", "how": "aria-selected=\"true\" na opção" },
+    { "id": "option-disabled", "how": "aria-disabled=\"true\" na opção" },
+    { "id": "loading", "how": "aria-busy=\"true\" no campo e mensagem em ds-combobox__status" },
+    { "id": "empty", "how": "mensagem em ds-combobox__empty" },
+    { "id": "disabled", "how": "disabled no campo e no botão" },
+    { "id": "invalid", "how": "aria-invalid=\"true\" no campo" }
+  ],
+  "accessibility": "O rótulo se liga ao campo com for e id. O campo usa role=\"combobox\", aria-expanded e aria-controls. A lista usa role=\"listbox\", e a opção escolhida usa aria-selected. O botão de abrir precisa de nome.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Abrir e fechar a lista com hidden e atualizar aria-expanded.",
+      "Filtrar as opções conforme o texto digitado.",
+      "Tratar as teclas de seta, Home, End e Esc.",
+      "Guardar o valor escolhido e marcar a opção com aria-selected.",
+      "Destacar a opção ativa com data-active e aria-activedescendant.",
+      "Atualizar os badges quando houver várias escolhas.",
+      "Mostrar o carregamento ou a mensagem de nenhum resultado.",
+      "Impedir a escolha de uma opção indisponível."
+    ]
+  },
+  "related": ["search", "choice", "tag", "menu", "empty"],
+  "dependsOn": ["input", "badge", "spinner"]
+}

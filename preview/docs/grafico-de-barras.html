@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/chart.json, catalog/fragments/grafico-de-barras/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="grafico-de-barras">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Gráfico de barras</h1>
     <p class="preview-doc__lead">Compara valores em barras. O valor pode ir em <code>--ds-chart-value</code>, de 0 a 100.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=grafico-de-area">Anterior: Gráfico de área</a>
   <a class="ds-link preview-keep" href="componente.html?c=grafico-de-linha">Próximo: Gráfico de linha</a>
 </nav>
@@ -52,6 +53,30 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para comparar valores entre categorias com o gráfico de barras.</li>
+      <li>Para mostrar a mudança de valores ao longo do tempo com o gráfico de linha ou de área.</li>
+      <li>Para mostrar como um total se divide em até seis partes com o gráfico de pizza.</li>
+      <li>Para mostrar uma tendência pequena dentro de um indicador, tabela ou card com o minigráfico.</li>
+      <li>Para mostrar quanto de uma meta foi atingido com o medidor.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para destacar apenas um número e sua variação: use Indicador.</li>
+      <li>Para permitir a leitura e a ordenação de muitos valores exatos: use Tabela.</li>
+      <li>Para mostrar o andamento de um envio ou de uma tarefa: use Progress.</li>
+      <li>Para mostrar eventos com datas e descrições: use Linha do tempo.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class="ds-chart__bars"&gt;
@@ -60,7 +85,7 @@
     &lt;span class="ds-chart__label"&gt;Jan&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>A barra tem no máximo 24px, ponta com raio de 4px e base reta. <code>--ds-chart-value</code> vai de 0 a 100. O vão entre barras coladas é 2px.</p>
+<p>A barra tem no máximo 24px, ponta com raio de 4px e base reta. <code>--ds-chart-value</code> vai de 0 a 100. O vão entre barras coladas é 2px.</p>
     <p><code>ds-chart__bars--horizontal</code> deita as barras. O valor na ponta usa <code>ds-chart__bar-value</code>. A agrupada usa <code>ds-chart__group</code>. A empilhada usa <code>ds-chart__stack</code>. O título e a unidade ficam no cabeçalho.</p>
     <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
   </section>
@@ -188,6 +213,17 @@
               <div class="ds-chart__bars" role="img" aria-label="Receita de janeiro, 8 mil">
                 <div class="ds-chart__bar-col"><span class="ds-chart__bar-css ds-chart__series--1" style="--ds-chart-value: 40"></span><span class="ds-chart__label">Jan</span></div>
               </div>
+              <details class="ds-chart__table">
+                <summary>Tabela dos dados</summary>
+                <div class="ds-table-wrap" tabindex="0" role="region" aria-label="Receita de janeiro">
+                  <table class="ds-table">
+                    <thead><tr><th scope="col">Mês</th><th class="ds-table__num" scope="col">Receita</th></tr></thead>
+                    <tbody>
+                      <tr><td>Jan</td><td class="ds-table__num">8 mil</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </figure>
             </div>
   </div>
@@ -211,7 +247,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

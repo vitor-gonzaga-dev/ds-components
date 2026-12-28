@@ -1,0 +1,144 @@
+{
+  "id": "navbar",
+  "cssFile": "src/components/navbar.css",
+  "name": "Navbar",
+  "shortDescription": "Barra de navegação com marca, links e ações.",
+  "description": "Barra horizontal com a marca, os links principais e as ações. Quando a barra fica estreita, os links passam para uma coluna e podem ser recolhidos por um botão.",
+  "category": "navegacao",
+  "previewPages": ["navbar"],
+  "synonyms": {
+    "pt": ["barra de navegação", "navegação principal", "menu superior", "menu horizontal", "navegação horizontal"],
+    "en": ["navigation bar", "top navigation", "main navigation", "horizontal navigation", "nav bar"]
+  },
+  "whenToUse": [
+    "Para mostrar as principais páginas de um site em uma barra horizontal.",
+    "Para recolher os links na própria barra quando ela tiver menos de 32rem."
+  ],
+  "whenNotToUse": [
+    "Para montar o topo da página com busca e uma gaveta no celular: use Header.",
+    "Para muitos links agrupados ao lado do conteúdo: use Menu lateral.",
+    "Para alternar conteúdos na mesma página: use Tab."
+  ],
+  "examples": [
+    {
+      "id": "larga",
+      "title": "Larga",
+      "html": "<header class=\"ds-navbar\" id=\"navbar-largo\">\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"navbar-largo-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\" aria-label=\"Marca\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"6\" fill=\"currentColor\"/></svg></a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-largo-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n    </ul>\n  </nav>\n  <div class=\"ds-navbar__actions\">\n    <button class=\"ds-button\" type=\"button\">Entrar</button>\n    <div class=\"ds-menu\" id=\"navbar-largo-menu\">\n      <button class=\"ds-button ds-button--outline\" type=\"button\" id=\"navbar-largo-menu-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"navbar-largo-menu-lista\">Conta</button>\n      <div class=\"ds-menu__list\" role=\"menu\" id=\"navbar-largo-menu-lista\" aria-labelledby=\"navbar-largo-menu-gatilho\" hidden>\n        <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Perfil</span></button>\n        <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Sair</span></button>\n      </div>\n    </div>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-larga.html"
+    },
+    {
+      "id": "estreita-fechada",
+      "title": "Estreita fechada",
+      "html": "<header class=\"ds-navbar\" id=\"navbar-estreito-fechado\" data-collapse>\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"navbar-estreito-fechado-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\">Marca</a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-estreito-fechado-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n      <li><a class=\"ds-navbar__link\" role=\"link\" aria-disabled=\"true\">Indisponível</a></li>\n    </ul>\n  </nav>\n  <div class=\"ds-navbar__actions\">\n    <button class=\"ds-button ds-button--outline\" type=\"button\">Entrar</button>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-estreita-fechada.html"
+    },
+    {
+      "id": "estreita-aberta-empurra",
+      "title": "Estreita aberta, empurra",
+      "html": "<header class=\"ds-navbar\" id=\"navbar-estreito-aberto\" data-collapse data-open>\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"true\" aria-controls=\"navbar-estreito-aberto-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\">Marca</a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-estreito-aberto-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n      <li><a class=\"ds-navbar__link\" role=\"link\" aria-disabled=\"true\">Indisponível</a></li>\n    </ul>\n  </nav>\n  <div class=\"ds-navbar__actions\">\n    <button class=\"ds-button ds-button--outline\" type=\"button\">Entrar</button>\n    <div class=\"ds-menu\" id=\"navbar-aberto-menu\">\n      <button class=\"ds-button ds-button--outline\" type=\"button\" id=\"navbar-aberto-menu-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"navbar-aberto-menu-lista\">Conta</button>\n      <div class=\"ds-menu__list\" role=\"menu\" id=\"navbar-aberto-menu-lista\" aria-labelledby=\"navbar-aberto-menu-gatilho\" hidden>\n        <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Perfil</span></button>\n        <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Sair</span></button>\n      </div>\n    </div>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-estreita-aberta-empurra.html"
+    },
+    {
+      "id": "estreita-aberta-flutua",
+      "title": "Estreita aberta, flutua",
+      "html": "<header class=\"ds-navbar ds-navbar--overlay\" id=\"navbar-estreito-flutua\" data-collapse data-open>\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"true\" aria-controls=\"navbar-estreito-flutua-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\">Marca</a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-estreito-flutua-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n      <li><a class=\"ds-navbar__link\" role=\"link\" aria-disabled=\"true\">Indisponível</a></li>\n    </ul>\n  </nav>\n  <div class=\"ds-navbar__actions\">\n    <button class=\"ds-button ds-button--outline\" type=\"button\">Entrar</button>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-estreita-aberta-flutua.html"
+    },
+    {
+      "id": "sem-acoes",
+      "title": "Sem ações",
+      "html": "<header class=\"ds-navbar\" id=\"navbar-sem-acoes\">\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"navbar-sem-acoes-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\">Marca</a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-sem-acoes-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n      <li><a class=\"ds-navbar__link\" role=\"link\" aria-disabled=\"true\">Indisponível</a></li>\n    </ul>\n  </nav>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-sem-acoes.html"
+    },
+    {
+      "id": "nomes-longos",
+      "title": "Nomes longos",
+      "html": "<header class=\"ds-navbar\" id=\"navbar-longo\">\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"navbar-longo-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\">Marca atendimento digital</a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-longo-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/investimentos\">Investimentos</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/seguros\">Seguros</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/atendimento\">Atendimento</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/documentacao\">Documentação complementar do atendimento</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/nome-longo\">SupercalifragilisticexpialidociousNaoPodeVazarDaNavbar</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/ajuda\">Ajuda</a></li>\n      <li><a class=\"ds-navbar__link\" role=\"link\" aria-disabled=\"true\">Indisponível</a></li>\n    </ul>\n  </nav>\n  <div class=\"ds-navbar__actions\">\n    <a class=\"ds-button\" href=\"/contato\">Falar com a gente</a>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-nomes-longos.html"
+    },
+    {
+      "id": "fixa-no-topo",
+      "title": "Fixa no topo",
+      "html": "<header class=\"ds-navbar ds-navbar--sticky\" id=\"navbar-fixa\">\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"navbar-fixa-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\">Marca</a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-fixa-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n      <li><a class=\"ds-navbar__link\" role=\"link\" aria-disabled=\"true\">Indisponível</a></li>\n    </ul>\n  </nav>\n  <div class=\"ds-navbar__actions\">\n    <button class=\"ds-button\" type=\"button\">Entrar</button>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-fixa-no-topo.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<header class=\"ds-navbar ds-navbar--surface\" id=\"navbar-surface\">\n  <button class=\"ds-navbar__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"navbar-surface-nav\" aria-label=\"Menu\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  <a class=\"ds-navbar__brand\" href=\"/\">Marca</a>\n  <nav class=\"ds-navbar__nav\" id=\"navbar-surface-nav\" aria-label=\"Principal\">\n    <ul class=\"ds-navbar__list\">\n      <li><a class=\"ds-navbar__link\" href=\"/\" aria-current=\"page\">Início</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/conta\">Conta</a></li>\n      <li><a class=\"ds-navbar__link\" href=\"/cartoes\">Cartões</a></li>\n      <li><a class=\"ds-navbar__link\" role=\"link\" aria-disabled=\"true\">Indisponível</a></li>\n    </ul>\n  </nav>\n  <div class=\"ds-navbar__actions\">\n    <button class=\"ds-button ds-button--outline\" type=\"button\">Entrar</button>\n    <div class=\"ds-menu\" id=\"navbar-surface-menu\">\n      <button class=\"ds-button ds-button--outline\" type=\"button\" id=\"navbar-surface-menu-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"navbar-surface-menu-lista\">Conta</button>\n      <div class=\"ds-menu__list\" role=\"menu\" id=\"navbar-surface-menu-lista\" aria-labelledby=\"navbar-surface-menu-gatilho\" hidden>\n        <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Perfil</span></button>\n        <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\" tabindex=\"-1\"><span class=\"ds-menu__text\">Sair</span></button>\n      </div>\n    </div>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/navbar/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/navbar/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/navbar/como-usar-texto.html",
+    "composicao": "catalog/fragments/navbar/composicao.html",
+    "variantes": "catalog/fragments/navbar/variantes.html",
+    "estados": "catalog/fragments/navbar/estados.html",
+    "acessibilidade": "catalog/fragments/navbar/acessibilidade.html",
+    "app": "catalog/fragments/navbar/app.html"
+  },
+  "classes": [
+    { "name": "ds-navbar", "role": "base", "description": "Barra." },
+    { "name": "ds-navbar--surface", "role": "variant", "description": "Fundo surface." },
+    { "name": "ds-navbar--sticky", "role": "variant", "description": "Fixa no topo." },
+    { "name": "ds-navbar--overlay", "role": "variant", "description": "Menu estreito flutuante." },
+    { "name": "ds-navbar__toggle", "role": "part", "description": "Botão de menu." },
+    { "name": "ds-navbar__brand", "role": "part", "description": "Marca." },
+    { "name": "ds-navbar__nav", "role": "part", "description": "Área da navegação." },
+    { "name": "ds-navbar__list", "role": "part", "description": "Lista de links." },
+    { "name": "ds-navbar__link", "role": "part", "description": "Link." },
+    { "name": "ds-navbar__actions", "role": "part", "description": "Ações." }
+  ],
+  "attributes": [
+    { "name": "data-collapse", "values": ["presença"], "required": false, "setBy": "app", "description": "Permite fechar a navegação no estreito." },
+    { "name": "data-open", "values": ["presença"], "required": false, "setBy": "app", "description": "Navegação estreita aberta." },
+    { "name": "aria-current", "values": ["page"], "required": false, "setBy": "app", "description": "Link atual." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Link ou botão de menu indisponível." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueia o botão de menu." },
+    { "name": "aria-expanded", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Informa se a navegação ou o menu controlado pelo botão está aberto." },
+    { "name": "aria-controls", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o botão ao id da navegação ou do menu que ele controla." },
+    { "name": "id", "values": ["id"], "required": false, "setBy": "html", "description": "Identificador único da navegação e dos elementos ligados por outros atributos." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Dá nome à navegação, ao botão de menu e à marca só com logo." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde ícones decorativos dos leitores de tela." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino da marca ou do link. Fica de fora no link indisponível." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo dos botões da barra." },
+    { "name": "role", "values": ["link", "menu", "menuitem"], "required": false, "setBy": "html", "description": "link no link indisponível; menu e menuitem no menu opcional das ações." },
+    { "name": "aria-haspopup", "values": ["menu"], "required": false, "setBy": "html", "description": "Indica que o botão abre o menu opcional das ações." },
+    { "name": "aria-labelledby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o menu opcional ao seu botão." },
+    { "name": "hidden", "values": ["presença"], "required": false, "setBy": "app", "description": "Esconde o menu opcional das ações quando ele está fechado." },
+    { "name": "tabindex", "values": ["-1"], "required": false, "setBy": "app", "description": "Tira os itens do menu opcional da ordem do Tab." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Barra padrão. No estreito, a navegação aberta empurra o conteúdo." },
+    { "id": "surface", "className": "ds-navbar--surface", "description": "Fundo surface." },
+    { "id": "sticky", "className": "ds-navbar--sticky", "description": "Fica no topo durante a rolagem." },
+    { "id": "overlay", "className": "ds-navbar--overlay", "description": "No estreito, a navegação flutua abaixo da barra." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "current", "how": "aria-current=\"page\" no link ou na marca" },
+    { "id": "hover", "how": "CSS :hover na marca, nos links e no botão de menu" },
+    { "id": "focus", "how": "Anel :focus-visible da base" },
+    { "id": "disabled", "how": "atributo disabled no botão de menu" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" no link ou no botão de menu" },
+    { "id": "collapsed", "how": "data-collapse sem data-open, com a barra abaixo de 32rem" },
+    { "id": "open", "how": "data-collapse e data-open na barra" }
+  ],
+  "accessibility": "Cada nav precisa de um aria-label diferente. O botão de menu tem nome fixo em aria-label e o estado em aria-expanded. O atual não depende só da cor: há um indicador de 3px.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir os destinos dos links e marcar a página atual com aria-current=\"page\".",
+      "Usar data-collapse somente quando o app controlar a abertura da navegação.",
+      "Abrir e fechar a navegação pelo botão, atualizando data-open e aria-expanded.",
+      "Fechar a navegação com Esc ou com um clique fora dela.",
+      "Devolver o foco ao botão de menu ao fechar a navegação.",
+      "Impedir a navegação e as ações dos itens indisponíveis.",
+      "Controlar a abertura, o fechamento e o teclado do menu opcional nas ações."
+    ]
+  },
+  "related": ["header", "sidebar", "tabs", "footer"],
+  "dependsOn": ["button", "menu"]
+}

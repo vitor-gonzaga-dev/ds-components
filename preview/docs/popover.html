@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/popover.json, catalog/fragments/popover/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="popover">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Popover</h1>
     <p class="preview-doc__lead">Painel com conteúdo livre, aberto a partir de um gatilho.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=placeholder">Anterior: Placeholder</a>
   <a class="ds-link preview-keep" href="componente.html?c=progress">Próximo: Progress</a>
 </nav>
@@ -31,6 +32,33 @@
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar detalhes junto de um botão, como o prazo de análise de um pedido com um link para a ajuda.</li>
+      <li>Para abrir um formulário curto, como um filtro, sem interromper o uso do resto da página.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para mostrar só uma dica curta ao passar o mouse ou focar: use Tooltip.</li>
+      <li>Para oferecer uma lista de ações: use Menu.</li>
+      <li>Para exigir uma resposta antes de continuar: use Modal.</li>
+      <li>Para abrir um formulário longo: use Gaveta.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tooltip">Tooltip</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=modal">Modal</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=menu">Menu</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=gaveta">Gaveta</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=calendario">Calendário</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=card">Card</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=link">Link</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=campos">Campos</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -63,7 +91,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O contêiner é <code>div.ds-popover</code>. O painel é <code>div.ds-popover__panel</code>. No padrão, o painel fechado leva <code>hidden</code>, e o gatilho leva <code>aria-expanded</code> e <code>aria-controls</code>.</p>
+<p>O contêiner é <code>div.ds-popover</code>. O painel é <code>div.ds-popover__panel</code>. No padrão, o painel fechado leva <code>hidden</code>, e o gatilho leva <code>aria-expanded</code> e <code>aria-controls</code>.</p>
     <p>Sem modificador, o painel abre abaixo. <code>ds-popover--top</code>, <code>--start</code> e <code>--end</code> mudam o lado. <code>ds-popover--align-end</code> alinha ao fim.</p>
     <p>O nativo usa <code>popover</code> no painel e <code>popovertarget</code> no botão. Nesse caso, não escreva <code>aria-expanded</code>: o navegador informa o estado. O painel nativo aparece no centro e não tem seta.</p>
     <p>A largura segue <code>--ds-popover-width</code> e a altura máxima segue <code>--ds-popover-max-height</code>. Em tela estreita, os lados caem para baixo.</p>
@@ -501,7 +529,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -526,5 +554,4 @@
       </table>
     </div>
   </section>
-  
 </article>

@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/list.json, catalog/fragments/lista/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="lista">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Lista</h1>
     <p class="preview-doc__lead">Itens em sequência, com texto, mídia e ação no fim.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=link">Anterior: Link</a>
   <a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Próximo: Lista de descrição</a>
 </nav>
@@ -37,6 +38,32 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar contatos, mensagens ou pedidos, cada um com título e uma descrição curta.</li>
+      <li>Para permitir que a pessoa abra ou escolha um item clicando na linha inteira.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para comparar vários valores nas mesmas colunas: use Tabela.</li>
+      <li>Para mostrar pares de nome e valor de um registro: use Lista de descrição.</li>
+      <li>Para mostrar eventos em ordem de data: use Linha do tempo.</li>
+      <li>Para oferecer ações num painel suspenso: use Menu.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tabela">Tabela</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Lista de descrição</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=linha-do-tempo">Linha do tempo</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=card">Card</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=avatar">Avatar</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=menu">Menu</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;ul class=&quot;ds-list&quot;&gt;
@@ -49,9 +76,9 @@
     &lt;span class=&quot;ds-list__end&quot;&gt;&lt;span class=&quot;ds-badge&quot;&gt;Pago&lt;/span&gt;&lt;/span&gt;
   &lt;/li&gt;
 &lt;/ul&gt;</code></pre></div>
-    <p>A lista é <code>ds-list</code>. O item é <code>ds-list__item</code>. As partes são <code>__media</code>, <code>__content</code>, <code>__title</code>, <code>__text</code> e <code>__end</code>.</p>
+<p>A lista é <code>ds-list</code>. O item é <code>ds-list__item</code>. As partes são <code>__media</code>, <code>__content</code>, <code>__title</code>, <code>__text</code> e <code>__end</code>.</p>
     <p>O item clicável é <code>a.ds-list__item</code> ou <code>button.ds-list__item</code>, com foco visível. A classe vence o estilo automático do link.</p>
-    <p><code>ds-list--divided</code> põe o divisor. <code>ds-list--boxed</code> fecha a lista numa caixa. O selecionado usa <code>aria-selected</code> ou <code>aria-current</code>. O desabilitado usa <code>disabled</code> ou <code>aria-disabled</code>.</p>
+    <p><code>ds-list--divided</code> põe o divisor. <code>ds-list--boxed</code> fecha a lista numa caixa. O selecionado usa <code>aria-current="true"</code>. O desabilitado usa <code>disabled</code> ou <code>aria-disabled</code>.</p>
   </section>
 
   <section class="preview-doc__section" id="composicao">
@@ -102,7 +129,7 @@
 <div class="list-stack">
             <ul class="ds-list ds-list--boxed">
               <li>
-                <button class="ds-list__item" type="button" aria-selected="true">
+                <button class="ds-list__item" type="button" aria-current="true">
                   <span class="ds-list__media" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.2 6.4 11 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span class="ds-list__content">
                     <span class="ds-list__title">Conta principal</span>
@@ -145,7 +172,7 @@
                 </span>
               </li>
               <li>
-                <a class="ds-list__item" href="#lista" aria-disabled="true">
+                <a class="ds-list__item" role="link" aria-disabled="true">
                   <span class="ds-list__content">
                     <span class="ds-list__title">Link desabilitado</span>
                     <span class="ds-list__text">Sem clique</span>
@@ -167,7 +194,7 @@
   <section class="preview-doc__section" id="acessibilidade">
     <h2>Acessibilidade</h2>
     <p>A lista usa <code>ul</code> e <code>li</code>. O item clicável é link ou botão, com nome no título.</p>
-    <p>O selecionado se marca com <code>aria-selected</code> ou <code>aria-current</code>. A mídia decorativa usa <code>aria-hidden</code>.</p>
+    <p>O botão ou link selecionado se marca com <code>aria-current="true"</code>. O link desabilitado fica sem <code>href</code>, com <code>role="link"</code> e <code>aria-disabled="true"</code>. A mídia decorativa usa <code>aria-hidden</code>.</p>
   </section>
 
   <section class="preview-doc__section" id="app">
@@ -177,7 +204,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -200,5 +227,4 @@
       </table>
     </div>
   </section>
-  
 </article>

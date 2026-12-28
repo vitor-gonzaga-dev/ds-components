@@ -1,0 +1,161 @@
+{
+  "id": "search",
+  "cssFile": "src/components/search.css",
+  "name": "Busca",
+  "shortDescription": "Campo para procurar, com lupa, limpar e espera. A lista de resultados usa o visual do menu.",
+  "description": "Campo de busca com lupa. Pode ter botão para limpar, indicação de carregamento e uma lista de resultados.",
+  "category": "formulario",
+  "previewPages": [
+    "busca"
+  ],
+  "synonyms": {
+    "pt": [
+      "pesquisa",
+      "campo de pesquisa",
+      "barra de pesquisa",
+      "pesquisar"
+    ],
+    "en": [
+      "search bar",
+      "search box",
+      "search field"
+    ]
+  },
+  "whenToUse": [
+    "Para procurar pedidos, pessoas ou outros itens por um termo livre.",
+    "Para filtrar uma lista e mostrar os resultados abaixo do campo."
+  ],
+  "whenNotToUse": [
+    "Para escolher uma opção de uma lista em um formulário: use Combobox.",
+    "Para receber um texto que não serve para busca: use Campos."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-padrao\">Buscar</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-padrao\" name=\"busca-padrao\" type=\"search\" placeholder=\"Pedido, nome ou código\" autocomplete=\"off\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-padrao.html"
+    },
+    {
+      "id": "com-limpar",
+      "title": "Com limpar",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-limpar\">Buscar pedido</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-limpar\" name=\"busca-limpar\" type=\"search\" value=\"1842\" autocomplete=\"off\" />\n    <button class=\"ds-search__action\" id=\"busca-limpar-botao\" type=\"button\" aria-label=\"Limpar busca\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-com-limpar.html"
+    },
+    {
+      "id": "carregando",
+      "title": "Carregando",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-carga\">Buscar</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-carga\" name=\"busca-carga\" type=\"search\" value=\"fatura\" autocomplete=\"off\" />\n    <span class=\"ds-search__status\">\n      <span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>\n      <span class=\"ds-sr-only\">Buscando</span>\n    </span>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-carregando.html"
+    },
+    {
+      "id": "pequeno-no-header",
+      "title": "Pequeno no header",
+      "html": "<header class=\"ds-header\">\n  <div class=\"ds-header__inner\">\n    <a class=\"ds-header__brand\" href=\"/destino\">\n      <span class=\"ds-header__brand-name\">Conta</span>\n    </a>\n    <div class=\"ds-header__actions\">\n      <div class=\"ds-search ds-search--sm\">\n        <label class=\"ds-sr-only\" for=\"busca-sm\">Buscar no header</label>\n        <div class=\"ds-search__control\">\n          <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n          <input class=\"ds-search__input\" id=\"busca-sm\" name=\"busca-sm\" type=\"search\" placeholder=\"Buscar\" autocomplete=\"off\" />\n        </div>\n      </div>\n    </div>\n  </div>\n</header>",
+      "previewFragment": "catalog/fragments/busca/exemplo-pequeno-no-header.html"
+    },
+    {
+      "id": "resultados",
+      "title": "Resultados",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-lista\">Buscar</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-lista\" name=\"busca-lista\" type=\"search\" value=\"pedido\" autocomplete=\"off\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"busca-lista-menu\" />\n  </div>\n  <div class=\"ds-menu\">\n    <div class=\"ds-menu__list\" id=\"busca-lista-menu\" role=\"listbox\" aria-label=\"Resultados\">\n      <button class=\"ds-menu__item\" type=\"button\" role=\"option\" aria-selected=\"false\"><span class=\"ds-menu__text\">Pedido 1842</span></button>\n      <button class=\"ds-menu__item\" type=\"button\" role=\"option\" aria-selected=\"false\"><span class=\"ds-menu__text\">Pedido 1843</span></button>\n      <button class=\"ds-menu__item\" type=\"button\" role=\"option\" aria-selected=\"false\"><span class=\"ds-menu__text\">Pedido 1844</span></button>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-resultados.html"
+    },
+    {
+      "id": "termo-longo",
+      "title": "Termo longo",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-longo\">Buscar</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-longo\" name=\"busca-longo\" type=\"search\" value=\"PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaBusca\" autocomplete=\"off\" />\n    <button class=\"ds-search__action\" type=\"button\" aria-label=\"Limpar busca\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-termo-longo.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-off\">Buscar</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-off\" name=\"busca-off\" type=\"search\" value=\"Indisponível\" disabled />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-erro\">Buscar</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-erro\" name=\"busca-erro\" type=\"search\" value=\"?\" aria-invalid=\"true\" aria-describedby=\"busca-erro-msg\" />\n  </div>\n  <p class=\"ds-error\" id=\"busca-erro-msg\">Digite pelo menos três letras.</p>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-search\">\n  <label class=\"ds-label\" for=\"busca-surface\">Buscar sobre surface</label>\n  <div class=\"ds-search__control\">\n    <span class=\"ds-search__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.2 10.2 13.5 13.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <input class=\"ds-search__input\" id=\"busca-surface\" name=\"busca-surface\" type=\"search\" placeholder=\"Pedido, nome ou código\" autocomplete=\"off\" />\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/busca/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/busca/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/busca/como-usar-texto.html",
+    "composicao": "catalog/fragments/busca/composicao.html",
+    "variantes": "catalog/fragments/busca/variantes.html",
+    "estados": "catalog/fragments/busca/estados.html",
+    "acessibilidade": "catalog/fragments/busca/acessibilidade.html",
+    "app": "catalog/fragments/busca/app.html",
+    "referencia": "catalog/fragments/busca/referencia.html"
+  },
+  "classes": [
+    { "name": "ds-search", "role": "base", "description": "Conjunto da busca." },
+    { "name": "ds-search--sm", "role": "size", "description": "Uso no header." },
+    { "name": "ds-search__control", "role": "part", "description": "Campo com lupa e ações." },
+    { "name": "ds-search__icon", "role": "part", "description": "Lupa." },
+    { "name": "ds-search__input", "role": "part", "description": "Campo type=\"search\"." },
+    { "name": "ds-search__action", "role": "part", "description": "Limpar." },
+    { "name": "ds-search__status", "role": "part", "description": "Carregando." }
+  ],
+  "attributes": [
+    { "name": "type", "values": ["search", "button"], "required": true, "setBy": "html", "description": "search no campo; button no botão de limpar e nos resultados." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do controle, ligado ao rótulo." },
+    { "name": "for", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o rótulo ao id do controle." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário." },
+    { "name": "value", "values": ["texto"], "required": false, "setBy": "html", "description": "Termo da busca." },
+    { "name": "placeholder", "values": ["texto"], "required": false, "setBy": "html", "description": "Exemplo de termo dentro do campo." },
+    { "name": "autocomplete", "values": ["off"], "required": false, "setBy": "html", "description": "Desliga o preenchimento automático do navegador." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueia a busca e reduz a opacidade do controle." },
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Marca a busca como inválida; a borda do controle acompanha." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o controle ao texto de ajuda ou de erro." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde a lupa e o spinner dos leitores de tela." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Dá nome ao botão de limpar e à lista de resultados." },
+    { "name": "aria-expanded", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Indica se a lista de resultados está aberta." },
+    { "name": "aria-controls", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o campo à lista de resultados." },
+    { "name": "role", "values": ["combobox", "listbox", "option"], "required": false, "setBy": "html", "description": "Campo que abre a lista de resultados, a lista e cada resultado." },
+    { "name": "aria-selected", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Indica se um resultado está selecionado." },
+    { "name": "hidden", "values": ["presença"], "required": false, "setBy": "app", "description": "Fecha a lista de resultados." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [
+    { "id": "sm", "className": "ds-search--sm", "description": "Uso no header, com texto, lupa e espaço interno menores. A altura mínima continua 2,5rem." }
+  ],
+  "states": [
+    { "id": "hover", "how": "CSS :hover:not(:focus-within) no controle; :hover:not(:disabled) no botão de limpar" },
+    { "id": "focus", "how": "CSS :focus-within no controle" },
+    { "id": "loading", "how": "ds-search__status com ds-spinner e texto em ds-sr-only" },
+    { "id": "disabled", "how": "controle interno com disabled" },
+    { "id": "invalid", "how": "aria-invalid=\"true\"" }
+  ],
+  "accessibility": "O rótulo se liga ao campo com for e id. No header, o rótulo pode ficar em ds-sr-only. O botão de limpar precisa de nome, e o spinner leva um texto em ds-sr-only.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Ler o termo e enviar a busca.",
+      "Limpar o campo ao clicar no botão de limpar.",
+      "Mostrar e remover a indicação de carregamento.",
+      "Montar e filtrar a lista de resultados.",
+      "Abrir e fechar a lista, tratar as setas e aplicar o resultado escolhido.",
+      "Validar o termo e mostrar o erro."
+    ]
+  },
+  "related": [
+    "combobox",
+    "input-group",
+    "empty"
+  ],
+  "dependsOn": [
+    "input",
+    "menu",
+    "spinner",
+    "header"
+  ]
+}

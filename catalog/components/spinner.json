@@ -1,0 +1,127 @@
+{
+  "id": "spinner",
+  "cssFile": "src/components/spinner.css",
+  "name": "Spinner",
+  "shortDescription": "Espera curta, sem percentual, numa ação ou numa área pequena. Progress quando se sabe quanto falta; placeholder quando se conhece a forma do conteúdo.",
+  "description": "Anel que gira durante uma espera curta, sem percentual. Fica ao lado de um texto, acima dele ou dentro de um botão. Tem três tamanhos.",
+  "category": "feedback",
+  "previewPages": [
+    "spinner"
+  ],
+  "synonyms": {
+    "pt": ["carregando", "indicador de carregamento", "rodinha de carregamento", "ícone girando"],
+    "en": ["loader", "loading spinner", "loading indicator", "activity indicator"]
+  },
+  "whenToUse": [
+    "Para mostrar que uma ação curta está em andamento, como o envio de um formulário.",
+    "Para indicar a espera em uma área pequena quando não se conhece a forma do conteúdo."
+  ],
+  "whenNotToUse": [
+    "Para mostrar quanto falta de uma tarefa: use Progress.",
+    "Para ocupar o lugar de um conteúdo cuja forma já se conhece: use Placeholder."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner-status__text\">Carregando</span>\n</div>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-padrao.html"
+    },
+    {
+      "id": "so-para-leitor-de-tela",
+      "title": "Só para leitor de tela",
+      "html": "<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-sr-only\">Carregando</span>\n</div>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-so-para-leitor-de-tela.html"
+    },
+    {
+      "id": "tamanhos",
+      "title": "Tamanhos",
+      "html": "<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner ds-spinner--lg\" aria-hidden=\"true\"></span>\n  <span class=\"ds-sr-only\">Carregando</span>\n</div>\n<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner-status__text\">Carregando o detalhe</span>\n</div>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-tamanhos.html"
+    },
+    {
+      "id": "centralizado",
+      "title": "Centralizado",
+      "html": "<div class=\"ds-spinner-status ds-spinner-status--stack\" role=\"status\">\n  <span class=\"ds-spinner ds-spinner--lg\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner-status__text\">Carregando os pedidos</span>\n</div>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-centralizado.html"
+    },
+    {
+      "id": "palavra-longa",
+      "title": "Palavra longa",
+      "html": "<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner-status__text\">Carregando SupercalifragilisticexpialidociousNaoPodeVazarDoSpinner e o restante do histórico do pedido.</span>\n</div>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-palavra-longa.html"
+    },
+    {
+      "id": "no-botao",
+      "title": "No botão",
+      "html": "<button class=\"ds-button\" type=\"button\" aria-disabled=\"true\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>\n<button class=\"ds-button ds-button--secondary\" type=\"button\" aria-disabled=\"true\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>\n<button class=\"ds-button ds-button--outline\" type=\"button\" aria-disabled=\"true\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-no-botao.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<button class=\"ds-button\" type=\"button\" disabled><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>\n<button class=\"ds-button ds-button--secondary\" type=\"button\" disabled><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>\n<button class=\"ds-button ds-button--outline\" type=\"button\" disabled><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-desabilitado.html"
+    },
+    {
+      "id": "altura-do-botao",
+      "title": "Altura do botão",
+      "html": "<button class=\"ds-button\" type=\"button\">Enviar</button>\n<button class=\"ds-button\" type=\"button\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviar</button>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-altura-do-botao.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner-status__text\">Carregando</span>\n</div>\n<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-sr-only\">Carregando</span>\n</div>\n<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner ds-spinner--lg\" aria-hidden=\"true\"></span>\n  <span class=\"ds-sr-only\">Carregando</span>\n</div>\n<div class=\"ds-spinner-status ds-spinner-status--stack\" role=\"status\">\n  <span class=\"ds-spinner ds-spinner--lg\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner-status__text\">Carregando os pedidos</span>\n</div>\n<div class=\"ds-spinner-status\" role=\"status\">\n  <span class=\"ds-spinner\" aria-hidden=\"true\"></span>\n  <span class=\"ds-spinner-status__text\">Carregando SupercalifragilisticexpialidociousNaoPodeVazarDoSpinner e o restante do histórico do pedido.</span>\n</div>\n<button class=\"ds-button\" type=\"button\" aria-disabled=\"true\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>\n<button class=\"ds-button ds-button--secondary\" type=\"button\" aria-disabled=\"true\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>\n<button class=\"ds-button ds-button--outline\" type=\"button\" aria-disabled=\"true\"><span class=\"ds-spinner ds-spinner--sm\" aria-hidden=\"true\"></span>Enviando</button>",
+      "previewFragment": "catalog/fragments/spinner/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/spinner/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/spinner/como-usar-texto.html",
+    "composicao": "catalog/fragments/spinner/composicao.html",
+    "variantes": "catalog/fragments/spinner/variantes.html",
+    "estados": "catalog/fragments/spinner/estados.html",
+    "acessibilidade": "catalog/fragments/spinner/acessibilidade.html",
+    "app": "catalog/fragments/spinner/app.html"
+  },
+  "classes": [
+    { "name": "ds-spinner", "role": "base", "description": "Anel de carregamento." },
+    { "name": "ds-spinner--sm", "role": "size", "description": "Tamanho pequeno." },
+    { "name": "ds-spinner--lg", "role": "size", "description": "Tamanho grande." },
+    { "name": "ds-spinner-status", "role": "part", "description": "Anel com texto." },
+    { "name": "ds-spinner-status--stack", "role": "variant", "description": "Texto abaixo do anel." },
+    { "name": "ds-spinner-status__text", "role": "part", "description": "Texto visível." }
+  ],
+  "attributes": [
+    { "name": "role", "values": ["status"], "required": false, "setBy": "html", "description": "Anuncia o carregamento. Precisa estar na página antes de o texto entrar." },
+    { "name": "aria-hidden", "values": ["true"], "required": true, "setBy": "html", "description": "Esconde o anel decorativo dos leitores de tela." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Indica que o botão com spinner está indisponível durante a espera." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "app", "description": "Bloqueia o botão. Com spinner, o botão mantém a opacidade cheia." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Texto ao lado do anel." },
+    { "id": "stack", "className": "ds-spinner-status--stack", "description": "Texto abaixo do anel." }
+  ],
+  "sizes": [
+    { "id": "sm", "className": "ds-spinner--sm", "description": "Tamanho pequeno, de 1rem." },
+    { "id": "lg", "className": "ds-spinner--lg", "description": "Tamanho grande, de 2,5rem." }
+  ],
+  "states": [
+    { "id": "loading", "how": "O anel gira com a animação ds-spinner-rotate" },
+    { "id": "reduced-motion", "how": "prefers-reduced-motion: reduce mostra um anel completo e parado" },
+    { "id": "button-loading", "how": "ds-spinner dentro de ds-button com aria-disabled=\"true\" ou disabled" }
+  ],
+  "accessibility": "O anel usa aria-hidden=\"true\" e sempre vem com um texto, visível ou em ds-sr-only. O elemento com role=\"status\" precisa estar na página antes de o texto entrar.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Colocar o elemento com role=\"status\" na página antes de inserir o texto.",
+      "Inserir o texto de carregamento e removê-lo quando a espera acabar.",
+      "Impedir o clique e o acionamento pelo teclado no botão enquanto ele carrega."
+    ]
+  },
+  "related": ["progress", "placeholder", "combobox", "search"],
+  "dependsOn": ["button"]
+}

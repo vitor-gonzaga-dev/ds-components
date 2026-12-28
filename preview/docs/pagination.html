@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/pagination.json, catalog/fragments/pagination/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="pagination">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Pagination</h1>
     <p class="preview-doc__lead">Navegação entre páginas de uma lista.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=navbar">Anterior: Navbar</a>
   <a class="ds-link preview-keep" href="componente.html?c=placeholder">Próximo: Placeholder</a>
 </nav>
@@ -55,6 +56,28 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para dividir muitos resultados, como uma lista de pedidos, em páginas numeradas.</li>
+      <li>Para permitir que a pessoa vá à página anterior, à próxima ou a uma página específica.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para alternar entre grupos de conteúdo na mesma tela: use Tab.</li>
+      <li>Para conduzir a pessoa pelas etapas de um cadastro: use Stepper.</li>
+      <li>Para mostrar o caminho até a página atual: use Breadcrumb.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Breadcrumb</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=stepper">Stepper</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tab">Tab</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tabela">Tabela</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;nav class=&quot;ds-pagination&quot; aria-label=&quot;Paginação dos resultados&quot;&gt;
@@ -93,7 +116,7 @@
     &lt;/li&gt;
   &lt;/ul&gt;
 &lt;/nav&gt;</code></pre></div>
-    <p>Use <code>nav.ds-pagination</code> com <code>aria-label</code> e uma lista. O item clicável é <code>a.ds-pagination__link</code> ou <code>button.ds-pagination__link</code>.</p>
+<p>Use <code>nav.ds-pagination</code> com <code>aria-label</code> e uma lista. O item clicável é <code>a.ds-pagination__link</code> ou <code>button.ds-pagination__link</code>.</p>
     <p>A página atual leva <code>aria-current="page"</code>, negrito e sublinhado. As reticências usam <code>span.ds-pagination__ellipsis</code>, com o texto “Páginas omitidas” em <code>ds-sr-only</code>.</p>
     <p>Na primeira ou na última página, o link desabilitado perde o <code>href</code> e leva <code>role="link"</code> e <code>aria-disabled="true"</code>. No botão, prefira <code>disabled</code>.</p>
   </section>
@@ -376,7 +399,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -394,5 +417,4 @@
       </table>
     </div>
   </section>
-  
 </article>

@@ -1,0 +1,133 @@
+{
+  "id": "button-group",
+  "cssFile": "src/components/button-group.css",
+  "name": "Grupo de botões",
+  "shortDescription": "Ações lado a lado, com uma borda só entre elas e cantos só nas pontas.",
+  "description": "Reúne ações relacionadas em uma linha ou em uma coluna. O botão dividido junta uma ação principal a um menu.",
+  "category": "acao",
+  "previewPages": [
+    "grupo-de-botoes"
+  ],
+  "synonyms": {
+    "pt": [
+      "botões agrupados",
+      "conjunto de botões",
+      "botão dividido"
+    ],
+    "en": [
+      "button group",
+      "grouped buttons",
+      "split button"
+    ]
+  },
+  "whenToUse": [
+    "Para reunir ações relacionadas, como editar, duplicar e arquivar um pedido.",
+    "Para juntar uma ação principal, como salvar, a um menu com outras formas de salvar."
+  ],
+  "whenNotToUse": [
+    "Para uma única ação: use Botão.",
+    "Para escolher uma ou mais opções que ficam marcadas: use Alternar.",
+    "Para mostrar muitas ações em pouco espaço: use Menu."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-button-group\" role=\"group\" aria-label=\"Ações do pedido\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Editar</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Duplicar</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Arquivar</button>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-botoes/exemplo-padrao.html"
+    },
+    {
+      "id": "primario",
+      "title": "Primário",
+      "html": "<div class=\"ds-button-group\" role=\"group\" aria-label=\"Paginação curta\">\n  <button class=\"ds-button\" type=\"button\">Anterior</button>\n  <button class=\"ds-button\" type=\"button\">Próximo</button>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-botoes/exemplo-primario.html"
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "<div class=\"ds-button-group ds-button-group--vertical\" role=\"group\" aria-label=\"Ordem\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Mover para cima</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Mover para baixo</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Remover</button>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-botoes/exemplo-vertical.html"
+    },
+    {
+      "id": "botao-dividido",
+      "title": "Botão dividido",
+      "html": "<div class=\"ds-button-group ds-button-group--split\" role=\"group\" aria-label=\"Salvar\">\n  <button class=\"ds-button\" type=\"button\">Salvar</button>\n  <div class=\"ds-menu\">\n    <button class=\"ds-button ds-menu__trigger\" type=\"button\" id=\"grupo-split-gatilho\" aria-haspopup=\"menu\" aria-expanded=\"true\" aria-controls=\"grupo-split-lista\" aria-label=\"Mais ações\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6.5 8 10.5 12 6.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>\n    <div class=\"ds-menu__list\" role=\"menu\" id=\"grupo-split-lista\" aria-labelledby=\"grupo-split-gatilho\">\n      <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\">Salvar e continuar</button>\n      <button class=\"ds-menu__item\" type=\"button\" role=\"menuitem\">Salvar como rascunho</button>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-botoes/exemplo-botao-dividido.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<div class=\"ds-button-group\" role=\"group\" aria-label=\"Ação longa\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoGrupo</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Ok</button>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-botoes/exemplo-texto-longo.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-button-group\" role=\"group\" aria-label=\"Ações bloqueadas\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\" disabled>Editar</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\" disabled>Duplicar</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Arquivar</button>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-botoes/exemplo-desabilitado.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-button-group\" role=\"group\" aria-label=\"Ações sobre surface\">\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Editar</button>\n  <button class=\"ds-button ds-button--outline\" type=\"button\">Duplicar</button>\n</div>",
+      "previewFragment": "catalog/fragments/grupo-de-botoes/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/grupo-de-botoes/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/grupo-de-botoes/como-usar-texto.html",
+    "composicao": "catalog/fragments/grupo-de-botoes/composicao.html",
+    "variantes": "catalog/fragments/grupo-de-botoes/variantes.html",
+    "estados": "catalog/fragments/grupo-de-botoes/estados.html",
+    "acessibilidade": "catalog/fragments/grupo-de-botoes/acessibilidade.html",
+    "app": "catalog/fragments/grupo-de-botoes/app.html",
+    "referencia": "catalog/fragments/grupo-de-botoes/referencia.html"
+  },
+  "classes": [
+    { "name": "ds-button-group", "role": "base", "description": "Conjunto horizontal." },
+    { "name": "ds-button-group--vertical", "role": "variant", "description": "Conjunto em coluna." },
+    { "name": "ds-button-group--split", "role": "variant", "description": "Ação e menu ao lado." }
+  ],
+  "attributes": [
+    { "name": "role", "values": ["group"], "required": true, "setBy": "html", "description": "Papel do conjunto." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Dá nome ao conjunto e ao botão do menu que só tem ícone." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo dos botões usados nos exemplos." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Botão bloqueado." },
+    { "name": "aria-expanded", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Menu aberto ou fechado." },
+    { "name": "aria-haspopup", "values": ["menu"], "required": false, "setBy": "html", "description": "Indica que o botão abre um menu." },
+    { "name": "aria-controls", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o botão do menu à lista de opções." },
+    { "name": "aria-labelledby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga a lista do menu ao botão que a abre." },
+    { "name": "hidden", "values": ["presença"], "required": false, "setBy": "app", "description": "Fecha a lista do menu." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "horizontal", "className": null, "description": "Padrão, com os botões lado a lado." },
+    { "id": "vertical", "className": "ds-button-group--vertical", "description": "Botões empilhados em coluna." },
+    { "id": "split", "className": "ds-button-group--split", "description": "Ação principal com menu ao lado." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover nos botões; o gatilho do menu usa :hover:not(:disabled)" },
+    { "id": "focus", "how": "Anel :focus-visible acima dos botões vizinhos" },
+    { "id": "disabled", "how": "atributo disabled em cada botão" },
+    { "id": "expanded", "how": "aria-expanded=\"true\" no gatilho do menu" }
+  ],
+  "accessibility": "O conjunto leva role=\"group\" e um nome. Cada botão mantém o próprio texto. No botão dividido, o gatilho do menu precisa de nome e de aria-expanded.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Executar a ação de cada botão.",
+      "Indicar qual botão está ativo, quando houver um.",
+      "Abrir e fechar o menu do botão dividido e atualizar aria-expanded.",
+      "Controlar o foco ao abrir e fechar o menu."
+    ]
+  },
+  "related": [
+    "toggle",
+    "pagination"
+  ],
+  "dependsOn": [
+    "button",
+    "menu"
+  ]
+}

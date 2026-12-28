@@ -1,0 +1,120 @@
+{
+  "id": "pagination",
+  "cssFile": "src/components/pagination.css",
+  "name": "Pagination",
+  "shortDescription": "Navegação entre páginas de uma lista.",
+  "description": "Lista de links ou botões para navegar entre as páginas de uma lista de resultados. Pode mostrar números, reticências e os controles anterior e próxima.",
+  "category": "navegacao",
+  "previewPages": ["pagination"],
+  "synonyms": {
+    "pt": ["paginação", "páginas de resultados", "próxima página", "página anterior", "navegação entre páginas", "números de página"],
+    "en": ["pager", "paging", "page navigation", "next page", "previous page", "page numbers"]
+  },
+  "whenToUse": [
+    "Para dividir muitos resultados, como uma lista de pedidos, em páginas numeradas.",
+    "Para permitir que a pessoa vá à página anterior, à próxima ou a uma página específica."
+  ],
+  "whenNotToUse": [
+    "Para alternar entre grupos de conteúdo na mesma tela: use Tab.",
+    "Para conduzir a pessoa pelas etapas de um cadastro: use Stepper.",
+    "Para mostrar o caminho até a página atual: use Breadcrumb."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação dos resultados\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-label=\"Página anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-label=\"Página 1\">1</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/2\" aria-current=\"page\" aria-label=\"Página 2\">2</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/3\" aria-label=\"Página 3\">3</a></li>\n    <li class=\"ds-pagination__item\"><span class=\"ds-pagination__ellipsis\"><span aria-hidden=\"true\">…</span><span class=\"ds-sr-only\">Páginas omitidas</span></span></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/8\" aria-label=\"Página 8\">8</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/3\" aria-label=\"Próxima página\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-padrao.html"
+    },
+    {
+      "id": "primeira-pagina",
+      "title": "Primeira página",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação da primeira página\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" role=\"link\" aria-disabled=\"true\" aria-label=\"Página anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-current=\"page\" aria-label=\"Página 1\">1</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/2\" aria-label=\"Página 2\">2</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/3\" aria-label=\"Página 3\">3</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/2\" aria-label=\"Próxima página\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-primeira-pagina.html"
+    },
+    {
+      "id": "ultima-pagina",
+      "title": "Última página",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação da última página\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/7\" aria-label=\"Página anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/6\" aria-label=\"Página 6\">6</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/7\" aria-label=\"Página 7\">7</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/8\" aria-current=\"page\" aria-label=\"Página 8\">8</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" role=\"link\" aria-disabled=\"true\" aria-label=\"Próxima página\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-ultima-pagina.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação com página desabilitada\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-label=\"Página anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-label=\"Página 1\">1</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/2\" aria-current=\"page\" aria-label=\"Página 2\">2</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" role=\"link\" aria-disabled=\"true\" aria-label=\"Página 3\">3</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/4\" aria-label=\"Página 4\">4</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/4\" aria-label=\"Próxima página\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-desabilitado.html"
+    },
+    {
+      "id": "botoes",
+      "title": "Botões",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação em botões\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><button class=\"ds-pagination__link\" type=\"button\" aria-label=\"Página anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></button></li>\n    <li class=\"ds-pagination__item\"><button class=\"ds-pagination__link\" type=\"button\" aria-label=\"Página 1\">1</button></li>\n    <li class=\"ds-pagination__item\"><button class=\"ds-pagination__link\" type=\"button\" aria-current=\"page\" aria-label=\"Página 2\">2</button></li>\n    <li class=\"ds-pagination__item\"><button class=\"ds-pagination__link\" type=\"button\" disabled aria-label=\"Página 3\">3</button></li>\n    <li class=\"ds-pagination__item\"><button class=\"ds-pagination__link\" type=\"button\" aria-label=\"Próxima página\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></button></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-botoes.html"
+    },
+    {
+      "id": "so-anterior-e-proxima",
+      "title": "Só anterior e próxima",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação só com anterior e próxima\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg>Anterior</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/3\">Próxima<svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-so-anterior-e-proxima.html"
+    },
+    {
+      "id": "muitas-paginas",
+      "title": "Muitas páginas",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação com várias páginas\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/2\" aria-label=\"Página anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-label=\"Página 1\">1</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/2\" aria-label=\"Página 2\">2</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/3\" aria-current=\"page\" aria-label=\"Página 3\">3</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/4\" aria-label=\"Página 4\">4</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/5\" aria-label=\"Página 5\">5</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/6\" aria-label=\"Página 6\">6</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/7\" aria-label=\"Página 7\">7</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/8\" aria-label=\"Página 8\">8</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/9\" aria-label=\"Página 9\">9</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/10\" aria-label=\"Página 10\">10</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/4\" aria-label=\"Próxima página\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-muitas-paginas.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<nav class=\"ds-pagination\" aria-label=\"Paginação sobre surface\">\n  <ul class=\"ds-pagination__list\">\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-label=\"Página anterior\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.5 5.5 8 10 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/1\" aria-label=\"Página 1\">1</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/2\" aria-current=\"page\" aria-label=\"Página 2\">2</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/3\" aria-label=\"Página 3\">3</a></li>\n    <li class=\"ds-pagination__item\"><span class=\"ds-pagination__ellipsis\"><span aria-hidden=\"true\">…</span><span class=\"ds-sr-only\">Páginas omitidas</span></span></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" role=\"link\" aria-disabled=\"true\" aria-label=\"Página 9\">9</a></li>\n    <li class=\"ds-pagination__item\"><a class=\"ds-pagination__link\" href=\"/pagina/3\" aria-label=\"Próxima página\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M6 3.5 10.5 8 6 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /></svg></a></li>\n  </ul>\n</nav>",
+      "previewFragment": "catalog/fragments/pagination/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/pagination/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/pagination/como-usar-texto.html",
+    "composicao": "catalog/fragments/pagination/composicao.html",
+    "variantes": "catalog/fragments/pagination/variantes.html",
+    "estados": "catalog/fragments/pagination/estados.html",
+    "acessibilidade": "catalog/fragments/pagination/acessibilidade.html",
+    "app": "catalog/fragments/pagination/app.html"
+  },
+  "classes": [
+    { "name": "ds-pagination", "role": "base", "description": "Navegação de páginas." },
+    { "name": "ds-pagination__list", "role": "part", "description": "Lista." },
+    { "name": "ds-pagination__item", "role": "part", "description": "Item." },
+    { "name": "ds-pagination__link", "role": "part", "description": "Link ou botão da página." },
+    { "name": "ds-pagination__ellipsis", "role": "part", "description": "Reticências." }
+  ],
+  "attributes": [
+    { "name": "aria-current", "values": ["page"], "required": false, "setBy": "app", "description": "Página atual." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Item indisponível." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "app", "description": "Botão bloqueado." },
+    { "name": "aria-label", "values": ["texto"], "required": true, "setBy": "html", "description": "Nome da navegação, de uma página numerada ou de uma seta." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "app", "description": "Endereço da página. Um link indisponível fica sem este atributo." },
+    { "name": "role", "values": ["link"], "required": false, "setBy": "app", "description": "Mantém o papel de link em um item indisponível sem href." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo do botão de paginação." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde do leitor de tela os ícones e o símbolo das reticências." }
+  ],
+  "cssProperties": [],
+  "variants": [],
+  "sizes": [],
+  "states": [
+    { "id": "current", "how": "aria-current=\"page\" no link ou botão" },
+    { "id": "hover", "how": "CSS :hover no item disponível que não é a página atual" },
+    { "id": "focus", "how": "Anel :focus-visible da base" },
+    { "id": "disabled", "how": "disabled no botão" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\" no link, sem href e com role=\"link\"" }
+  ],
+  "accessibility": "O nav precisa de nome. A seta leva aria-label. A página atual não depende só da cor: há negrito e sublinhado.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Calcular o total de páginas e escolher quais números e reticências mostrar.",
+      "Definir o href de cada link e marcar a página atual com aria-current=\"page\".",
+      "Desabilitar o controle anterior na primeira página e o próximo na última página.",
+      "Quando usar botões, carregar os resultados da página escolhida e atualizar a paginação."
+    ]
+  },
+  "related": ["breadcrumb", "stepper", "tabs", "table"],
+  "dependsOn": []
+}

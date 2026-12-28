@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/chart.json, catalog/fragments/minigrafico/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="minigrafico">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Minigráfico</h1>
     <p class="preview-doc__lead">Linha ou barras sem eixo, para o indicador, a tabela e o card.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=medidor">Anterior: Medidor</a>
   <span class="preview-pager__empty">Próximo</span>
 </nav>
@@ -51,12 +52,36 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para comparar valores entre categorias com o gráfico de barras.</li>
+      <li>Para mostrar a mudança de valores ao longo do tempo com o gráfico de linha ou de área.</li>
+      <li>Para mostrar como um total se divide em até seis partes com o gráfico de pizza.</li>
+      <li>Para mostrar uma tendência pequena dentro de um indicador, tabela ou card com o minigráfico.</li>
+      <li>Para mostrar quanto de uma meta foi atingido com o medidor.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para destacar apenas um número e sua variação: use Indicador.</li>
+      <li>Para permitir a leitura e a ordenação de muitos valores exatos: use Tabela.</li>
+      <li>Para mostrar o andamento de um envio ou de uma tarefa: use Progress.</li>
+      <li>Para mostrar eventos com datas e descrições: use Linha do tempo.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=estado-vazio">Estado vazio</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="..."&gt;
   &lt;polyline class="ds-chart__line ds-chart__series--1" points="..."&gt;&lt;/polyline&gt;
 &lt;/svg&gt;</code></pre></div>
-    <p><code>ds-chart__spark</code> cabe no indicador, na tabela e no card. Sem eixo e sem grade. As barras usam <code>ds-chart__spark-bar</code> com <code>--ds-chart-value</code>.</p>
+<p><code>ds-chart__spark</code> cabe no indicador, na tabela e no card. Sem eixo e sem grade. As barras usam <code>ds-chart__spark-bar</code> com <code>--ds-chart-value</code>.</p>
     <p>Numa biblioteca de gráficos, leia <code>--ds-chart-1</code> com <code>getComputedStyle</code>.</p>
   </section>
 
@@ -129,6 +154,7 @@
                 </tbody>
               </table>
             </div>
+            <p class="ds-chart__subtitle">Série da loja, em mil: 18, 20, 21, 24, 22, 26, 28, 30, 32, 34, 31, 34.</p>
             </div>
   </div>
 </section>
@@ -143,6 +169,7 @@
                 <svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="Pedidos no mês">
                   <polyline class="ds-chart__line ds-chart__series--2" points="2.0,16.2 10.4,14.7 18.7,13.9 27.1,11.6 35.5,13.2 43.8,10.1 52.2,8.6 60.5,7.1 68.9,5.5 77.3,4.0 85.6,6.3 94.0,4.0"/>
                 </svg>
+                <p class="ds-chart__subtitle">Pedidos: 18, 20, 21, 24, 22, 26, 28, 30, 32, 34, 31, 34.</p>
               </div>
             </article>
             </div>
@@ -155,6 +182,7 @@
             <svg class="ds-chart__spark" viewBox="0 0 96 32" role="img" aria-label="Minigráfico sobre surface">
               <polyline class="ds-chart__line ds-chart__series--1" points="2,24 94,8"/>
             </svg>
+            <p class="ds-chart__subtitle">Valores: início 6 mil, fim 18 mil.</p>
             </div>
   </div>
 </section>
@@ -177,7 +205,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>

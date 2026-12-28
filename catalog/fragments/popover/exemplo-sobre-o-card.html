@@ -1,0 +1,33 @@
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Sobre o card</h3>
+  <div class="preview-example__demo">
+<div class="popover-stack">
+            <article class="ds-card ds-card--link popover-layer-card" id="popover-card-camada">
+                            <div class="ds-card__header">
+                              <h3 class="ds-card__title">
+                                <a class="ds-card__link" id="popover-card-camada-titulo" href="#popover">Card antes do popover</a>
+                              </h3>
+                            </div>
+                            <div class="ds-card__body">
+                              <p>O painel aberto cobre o corpo deste card. O título continua visível.</p>
+                              <p>A sobreposição mostra que o painel fica acima do card.</p>
+                              <p>O corpo é alto o bastante para o título não entrar debaixo do painel.</p>
+                            </div>
+                          </article>
+            <div class="popover-slot popover-slot--camada">
+                            <div class="ds-popover ds-popover--top" id="popover-camada">
+                              <button class="ds-button" type="button" id="popover-camada-gatilho" aria-expanded="true" aria-controls="popover-camada-painel">Sobre o card</button>
+                              <div class="ds-popover__panel" role="dialog" id="popover-camada-painel" aria-labelledby="popover-camada-titulo">
+                                <div class="ds-popover__header">
+                                  <p class="ds-popover__title" id="popover-camada-titulo">Camada</p>
+                                  <button class="ds-popover__close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                                </div>
+                                <div class="ds-popover__body">
+                                  <p>O painel cobre o corpo, sem tapar o título.</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+            </div>
+  </div>
+</section>

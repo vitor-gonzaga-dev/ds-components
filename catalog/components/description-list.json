@@ -1,0 +1,91 @@
+{
+  "id": "description-list",
+  "cssFile": "src/components/description-list.css",
+  "name": "Lista de descrição",
+  "shortDescription": "Pares de nome e valor, em linhas com divisor fino. No largo, as colunas ficam lado a lado; no estreito, empilham.",
+  "description": "Lista nativa dl com pares de nome e valor, separados por divisores finos. O par pode ficar empilhado ou em duas colunas.",
+  "category": "dados",
+  "previewPages": ["lista-de-descricao"],
+  "synonyms": {
+    "pt": ["nome e valor", "chave e valor", "pares de chave e valor", "detalhes do registro", "dados cadastrais", "ficha de detalhes", "lista de definições"],
+    "en": ["description list", "definition list", "key-value list", "key value pairs", "details list", "dl"]
+  },
+  "whenToUse": [
+    "Para mostrar os detalhes de um único registro, como o nome do cliente, o número do pedido e o endereço de entrega.",
+    "Para exibir especificações em pares, como prazo e forma de pagamento."
+  ],
+  "whenNotToUse": [
+    "Para comparar vários registros com os mesmos campos: use Tabela.",
+    "Para mostrar uma sequência de itens, como contatos ou pedidos: use Lista.",
+    "Para destacar um número e sua variação: use Indicador."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<dl class=\"ds-description-list\">\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Nome</dt>\n    <dd class=\"ds-description-list__value\">Ana Souza</dd>\n  </div>\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Pedido</dt>\n    <dd class=\"ds-description-list__value\">1042</dd>\n  </div>\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Valor</dt>\n    <dd class=\"ds-description-list__value\">R$ 1.280,00</dd>\n  </div>\n</dl>",
+      "previewFragment": "catalog/fragments/lista-de-descricao/exemplo-padrao.html"
+    },
+    {
+      "id": "colunas",
+      "title": "Colunas",
+      "html": "<dl class=\"ds-description-list ds-description-list--columns\">\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Entrega</dt>\n    <dd class=\"ds-description-list__value\">Rua das Flores, 120</dd>\n  </div>\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Prazo</dt>\n    <dd class=\"ds-description-list__value\">Dois dias úteis</dd>\n  </div>\n</dl>",
+      "previewFragment": "catalog/fragments/lista-de-descricao/exemplo-colunas.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<dl class=\"ds-description-list ds-description-list--columns\">\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Observação</dt>\n    <dd class=\"ds-description-list__value\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDaLista</dd>\n  </div>\n</dl>",
+      "previewFragment": "catalog/fragments/lista-de-descricao/exemplo-texto-longo.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<dl class=\"ds-description-list ds-description-list--columns\">\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Cliente</dt>\n    <dd class=\"ds-description-list__value\">Bruno Lima</dd>\n  </div>\n  <div class=\"ds-description-list__row\">\n    <dt class=\"ds-description-list__term\">Contato</dt>\n    <dd class=\"ds-description-list__value\"><a class=\"ds-link\" href=\"mailto:bruno@exemplo.com\">bruno@exemplo.com</a></dd>\n  </div>\n</dl>",
+      "previewFragment": "catalog/fragments/lista-de-descricao/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/lista-de-descricao/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/lista-de-descricao/como-usar-texto.html",
+    "composicao": "catalog/fragments/lista-de-descricao/composicao.html",
+    "variantes": "catalog/fragments/lista-de-descricao/variantes.html",
+    "estados": "catalog/fragments/lista-de-descricao/estados.html",
+    "acessibilidade": "catalog/fragments/lista-de-descricao/acessibilidade.html",
+    "app": "catalog/fragments/lista-de-descricao/app.html"
+  },
+  "classes": [
+    { "name": "ds-description-list", "role": "base", "description": "Lista. Sem modificador, o par empilha." },
+    { "name": "ds-description-list--columns", "role": "variant", "description": "Colunas no largo; empilha no estreito." },
+    { "name": "ds-description-list__row", "role": "part", "description": "Par com divisor." },
+    { "name": "ds-description-list__term", "role": "part", "description": "Nome." },
+    { "name": "ds-description-list__value", "role": "part", "description": "Valor." }
+  ],
+  "attributes": [
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino de um link dentro do valor. O link recebe a cor e o sublinhado da lista, exceto quando é ds-button." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-color-text-muted", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do termo." },
+    { "name": "--ds-color-text", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do valor." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Termo e valor empilhados." },
+    { "id": "columns", "className": "ds-description-list--columns", "description": "Termo de 8rem ao lado do valor. Até 40rem de largura da tela, os dois empilham." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "default", "how": "Lista estática, sem hover, foco, desabilitado ou inválido próprios; links no valor seguem os estados do link." },
+    { "id": "forced-colors", "how": "CSS @media (forced-colors: active): divisores, termos e valores usam CanvasText." }
+  ],
+  "accessibility": "Use dl, com dt para o termo e dd para o valor. O termo usa --ds-color-text-muted e o valor usa --ds-color-text.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Preencher os textos de cada termo e de cada valor.",
+      "Atualizar os valores quando os dados mudarem.",
+      "Definir o destino dos links que aparecem nos valores."
+    ]
+  },
+  "related": ["table", "list", "stat", "card", "button"],
+  "dependsOn": ["link"]
+}

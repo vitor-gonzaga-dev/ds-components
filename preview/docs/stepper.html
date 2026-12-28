@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/stepper.json, catalog/fragments/stepper/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="stepper">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Stepper</h1>
     <p class="preview-doc__lead">Passos de um processo, como um cadastro em etapas.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=spinner">Anterior: Spinner</a>
   <a class="ds-link preview-keep" href="componente.html?c=switch">Próximo: Switch</a>
 </nav>
@@ -19,16 +20,16 @@
                             <nav aria-label="Etapas do cadastro">
                             <ol class="ds-stepper" id="stepper-padrao">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço e prazo</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço e prazo</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/pagamento"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span><span class="ds-stepper__desc">Confira o pedido</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/revisao"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span><span class="ds-stepper__desc">Confira o pedido</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -36,6 +37,30 @@
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar em que etapa a pessoa está em um processo sequencial, como um cadastro ou uma compra.</li>
+      <li>Para informar quais etapas foram concluídas, qual é a atual e qual tem erro.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para alternar livremente entre conteúdos independentes: use Tab.</li>
+      <li>Para mostrar um percentual de conclusão: use Progress.</li>
+      <li>Para mostrar eventos em ordem cronológica, com datas: use Linha do tempo.</li>
+      <li>Para dividir uma lista de resultados em páginas: use Pagination.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tab">Tab</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=progress">Progress</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=linha-do-tempo">Linha do tempo</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Breadcrumb</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=pagination">Pagination</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -117,7 +142,7 @@
     &lt;/li&gt;
   &lt;/ol&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>A lista é <code>ol.ds-stepper</code>, dentro de <code>div.ds-stepper-frame</code>. Cada passo é <code>li.ds-stepper__step</code>.</p>
+<p>A lista é <code>ol.ds-stepper</code>, dentro de <code>div.ds-stepper-frame</code>. Cada passo é <code>li.ds-stepper__step</code>.</p>
     <p>O controle pode ser link, botão ou <code>span</code>, com <code>ds-stepper__control</code>. O atual leva <code>aria-current="step"</code>.</p>
     <p>Concluído, erro e desabilitado usam classe no <code>li</code>. <code>ds-stepper--vertical</code> força a coluna. Sem isso, a linha horizontal entra quando o frame é largo.</p>
   </section>
@@ -142,13 +167,13 @@
                             <nav aria-label="Etapas verticais do cadastro">
                             <ol class="ds-stepper ds-stepper--vertical" id="stepper-vertical">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome, documento e um texto de várias linhas para a linha continuar até o próximo marcador.</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome, documento e um texto de várias linhas para a linha continuar até o próximo marcador.</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/pagamento"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -164,10 +189,10 @@
                             <nav aria-label="Etapas curtas">
                             <ol class="ds-stepper" id="stepper-dois">
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">1</span><span class="ds-stepper__text"><span class="ds-stepper__title">Início</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/inicio" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">1</span><span class="ds-stepper__text"><span class="ds-stepper__title">Início</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Fim</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/fim"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Fim</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -184,22 +209,22 @@
                             <nav aria-label="Etapas longas do pedido">
                             <ol class="ds-stepper" id="stepper-seis">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Contato</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/contato"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Contato</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Endereço</span><span class="ds-stepper__desc">Rua e número</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/endereco" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Endereço</span><span class="ds-stepper__desc">Rua e número</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Documentos</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/documentos"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Documentos</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">5</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/revisao"><span class="ds-stepper__marker" aria-hidden="true">5</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">6</span><span class="ds-stepper__text"><span class="ds-stepper__title">Envio</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/envio"><span class="ds-stepper__marker" aria-hidden="true">6</span><span class="ds-stepper__text"><span class="ds-stepper__title">Envio</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -215,13 +240,13 @@
                             <nav aria-label="Etapas com título longo">
                             <ol class="ds-stepper" id="stepper-longo">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Identificação do titular da conta</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/identificacao"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Identificação do titular da conta</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">SupercalifragilisticexpialidociousNaoPodeVazarDoStepper</span><span class="ds-stepper__desc">Cancelar continua inteiro quando o título cabe.</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados-adicionais" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">SupercalifragilisticexpialidociousNaoPodeVazarDoStepper</span><span class="ds-stepper__desc">Cancelar continua inteiro quando o título cabe.</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Confirmação</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/confirmacao"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Confirmação</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -283,16 +308,16 @@
                             <nav aria-label="Etapas com erro">
                             <ol class="ds-stepper" id="stepper-erro">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--error">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4.2v4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.4" r="0.8" fill="currentColor"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Informe o CEP.</span><span class="ds-sr-only">Com erro</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4.2v4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.4" r="0.8" fill="currentColor"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Informe o CEP.</span><span class="ds-sr-only">Com erro</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--disabled">
                                 <a class="ds-stepper__control" role="link" aria-disabled="true"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-sr-only">Desabilitado</span></span></a>
                               </li>
-                              <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></a>
+                              <li class="ds-stepper__step ds-stepper__step--disabled">
+                                <a class="ds-stepper__control" role="link" aria-disabled="true"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span><span class="ds-sr-only">Desabilitado</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -323,10 +348,10 @@
                             <nav aria-label="Etapas com link desabilitado">
                             <ol class="ds-stepper" id="stepper-link-off">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--disabled">
                                 <a class="ds-stepper__control" role="link" aria-disabled="true"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-sr-only">Desabilitado</span></span></a>
@@ -343,17 +368,17 @@
 <div class="stepper-stack stepper-stack--wide">
             <div class="ds-stepper-frame stepper-frame--narrow">
                             <nav aria-label="Etapas estreitas">
-                              <ol class="ds-stepper" id="stepper-estreito">
+                            <ol class="ds-stepper" id="stepper-estreito">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-stepper__desc">Cartão</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/pagamento"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-stepper__desc">Cartão</span></span></a>
                               </li>
-                              </ol>
+                            </ol>
                             </nav>
                           </div>
             </div>
@@ -368,16 +393,16 @@
                             <nav aria-label="Etapas do cadastro sobre surface">
                             <ol class="ds-stepper" id="stepper-surface-padrao">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço e prazo</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço e prazo</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/pagamento"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span><span class="ds-stepper__desc">Confira o pedido</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/revisao"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span><span class="ds-stepper__desc">Confira o pedido</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -386,13 +411,13 @@
                             <nav aria-label="Etapas verticais sobre surface">
                             <ol class="ds-stepper ds-stepper--vertical" id="stepper-surface-vertical">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome, documento e um texto de várias linhas para a linha continuar até o próximo marcador.</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome, documento e um texto de várias linhas para a linha continuar até o próximo marcador.</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Endereço</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/pagamento"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -401,10 +426,10 @@
                             <nav aria-label="Etapas curtas sobre surface">
                             <ol class="ds-stepper" id="stepper-surface-dois">
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">1</span><span class="ds-stepper__text"><span class="ds-stepper__title">Início</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/inicio" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">1</span><span class="ds-stepper__text"><span class="ds-stepper__title">Início</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Fim</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/fim"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Fim</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -413,22 +438,22 @@
                             <nav aria-label="Etapas longas sobre surface">
                             <ol class="ds-stepper" id="stepper-surface-seis">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Contato</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/contato"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Contato</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Endereço</span><span class="ds-stepper__desc">Rua e número</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/endereco" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Endereço</span><span class="ds-stepper__desc">Rua e número</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Documentos</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/documentos"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Documentos</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">5</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/revisao"><span class="ds-stepper__marker" aria-hidden="true">5</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">6</span><span class="ds-stepper__text"><span class="ds-stepper__title">Envio</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/envio"><span class="ds-stepper__marker" aria-hidden="true">6</span><span class="ds-stepper__text"><span class="ds-stepper__title">Envio</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -437,13 +462,13 @@
                             <nav aria-label="Etapas com título longo sobre surface">
                             <ol class="ds-stepper" id="stepper-surface-longo">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Identificação do titular da conta</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/identificacao"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Identificação do titular da conta</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">SupercalifragilisticexpialidociousNaoPodeVazarDoStepper</span><span class="ds-stepper__desc">Cancelar continua inteiro quando o título cabe.</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados-adicionais" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">SupercalifragilisticexpialidociousNaoPodeVazarDoStepper</span><span class="ds-stepper__desc">Cancelar continua inteiro quando o título cabe.</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Confirmação</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/confirmacao"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Confirmação</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -483,16 +508,16 @@
                             <nav aria-label="Etapas com erro sobre surface">
                             <ol class="ds-stepper" id="stepper-surface-erro">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--error">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4.2v4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.4" r="0.8" fill="currentColor"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Informe o CEP.</span><span class="ds-sr-only">Com erro</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4.2v4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.4" r="0.8" fill="currentColor"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span><span class="ds-stepper__desc">Informe o CEP.</span><span class="ds-sr-only">Com erro</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--disabled">
                                 <a class="ds-stepper__control" role="link" aria-disabled="true"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-sr-only">Desabilitado</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/revisao"><span class="ds-stepper__marker" aria-hidden="true">4</span><span class="ds-stepper__text"><span class="ds-stepper__title">Revisão</span></span></a>
                               </li>
                             </ol>
                             </nav>
@@ -516,10 +541,10 @@
                             <nav aria-label="Etapas com link desabilitado sobre surface">
                             <ol class="ds-stepper" id="stepper-surface-link-off">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
                               </li>
                               <li class="ds-stepper__step ds-stepper__step--disabled">
                                 <a class="ds-stepper__control" role="link" aria-disabled="true"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-sr-only">Desabilitado</span></span></a>
@@ -531,13 +556,13 @@
                             <nav aria-label="Etapas estreitas sobre surface">
                               <ol class="ds-stepper" id="stepper-surface-estreito">
                               <li class="ds-stepper__step ds-stepper__step--complete">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/dados"><span class="ds-stepper__marker" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2 6.6 11.2 12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ds-stepper__text"><span class="ds-stepper__title">Dados</span><span class="ds-stepper__desc">Nome e documento</span><span class="ds-sr-only">Concluído</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/entrega" aria-current="step"><span class="ds-stepper__marker" aria-hidden="true">2</span><span class="ds-stepper__text"><span class="ds-stepper__title">Entrega</span></span></a>
                               </li>
                               <li class="ds-stepper__step">
-                                <a class="ds-stepper__control" href="#stepper"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-stepper__desc">Cartão</span></span></a>
+                                <a class="ds-stepper__control" href="/cadastro/pagamento"><span class="ds-stepper__marker" aria-hidden="true">3</span><span class="ds-stepper__text"><span class="ds-stepper__title">Pagamento</span><span class="ds-stepper__desc">Cartão</span></span></a>
                               </li>
                               </ol>
                             </nav>
@@ -567,7 +592,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -590,5 +615,4 @@
       </table>
     </div>
   </section>
-  
 </article>

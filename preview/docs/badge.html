@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/badge.json, catalog/fragments/badge/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="badge">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Badge</h1>
     <p class="preview-doc__lead">Etiqueta curta para estado ou contagem. O texto diz o estado.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=avatar">Anterior: Avatar</a>
   <a class="ds-link preview-keep" href="componente.html?c=botao">Próximo: Botão</a>
 </nav>
@@ -23,6 +24,28 @@
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar o estado de um item em poucas palavras, como um pedido enviado.</li>
+      <li>Para mostrar quantas mensagens ainda não foram lidas.</li>
+      <li>Para indicar que há novidade no canto de um botão só com ícone.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para um filtro ou item que a pessoa pode selecionar ou remover: use Tag removível.</li>
+      <li>Para explicar um estado com uma ou mais frases: use Alerta.</li>
+      <li>Para mostrar um número grande com a variação: use Indicador.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=tag">Tag removível</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=avatar">Avatar</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=combobox">Combobox</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -46,7 +69,7 @@
 &lt;/button&gt;
 
 &lt;span class=&quot;ds-badge-anchor&quot;&gt;
-  &lt;button class=&quot;ds-button ds-button--outline ds-button--icon&quot; type=&quot;button&quot; aria-label=&quot;Notificações&quot;&gt;
+  &lt;button class=&quot;ds-button ds-button--outline ds-button--icon&quot; type=&quot;button&quot; aria-label=&quot;Notificações, 3 não lidas&quot;&gt;
     &lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
       &lt;path d=&quot;M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.4&quot; stroke-linejoin=&quot;round&quot; /&gt;
     &lt;/svg&gt;
@@ -62,7 +85,7 @@
     &lt;p&gt;O badge fica no título.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/article&gt;</code></pre></div>
-    <p>O badge é uma etiqueta curta, em geral <code>span.ds-badge</code>. Sem modificador, vale o neutro suave.</p>
+<p>O badge é uma etiqueta curta, em geral <code>span.ds-badge</code>. Sem modificador, vale o neutro suave.</p>
     <p>As cores são <code>ds-badge--primary</code>, <code>ds-badge--info</code>, <code>ds-badge--success</code>, <code>ds-badge--warning</code> e <code>ds-badge--error</code>.</p>
     <p><code>ds-badge--solid</code> preenche com a cor viva. <code>ds-badge--outline</code> fica só com contorno. <code>ds-badge--count</code> é a contagem. <code>ds-badge--pip</code> é o ponto pequeno.</p>
     <p>No botão só com ícone, <code>ds-badge-anchor</code> coloca a contagem no canto. O app pode trocar <code>--ds-badge-ring</code> no ancestral.</p>
@@ -144,13 +167,13 @@
   <div class="preview-example__demo">
 <div class="badge-row">
               <span class="ds-badge-anchor" id="badge-sino">
-                <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-label="Notificações">
+                <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-label="Notificações, 3 não lidas">
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 12.2a1.6 1.6 0 0 0 3.2 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
                 </button>
                 <span class="ds-badge ds-badge--count ds-badge--solid ds-badge--error">3<span class="ds-sr-only"> notificações não lidas</span></span>
               </span>
               <span class="ds-badge-anchor" id="badge-sino-ponto">
-                <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-label="Avisos">
+                <button class="ds-button ds-button--outline ds-button--icon" type="button" aria-label="Avisos novos">
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6v2.1L3.2 10h9.6l-1.2-2.1V5.8A3.6 3.6 0 0 0 8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 12.2a1.6 1.6 0 0 0 3.2 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
                 </button>
                 <span class="ds-badge ds-badge--pip ds-badge--solid ds-badge--error"><span class="ds-sr-only">Há avisos novos</span></span>
@@ -214,7 +237,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -238,5 +261,4 @@
       </table>
     </div>
   </section>
-  
 </article>

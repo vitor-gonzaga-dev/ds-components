@@ -1,0 +1,131 @@
+{
+  "id": "avatar",
+  "cssFile": "src/components/avatar.css",
+  "name": "Avatar",
+  "shortDescription": "Foto, iniciais ou ícone de uma pessoa. O ponto de estado leva texto para o leitor de tela.",
+  "description": "Círculo que representa uma pessoa com foto, iniciais ou ícone. Pode indicar o estado da pessoa, ser um link ou botão, ou fazer parte de um grupo.",
+  "category": "dados",
+  "previewPages": ["avatar"],
+  "synonyms": {
+    "pt": ["foto de perfil", "imagem de perfil", "foto do usuário", "iniciais do usuário", "ícone de usuário", "grupo de usuários"],
+    "en": ["profile picture", "profile photo", "user picture", "user icon", "initials", "avatar group"]
+  },
+  "whenToUse": [
+    "Para identificar uma pessoa ao lado de um comentário, de uma mensagem ou no topo da conta.",
+    "Para mostrar se uma pessoa está online, ausente, ocupada ou offline.",
+    "Para mostrar algumas pessoas de um grupo, como os participantes de um pedido."
+  ],
+  "whenNotToUse": [
+    "Para mostrar a contagem de notificações ou o estado de um pedido: use Badge.",
+    "Para mostrar um filtro que a pessoa pode remover: use Tag removível.",
+    "Para mostrar o lugar de um conteúdo enquanto ele carrega: use Placeholder."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<span class=\"ds-avatar\" role=\"img\" aria-label=\"Ana Souza\">\n  <img class=\"ds-avatar__img\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect fill='%23c5d3e8' width='80' height='80'/%3E%3Ccircle fill='%235a5a7a' cx='40' cy='30' r='14'/%3E%3Cellipse fill='%235a5a7a' cx='40' cy='68' rx='22' ry='16'/%3E%3C/svg%3E\" alt=\"\" />\n</span>\n<span class=\"ds-avatar\" aria-hidden=\"true\">AS</span> <span>Ana Souza</span>\n<span class=\"ds-avatar\" role=\"img\" aria-label=\"Pessoa sem foto\">\n  <span class=\"ds-avatar__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"5.5\" r=\"2.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M3.5 13c.6-2.4 2.3-3.5 4.5-3.5s3.9 1.1 4.5 3.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n</span>",
+      "previewFragment": "catalog/fragments/avatar/exemplo-padrao.html"
+    },
+    {
+      "id": "tamanhos",
+      "title": "Tamanhos",
+      "html": "<span class=\"ds-avatar ds-avatar--sm\" role=\"img\" aria-label=\"Ana Souza\">AS</span>\n<span class=\"ds-avatar\" role=\"img\" aria-label=\"Ana Souza\">AS</span>\n<span class=\"ds-avatar ds-avatar--lg\" role=\"img\" aria-label=\"Ana Souza\">AS</span>",
+      "previewFragment": "catalog/fragments/avatar/exemplo-tamanhos.html"
+    },
+    {
+      "id": "estado",
+      "title": "Estado",
+      "html": "<span class=\"ds-avatar\"><span aria-hidden=\"true\">AS</span><span class=\"ds-avatar__status ds-avatar__status--online\"><span class=\"ds-sr-only\">Ana Souza, online</span></span></span>\n<span class=\"ds-avatar\"><span aria-hidden=\"true\">BL</span><span class=\"ds-avatar__status ds-avatar__status--away\"><span class=\"ds-sr-only\">Bruno Lima, ausente</span></span></span>\n<span class=\"ds-avatar\"><span aria-hidden=\"true\">CM</span><span class=\"ds-avatar__status ds-avatar__status--busy\"><span class=\"ds-sr-only\">Carla Mendes, ocupada</span></span></span>\n<span class=\"ds-avatar\"><span aria-hidden=\"true\">DR</span><span class=\"ds-avatar__status ds-avatar__status--offline\"><span class=\"ds-sr-only\">Diego Rocha, offline</span></span></span>",
+      "previewFragment": "catalog/fragments/avatar/exemplo-estado.html"
+    },
+    {
+      "id": "grupo",
+      "title": "Grupo",
+      "html": "<div class=\"ds-avatar-group\" role=\"group\" aria-label=\"Pessoas do pedido\">\n  <span class=\"ds-avatar\" role=\"img\" aria-label=\"Ana Souza\">AS</span>\n  <span class=\"ds-avatar\" role=\"img\" aria-label=\"Bruno Lima\">BL</span>\n  <span class=\"ds-avatar\" role=\"img\" aria-label=\"Carla Mendes\">CM</span>\n  <span class=\"ds-avatar ds-avatar--more\" role=\"img\" aria-label=\"Mais 3 pessoas\">+3</span>\n</div>",
+      "previewFragment": "catalog/fragments/avatar/exemplo-grupo.html"
+    },
+    {
+      "id": "link-e-desabilitado",
+      "title": "Link e desabilitado",
+      "html": "<a class=\"ds-avatar\" href=\"/perfil/ana-souza\" aria-label=\"Ana Souza\">AS</a>\n<button class=\"ds-avatar\" type=\"button\" disabled aria-label=\"Bruno Lima, indisponível\">BL</button>",
+      "previewFragment": "catalog/fragments/avatar/exemplo-link-e-desabilitado.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<span class=\"ds-avatar\" aria-hidden=\"true\">AS</span> <span>Ana Souza</span>",
+      "previewFragment": "catalog/fragments/avatar/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/avatar/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/avatar/como-usar-texto.html",
+    "composicao": "catalog/fragments/avatar/composicao.html",
+    "variantes": "catalog/fragments/avatar/variantes.html",
+    "estados": "catalog/fragments/avatar/estados.html",
+    "acessibilidade": "catalog/fragments/avatar/acessibilidade.html",
+    "app": "catalog/fragments/avatar/app.html"
+  },
+  "classes": [
+    { "name": "ds-avatar", "role": "base", "description": "Círculo. Sem modificador, 40px." },
+    { "name": "ds-avatar--sm", "role": "size", "description": "Lado de 2rem." },
+    { "name": "ds-avatar--lg", "role": "size", "description": "Lado de 3,5rem." },
+    { "name": "ds-avatar__img", "role": "part", "description": "Foto com object-fit." },
+    { "name": "ds-avatar__icon", "role": "part", "description": "Ícone." },
+    { "name": "ds-avatar__status", "role": "part", "description": "Ponto de estado." },
+    { "name": "ds-avatar__status--online", "role": "variant", "description": "Online." },
+    { "name": "ds-avatar__status--away", "role": "variant", "description": "Ausente." },
+    { "name": "ds-avatar__status--busy", "role": "variant", "description": "Ocupado." },
+    { "name": "ds-avatar__status--offline", "role": "variant", "description": "Offline." },
+    { "name": "ds-avatar-group", "role": "part", "description": "Grupo sobreposto." },
+    { "name": "ds-avatar--more", "role": "variant", "description": "Restante, como +3." }
+  ],
+  "attributes": [
+    { "name": "role", "values": ["img", "group"], "required": false, "setBy": "html", "description": "Dá ao avatar o papel de imagem, ou ao conjunto o papel de grupo." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome da pessoa, do grupo ou do restante do grupo." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde iniciais e ícones decorativos dos leitores de tela." },
+    { "name": "src", "values": ["url"], "required": false, "setBy": "html", "description": "Endereço da foto." },
+    { "name": "alt", "values": ["", "texto"], "required": false, "setBy": "html", "description": "Nome da pessoa na foto, ou texto alternativo vazio na foto decorativa." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino do avatar quando ele é um link." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo do avatar quando ele é um botão." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Desabilita o avatar que é botão." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Visual de indisponível. O CSS impede o mouse." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Foto, iniciais ou ícone." },
+    { "id": "more", "className": "ds-avatar--more", "description": "Quantidade de pessoas que não aparecem no grupo." },
+    { "id": "online", "className": "ds-avatar__status--online", "description": "Pessoa online." },
+    { "id": "away", "className": "ds-avatar__status--away", "description": "Pessoa ausente." },
+    { "id": "busy", "className": "ds-avatar__status--busy", "description": "Pessoa ocupada." },
+    { "id": "offline", "className": "ds-avatar__status--offline", "description": "Pessoa offline." }
+  ],
+  "sizes": [
+    { "id": "sm", "className": "ds-avatar--sm", "description": "Lado de 2rem." },
+    { "id": "default", "className": null, "description": "Lado de 2,5rem." },
+    { "id": "lg", "className": "ds-avatar--lg", "description": "Lado de 3,5rem." }
+  ],
+  "states": [
+    { "id": "online", "how": "ds-avatar__status--online no ponto" },
+    { "id": "away", "how": "ds-avatar__status--away no ponto" },
+    { "id": "busy", "how": "ds-avatar__status--busy no ponto" },
+    { "id": "offline", "how": "ds-avatar__status--offline no ponto" },
+    { "id": "hover", "how": "CSS :hover quando o avatar é link ou botão disponível" },
+    { "id": "focus", "how": "Anel :focus-visible quando o avatar é link ou botão" },
+    { "id": "disabled", "how": "atributo disabled" },
+    { "id": "aria-disabled", "how": "aria-disabled=\"true\"" }
+  ],
+  "accessibility": "A foto decorativa leva alt=\"\". As iniciais decorativas levam aria-hidden=\"true\", e o nome fica ao lado. O avatar que representa a pessoa sozinho usa role=\"img\" e aria-label. O ponto traz o estado em ds-sr-only.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir a foto, as iniciais ou o ícone e o nome da pessoa.",
+      "Atualizar a cor e o texto do ponto quando o estado da pessoa mudar.",
+      "Calcular quantas pessoas não aparecem no grupo.",
+      "Executar a ação do avatar quando ele for um botão."
+    ]
+  },
+  "related": ["badge", "placeholder", "card", "list", "link"],
+  "dependsOn": []
+}

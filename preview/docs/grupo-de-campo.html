@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/input-group.json, catalog/fragments/grupo-de-campo/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="grupo-de-campo">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Grupo de campo</h1>
     <p class="preview-doc__lead">Junta prefixo, sufixo, ícone ou botão ao campo, com uma borda só em volta.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=grupo-de-botoes">Anterior: Grupo de botões</a>
   <a class="ds-link preview-keep" href="componente.html?c=header">Próximo: Header</a>
 </nav>
@@ -27,6 +28,27 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para mostrar uma unidade ou um complemento fixo, como R$ antes do valor ou .com.br depois do site.</li>
+      <li>Para colocar ao lado do campo uma ação sobre ele, como mostrar a senha ou copiar o valor.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para um campo simples, sem complementos: use Campos.</li>
+      <li>Para procurar algo com uma lupa e limpar o termo: use Busca.</li>
+      <li>Para digitar um código com um dígito em cada casa: use Código de verificação.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=busca">Busca</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=calendario">Calendário</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=codigo-de-verificacao">Código de verificação</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;div class=&quot;ds-field&quot;&gt;
@@ -44,7 +66,7 @@
     &lt;span class=&quot;ds-input-group__addon&quot;&gt;.com.br&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O conjunto é <code>div.ds-input-group</code>. Dentro dele entram <code>ds-input</code> ou <code>ds-select</code>, e as partes <code>ds-input-group__addon</code>, <code>ds-input-group__icon</code> ou um <code>ds-button</code>.</p>
+<p>O conjunto é <code>div.ds-input-group</code>. Dentro dele entram <code>ds-input</code> ou <code>ds-select</code>, e as partes <code>ds-input-group__addon</code>, <code>ds-input-group__icon</code> ou um <code>ds-button</code>.</p>
     <p>A borda fica só no conjunto. O foco e o inválido aparecem no conjunto, com <code>:focus-within</code> e <code>:has()</code>.</p>
     <p>A altura acompanha o campo e o botão, 40px.</p>
   </section>
@@ -97,7 +119,7 @@
             <div class="ds-field">
               <label class="ds-label" for="grupo-senha">Senha</label>
               <div class="ds-input-group">
-                <input class="ds-input" id="grupo-senha" name="grupo-senha" type="password" autocomplete="current-password" />
+                <input class="ds-input" id="grupo-senha" name="grupo-senha" type="password" autocomplete="current-password" aria-describedby="grupo-senha-ajuda" />
                 <button class="ds-button ds-button--outline" id="grupo-senha-mostrar" type="button">Mostrar</button>
               </div>
               <p class="ds-help" id="grupo-senha-ajuda">Trocar o tipo do campo fica com o app.</p>
@@ -211,7 +233,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -228,5 +250,4 @@
       </table>
     </div>
   </section>
-  
 </article>

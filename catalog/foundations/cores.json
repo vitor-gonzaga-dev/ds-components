@@ -1,0 +1,156 @@
+{
+  "id": "cores",
+  "name": "Cores",
+  "shortDescription": "Papéis semânticos de cor. A marca ativa troca os valores; espaço, tipo e motion ficam iguais.",
+  "synonyms": {
+    "pt": ["cores", "cor", "paleta", "tema"],
+    "en": ["colors", "color", "palette", "theme"]
+  },
+  "previewPage": "cores",
+  "guidelines": [
+    "Use os papéis --ds-color-* e os tokens de botão, status e gráfico, em vez de cores soltas no CSS do app.",
+    "A marca entra com data-brand no html. Sem o atributo, vale o fallback de semantic.css.",
+    "Só as cores mudam com a marca. Espaço, tipo, raio e motion são os mesmos em todas.",
+    "O anel de foco usa --ds-color-focus. Links usam --ds-color-link e --ds-color-link-hover.",
+    "Badge e alerta usam os pares --ds-status-*-bg/text, --ds-status-*-soft/line/solid. As cores cruas de sucesso, aviso e erro não entram no texto do badge.",
+    "A borda de controle usa --ds-color-border-strong. --ds-color-border é decorativa e só agrupa.",
+    "As séries de gráfico usam --ds-chart-1 a --ds-chart-6, nesta ordem. A grade e o eixo usam --ds-chart-grid e --ds-chart-axis.",
+    "O tema DS declara os mesmos papéis que os outros temas. Sucesso, aviso, erro, informação e bordas de controle seguem o fallback, salvo o que a marca redefine."
+  ],
+  "tokenGroups": [
+    {
+      "id": "marca",
+      "name": "Marca",
+      "description": "Primária, secundária e o texto sobre cada uma.",
+      "tokens": [
+        "--ds-color-primary",
+        "--ds-color-primary-hover",
+        "--ds-color-on-primary",
+        "--ds-color-secondary",
+        "--ds-color-on-secondary"
+      ]
+    },
+    {
+      "id": "superficie",
+      "name": "Fundo e superfície",
+      "description": "Fundo da página e superfície elevada.",
+      "tokens": ["--ds-color-bg", "--ds-color-surface"]
+    },
+    {
+      "id": "texto",
+      "name": "Texto",
+      "description": "Texto principal e texto secundário.",
+      "tokens": ["--ds-color-text", "--ds-color-text-muted"]
+    },
+    {
+      "id": "borda",
+      "name": "Bordas",
+      "description": "Borda decorativa, borda de controle e o placeholder.",
+      "tokens": [
+        "--ds-color-border",
+        "--ds-color-border-strong",
+        "--ds-color-border-strong-hover",
+        "--ds-color-placeholder"
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "description": "Sucesso, aviso, erro e o texto de erro.",
+      "tokens": [
+        "--ds-color-success",
+        "--ds-color-warning",
+        "--ds-color-error",
+        "--ds-color-error-text"
+      ]
+    },
+    {
+      "id": "link-foco",
+      "name": "Link e foco",
+      "description": "Cor do link, hover do link e anel de foco.",
+      "tokens": ["--ds-color-link", "--ds-color-link-hover", "--ds-color-focus"]
+    },
+    {
+      "id": "botao",
+      "name": "Botão",
+      "description": "Fundo, hover e texto do primário e do secundário.",
+      "tokens": [
+        "--ds-button-primary-bg",
+        "--ds-button-primary-bg-hover",
+        "--ds-button-primary-fg",
+        "--ds-button-secondary-bg",
+        "--ds-button-secondary-bg-hover",
+        "--ds-button-secondary-fg"
+      ]
+    },
+    {
+      "id": "status-pares",
+      "name": "Pares de status",
+      "description": "Fundo e texto de badge e alerta, por papel.",
+      "tokens": [
+        "--ds-status-neutral-bg",
+        "--ds-status-neutral-text",
+        "--ds-status-primary-bg",
+        "--ds-status-primary-text",
+        "--ds-status-success-bg",
+        "--ds-status-success-text",
+        "--ds-status-warning-bg",
+        "--ds-status-warning-text",
+        "--ds-status-error-bg",
+        "--ds-status-error-text",
+        "--ds-status-info-bg",
+        "--ds-status-info-text"
+      ]
+    },
+    {
+      "id": "status-alerta",
+      "name": "Soft, line e solid",
+      "description": "Fundo, borda e preenchimento do alerta e do ponto.",
+      "tokens": [
+        "--ds-status-success-soft",
+        "--ds-status-success-line",
+        "--ds-status-success-solid",
+        "--ds-status-warning-soft",
+        "--ds-status-warning-line",
+        "--ds-status-warning-solid",
+        "--ds-status-error-soft",
+        "--ds-status-error-line",
+        "--ds-status-error-solid",
+        "--ds-status-info-soft",
+        "--ds-status-info-line",
+        "--ds-status-info-solid",
+        "--ds-status-primary-soft",
+        "--ds-status-primary-line",
+        "--ds-status-primary-solid"
+      ]
+    },
+    {
+      "id": "grafico",
+      "name": "Gráfico",
+      "description": "Séries, grade e eixo.",
+      "tokens": [
+        "--ds-chart-1",
+        "--ds-chart-2",
+        "--ds-chart-3",
+        "--ds-chart-4",
+        "--ds-chart-5",
+        "--ds-chart-6",
+        "--ds-chart-grid",
+        "--ds-chart-axis"
+      ]
+    }
+  ],
+  "classes": [
+    { "name": "ds-button", "description": "Consome os tokens de fundo e texto do botão." },
+    { "name": "ds-link", "description": "Consome --ds-color-link e --ds-color-link-hover." },
+    { "name": "ds-badge", "description": "Consome os pares de status." },
+    { "name": "ds-alert", "description": "Consome soft, line e solid do estado." }
+  ],
+  "examples": [
+    {
+      "id": "papeis",
+      "title": "Papéis de cor",
+      "html": "<button class=\"ds-button\" type=\"button\">Primário</button>\n<a class=\"ds-link\" href=\"/destino\">Link</a>\n<span class=\"ds-badge ds-badge--primary\">Marca</span>\n<div class=\"ds-alert ds-alert--primary\"><p class=\"ds-alert__text\">Aviso da marca.</p></div>"
+    }
+  ]
+}

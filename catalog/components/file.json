@@ -1,0 +1,151 @@
+{
+  "id": "file",
+  "cssFile": "src/components/file.css",
+  "name": "Envio de arquivo",
+  "shortDescription": "Escolhe um arquivo pelo controle nativo ou pela área de soltar. A lista mostra o nome, o tamanho e o andamento.",
+  "description": "Controle nativo para escolher um arquivo, com uma variante em área de soltar. A lista mostra o nome, o tamanho, o andamento e os erros de cada arquivo.",
+  "category": "formulario",
+  "previewPages": [
+    "arquivo"
+  ],
+  "synonyms": {
+    "pt": [
+      "anexar arquivo",
+      "anexo",
+      "upload de arquivo",
+      "enviar arquivo",
+      "arrastar e soltar"
+    ],
+    "en": [
+      "file upload",
+      "file input",
+      "dropzone",
+      "attachment"
+    ]
+  },
+  "whenToUse": [
+    "Para anexar um documento ou uma imagem a um formulário.",
+    "Para permitir que a pessoa arraste um arquivo até uma área da página.",
+    "Para mostrar os arquivos escolhidos e o andamento do envio."
+  ],
+  "whenNotToUse": [
+    "Para digitar o endereço de um arquivo na internet: use Campos.",
+    "Para mostrar somente o andamento de uma tarefa: use Progress."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"arquivo-nativo\">Comprovante</label>\n  <div class=\"ds-file\">\n    <input class=\"ds-file__input\" id=\"arquivo-nativo\" name=\"arquivo-nativo\" type=\"file\" aria-describedby=\"arquivo-nativo-ajuda\" />\n  </div>\n  <p class=\"ds-help\" id=\"arquivo-nativo-ajuda\">PDF ou imagem, até 5 MB.</p>\n</div>",
+      "previewFragment": "catalog/fragments/arquivo/exemplo-padrao.html"
+    },
+    {
+      "id": "area-de-soltar",
+      "title": "Área de soltar",
+      "html": "<div class=\"ds-file ds-file--drop\">\n  <input class=\"ds-file__input\" id=\"arquivo-drop\" name=\"arquivo-drop\" type=\"file\" aria-describedby=\"arquivo-drop-ajuda\" />\n  <label class=\"ds-file__drop\" for=\"arquivo-drop\">\n    <span class=\"ds-file__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 16V7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M8.5 10 12 6.5 15.5 10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <span class=\"ds-file__text\">Solte o arquivo aqui</span>\n    <span class=\"ds-file__hint\" id=\"arquivo-drop-ajuda\">PDF ou imagem, até 5 MB.</span>\n    <span class=\"ds-button ds-button--outline\">Escolher arquivo</span>\n  </label>\n</div>",
+      "previewFragment": "catalog/fragments/arquivo/exemplo-area-de-soltar.html"
+    },
+    {
+      "id": "arrastando",
+      "title": "Arrastando",
+      "html": "<div class=\"ds-file ds-file--drop\" data-dragover>\n  <input class=\"ds-file__input\" id=\"arquivo-arraste\" name=\"arquivo-arraste\" type=\"file\" />\n  <label class=\"ds-file__drop\" for=\"arquivo-arraste\">\n    <span class=\"ds-file__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 16V7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M8.5 10 12 6.5 15.5 10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <span class=\"ds-file__text\">Solte para enviar</span>\n    <span class=\"ds-file__hint\">O app coloca data-dragover enquanto o arquivo está sobre a área.</span>\n    <span class=\"ds-button ds-button--outline\">Escolher arquivo</span>\n  </label>\n</div>",
+      "previewFragment": "catalog/fragments/arquivo/exemplo-arrastando.html"
+    },
+    {
+      "id": "lista-de-arquivos",
+      "title": "Lista de arquivos",
+      "html": "<ul class=\"ds-file__list\">\n  <li class=\"ds-file__item\">\n    <div class=\"ds-file__meta\">\n      <span class=\"ds-file__name\">comprovante-residencia.pdf</span>\n      <span class=\"ds-file__size\">240 KB</span>\n      <div class=\"ds-progress-group\">\n        <div class=\"ds-progress-header\">\n          <span class=\"ds-label\" id=\"arquivo-envio\">Enviando</span>\n          <span class=\"ds-progress-value\">35%</span>\n        </div>\n        <progress class=\"ds-progress ds-progress--sm\" max=\"100\" value=\"35\" aria-labelledby=\"arquivo-envio\">35%</progress>\n      </div>\n    </div>\n    <button class=\"ds-file__remove\" type=\"button\" aria-label=\"Remover comprovante-residencia.pdf\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </li>\n  <li class=\"ds-file__item\">\n    <div class=\"ds-file__meta\">\n      <span class=\"ds-file__name\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoArquivo.pdf</span>\n      <span class=\"ds-file__size\">1,2 MB</span>\n      <p class=\"ds-file__error\">O arquivo passa de 5 MB.</p>\n    </div>\n    <button class=\"ds-file__remove\" type=\"button\" aria-label=\"Remover o arquivo com nome longo\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n  </li>\n</ul>",
+      "previewFragment": "catalog/fragments/arquivo/exemplo-lista-de-arquivos.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"arquivo-off\">Comprovante bloqueado</label>\n  <div class=\"ds-file\">\n    <input class=\"ds-file__input\" id=\"arquivo-off\" name=\"arquivo-off\" type=\"file\" disabled />\n  </div>\n</div>\n<div class=\"ds-file ds-file--drop\">\n  <input class=\"ds-file__input\" id=\"arquivo-drop-off\" name=\"arquivo-drop-off\" type=\"file\" disabled />\n  <label class=\"ds-file__drop\" for=\"arquivo-drop-off\">\n    <span class=\"ds-file__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 16V7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M8.5 10 12 6.5 15.5 10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <span class=\"ds-file__text\">Envio indisponível</span>\n    <span class=\"ds-button ds-button--outline\">Escolher arquivo</span>\n  </label>\n</div>",
+      "previewFragment": "catalog/fragments/arquivo/exemplo-desabilitado.html"
+    },
+    {
+      "id": "invalido",
+      "title": "Inválido",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"arquivo-erro\">Comprovante</label>\n  <div class=\"ds-file\">\n    <input class=\"ds-file__input\" id=\"arquivo-erro\" name=\"arquivo-erro\" type=\"file\" aria-invalid=\"true\" aria-describedby=\"arquivo-erro-msg\" />\n  </div>\n  <p class=\"ds-error\" id=\"arquivo-erro-msg\">Anexe o comprovante para continuar.</p>\n</div>\n<div class=\"ds-file ds-file--drop\">\n  <input class=\"ds-file__input\" id=\"arquivo-drop-erro\" name=\"arquivo-drop-erro\" type=\"file\" aria-invalid=\"true\" aria-describedby=\"arquivo-drop-erro-msg\" />\n  <label class=\"ds-file__drop\" for=\"arquivo-drop-erro\">\n    <span class=\"ds-file__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 16V7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M8.5 10 12 6.5 15.5 10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <span class=\"ds-file__text\">Solte o arquivo aqui</span>\n    <span class=\"ds-button ds-button--outline\">Escolher arquivo</span>\n  </label>\n  <p class=\"ds-error\" id=\"arquivo-drop-erro-msg\">Anexe o comprovante para continuar.</p>\n</div>",
+      "previewFragment": "catalog/fragments/arquivo/exemplo-invalido.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-label\" for=\"arquivo-surface\">Comprovante sobre surface</label>\n  <div class=\"ds-file\">\n    <input class=\"ds-file__input\" id=\"arquivo-surface\" name=\"arquivo-surface\" type=\"file\" />\n  </div>\n</div>\n<div class=\"ds-file ds-file--drop\">\n  <input class=\"ds-file__input\" id=\"arquivo-drop-surface\" name=\"arquivo-drop-surface\" type=\"file\" />\n  <label class=\"ds-file__drop\" for=\"arquivo-drop-surface\">\n    <span class=\"ds-file__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 16V7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M8.5 10 12 6.5 15.5 10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 16.5V18a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-1.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>\n    <span class=\"ds-file__text\">Solte o arquivo aqui</span>\n    <span class=\"ds-button ds-button--outline\">Escolher arquivo</span>\n  </label>\n</div>",
+      "previewFragment": "catalog/fragments/arquivo/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/arquivo/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/arquivo/como-usar-texto.html",
+    "composicao": "catalog/fragments/arquivo/composicao.html",
+    "variantes": "catalog/fragments/arquivo/variantes.html",
+    "estados": "catalog/fragments/arquivo/estados.html",
+    "acessibilidade": "catalog/fragments/arquivo/acessibilidade.html",
+    "app": "catalog/fragments/arquivo/app.html"
+  },
+  "classes": [
+    { "name": "ds-file", "role": "base", "description": "Grupo do envio." },
+    { "name": "ds-file__input", "role": "part", "description": "Input nativo de arquivo." },
+    { "name": "ds-file--drop", "role": "variant", "description": "Área de soltar." },
+    { "name": "ds-file__drop", "role": "part", "description": "Rótulo da área." },
+    { "name": "ds-file__icon", "role": "part", "description": "Ícone." },
+    { "name": "ds-file__text", "role": "part", "description": "Texto principal." },
+    { "name": "ds-file__hint", "role": "part", "description": "Texto de apoio." },
+    { "name": "ds-file__list", "role": "part", "description": "Lista de arquivos." },
+    { "name": "ds-file__item", "role": "part", "description": "Item da lista." },
+    { "name": "ds-file__meta", "role": "part", "description": "Agrupa o nome, o tamanho, o andamento e o erro de um arquivo." },
+    { "name": "ds-file__name", "role": "part", "description": "Nome do arquivo." },
+    { "name": "ds-file__size", "role": "part", "description": "Tamanho." },
+    { "name": "ds-file__error", "role": "part", "description": "Erro do item." },
+    { "name": "ds-file__remove", "role": "part", "description": "Remover." }
+  ],
+  "attributes": [
+    { "name": "data-dragover", "values": ["presença"], "required": false, "setBy": "app", "description": "Arquivo sobre a área." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueado." },
+    { "name": "aria-invalid", "values": ["true"], "required": false, "setBy": "app", "description": "Inválido." },
+    { "name": "type", "values": ["file", "button"], "required": true, "setBy": "html", "description": "file no campo de arquivo; button no botão de remover." },
+    { "name": "id", "values": ["id"], "required": true, "setBy": "html", "description": "Identificador único do controle, ligado ao rótulo." },
+    { "name": "for", "values": ["id"], "required": true, "setBy": "html", "description": "Liga o rótulo ao id do controle." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do campo enviado no formulário." },
+    { "name": "aria-describedby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga o controle ao texto de ajuda ou de erro." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o ícone decorativo dos leitores de tela." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Dá nome ao botão de remover, com o nome do arquivo." },
+    { "name": "aria-labelledby", "values": ["id"], "required": false, "setBy": "html", "description": "Liga a barra de andamento ao seu texto." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Controle nativo de arquivo." },
+    { "id": "drop", "className": "ds-file--drop", "description": "Área tracejada para soltar ou escolher um arquivo." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "hover", "how": "CSS :hover:not(:disabled) no campo; :hover na área de soltar e :hover:not(:disabled) no remover" },
+    { "id": "focus", "how": "Anel :focus-visible no campo ou em volta da área de soltar" },
+    { "id": "dragover", "how": "atributo data-dragover em ds-file--drop" },
+    { "id": "disabled", "how": "atributo disabled" },
+    { "id": "invalid", "how": "aria-invalid=\"true\"" }
+  ],
+  "accessibility": "O input nativo permanece no documento e recebe o teclado. O rótulo se liga com for e id. O botão de remover precisa de nome.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Receber o arquivo escolhido e enviar o arquivo.",
+      "Conferir o tipo e o tamanho do arquivo e mostrar os erros.",
+      "Tratar o arrastar e soltar.",
+      "Colocar e tirar data-dragover.",
+      "Montar a lista de arquivos e atualizar o andamento.",
+      "Remover o arquivo da lista."
+    ]
+  },
+  "related": [
+    "empty",
+    "alert"
+  ],
+  "dependsOn": [
+    "input",
+    "button",
+    "progress"
+  ]
+}

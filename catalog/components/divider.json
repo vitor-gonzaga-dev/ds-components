@@ -1,0 +1,106 @@
+{
+  "id": "divider",
+  "cssFile": "src/components/divider.css",
+  "name": "Divisor",
+  "shortDescription": "Linha que separa blocos. Pode ter texto no meio, ficar na vertical, tracejada ou com espaço menor.",
+  "description": "Linha horizontal ou vertical que separa conteúdos. O divisor simples usa hr, e o divisor com texto usa um div.",
+  "category": "layout",
+  "previewPages": ["divisor"],
+  "synonyms": {
+    "pt": ["separador", "linha divisória", "linha horizontal", "linha vertical", "linha separadora", "traço"],
+    "en": ["separator", "horizontal rule", "horizontal line", "vertical line", "dividing line", "hr"]
+  },
+  "whenToUse": [
+    "Para separar dois blocos da mesma página, como os dados do pedido e os dados da entrega.",
+    "Para mostrar uma alternativa entre dois blocos, como entrar com senha ou criar uma conta.",
+    "Para separar itens lado a lado, como Editar e Arquivar, com a linha vertical."
+  ],
+  "whenNotToUse": [
+    "Para reunir um conteúdo dentro de uma borda própria: use Card.",
+    "Para separar grupos de itens dentro de um menu: use o separador do próprio Menu.",
+    "Para separar botões que ficam juntos em um grupo: use Grupo de botões."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<p>Dados do pedido</p>\n<hr class=\"ds-divider\" />\n<p>Dados da entrega</p>",
+      "previewFragment": "catalog/fragments/divisor/exemplo-padrao.html"
+    },
+    {
+      "id": "com-texto",
+      "title": "Com texto",
+      "html": "<div class=\"ds-divider ds-divider--label\" role=\"separator\" aria-label=\"ou\"><span class=\"ds-divider__text\">ou</span></div>",
+      "previewFragment": "catalog/fragments/divisor/exemplo-com-texto.html"
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "<span>Editar</span>\n<hr class=\"ds-divider ds-divider--vertical\" aria-orientation=\"vertical\" />\n<span>Arquivar</span>",
+      "previewFragment": "catalog/fragments/divisor/exemplo-vertical.html"
+    },
+    {
+      "id": "tracejado-e-espaco-menor",
+      "title": "Tracejado e espaço menor",
+      "html": "<p>Bloco de cima</p>\n<hr class=\"ds-divider ds-divider--dashed ds-divider--tight\" />\n<p>Bloco de baixo</p>",
+      "previewFragment": "catalog/fragments/divisor/exemplo-tracejado-e-espaco-menor.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<div class=\"ds-divider ds-divider--label\" role=\"separator\" aria-label=\"PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoDivisor\"><span class=\"ds-divider__text\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoDivisor</span></div>",
+      "previewFragment": "catalog/fragments/divisor/exemplo-texto-longo.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<p>Conteúdo</p>\n<hr class=\"ds-divider\" />\n<p>Mais conteúdo</p>",
+      "previewFragment": "catalog/fragments/divisor/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/divisor/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/divisor/como-usar-texto.html",
+    "composicao": "catalog/fragments/divisor/composicao.html",
+    "variantes": "catalog/fragments/divisor/variantes.html",
+    "estados": "catalog/fragments/divisor/estados.html",
+    "acessibilidade": "catalog/fragments/divisor/acessibilidade.html",
+    "app": "catalog/fragments/divisor/app.html"
+  },
+  "classes": [
+    { "name": "ds-divider", "role": "base", "description": "Linha horizontal." },
+    { "name": "ds-divider--label", "role": "variant", "description": "Linha com texto no meio." },
+    { "name": "ds-divider__text", "role": "part", "description": "Texto do meio." },
+    { "name": "ds-divider--vertical", "role": "variant", "description": "Linha vertical." },
+    { "name": "ds-divider--dashed", "role": "variant", "description": "Tracejado." },
+    { "name": "ds-divider--tight", "role": "size", "description": "Espaço menor." }
+  ],
+  "attributes": [
+    { "name": "role", "values": ["separator"], "required": false, "setBy": "html", "description": "Separador com texto." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do separador com texto." },
+    { "name": "aria-orientation", "values": ["vertical"], "required": false, "setBy": "html", "description": "Orientação do separador vertical." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Linha horizontal." },
+    { "id": "label", "className": "ds-divider--label", "description": "Linha com texto no meio." },
+    { "id": "vertical", "className": "ds-divider--vertical", "description": "Linha vertical." },
+    { "id": "dashed", "className": "ds-divider--dashed", "description": "Tracejado." }
+  ],
+  "sizes": [
+    { "id": "tight", "className": "ds-divider--tight", "description": "Espaço menor acima e abaixo da linha." }
+  ],
+  "states": [
+    { "id": "default", "how": "único estado; o divisor não tem hover, foco, desabilitado nem inválido" }
+  ],
+  "accessibility": "O hr já é um separador. O divisor com texto leva role=\"separator\" e o mesmo texto em aria-label. O divisor vertical leva aria-orientation=\"vertical\".",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Escolher onde o divisor fica entre os blocos do layout.",
+      "Definir o texto do meio quando o divisor tiver texto."
+    ]
+  },
+  "related": ["card", "menu", "button-group", "accordion"],
+  "dependsOn": []
+}

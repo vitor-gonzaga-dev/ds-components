@@ -1,0 +1,150 @@
+{
+  "id": "toggle",
+  "cssFile": "src/components/toggle.css",
+  "name": "Alternar",
+  "shortDescription": "Botão que fica ligado ou desligado. O grupo escolhe uma ou várias opções.",
+  "description": "Botão que alterna entre ligado e desligado com aria-pressed. Em grupo, permite escolher uma opção com radio ou várias opções com botões.",
+  "category": "acao",
+  "previewPages": [
+    "alternar"
+  ],
+  "synonyms": {
+    "pt": [
+      "botão de alternância",
+      "botão liga e desliga",
+      "controle segmentado"
+    ],
+    "en": [
+      "toggle button",
+      "segmented control",
+      "pressed button"
+    ]
+  },
+  "whenToUse": [
+    "Para ativar e desativar uma opção de edição, como negrito ou itálico.",
+    "Para escolher entre poucas opções visíveis, como dia, semana ou mês."
+  ],
+  "whenNotToUse": [
+    "Para ligar uma configuração, como receber avisos: use Switch.",
+    "Para disparar uma ação que não fica marcada: use Botão.",
+    "Para trocar o conteúdo exibido em painéis: use Tab."
+  ],
+  "examples": [
+    {
+      "id": "padrao",
+      "title": "Padrão",
+      "html": "<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"false\">Mostrar detalhes</button>\n<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"true\">Detalhes visíveis</button>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-padrao.html"
+    },
+    {
+      "id": "so-icone",
+      "title": "Só ícone",
+      "html": "<button class=\"ds-toggle ds-toggle--icon\" type=\"button\" aria-pressed=\"false\" aria-label=\"Negrito\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 3.5h4.2c1.6 0 2.8 1 2.8 2.4 0 1-.6 1.8-1.5 2.1 1.2.3 2 1.2 2 2.5 0 1.6-1.3 2.5-3.1 2.5H4.5V3.5Zm2 4.2h2c.7 0 1.2-.4 1.2-1s-.5-1-1.2-1h-2v2Zm0 4h2.3c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1H6.5v2.2Z\" fill=\"currentColor\"/></svg></button>\n<button class=\"ds-toggle ds-toggle--icon\" type=\"button\" aria-pressed=\"true\" aria-label=\"Itálico\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M7 3.5h5M4 12.5h5M9.2 3.5 6.8 12.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-so-icone.html"
+    },
+    {
+      "id": "pequeno",
+      "title": "Pequeno",
+      "html": "<button class=\"ds-toggle ds-toggle--sm\" type=\"button\" aria-pressed=\"false\">Compacto</button>\n<button class=\"ds-toggle ds-toggle--sm\" type=\"button\" aria-pressed=\"true\">Compacto ligado</button>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-pequeno.html"
+    },
+    {
+      "id": "contorno",
+      "title": "Contorno",
+      "html": "<button class=\"ds-toggle ds-toggle--outline\" type=\"button\" aria-pressed=\"false\">Filtro</button>\n<button class=\"ds-toggle ds-toggle--outline\" type=\"button\" aria-pressed=\"true\">Filtro ligado</button>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-contorno.html"
+    },
+    {
+      "id": "escolha-unica",
+      "title": "Escolha única",
+      "html": "<div class=\"ds-toggle-group\" role=\"radiogroup\" aria-label=\"Período\">\n  <label class=\"ds-toggle\" for=\"alternar-periodo-dia\"><input class=\"ds-toggle__input\" id=\"alternar-periodo-dia\" type=\"radio\" name=\"alternar-periodo\" value=\"dia\" /><span class=\"ds-toggle__text\">Dia</span></label>\n  <label class=\"ds-toggle\" for=\"alternar-periodo-semana\"><input class=\"ds-toggle__input\" id=\"alternar-periodo-semana\" type=\"radio\" name=\"alternar-periodo\" value=\"semana\" checked /><span class=\"ds-toggle__text\">Semana</span></label>\n  <label class=\"ds-toggle\" for=\"alternar-periodo-mes\"><input class=\"ds-toggle__input\" id=\"alternar-periodo-mes\" type=\"radio\" name=\"alternar-periodo\" value=\"mes\" /><span class=\"ds-toggle__text\">Mês</span></label>\n</div>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-escolha-unica.html"
+    },
+    {
+      "id": "escolha-multipla",
+      "title": "Escolha múltipla",
+      "html": "<div class=\"ds-toggle-group\" role=\"group\" aria-label=\"Formatação\">\n  <button class=\"ds-toggle\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-toggle__text\">Negrito</span></button>\n  <button class=\"ds-toggle\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-toggle__text\">Itálico</span></button>\n  <button class=\"ds-toggle\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-toggle__text\">Sublinhado</span></button>\n</div>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-escolha-multipla.html"
+    },
+    {
+      "id": "texto-longo",
+      "title": "Texto longo",
+      "html": "<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"false\"><span class=\"ds-toggle__text\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoAlternar</span></button>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-texto-longo.html"
+    },
+    {
+      "id": "desabilitado",
+      "title": "Desabilitado",
+      "html": "<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"false\" disabled>Desligado e bloqueado</button>\n<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"true\" disabled>Ligado e bloqueado</button>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-desabilitado.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"false\">Sobre surface</button>\n<button class=\"ds-toggle\" type=\"button\" aria-pressed=\"true\">Ligado sobre surface</button>",
+      "previewFragment": "catalog/fragments/alternar/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/alternar/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/alternar/como-usar-texto.html",
+    "composicao": "catalog/fragments/alternar/composicao.html",
+    "variantes": "catalog/fragments/alternar/variantes.html",
+    "estados": "catalog/fragments/alternar/estados.html",
+    "acessibilidade": "catalog/fragments/alternar/acessibilidade.html",
+    "app": "catalog/fragments/alternar/app.html"
+  },
+  "classes": [
+    { "name": "ds-toggle", "role": "base", "description": "Botão de alternar." },
+    { "name": "ds-toggle--icon", "role": "size", "description": "Só o ícone." },
+    { "name": "ds-toggle--sm", "role": "size", "description": "Espaço interno menor." },
+    { "name": "ds-toggle--outline", "role": "variant", "description": "Contorno da marca." },
+    { "name": "ds-toggle-group", "role": "base", "description": "Grupo de opções." },
+    { "name": "ds-toggle__input", "role": "part", "description": "Radio da escolha única." },
+    { "name": "ds-toggle__text", "role": "part", "description": "Texto do botão." }
+  ],
+  "attributes": [
+    { "name": "aria-pressed", "values": ["true", "false"], "required": false, "setBy": "app", "description": "Ligado ou desligado. Obrigatório no botão de alternar." },
+    { "name": "disabled", "values": ["presença"], "required": false, "setBy": "html", "description": "Bloqueado." },
+    { "name": "role", "values": ["radiogroup", "group"], "required": false, "setBy": "html", "description": "Escolha única com radiogroup; escolha múltipla com group." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Dá nome ao grupo e ao botão que só tem ícone." },
+    { "name": "type", "values": ["button", "radio"], "required": true, "setBy": "html", "description": "button no botão de alternar; radio na escolha única." },
+    { "name": "checked", "values": ["presença"], "required": false, "setBy": "html", "description": "Marca a opção inicial da escolha única." },
+    { "name": "name", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome comum aos radios da mesma escolha única." },
+    { "name": "value", "values": ["texto"], "required": false, "setBy": "html", "description": "Valor da opção enviada no formulário." }
+  ],
+  "cssProperties": [],
+  "variants": [
+    { "id": "default", "className": null, "description": "Padrão, com fundo e borda forte." },
+    { "id": "outline", "className": "ds-toggle--outline", "description": "Contorno da marca." },
+    { "id": "group", "className": "ds-toggle-group", "description": "Grupo de escolha única ou múltipla." }
+  ],
+  "sizes": [
+    { "id": "sm", "className": "ds-toggle--sm", "description": "Espaço interno e fonte menores; a altura mínima continua 2,5rem." },
+    { "id": "icon", "className": "ds-toggle--icon", "description": "Quadrado de 2,5rem, só com ícone." }
+  ],
+  "states": [
+    { "id": "hover", "how": "CSS :hover:not(:disabled)" },
+    { "id": "focus", "how": "Anel :focus-visible; no grupo, o anel aparece no rótulo que contém o radio" },
+    { "id": "pressed", "how": "aria-pressed=\"true\"" },
+    { "id": "checked", "how": "radio :checked dentro do grupo" },
+    { "id": "disabled", "how": "atributo disabled no botão ou no radio" }
+  ],
+  "accessibility": "O botão solto usa aria-pressed. O só ícone precisa de aria-label. A escolha única usa radio nativo e role=\"radiogroup\". A múltipla usa botões com aria-pressed.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o texto e o ícone.",
+      "Alternar aria-pressed entre true e false a cada clique no botão.",
+      "Definir o radio marcado inicialmente na escolha única.",
+      "Ler as opções escolhidas."
+    ]
+  },
+  "related": [
+    "switch",
+    "button-group",
+    "choice",
+    "tabs"
+  ],
+  "dependsOn": []
+}

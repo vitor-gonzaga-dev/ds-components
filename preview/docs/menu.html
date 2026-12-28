@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/menu.json, catalog/fragments/menu/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="menu">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Menu</h1>
     <p class="preview-doc__lead">Lista de ações aberta a partir de um gatilho.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=lista-de-descricao">Anterior: Lista de descrição</a>
   <a class="ds-link preview-keep" href="componente.html?c=menu-lateral">Próximo: Menu lateral</a>
 </nav>
@@ -33,6 +34,30 @@
             </div>
   </div>
 </section>
+  </section>
+
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para reunir ações de um item, como editar, duplicar e excluir um pedido.</li>
+      <li>Para oferecer poucas preferências que a pessoa marca ou desmarca em uma lista flutuante.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para escolher um valor em um formulário: use Campos, na parte Select.</li>
+      <li>Para navegar entre as páginas do site: use Navbar ou Menu lateral.</li>
+      <li>Para mostrar um painel com texto ou campos preso a um botão: use Popover.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=popover">Popover</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=campos">Campos</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=grupo-de-botoes">Grupo de botões</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=navbar">Navbar</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=breadcrumb">Breadcrumb</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=busca">Busca</a></li>
+    </ul>
   </section>
 
   <section class="preview-doc__section" id="como-usar">
@@ -86,7 +111,7 @@
     &lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
-    <p>O contêiner é <code>div.ds-menu</code>. O gatilho é um botão com <code>aria-haspopup="menu"</code>, <code>aria-expanded</code> e <code>aria-controls</code>. A lista é <code>div.ds-menu__list</code> com <code>role="menu"</code>. Fechada, ela leva <code>hidden</code>.</p>
+<p>O contêiner é <code>div.ds-menu</code>. O gatilho é um botão com <code>aria-haspopup="menu"</code>, <code>aria-expanded</code> e <code>aria-controls</code>. A lista é <code>div.ds-menu__list</code> com <code>role="menu"</code>. Fechada, ela leva <code>hidden</code>.</p>
     <p>O item é <code>button.ds-menu__item</code> ou <code>a.ds-menu__item</code>. Sem modificador, a lista abre abaixo. <code>ds-menu--align-end</code> alinha ao fim. <code>ds-menu--top</code> abre acima.</p>
     <p>No item, use <code>aria-disabled="true"</code>, e não <code>disabled</code>. O item destrutivo usa <code>ds-menu__item--danger</code>.</p>
   </section>
@@ -282,7 +307,7 @@
   <section class="preview-doc__section" id="estados">
     <h2>Estados</h2>
     <p>O fechado e o aberto aparecem nos exemplos. O hover e o foco do item são distintos.</p>
-    <p>O desabilitado do gatilho e do item usa <code>aria-disabled</code> ou <code>disabled</code> no gatilho. Menu não tem inválido.</p>
+    <p>Para desabilitar o gatilho, use <code>disabled</code> ou <code>aria-disabled="true"</code>. Para desabilitar um item, use <code>aria-disabled="true"</code>. Menu não tem inválido.</p>
   </section>
 
   <section class="preview-doc__section" id="acessibilidade">
@@ -299,7 +324,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -326,5 +351,4 @@
       </table>
     </div>
   </section>
-  
 </article>

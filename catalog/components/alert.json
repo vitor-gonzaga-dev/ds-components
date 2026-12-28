@@ -1,0 +1,154 @@
+{
+  "id": "alert",
+  "cssFile": "src/components/alert.css",
+  "name": "Alerta",
+  "shortDescription": "Aviso neutro, da marca, de informação, sucesso, cuidado ou erro. Só o ícone usa a cor viva.",
+  "description": "Mensagem dentro da página para informar, confirmar, pedir cuidado ou mostrar um erro. Pode ter ícone, título, texto, lista, ações e botão de fechar.",
+  "category": "feedback",
+  "previewPages": [
+    "alerta"
+  ],
+  "synonyms": {
+    "pt": ["aviso", "banner", "mensagem de erro", "mensagem de sucesso", "faixa de aviso", "comunicado"],
+    "en": ["callout", "notice", "inline message", "warning message"]
+  },
+  "whenToUse": [
+    "Para mostrar uma mensagem que continua visível na página, como o prazo de uma análise.",
+    "Para listar os erros que a pessoa precisa corrigir antes de continuar.",
+    "Para oferecer uma ação depois de uma falha, como tentar de novo."
+  ],
+  "whenNotToUse": [
+    "Para uma confirmação curta que some sozinha: use Toast.",
+    "Para mostrar o erro de um único campo: use a mensagem de erro de Campos.",
+    "Para pedir a confirmação de uma ação destrutiva: use Modal.",
+    "Para marcar o estado de um item com uma palavra: use Badge."
+  ],
+  "examples": [
+    {
+      "id": "variantes",
+      "title": "Variantes",
+      "html": "<div class=\"ds-alert\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Neutro</p>\n    <p class=\"ds-alert__text\">O padrão sem variante usa fundo surface e ícone muted.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--primary\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Marca</p>\n    <p class=\"ds-alert__text\">A variante da marca usa o fundo suave da cor da marca.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--info\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Informação</p>\n    <p class=\"ds-alert__text\">O prazo de análise é de dois dias úteis.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--success\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6.2 10.2 8.8 12.8 13.8 7.4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Sucesso</p>\n    <p class=\"ds-alert__text\">Os dados foram salvos.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--warning\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.2 17.5 16.2H2.5L10 3.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M10 8v4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14.2\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Aviso</p>\n    <p class=\"ds-alert__text\">Confira o endereço antes de continuar.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--error\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 6.2v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13.8\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Erro</p>\n    <p class=\"ds-alert__text\">Não foi possível concluir o pedido.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-variantes.html"
+    },
+    {
+      "id": "contorno",
+      "title": "Contorno",
+      "html": "<div class=\"ds-alert ds-alert--info ds-alert--outline\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Informação</p>\n    <p class=\"ds-alert__text\">O fundo é o da página. Só o ícone fica colorido.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--success ds-alert--outline\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6.2 10.2 8.8 12.8 13.8 7.4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Sucesso</p>\n    <p class=\"ds-alert__text\">O comprovante já está disponível.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-contorno.html"
+    },
+    {
+      "id": "com-lista",
+      "title": "Com lista",
+      "html": "<div class=\"ds-alert ds-alert--warning\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.2 17.5 16.2H2.5L10 3.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M10 8v4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14.2\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Aviso</p>\n    <p class=\"ds-alert__text\">Corrija estes pontos:</p>\n    <ul class=\"ds-alert__list\">\n      <li>Informe um telefone com DDD.</li>\n      <li>Anexe o comprovante de residência.</li>\n    </ul>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-com-lista.html"
+    },
+    {
+      "id": "com-acoes",
+      "title": "Com ações",
+      "html": "<div class=\"ds-alert ds-alert--error\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 6.2v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13.8\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Erro</p>\n    <p class=\"ds-alert__text\">O envio falhou. Veja o <a class=\"ds-link\" href=\"/ajuda\">detalhe do erro</a> ou tente de novo.</p>\n    <div class=\"ds-alert__actions\">\n      <button class=\"ds-button\" type=\"button\">Tentar de novo</button>\n      <button class=\"ds-button ds-button--outline\" type=\"button\">Ver detalhes</button>\n    </div>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-com-acoes.html"
+    },
+    {
+      "id": "regiao-viva",
+      "title": "Região viva",
+      "html": "<div class=\"ds-alert ds-alert--success\" role=\"status\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6.2 10.2 8.8 12.8 13.8 7.4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Sucesso</p>\n    <p class=\"ds-alert__text\">A alteração foi registrada. Os papéis de região viva entram só no conteúdo inserido pelo app.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--info\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Informação</p>\n    <p class=\"ds-alert__text\">Este aviso já está na página e não usa papel de região viva.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-regiao-viva.html"
+    },
+    {
+      "id": "fechar",
+      "title": "Fechar",
+      "html": "<div class=\"ds-alert ds-alert--warning\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.2 17.5 16.2H2.5L10 3.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M10 8v4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14.2\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Aviso</p>\n    <p class=\"ds-alert__text\">Você pode dispensar este aviso. O fechamento fica com o app.</p>\n  </div>\n  <button class=\"ds-alert__close\" type=\"button\" aria-label=\"Fechar alerta\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n</div>\n<div class=\"ds-alert ds-alert--error\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 6.2v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13.8\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Erro</p>\n    <p class=\"ds-alert__text\">Não foi possível salvar. Há um <a href=\"/ajuda\">link sem a classe ds-link</a> no texto.</p>\n    <ul class=\"ds-alert__list\">\n      <li>O CEP está incompleto.</li>\n      <li>Falta o número do endereço.</li>\n    </ul>\n    <div class=\"ds-alert__actions\">\n      <button class=\"ds-button ds-button--outline\" type=\"button\">Corrigir</button>\n    </div>\n  </div>\n  <button class=\"ds-alert__close\" type=\"button\" aria-label=\"Fechar alerta\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-fechar.html"
+    },
+    {
+      "id": "palavra-longa",
+      "title": "Palavra longa",
+      "html": "<div class=\"ds-alert ds-alert--info\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Informação</p>\n    <p class=\"ds-alert__text\">PneumonoultramicroscopicsilicovolcanoconiosisNaoPodeVazarDoAlerta</p>\n  </div>\n  <button class=\"ds-alert__close\" type=\"button\" aria-label=\"Fechar alerta\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-palavra-longa.html"
+    },
+    {
+      "id": "sobre-surface",
+      "title": "Sobre surface",
+      "html": "<div class=\"ds-alert\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Neutro</p>\n    <p class=\"ds-alert__text\">O alerta neutro sobre surface continua com a borda visível.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--info\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 9v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"6.5\" r=\"0.9\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Informação</p>\n    <p class=\"ds-alert__text\">O mesmo alerta sobre o fundo surface.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--success\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6.2 10.2 8.8 12.8 13.8 7.4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Sucesso</p>\n    <p class=\"ds-alert__text\">O fundo surface não altera o contraste do texto.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--warning\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3.2 17.5 16.2H2.5L10 3.2Z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M10 8v4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"14.2\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Aviso</p>\n    <p class=\"ds-alert__text\">A borda continua visível sobre surface.</p>\n  </div>\n</div>\n<div class=\"ds-alert ds-alert--error\">\n  <span class=\"ds-alert__icon\"><svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10 6.2v5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"10\" cy=\"13.8\" r=\"0.8\" fill=\"currentColor\"/></svg></span>\n  <div class=\"ds-alert__content\">\n    <p class=\"ds-alert__title\">Erro</p>\n    <p class=\"ds-alert__text\">O texto de erro permanece legível.</p>\n  </div>\n</div>",
+      "previewFragment": "catalog/fragments/alerta/exemplo-sobre-surface.html"
+    }
+  ],
+  "fragments": {
+    "comoUsar": "catalog/fragments/alerta/como-usar.html",
+    "comoUsarTexto": "catalog/fragments/alerta/como-usar-texto.html",
+    "composicao": "catalog/fragments/alerta/composicao.html",
+    "variantes": "catalog/fragments/alerta/variantes.html",
+    "estados": "catalog/fragments/alerta/estados.html",
+    "acessibilidade": "catalog/fragments/alerta/acessibilidade.html",
+    "app": "catalog/fragments/alerta/app.html"
+  },
+  "classes": [
+    { "name": "ds-alert", "role": "base", "description": "Contêiner. Sem modificador, vale o neutro." },
+    { "name": "ds-alert--primary", "role": "variant", "description": "Variante da marca." },
+    { "name": "ds-alert--info", "role": "variant", "description": "Informação." },
+    { "name": "ds-alert--success", "role": "variant", "description": "Sucesso." },
+    { "name": "ds-alert--warning", "role": "variant", "description": "Aviso." },
+    { "name": "ds-alert--error", "role": "variant", "description": "Erro." },
+    { "name": "ds-alert--outline", "role": "variant", "description": "Fundo da página; só o ícone continua colorido." },
+    { "name": "ds-alert__icon", "role": "part", "description": "Ícone opcional." },
+    { "name": "ds-alert__content", "role": "part", "description": "Agrupa o texto." },
+    { "name": "ds-alert__title", "role": "part", "description": "Título do estado." },
+    { "name": "ds-alert__text", "role": "part", "description": "Texto do aviso." },
+    { "name": "ds-alert__list", "role": "part", "description": "Lista de itens." },
+    { "name": "ds-alert__actions", "role": "part", "description": "Ações abaixo do texto." },
+    { "name": "ds-alert__close", "role": "part", "description": "Botão de fechar." }
+  ],
+  "attributes": [
+    { "name": "role", "values": ["alert", "status"], "required": false, "setBy": "app", "description": "alert para erro ou aviso urgente inserido depois; status para sucesso ou informação inserida depois. Não usar em alerta presente no HTML inicial." },
+    { "name": "aria-label", "values": ["texto"], "required": false, "setBy": "html", "description": "Nome do botão de fechar. Obrigatório quando há esse botão." },
+    { "name": "aria-hidden", "values": ["true"], "required": false, "setBy": "html", "description": "Esconde o ícone decorativo dos leitores de tela." },
+    { "name": "href", "values": ["url"], "required": false, "setBy": "html", "description": "Destino de um link dentro do alerta." },
+    { "name": "aria-disabled", "values": ["true"], "required": false, "setBy": "app", "description": "Link indisponível dentro do alerta." },
+    { "name": "type", "values": ["button"], "required": false, "setBy": "html", "description": "Tipo dos botões de ação e de fechar." }
+  ],
+  "cssProperties": [
+    { "name": "--ds-status-primary-soft", "values": ["cor"], "required": false, "setBy": "theme", "description": "Fundo da variante da marca." },
+    { "name": "--ds-status-info-soft", "values": ["cor"], "required": false, "setBy": "theme", "description": "Fundo da variante de informação." },
+    { "name": "--ds-status-success-soft", "values": ["cor"], "required": false, "setBy": "theme", "description": "Fundo da variante de sucesso." },
+    { "name": "--ds-status-warning-soft", "values": ["cor"], "required": false, "setBy": "theme", "description": "Fundo da variante de aviso." },
+    { "name": "--ds-status-error-soft", "values": ["cor"], "required": false, "setBy": "theme", "description": "Fundo da variante de erro." },
+    { "name": "--ds-status-primary-line", "values": ["cor"], "required": false, "setBy": "theme", "description": "Borda da variante da marca." },
+    { "name": "--ds-status-info-line", "values": ["cor"], "required": false, "setBy": "theme", "description": "Borda da variante de informação." },
+    { "name": "--ds-status-success-line", "values": ["cor"], "required": false, "setBy": "theme", "description": "Borda da variante de sucesso." },
+    { "name": "--ds-status-warning-line", "values": ["cor"], "required": false, "setBy": "theme", "description": "Borda da variante de aviso." },
+    { "name": "--ds-status-error-line", "values": ["cor"], "required": false, "setBy": "theme", "description": "Borda da variante de erro." },
+    { "name": "--ds-status-primary-solid", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ícone da variante da marca." },
+    { "name": "--ds-status-info-solid", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ícone da variante de informação." },
+    { "name": "--ds-status-success-solid", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ícone da variante de sucesso." },
+    { "name": "--ds-status-warning-solid", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ícone da variante de aviso." },
+    { "name": "--ds-status-error-solid", "values": ["cor"], "required": false, "setBy": "theme", "description": "Cor do ícone da variante de erro." }
+  ],
+  "variants": [
+    { "id": "default", "className": null, "description": "Neutro, sem modificador." },
+    { "id": "primary", "className": "ds-alert--primary", "description": "Variante da marca." },
+    { "id": "info", "className": "ds-alert--info", "description": "Informação." },
+    { "id": "success", "className": "ds-alert--success", "description": "Sucesso." },
+    { "id": "warning", "className": "ds-alert--warning", "description": "Aviso." },
+    { "id": "error", "className": "ds-alert--error", "description": "Erro." },
+    { "id": "outline", "className": "ds-alert--outline", "description": "Fundo da página; só o ícone continua colorido." }
+  ],
+  "sizes": [],
+  "states": [
+    { "id": "default", "how": "Aviso visível na página" },
+    { "id": "hover", "how": "CSS :hover nos links e no botão de fechar" },
+    { "id": "focus", "how": "Anel :focus-visible nos links, nos botões de ação e no botão de fechar" },
+    { "id": "link-disabled", "how": "aria-disabled=\"true\" em um link dentro do alerta" }
+  ],
+  "accessibility": "O título ou o texto diz o estado, além da cor. O ícone é decorativo e usa aria-hidden=\"true\". Use role=\"alert\" ou role=\"status\" só em alertas inseridos depois que a página abriu. O botão de fechar precisa de nome.",
+  "javascript": {
+    "libraryProvidesJs": false,
+    "appMustHandle": [
+      "Definir o texto, o ícone e o destino dos links.",
+      "Executar a ação dos botões do alerta.",
+      "Inserir role=\"alert\" ou role=\"status\" somente nos alertas adicionados depois que a página abriu.",
+      "Esconder ou remover o alerta ao fechar, devolver o foco e atualizar o estado."
+    ]
+  },
+  "related": ["toast", "modal", "badge"],
+  "dependsOn": ["button", "link"]
+}

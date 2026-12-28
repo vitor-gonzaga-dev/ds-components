@@ -1,8 +1,9 @@
+<!-- Arquivo gerado por scripts/build-preview.mjs a partir de catalog/components/drawer.json, catalog/fragments/gaveta/, catalog/preview.json, catalog/reference.json. Não edite à mão. -->
 <article class="preview-doc" data-doc="gaveta">
   <header class="preview-doc__intro">
     <h1 id="preview-titulo" tabindex="-1">Gaveta</h1>
     <p class="preview-doc__lead">Painel de conteúdo que entra pela lateral ou por baixo. Não é a gaveta de navegação do menu lateral.</p>
-    <nav class="preview-pager" aria-label="Página anterior e próxima">
+<nav class="preview-pager" aria-label="Página anterior e próxima">
   <a class="ds-link preview-keep" href="componente.html?c=footer">Anterior: Footer</a>
   <a class="ds-link preview-keep" href="componente.html?c=grupo-de-botoes">Próximo: Grupo de botões</a>
 </nav>
@@ -33,6 +34,27 @@
 </section>
   </section>
 
+  <section class="preview-doc__section" id="quando-usar">
+    <h2>Quando usar</h2>
+    <h3>Use</h3>
+    <ul>
+      <li>Para abrir filtros ou detalhes de um pedido sem sair da página.</li>
+      <li>Para mostrar ações ou conteúdo em um painel que entra por baixo, como no celular.</li>
+    </ul>
+    <h3>Não use</h3>
+    <ul>
+      <li>Para abrir a navegação do app em telas pequenas: use Menu lateral.</li>
+      <li>Para confirmar uma ação curta no centro da tela: use Modal.</li>
+      <li>Para mostrar poucos detalhes junto de um botão: use Popover.</li>
+    </ul>
+    <h3>Componentes relacionados</h3>
+    <ul>
+      <li><a class="ds-link preview-keep" href="componente.html?c=modal">Modal</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=menu-lateral">Menu lateral</a></li>
+      <li><a class="ds-link preview-keep" href="componente.html?c=popover">Popover</a></li>
+    </ul>
+  </section>
+
   <section class="preview-doc__section" id="como-usar">
     <h2>Como usar</h2>
     <div class="preview-code" tabindex="0"><pre><code>&lt;dialog class=&quot;ds-drawer&quot; id=&quot;filtros&quot; aria-labelledby=&quot;filtros-titulo&quot;&gt;
@@ -45,7 +67,7 @@
     &lt;button class=&quot;ds-button&quot; type=&quot;button&quot;&gt;Aplicar&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</code></pre></div>
-    <p>O componente é <code>dialog.ds-drawer</code>. O padrão entra pela direita. <code>ds-drawer--start</code> entra pela esquerda. <code>ds-drawer--bottom</code> entra por baixo e mostra a alça <code>ds-drawer__handle</code>.</p>
+<p>O componente é <code>dialog.ds-drawer</code>. O padrão entra pela direita. <code>ds-drawer--start</code> entra pela esquerda. <code>ds-drawer--bottom</code> entra por baixo e mostra a alça <code>ds-drawer__handle</code>.</p>
     <p>As partes repetem o modal: cabeçalho, título, fechar, corpo que rola e rodapé. Fechado, o dialog fica em <code>display: none</code>.</p>
     <p>A gaveta do menu lateral é outra peça: <code>ds-sidebar--drawer</code>, um popover de navegação. Esta gaveta é um dialog de conteúdo, com fundo escurecido e <code>showModal()</code>.</p>
   </section>
@@ -139,7 +161,7 @@
 
   <section class="preview-doc__section" id="referencia">
     <h2>Classes, atributos e propriedades</h2>
-    <div class="preview-table" tabindex="0">
+        <div class="preview-table" tabindex="0">
       <table>
         <thead>
           <tr><th>Nome</th><th>Tipo</th><th>Uso</th></tr>
@@ -159,5 +181,4 @@
       </table>
     </div>
   </section>
-  
 </article>

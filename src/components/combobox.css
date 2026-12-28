@@ -300,6 +300,11 @@
     color: Highlight;
   }
 
+  .ds-combobox__option[data-active][aria-selected="true"] .ds-combobox__check,
+  .ds-combobox__option:hover:not([aria-disabled="true"])[aria-selected="true"] .ds-combobox__check {
+    color: HighlightText;
+  }
+
   .ds-combobox__option[aria-disabled="true"] {
     color: GrayText;
   }

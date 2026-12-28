@@ -8,9 +8,11 @@
     nubank: "Nubank",
     b3: "B3",
     mercadopago: "Mercado Pago",
+    ds: "DS",
   };
   var PAGES = {
     instalacao: "Instalação",
+    mcp: "Servidor MCP",
     contraste: "Contraste",
     cores: "Cores",
     espaco: "Espaço e raio",
@@ -387,6 +389,27 @@
       if (!tab || !root.contains(tab)) return;
       if (tab.getAttribute("aria-disabled") === "true" || tab.disabled) return;
       selectTab(tab);
+    });
+    root.addEventListener("keydown", function (event) {
+      var target = event.target;
+      var tab = target && target.closest && target.closest("[role='tab']");
+      if (!tab || !root.contains(tab)) return;
+      var list = tab.closest("[role='tablist']");
+      if (!list) return;
+      var tabs = Array.prototype.filter.call(list.querySelectorAll("[role='tab']"), function (item) {
+        return item.getAttribute("aria-disabled") !== "true" && !item.disabled;
+      });
+      var index = tabs.indexOf(tab);
+      if (index < 0) return;
+      var next;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectTab(tabs[next]);
+      tabs[next].focus();
     });
   }
 

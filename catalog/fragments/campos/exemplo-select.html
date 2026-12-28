@@ -1,0 +1,55 @@
+<section class="preview-example" data-exemplo>
+  <h3 class="preview-example__title">Select</h3>
+  <div class="preview-example__demo">
+<div class="field-stack">
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade">Cidade</label>
+                            <select class="ds-select" id="cidade" name="cidade">
+                              <option value="">Selecione</option>
+                              <option value="sp">São Paulo</option>
+                              <option value="rj">Rio de Janeiro</option>
+                            </select>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-off">Cidade desabilitada</label>
+                            <select class="ds-select" id="cidade-off" name="cidade-off" disabled>
+                              <option>São Paulo</option>
+                            </select>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-erro">Cidade inválida</label>
+                            <select class="ds-select" id="cidade-erro" name="cidade-erro" aria-invalid="true" aria-describedby="cidade-erro-msg">
+                              <option value="">Selecione</option>
+                              <option value="sp">São Paulo</option>
+                            </select>
+                            <p class="ds-error" id="cidade-erro-msg">Escolha uma cidade.</p>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="produtos">Produtos</label>
+                            <select class="ds-select" id="produtos" name="produtos" multiple aria-describedby="produtos-ajuda">
+                              <option value="conta">Conta</option>
+                              <option value="cartao">Cartão</option>
+                              <option value="invest">Investimentos</option>
+                            </select>
+                            <p class="ds-help" id="produtos-ajuda">Segure Command ou Control para escolher mais de um.</p>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-size1">Cidade com size 1</label>
+                            <select class="ds-select" id="cidade-size1" name="cidade-size1" size="1">
+                              <option value="">Selecione</option>
+                              <option value="sp">São Paulo</option>
+                              <option value="rj">Rio de Janeiro</option>
+                            </select>
+                          </div>
+            <div class="ds-field">
+                            <label class="ds-label" for="cidade-size4">Cidade com size 4</label>
+                            <select class="ds-select" id="cidade-size4" name="cidade-size4" size="4">
+                              <option value="sp">São Paulo</option>
+                              <option value="rj">Rio de Janeiro</option>
+                              <option value="bh">Belo Horizonte</option>
+                              <option value="ct">Curitiba</option>
+                            </select>
+                          </div>
+            </div>
+  </div>
+</section>
