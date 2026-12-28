@@ -89,17 +89,23 @@ Copie `ds.css` e a pasta `src`, ou use o caminho depois da instalação:
 No arquivo de entrada:
 
 ```js
-import "ds-components";
+import "ds-components/ds.css";
 ```
 
-O export `.` aponta para `ds.css`. `import "ds-components/ds.css"` faz o mesmo.
+O export `.` continua existindo e aponta para `ds.css`. Com TypeScript, o caminho do import precisa terminar em `.css`.
+
+No React, converta o HTML dos exemplos para JSX:
+
+- `class` vira `className`, `for` vira `htmlFor`, `style` vira objeto e os atributos do SVG vão em camelCase.
+- `popover` sem valor vira `popover="auto"`. `aria-valuemin`, `aria-valuemax` e `aria-valuenow` recebem número, como `{40}`.
+- Os tipos do React ainda não incluem `command` e `commandfor`. Passe esses atributos por espalhamento: `<button {...{ command: "show-modal", commandfor: "meu-modal" }}>`.
 
 ### Vue
 
 No arquivo de entrada:
 
 ```js
-import "ds-components";
+import "ds-components/ds.css";
 ```
 
 ### Angular
@@ -114,6 +120,8 @@ Em `angular.json`, no projeto, em `architect.build.options.styles`:
 ```
 
 O que fica com o app: o caminho do arquivo, a marca no `html`, o conteúdo e o comportamento que o HTML e o CSS não cobrem.
+
+No React, no Vue e no Angular, o espaço entre itens soltos lado a lado fica com o app, que deve colocá-los num contêiner com `gap`, por exemplo `gap: var(--ds-space-2)`.
 
 Para usar só um componente, importe os tokens, os temas, a base e o arquivo dele, nesta ordem. Pelo pacote, os caminhos são `ds-components/src/tokens/primitives.css` e os demais em `./src/*`. Os cinco temas entram juntos, para `data-brand` poder trocar a marca.
 

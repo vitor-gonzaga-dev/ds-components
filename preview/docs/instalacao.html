@@ -32,8 +32,8 @@
     <p>O pacote leva o catálogo da biblioteca, com a documentação dos componentes, os exemplos de HTML, os temas e as fundações.</p>
     <div class="preview-code" tabindex="0"><pre><code>pnpm add github:vitor-gonzaga-dev/ds-components#v0.2.0</code></pre></div>
     <div class="preview-code" tabindex="0"><pre><code>yarn add github:vitor-gonzaga-dev/ds-components#v0.2.0</code></pre></div>
-    <p>No React com Vite e no Vue, importe <code>ds-components</code> no arquivo de entrada. O export <code>.</code> aponta para <code>ds.css</code>. No Angular, em <code>angular.json</code>, acrescente <code>node_modules/ds-components/ds.css</code> em <code>styles</code>. No HTML puro, ligue o mesmo arquivo.</p>
-    <div class="preview-code" tabindex="0"><pre><code>import "ds-components";</code></pre></div>
+    <p>No React com Vite e no Vue, importe <code>ds-components/ds.css</code> no arquivo de entrada. O export <code>.</code> continua existindo e aponta para <code>ds.css</code>. Com TypeScript, o caminho do import precisa terminar em <code>.css</code>. No Angular, em <code>angular.json</code>, acrescente <code>node_modules/ds-components/ds.css</code> em <code>styles</code>. No HTML puro, ligue o mesmo arquivo.</p>
+    <div class="preview-code" tabindex="0"><pre><code>import "ds-components/ds.css";</code></pre></div>
     <div class="preview-code" tabindex="0"><pre><code>&lt;link rel="stylesheet" href="node_modules/ds-components/ds.css" /&gt;</code></pre></div>
     <p>Também dá para copiar a pasta da biblioteca e ligar um único arquivo, <code>ds.css</code>, na página.</p>
     <div class="preview-code" tabindex="0"><pre><code>&lt;link rel="stylesheet" href="ds.css" /&gt;</code></pre></div>
@@ -54,6 +54,13 @@
 &lt;link rel="stylesheet" href="src/patterns/a11y.css" /&gt;
 &lt;link rel="stylesheet" href="src/components/button.css" /&gt;</code></pre></div>
     <p>Troque <code>button.css</code> pelo componente desejado. Alguns componentes usam o botão ou o link; nesse caso, importe também esses arquivos. Se a página ficar numa marca só, basta o tema dessa marca.</p>
+    <p>No React, converta o HTML dos exemplos para JSX:</p>
+    <ul>
+      <li><code>class</code> vira <code>className</code>, <code>for</code> vira <code>htmlFor</code>, <code>style</code> vira objeto e os atributos do SVG vão em camelCase.</li>
+      <li><code>popover</code> sem valor vira <code>popover="auto"</code>. <code>aria-valuemin</code>, <code>aria-valuemax</code> e <code>aria-valuenow</code> recebem número, como <code>{40}</code>.</li>
+      <li>Os tipos do React ainda não incluem <code>command</code> e <code>commandfor</code>. Passe esses atributos por espalhamento: <code>&lt;button {...{ command: "show-modal", commandfor: "meu-modal" }}&gt;</code>.</li>
+    </ul>
+    <p>No React, no Vue e no Angular, o espaço entre itens soltos lado a lado fica com o app, que deve colocá-los num contêiner com <code>gap</code>, por exemplo <code>gap: var(--ds-space-2)</code>.</p>
   </section>
 
   <section class="preview-doc__section" id="composicao">
